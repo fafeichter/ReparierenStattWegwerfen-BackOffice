@@ -2,12 +2,16 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   ClrButtonGroupModule,
+  ClrDatalistModule,
   ClrInputModule,
   ClrLoadingButtonModule,
   ClrLoadingModule,
   ClrSelectModule,
 } from '@clr/angular';
-import { BusinessPartnerAddressCountryControllerService } from '@api/businesspartner';
+import {
+  BusinessPartnerAddressCountryControllerService,
+  BusinessPartnerAddressCountryDto,
+} from '@api/businesspartner';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
   CreateBuyerBusinessPartnerForDeviceDto,
@@ -25,6 +29,7 @@ import { Autofocus } from '../../../clarity-addons/input/autofocus';
     Autofocus,
     ClrLoadingModule,
     ClrLoadingButtonModule,
+    ClrDatalistModule,
   ],
   templateUrl: './businesspartner-create.html',
   styleUrl: './businesspartner-create.css',
@@ -37,7 +42,7 @@ export class BusinesspartnerCreate {
     houseNumber: new FormControl<string | null>(null, [Validators.required]),
     zipCode: new FormControl<string | null>(null, [Validators.required]),
     city: new FormControl<string | null>(null, [Validators.required]),
-    businessPartnerCountryId: new FormControl<number | null>(null, [Validators.required]),
+    businessPartnerCountry: new FormControl<string | null>(null, [Validators.required]),
   });
   isSubmitting = signal<boolean>(false);
   private route = inject(ActivatedRoute);
@@ -52,8 +57,17 @@ export class BusinesspartnerCreate {
   private deviceBusinessPartnerApi = inject(DeviceBusinessPartnerControllerService);
   private router = inject(Router);
 
+  countryLabel(country: BusinessPartnerAddressCountryDto): string {
+    return `${country.code} - ${country.name}`;
+  }
+
   createBusinessPartner() {
     this.isSubmitting.set(true);
+
+    const countryValue = this.businessPartnerForm.value.businessPartnerCountry;
+    const country = this.businessPartnerAddressCountries().find(
+      (country) => this.countryLabel(country) === countryValue,
+    );
 
     const businessPartner: CreateBuyerBusinessPartnerForDeviceDto = {
       firstName: this.businessPartnerForm.controls.firstName.value!,
@@ -62,7 +76,7 @@ export class BusinesspartnerCreate {
       houseNumber: this.businessPartnerForm.controls.houseNumber.value!,
       zipCode: this.businessPartnerForm.controls.zipCode.value!,
       city: this.businessPartnerForm.controls.city.value!,
-      countryId: this.businessPartnerForm.controls.businessPartnerCountryId.value!,
+      countryId: country?.id as number,
     };
 
     this.deviceBusinessPartnerApi

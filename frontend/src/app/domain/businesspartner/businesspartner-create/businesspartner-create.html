@@ -74,24 +74,21 @@
   </div>
   <div class="clr-row">
     <div class="clr-col-md-3">
-      <clr-select-container>
+      <clr-datalist-container>
         <label class="clr-required-mark">
           Country
         </label>
-        <select class="clr-col-7" clrSelect formControlName="businessPartnerCountryId" required>
-          <option disabled selected value="null">
-            -- Choose --
-          </option>
-          @for (country of businessPartnerAddressCountries(); track country.id) {
-            @if (country.id === 3) {
-              <hr>
+        <input class="clr-col-7" clrDatalistInput formControlName="businessPartnerCountry" placeholder="-- Choose --"
+               required/>
+        <datalist>
+          <input clrDatalistInput formControlName="businessPartnerCountry" placeholder="-- Choose --" required/>
+          <datalist>
+            @for (country of businessPartnerAddressCountries(); track country.id) {
+              <option [value]="countryLabel(country)"></option>
             }
-            <option [value]="country.id">
-              {{ country.code }} - {{ country.name }}
-            </option>
-          }
-        </select>
-      </clr-select-container>
+          </datalist>
+        </datalist>
+      </clr-datalist-container>
     </div>
   </div>
   <div>
