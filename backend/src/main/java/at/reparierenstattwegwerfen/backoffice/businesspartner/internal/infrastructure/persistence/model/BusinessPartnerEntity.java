@@ -5,14 +5,20 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
+ * Basis-Entity für alle Business Partner (Class Table Inheritance / JOINED).
+ * Gemeinsame Daten liegen in {@code business_partner}, typspezifische Daten in
+ * {@code business_partner_person} bzw. {@code business_partner_company}.
+ *
  * @author Fabian Feichter
  * @since 25.05.2026
  */
 @Entity
 @Table(name = "business_partner")
+@Inheritance(strategy = InheritanceType.JOINED)
+@DiscriminatorColumn(name = "business_partner_type", discriminatorType = DiscriminatorType.STRING, length = 16)
 @Getter
 @Setter
-public class BusinessPartnerEntity {
+public abstract class BusinessPartnerEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,12 +36,6 @@ public class BusinessPartnerEntity {
 
 	@Column(name = "email")
 	private String email;
-
-	@Column(name = "company_name")
-	private String companyName;
-
-	@Column(name = "company_uid")
-	private String companyUid;
 
 	@Column(name = "scammer")
 	private Boolean scammer;

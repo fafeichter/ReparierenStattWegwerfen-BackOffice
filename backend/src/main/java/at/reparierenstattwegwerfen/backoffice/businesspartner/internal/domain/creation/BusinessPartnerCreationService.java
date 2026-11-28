@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.c
 import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPartnerDto;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPartnerPlaceholderDto;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartner;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartnerPerson;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartnerRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddress;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressChanged;
@@ -32,7 +33,7 @@ public class BusinessPartnerCreationService implements at.reparierenstattwegwerf
 	@Transactional
 	@Override
 	public Integer createBusinessPartnerPlaceholder(CreateBusinessPartnerPlaceholderDto businessPartnerPlaceholder, UserDetails actor) {
-		BusinessPartner businessPartner = new BusinessPartner();
+		BusinessPartner businessPartner = new BusinessPartnerPerson();
 		businessPartner.setFirstName(businessPartnerPlaceholder.getFirstName());
 		businessPartner.setLastName(businessPartnerPlaceholder.getLastName());
 
@@ -51,7 +52,7 @@ public class BusinessPartnerCreationService implements at.reparierenstattwegwerf
 	@Transactional
 	@Override
 	public Integer createBusinessPartner(CreateBusinessPartnerDto businessPartnerDto, UserDetails actor) {
-		BusinessPartner businessPartner = new BusinessPartner();
+		BusinessPartner businessPartner = new BusinessPartnerPerson();
 		businessPartner.setFirstName(businessPartnerDto.getFirstName());
 		businessPartner.setLastName(businessPartnerDto.getLastName());
 

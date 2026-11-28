@@ -1,5 +1,6 @@
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import {
+  BusinessPartnerCompanyDto,
   BusinessPartnerSearchControllerService,
   PagedModelBusinessPartnerDto,
 } from '@api/businesspartner';
@@ -21,7 +22,7 @@ import { OrElsePipe } from '../../../pipes/or-else-pipe';
 export class BusinessPartners {
   protected page = signal(1);
   protected readonly pageSize = signal(10);
-
+  protected readonly BusinessPartnerCompanyDto = BusinessPartnerCompanyDto;
   // re-requested automatically whenever page or page size changes
   private readonly businessPartnersResource = inject(
     BusinessPartnerSearchControllerService,
@@ -35,7 +36,6 @@ export class BusinessPartners {
       this.businessPartnersResource.hasValue() ? this.businessPartnersResource.value() : undefined,
     computation: (businessPartnersPage, previous) => businessPartnersPage ?? previous?.value,
   });
-
   readonly businessPartners = computed(() => this.businessPartnersPage()?.content ?? []);
   protected readonly lastPage = computed(() => this.businessPartnersPage()?.page?.totalPages ?? 1);
   protected readonly totalItems = computed(

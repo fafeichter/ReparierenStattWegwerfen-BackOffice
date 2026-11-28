@@ -11,19 +11,15 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-public class BusinessPartner implements NamedId {
+public abstract sealed class BusinessPartner implements NamedId permits BusinessPartnerPerson, BusinessPartnerCompany {
 	private Integer id;
 	private String firstName;
 	private String lastName;
 	private String telephone;
 	private String email;
-	private String companyName;
-	private String companyUid;
 	private Boolean scammer;
 	private BusinessPartnerAddress address;
 
 	@Override
-	public String getName() {
-		return companyName != null ? companyName : firstName + " " + lastName;
-	}
+	public abstract String getName();
 }

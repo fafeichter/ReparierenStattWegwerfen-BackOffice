@@ -3,15 +3,14 @@ import { Dashboard } from './dashboard/dashboard';
 import { AutoLoginPartialRoutesGuard } from 'angular-auth-oidc-client';
 import { ModelDetail, modelTitle } from './domain/model/model-detail/model-detail';
 import { SystemInfo } from './system-info/system-info';
-import {
-  BusinesspartnerDetail,
-  businessPartnerTitle,
-} from './domain/businesspartner/businesspartner-detail/businesspartner-detail';
-import { DeviceDetail, deviceTitle } from './domain/device/device-detail/device-detail';
+import { BusinesspartnerDetail } from './domain/businesspartner/businesspartner-detail/businesspartner-detail';
 import { BusinesspartnerCreate } from './domain/businesspartner/businesspartner-create/businesspartner-create';
 import { Devices } from './domain/device/devices-list/devices';
 import { BusinessPartners } from './domain/businesspartner/businesspartners-list/business-partners.component';
 import { Models } from './domain/model/models-list/models';
+import { Title } from './domain/businesspartner/businesspartner-detail/title/title';
+import { DeviceDetail, deviceTitle } from './domain/device/device-detail/device-detail';
+import { businessPartnerTitle } from './domain/businesspartner/businesspartner-detail/business-partner-title';
 
 export const routes: Routes = [
   {
@@ -59,7 +58,7 @@ export const routes: Routes = [
           {
             path: ':businessPartnerId',
             component: BusinesspartnerDetail,
-            data: { title: businessPartnerTitle },
+            data: { title: businessPartnerTitle, titleComponent: Title },
           },
         ],
       },

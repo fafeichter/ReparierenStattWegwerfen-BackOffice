@@ -2,7 +2,9 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain;
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddress;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerAddressDto;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerCompanyDto;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerDto;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerPersonDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -22,14 +24,28 @@ public class BusinessPartnerSearchService {
 	@Transactional(readOnly = true)
 	public Page<BusinessPartnerDto> search(Pageable page) {
 		return businessPartnerRepository.search(page)
-			.map(businessPartner -> BusinessPartnerDto.builder()
-				.id(businessPartner.getId())
-				.name(businessPartner.getName())
-				.firstName(businessPartner.getFirstName())
-				.lastName(businessPartner.getLastName())
-				.scammer(businessPartner.getScammer())
-				.address(toAddress(businessPartner.getAddress()))
-				.build());
+			.map(this::toDto);
+	}
+
+	private BusinessPartnerDto toDto(BusinessPartner businessPartner) {
+		return switch (businessPartner) {
+			case BusinessPartnerPerson person -> BusinessPartnerPersonDto.builder()
+				.id(person.getId())
+				.firstName(person.getFirstName())
+				.lastName(person.getLastName())
+				.scammer(person.getScammer())
+				.address(toAddress(person.getAddress()))
+				.build();
+			case BusinessPartnerCompany company -> BusinessPartnerCompanyDto.builder()
+				.id(company.getId())
+				.name(company.getName())
+				.uid(company.getUid())
+				.firstName(company.getFirstName())
+				.lastName(company.getLastName())
+				.scammer(company.getScammer())
+				.address(toAddress(company.getAddress()))
+				.build();
+		};
 	}
 
 	private BusinessPartnerAddressDto toAddress(BusinessPartnerAddress address) {

@@ -1,4 +1,4 @@
-import { inject, Injectable, Injector, runInInjectionContext } from '@angular/core';
+import { inject, Injectable, Injector, runInInjectionContext, Type } from '@angular/core';
 import { ActivatedRouteSnapshot } from '@angular/router';
 import { catchError, defer, from, Observable, of, shareReplay, startWith } from 'rxjs';
 
@@ -9,6 +9,13 @@ export type TitleFn = (
 
 /** Static string ('Devices') or custom function. */
 export type RouteTitle = string | TitleFn;
+
+/**
+ * Optional component that replaces the text title in the page header (route data key `titleComponent`).
+ * It must have an input `route` (ActivatedRouteSnapshot). The text title (`title`) is still
+ * needed for the browser tab and the breadcrumb.
+ */
+export type RouteTitleComponent = Type<unknown>;
 
 @Injectable({ providedIn: 'root' })
 export class RouteTitleService {
@@ -41,5 +48,10 @@ export class RouteTitleService {
       this.cache.set(snapshot, cached);
     }
     return cached;
+  }
+
+  /** Returns the header component for this route, or undefined if the header should show the text title. */
+  resolveComponent(snapshot: ActivatedRouteSnapshot): RouteTitleComponent | undefined {
+    return snapshot.routeConfig?.data?.['titleComponent'] as RouteTitleComponent | undefined;
   }
 }

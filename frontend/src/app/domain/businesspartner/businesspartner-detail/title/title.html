@@ -1,0 +1,17 @@
+@if (businessPartner(); as businessPartner) {
+  @if (businessPartner.type === BusinessPartnerCompanyDetailDto.TypeEnum.Company) {
+    <h1>
+      {{ businessPartner.name }}
+    </h1>
+    <clr-label>
+      Company
+    </clr-label>
+  } @else {
+    <h1>
+      {{ businessPartner.firstName }} {{ businessPartner.lastName }}
+    </h1>
+    <clr-label>
+      Person
+    </clr-label>
+  }
+}

@@ -1,0 +1,11 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+:host clr-label {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+}

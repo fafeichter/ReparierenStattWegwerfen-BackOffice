@@ -19,7 +19,10 @@ import {
 import { OrElsePipe } from '../../../../pipes/or-else-pipe';
 import {
   BusinessPartnerAddressExtractionControllerService,
+  BusinessPartnerCompanyDetailDto,
+  BusinessPartnerCompanyDto,
   BusinessPartnerControllerService,
+  BusinessPartnerPersonDetailDto,
 } from '@api/businesspartner';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NavItem } from '../../../../clarity-addons/scrollspy/scrollspy';
@@ -52,6 +55,9 @@ export class Contact {
   });
   isLoading = signal<boolean>(false);
   success = signal<boolean>(false);
+  protected readonly BusinessPartnerCompanyDto = BusinessPartnerCompanyDto;
+  protected readonly BusinessPartnerCompanyDetailDto = BusinessPartnerCompanyDetailDto;
+  protected readonly BusinessPartnerPersonDetailDto = BusinessPartnerPersonDetailDto;
   private businessPartnerAdressExtractionApi = inject(
     BusinessPartnerAddressExtractionControllerService,
   );

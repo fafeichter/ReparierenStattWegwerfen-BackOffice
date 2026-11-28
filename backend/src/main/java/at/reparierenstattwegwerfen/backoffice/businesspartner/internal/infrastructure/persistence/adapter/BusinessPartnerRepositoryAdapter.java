@@ -3,8 +3,10 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastr
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartner;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartnerRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.mapper.BusinessPartnerPersistenceMapper;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.model.BusinessPartnerEntity;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.repository.SpringDataBusinessPartnerRepository;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.Hibernate;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
@@ -22,22 +24,22 @@ public class BusinessPartnerRepositoryAdapter implements BusinessPartnerReposito
 	@Override
 	public Page<BusinessPartner> search(Pageable page) {
 		return jpaRepository.search(page)
-			.map(mapper::toDomain);
+			.map(this::toDomain);
 	}
 
 	@Override
 	public BusinessPartner getBusinessPartnerDetails(Integer businessPartnerId) {
-		return mapper.toDomain(jpaRepository.getBusinessPartnerDetails(businessPartnerId));
+		return toDomain(jpaRepository.getBusinessPartnerDetails(businessPartnerId));
 	}
 
 	@Override
 	public BusinessPartner getById(Integer businessPartnerId) {
-		return mapper.toDomain(jpaRepository.getReferenceById(businessPartnerId));
+		return toDomain(jpaRepository.getReferenceById(businessPartnerId));
 	}
 
 	@Override
 	public BusinessPartner save(BusinessPartner businessPartner) {
-		return mapper.toDomain(jpaRepository.save(mapper.toEntity(businessPartner)));
+		return toDomain(jpaRepository.save(mapper.toEntity(businessPartner)));
 	}
 
 	@Override
@@ -48,5 +50,9 @@ public class BusinessPartnerRepositoryAdapter implements BusinessPartnerReposito
 	@Override
 	public void unmarkBusinessPartnerAsScammer(Integer businessPartnerId) {
 		jpaRepository.unmarkBusinessPartnerAsScammer(businessPartnerId);
+	}
+
+	private BusinessPartner toDomain(BusinessPartnerEntity entity) {
+		return entity != null ? mapper.toDomain((BusinessPartnerEntity) Hibernate.unproxy(entity)) : null;
 	}
 }

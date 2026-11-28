@@ -1,8 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces;
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartnerSearchService;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerCompanyDto;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerDto;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerPersonDto;
 import lombok.RequiredArgsConstructor;
+import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -19,6 +22,7 @@ import static org.springframework.data.domain.Sort.Direction.DESC;
 @RestController
 @RequestMapping("/api/businesspartners")
 @RequiredArgsConstructor
+@RegisterReflectionForBinding({BusinessPartnerPersonDto.class, BusinessPartnerCompanyDto.class})
 public class BusinessPartnerSearchController {
 
 	private final BusinessPartnerSearchService businessPartnerSearchService;

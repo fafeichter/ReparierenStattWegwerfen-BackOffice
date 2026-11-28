@@ -1,8 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces;
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartnerService;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerCompanyDetailDto;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerDetailDto;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerPersonDetailDto;
 import lombok.RequiredArgsConstructor;
+import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
@@ -14,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/businesspartners")
 @RequiredArgsConstructor
+@RegisterReflectionForBinding({BusinessPartnerPersonDetailDto.class, BusinessPartnerCompanyDetailDto.class})
 public class BusinessPartnerController {
 
 	private final BusinessPartnerService businessPartnerService;

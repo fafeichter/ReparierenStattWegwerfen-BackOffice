@@ -3,7 +3,9 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerDetailsService;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddress;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerAddressDto;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerCompanyDetailDto;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerDetailDto;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerPersonDetailDto;
 import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
@@ -32,18 +34,28 @@ public class BusinessPartnerService implements BusinessPartnerDetailsService {
 	public BusinessPartnerDetailDto getBusinessPartnerDetails(Integer businessPartnerId) {
 		BusinessPartner businessPartner = businessPartnerRepository.getBusinessPartnerDetails(businessPartnerId);
 
-		return BusinessPartnerDetailDto.builder()
-			.id(businessPartner.getId())
-			.name(businessPartner.getName())
-			.firstName(businessPartner.getFirstName())
-			.lastName(businessPartner.getLastName())
-			.telephone(businessPartner.getTelephone())
-			.email(businessPartner.getEmail())
-			.companyName(businessPartner.getCompanyName())
-			.companyUid(businessPartner.getCompanyUid())
-			.scammer(businessPartner.getScammer())
-			.address(toAddress(businessPartner.getAddress()))
-			.build();
+		return switch (businessPartner) {
+			case BusinessPartnerPerson person -> BusinessPartnerPersonDetailDto.builder()
+				.id(person.getId())
+				.firstName(person.getFirstName())
+				.lastName(person.getLastName())
+				.telephone(person.getTelephone())
+				.email(person.getEmail())
+				.scammer(person.getScammer())
+				.address(toAddress(person.getAddress()))
+				.build();
+			case BusinessPartnerCompany company -> BusinessPartnerCompanyDetailDto.builder()
+				.id(company.getId())
+				.name(company.getName())
+				.uid(company.getUid())
+				.firstName(company.getFirstName())
+				.lastName(company.getLastName())
+				.telephone(company.getTelephone())
+				.email(company.getEmail())
+				.scammer(company.getScammer())
+				.address(toAddress(company.getAddress()))
+				.build();
+		};
 	}
 
 	private BusinessPartnerAddressDto toAddress(BusinessPartnerAddress address) {

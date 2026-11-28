@@ -6,12 +6,30 @@
       <app-header-actions (isScammerChange)="setScammerFlag($event)" [deviceId]="businessPartner.id"
                           [isScammer]="businessPartner.scammer"/>
     </clr-card-header>
+    @if (businessPartner.type === BusinessPartnerCompanyDto.TypeEnum.Company) {
+      <div class="card-block">
+        <clr-card-body-title>
+          Company
+        </clr-card-body-title>
+        <clr-card-body-text>
+          <ul class="list">
+            <li>
+              UID: {{ businessPartner.uid | orElse }}
+            </li>
+          </ul>
+        </clr-card-body-text>
+      </div>
+    }
     <div class="card-block">
       <clr-card-body-title>
-        Name
+        @if (businessPartner.type === BusinessPartnerCompanyDto.TypeEnum.Company) {
+          Contact Person
+        } @else {
+          Name
+        }
       </clr-card-body-title>
       <clr-card-body-text>
-        {{ businessPartner.name }}
+        {{ businessPartner.firstName }} {{ businessPartner.lastName }}
         @if (businessPartner.scammer) {
           <clr-label clrColor="danger">
             Scammer
@@ -31,67 +49,54 @@
         {{ businessPartner.address?.country  | orElse }}
       </clr-card-body-text>
 
-      @if (!addressEditModeActive()) {
-        <button (click)="addressEditModeActive.set(true)" class="btn btn-link">
-          <cds-icon shape="edit"/>
-          Edit
-        </button>
-      } @else {
-        <form [formGroup]="form" autocomplete="off" clrForm clrLayout="vertical">
-          <clr-file-input-container clrButtonLabel="Browse">
-            <label class="clr-required-mark">
-              Set Address From Image
-            </label>
-            <input (change)="updateAddress()" accept="image/*" capture="environment" clrFileInput
-                   formControlName="shippingLabelImage" name="file" required type="file"/>
-            <clr-control-helper>
-              Photo of shipping label
-            </clr-control-helper>
-            <clr-control-error *clrIfError="'required'">
-              Required
-            </clr-control-error>
-          </clr-file-input-container>
-        </form>
-        @if (isLoading()) {
-          <div class="spinner-container">
-            <clr-spinner [clrSmall]="true"/>
-            <span>
+      @if (businessPartner.type === BusinessPartnerPersonDetailDto.TypeEnum.Person) {
+        @if (!addressEditModeActive()) {
+          <button (click)="addressEditModeActive.set(true)" class="btn btn-link">
+            <cds-icon shape="edit"/>
+            Edit
+          </button>
+        } @else {
+          <form [formGroup]="form" autocomplete="off" clrForm clrLayout="vertical">
+            <clr-file-input-container clrButtonLabel="Browse">
+              <label class="clr-required-mark">
+                Set Address From Image
+              </label>
+              <input (change)="updateAddress()" accept="image/*" capture="environment" clrFileInput
+                     formControlName="shippingLabelImage" name="file" required type="file"/>
+              <clr-control-helper>
+                Photo of shipping label
+              </clr-control-helper>
+              <clr-control-error *clrIfError="'required'">
+                Required
+              </clr-control-error>
+            </clr-file-input-container>
+          </form>
+          @if (isLoading()) {
+            <div class="spinner-container">
+              <clr-spinner [clrSmall]="true"/>
+              <span>
               Detecting address...
             </span>
-          </div>
-        } @else {
-          @if (success()) {
-            <div class="w-fit">
-              <clr-alert [clrAlertClosable]="false" [clrAlertSizeSmall]="true" clrAlertType="success">
-                <clr-alert-item>
+            </div>
+          } @else {
+            @if (success()) {
+              <div class="w-fit">
+                <clr-alert [clrAlertClosable]="false" [clrAlertSizeSmall]="true" clrAlertType="success">
+                  <clr-alert-item>
                   <span class="alert-text">
                     Name and address were set successfully.
                   </span>
-                </clr-alert-item>
-              </clr-alert>
-            </div>
+                  </clr-alert-item>
+                </clr-alert>
+              </div>
+            }
+            <button (click)="cancelForm()" class="btn btn-link" type="button">
+              <cds-icon shape="close"/>
+              Cancel
+            </button>
           }
-          <button (click)="cancelForm()" class="btn btn-link" type="button">
-            <cds-icon shape="close"/>
-            Cancel
-          </button>
         }
       }
-    </div>
-    <div class="card-block">
-      <clr-card-body-title>
-        Company
-      </clr-card-body-title>
-      <clr-card-body-text>
-        <ul class="list">
-          <li>
-            Name: {{ businessPartner.companyName | orElse }}
-          </li>
-          <li>
-            UID: {{ businessPartner.companyUid | orElse }}
-          </li>
-        </ul>
-      </clr-card-body-text>
     </div>
     <div class="card-block">
       <clr-card-body-title>

@@ -1,42 +1,65 @@
 import { Component, inject, Signal } from '@angular/core';
-import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { NgComponentOutlet } from '@angular/common';
+import { ActivatedRoute, ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { filter, Observable, of, startWith, switchMap } from 'rxjs';
-import { RouteTitleService } from '../route-title.service';
+import { filter, map, Observable, of, startWith, switchMap } from 'rxjs';
+import { RouteTitleComponent, RouteTitleService } from '../route-title.service';
+
+/** What the header shows: a plain text title, or the route's own title component. */
+type Header =
+  | { kind: 'text'; text: string }
+  | {
+      kind: 'component';
+      component: RouteTitleComponent;
+      inputs: { route: ActivatedRouteSnapshot };
+    };
 
 @Component({
   selector: 'app-title',
+  imports: [NgComponentOutlet],
   styleUrl: './title.css',
   templateUrl: './title.html',
 })
 export class Title {
-  readonly title: Signal<string>;
+  readonly header: Signal<Header>;
 
   private readonly router = inject(Router);
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly routeTitle = inject(RouteTitleService);
 
   constructor() {
-    this.title = toSignal(
+    this.header = toSignal(
       this.router.events.pipe(
         filter((event) => event instanceof NavigationEnd),
         startWith(null),
-        switchMap(() => this.buildTitle$()),
+        switchMap(() => this.buildHeader$()),
       ),
-      { initialValue: '' },
+      { initialValue: { kind: 'text', text: '' } as Header },
     );
   }
 
-  private buildTitle$(): Observable<string> {
+  private buildHeader$(): Observable<Header> {
     let route = this.activatedRoute.root;
-    let title$: Observable<string> | undefined;
+    let header$: Observable<Header> | undefined;
 
-    // deepest route with a title wins
+    // deepest route with a title wins; on that route a title component beats the text title
     while (route.firstChild) {
       route = route.firstChild;
-      title$ = this.routeTitle.resolve(route.snapshot) ?? title$;
+      const snapshot = route.snapshot;
+
+      const component = this.routeTitle.resolveComponent(snapshot);
+      if (component) {
+        // a new object per navigation, so the outlet gets the new snapshot
+        header$ = of({ kind: 'component', component, inputs: { route: snapshot } });
+        continue;
+      }
+
+      const title$ = this.routeTitle.resolve(snapshot);
+      if (title$) {
+        header$ = title$.pipe(map((text): Header => ({ kind: 'text', text })));
+      }
     }
 
-    return title$ ?? of('');
+    return header$ ?? of({ kind: 'text', text: '' });
   }
 }

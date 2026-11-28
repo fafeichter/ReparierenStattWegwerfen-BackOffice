@@ -1,40 +1,42 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos;
 
-import jakarta.validation.constraints.NotBlank;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import io.swagger.v3.oas.annotations.media.DiscriminatorMapping;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
-import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Value;
 
 /**
  * @author Fabian Feichter
  * @since 16.06.2026
  */
-@Value
-@Builder
-@EqualsAndHashCode(onlyExplicitlyIncluded = true)
-public class BusinessPartnerDto {
-
-	@EqualsAndHashCode.Include
-	@NotNull
-	Integer id;
-
-	@NotBlank
-	@Size(max = 256)
-	String name;
-
-	@NotBlank
-	@Size(max = 256)
-	String firstName;
-
-	@NotBlank
-	@Size(max = 256)
-	String lastName;
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.EXISTING_PROPERTY, property = "type")
+@JsonSubTypes({
+	@JsonSubTypes.Type(value = BusinessPartnerPersonDto.class, name = "PERSON"),
+	@JsonSubTypes.Type(value = BusinessPartnerCompanyDto.class, name = "COMPANY")
+})
+@JsonPropertyOrder({"type", "id", "name"})
+@Schema(
+	oneOf = {BusinessPartnerPersonDto.class, BusinessPartnerCompanyDto.class},
+	discriminatorProperty = "type",
+	discriminatorMapping = {
+		@DiscriminatorMapping(value = "PERSON", schema = BusinessPartnerPersonDto.class),
+		@DiscriminatorMapping(value = "COMPANY", schema = BusinessPartnerCompanyDto.class)
+	}
+)
+public sealed interface BusinessPartnerDto permits BusinessPartnerPersonDto, BusinessPartnerCompanyDto {
 
 	@NotNull
-	Boolean scammer;
+	BusinessPartnerType getType();
 
-	@NotNull
-	BusinessPartnerAddressDto address;
+	Integer getId();
+
+	String getFirstName();
+
+	String getLastName();
+
+	Boolean getScammer();
+
+	BusinessPartnerAddressDto getAddress();
 }
