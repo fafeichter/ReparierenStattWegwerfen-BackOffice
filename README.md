@@ -19,6 +19,14 @@
 ![Architecture](https://img.shields.io/badge/architecture-Modulith-blueviolet?style=flat)
 ![Design](https://img.shields.io/badge/design-DDD-blue?style=flat)
 
+[Intro](#reparieren-statt-wegwerfen---backoffice) •
+[Development Approach](#-development-approach) •
+[Architecture & Design](#%EF%B8%8F-architecture--design) •
+[Roadmap](#-roadmap) •
+[Tech Stack](#%EF%B8%8F-tech-stack) •
+[Development Setup](#%E2%80%8D%EF%B8%8F-development-setup) •
+[License](#-license)
+
 </div>
 
 # Reparieren Statt Wegwerfen - Backoffice
