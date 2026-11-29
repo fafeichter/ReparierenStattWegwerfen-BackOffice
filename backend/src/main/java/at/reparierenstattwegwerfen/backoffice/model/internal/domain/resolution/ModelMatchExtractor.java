@@ -74,7 +74,7 @@ public class ModelMatchExtractor {
 			modelType = ModelReferenceDataProvider.ModelType.IPAD;
 		} else {
 			// Fallback
-			modelType = ModelReferenceDataProvider.ModelType.MACBOOK;
+			modelType = ModelReferenceDataProvider.ModelType.ALL;
 		}
 
 		return modelReferenceDataProvider.getModelReferenceData(modelType);

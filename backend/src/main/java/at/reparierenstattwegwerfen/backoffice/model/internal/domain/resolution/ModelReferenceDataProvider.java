@@ -64,6 +64,13 @@ public class ModelReferenceDataProvider {
 		List<Model> models = switch (modelType) {
 			case MACBOOK -> modelRepository.findAllMacBooksWithRelations();
 			case IPAD -> modelRepository.findAllIPadsWithRelations();
+			case ALL -> {
+				List<Model> macbooks = modelRepository.findAllMacBooksWithRelations();
+				List<Model> ipads = modelRepository.findAllIPadsWithRelations();
+
+				yield Stream.concat(macbooks.stream(), ipads.stream())
+					.toList();
+			}
 		};
 
 		List<ModelAvailableAppleSilicon> availableAppleSilicons = models.stream()
@@ -81,6 +88,7 @@ public class ModelReferenceDataProvider {
 
 	public enum ModelType {
 		MACBOOK,
-		IPAD
+		IPAD,
+		ALL
 	}
 }
