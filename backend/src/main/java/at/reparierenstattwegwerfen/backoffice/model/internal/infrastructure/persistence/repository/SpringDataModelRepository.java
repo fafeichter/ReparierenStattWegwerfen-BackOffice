@@ -23,10 +23,38 @@ public interface SpringDataModelRepository extends JpaRepository<ModelEntity, In
 
 	@Query("""
 		from ModelEntity m
+		left join fetch m.modelSeries
+		left join fetch m.availableColors ac
+		left join fetch m.availableFeatures af
+		left join fetch m.availableAppleSilicons aas
+		left join fetch aas.modelAppleSilicon
+		left join fetch aas.availableStorages st
+		left join fetch aas.availableUnifiedMemories um
+		where m.modelSeries.id in (1, 2, 3)
+		order by m.releaseYear asc, m.releaseMonth asc, m.displaySizeExact asc, m.modelSeries.sortOrder
+		""")
+	List<ModelEntity> findAllMacBooksWithRelations();
+
+	@Query("""
+		from ModelEntity m
 		where m.modelSeries.id in (4, 5)
 		order by m.releaseYear asc, m.releaseMonth asc, m.displaySizeExact asc, m.modelSeries.sortOrder
 		""")
 	List<ModelEntity> findAllIPads();
+
+	@Query("""
+		from ModelEntity m
+		left join fetch m.modelSeries
+		left join fetch m.availableColors ac
+		left join fetch m.availableFeatures af
+		left join fetch m.availableAppleSilicons aas
+		left join fetch aas.modelAppleSilicon
+		left join fetch aas.availableStorages st
+		left join fetch aas.availableUnifiedMemories um
+		where m.modelSeries.id in (4, 5)
+		order by m.releaseYear asc, m.releaseMonth asc, m.displaySizeExact asc, m.modelSeries.sortOrder
+		""")
+	List<ModelEntity> findAllIPadsWithRelations();
 
 	@Query("""
 		from ModelEntity m

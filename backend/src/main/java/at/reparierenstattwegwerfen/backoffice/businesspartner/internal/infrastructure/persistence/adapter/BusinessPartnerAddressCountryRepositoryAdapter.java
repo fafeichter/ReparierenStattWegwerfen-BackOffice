@@ -5,7 +5,6 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.ad
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.mapper.BusinessPartnerAddressCountryPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.repository.SpringDataBusinessPartnerAddressCountryRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -21,8 +20,8 @@ public class BusinessPartnerAddressCountryRepositoryAdapter implements BusinessP
 	private final BusinessPartnerAddressCountryPersistenceMapper mapper;
 
 	@Override
-	public List<BusinessPartnerAddressCountry> findAll(Sort sort) {
-		return jpaRepository.findAll(sort)
+	public List<BusinessPartnerAddressCountry> findAll() {
+		return jpaRepository.findAll()
 			.stream()
 			.map(mapper::toDomain)
 			.toList();

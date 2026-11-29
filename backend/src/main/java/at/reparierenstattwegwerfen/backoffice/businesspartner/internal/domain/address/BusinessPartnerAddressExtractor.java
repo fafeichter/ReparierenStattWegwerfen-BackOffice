@@ -11,10 +11,13 @@ import org.springframework.ai.google.genai.GoogleGenAiChatOptions;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ByteArrayResource;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Component;
-import org.springframework.util.MimeType;
 import org.springframework.util.MimeTypeUtils;
+import tools.jackson.databind.ObjectMapper;
+
+import java.util.List;
 
 /**
  * @author Fabian Feichter
@@ -29,18 +32,20 @@ public class BusinessPartnerAddressExtractor {
 	private final ChatClient.Builder geminiChatClientBuilder;
 
 	private final GoogleGenAiChatModel geminiChatModel;
+	private final CountryProvider countryProvider;
+	private final ObjectMapper objectMapper;
 
-	@Value("classpath:templates/businesspartner/address-extractor.mustache")
-	private Resource mustacheTemplateResource;
-
-	@Value("classpath:templates/businesspartner/country_codes.csv")
-	private Resource countryCodesCsvResource;
+	@Value("classpath:prompts/businesspartner/address-extractor.txt")
+	private Resource prompt;
 
 	public BusinessPartnerAddressExtractResponse extractAddress(Resource shippingLabel) {
+		List<Country> countries = countryProvider.getCountries();
+		byte[] countriesJson = objectMapper.writeValueAsBytes(countries);
+
 		UserMessage userMessage = UserMessage.builder()
-			.text(mustacheTemplateResource)
-			.media(new Media(new MimeType("text", "csv"), countryCodesCsvResource))
-			.media(new Media(MimeTypeUtils.IMAGE_JPEG, shippingLabel))
+			.text(prompt)
+			.media(new Media(MimeTypeUtils.APPLICATION_JSON, new ByteArrayResource(countriesJson)),
+				new Media(MimeTypeUtils.IMAGE_JPEG, shippingLabel))
 			.build();
 
 		BeanOutputConverter<BusinessPartnerAddressExtractResponse> output =

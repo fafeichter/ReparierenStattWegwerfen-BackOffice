@@ -3,22 +3,18 @@ package at.reparierenstattwegwerfen.backoffice.model.internal.domain.resolution;
 import java.util.regex.Pattern;
 
 /**
- * The ad page's raw HTML with all markup, scripts, and boilerplate stripped away, leaving just the plain text that's
- * relevant to feed to the AI.
- *
  * @author Fabian Feichter
  * @since 20.06.2026
  */
-public record AdPlainText(String text) {
+public record AdHtml(String webpageHtml) {
 
 	// Pre-compile patterns for performance
 	private static final Pattern CODE_BLOCKS = Pattern.compile("<(script|style|noscript|meta|link|iframe|header|footer|nav|aside|img)[^>]*?>[\\s\\S]*?</\\1>", Pattern.CASE_INSENSITIVE);
-	private static final Pattern ALL_TAGS = Pattern.compile("<[^>]*>");
 	private static final Pattern HTML_ENTITIES = Pattern.compile("&nbsp;|&amp;|&lt;|&gt;|&quot;|&#\\d+;");
 	private static final Pattern WHITESPACE = Pattern.compile("\\s+");
 
-	public AdPlainText(String text) {
-		this.text = stripHtmlTrash(text);
+	public AdHtml(String webpageHtml) {
+		this.webpageHtml = stripHtmlTrash(webpageHtml);
 	}
 
 	private static String stripHtmlTrash(String html) {
@@ -26,14 +22,10 @@ public record AdPlainText(String text) {
 
 		// 1. Nukes scripts, styles, headers, footers, and nav bars entirely (including content inside them)
 		String clean = CODE_BLOCKS.matcher(html).replaceAll(" ");
-
-		// 2. Strips all remaining HTML tags (leaving just the raw text)
-		clean = ALL_TAGS.matcher(clean).replaceAll(" ");
-
 		// 3. Quick cleanup for common HTML entities
 		clean = HTML_ENTITIES.matcher(clean).replaceAll(" ");
 
-		// 4. Smashes all multi-spaces, tabs, and newlines into a single space
+		// 3. Smashes all multi-spaces, tabs, and newlines into a single space
 		return WHITESPACE.matcher(clean).replaceAll(" ").trim();
 	}
 }

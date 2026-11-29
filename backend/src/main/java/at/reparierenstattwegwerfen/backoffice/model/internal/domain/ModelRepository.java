@@ -17,5 +17,9 @@ public interface ModelRepository {
 
 	List<Model> findAllMacBooks();
 
+	List<Model> findAllMacBooksWithRelations();
+
 	List<Model> findAllIPads();
+
+	List<Model> findAllIPadsWithRelations();
 }

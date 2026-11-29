@@ -1,12 +1,11 @@
 <task>
     Extract the Apple device configuration described in a classified-ad HTML
-    snippet, and return it as a single JSON object. Follow the &lt;procedure&gt;
+    snippet, and return it as a single JSON object. Follow the <procedure>
     exactly — it is a fixed checklist, not optional.
 </task>
 
 <input>
-HTML_CONTENT:
-{{adHtmlContent}}
+See attached HTML page.
 
 Read only the ad's title, main description text, and any structured
 spec/attribute fields. Ignore CSS, &lt;script&gt; blocks, nav/menu chrome,
@@ -20,8 +19,8 @@ variants. Do this filtering FIRST, before extraction.
 
 <reference_data>
     See attached device catalog JSON. Each device row has an `id` and allowed
-    value lists: `silicon[]`, `colors[]`, `storage[]`, `unified_memory[]`,
-    each with their own `id`.
+    value lists: `availableSilicons[]`, `availableColors[]`, `availableStorages[]`,
+    `availableUnifiedMemories[]`, each with their own `id`.
 </reference_data>
 
 <procedure>
@@ -61,7 +60,7 @@ variants. Do this filtering FIRST, before extraction.
     fill it in from the chip's base or default configuration.
 
     STEP 4 — Normalize and map to IDs (within the chosen row only).
-    Before comparing chip text to `silicon[]` entries, normalize both sides:
+    Before comparing chip text to `availableSilicons[]` entries, normalize both sides:
     lowercase, treat "-", "‑" (U+2011), and "–" as equivalent, and treat
     "mit"/"und" as equivalent to "with"/"and"/"+". A chip match requires:
     same chip generation (M4 ≠ M5), same Pro/Max/Ultra tier, AND matching
@@ -70,10 +69,10 @@ variants. Do this filtering FIRST, before extraction.
     STEP 4-chip — Choosing silicon_id when core counts are partial.
     Every core count the ad DOES state is a hard filter; a core count the
     ad does NOT state is a wildcard. Apply in this order:
-    0. Take the chosen row's silicon[] ids and look up each label in the
+    0. Take the chosen row's availableSilicons[] ids and look up each label in the
     top-level `silicon` table. Read the CPU and GPU core counts from the
     label ("M3 mit 8‑Core CPU und 10‑Core GPU" → CPU 8, GPU 10).
-    1. Keep only silicon[] entries with the right generation and tier.
+    1. Keep only availableSilicons[] entries with the right generation and tier.
     2. If the ad states a GPU core count, remove every entry whose GPU
     core count differs. If it states a CPU core count, do the same for
     CPU. Example: row 8 has silicon [16, 17]. The ad says "M3 … 10-Core
@@ -82,7 +81,7 @@ variants. Do this filtering FIRST, before extraction.
     model or comes first in the list.
     3. An unassigned core count from STEP 3 (no CPU/GPU keyword) is kept
     only if it matches exactly one of CPU or GPU across the remaining
-    entries; then use it as a filter. Otherwise ignore it.
+    entries; then use it as a filter. Otherwise, ignore it.
     4. Exactly one entry left → use its id. More than one left → pick
     the one with the lowest unstated core count (the base config that
     still satisfies everything stated), and lower STEP 6 confidence.
@@ -93,8 +92,8 @@ variants. Do this filtering FIRST, before extraction.
     It never overrides a core count written in the ad.
     For each of silicon_id / color_id / storage_id / memory_id:
     - Special rule: If the model only has one possible silicon in the
-    `silicon[]` list in the reference data always use that silicon. Same
-    goes for memory. If silicon[] has several entries, use STEP 4-chip.
+    `availableSilicons[]` list in the reference data always use that silicon. Same
+    goes for memory. If availableSilicons[] has several entries, use STEP 4-chip.
     - If the normalized ad text matches an entry in that row's allowed
     list → use that entry's id.
     - If the ad gives a value but it does NOT appear in the row's allowed

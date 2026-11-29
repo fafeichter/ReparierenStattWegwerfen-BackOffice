@@ -45,10 +45,26 @@ public class ModelRepositoryAdapter implements ModelRepository {
 	}
 
 	@Override
+	public List<Model> findAllMacBooksWithRelations() {
+		return jpaRepository.findAllMacBooksWithRelations()
+			.stream()
+			.map(mapper::toDomainWithDetails)
+			.toList();
+	}
+
+	@Override
 	public List<Model> findAllIPads() {
 		return jpaRepository.findAllIPads()
 			.stream()
 			.map(mapper::toDomain)
+			.toList();
+	}
+
+	@Override
+	public List<Model> findAllIPadsWithRelations() {
+		return jpaRepository.findAllIPadsWithRelations()
+			.stream()
+			.map(mapper::toDomainWithDetails)
 			.toList();
 	}
 }

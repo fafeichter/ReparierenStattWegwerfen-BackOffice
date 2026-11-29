@@ -6,7 +6,7 @@ import lombok.Setter;
 import java.util.List;
 
 /**
- * An Apple Silicon chip as offered for one specific model, together with the storage and unified memory sizes it can be
+ * An Apple Silicon chip as offered for one specific model, together with the storages and unified unifiedMemories sizes it can be
  * combined with.
  *
  * @author Fabian Feichter

@@ -1,9 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.model.BusinessPartnerAddressCountryEntity_;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerAddressCountryDto;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,7 +19,7 @@ public class BusinessPartnerAddressCountryService {
 
 	@Transactional(readOnly = true)
 	public List<BusinessPartnerAddressCountryDto> getAllCountries() {
-		return addressCountryRepository.findAll(Sort.by(Sort.Direction.ASC, BusinessPartnerAddressCountryEntity_.SORT_ORDER))
+		return addressCountryRepository.findAll()
 			.stream()
 			.map(address -> BusinessPartnerAddressCountryDto.builder()
 				.id(address.getId())

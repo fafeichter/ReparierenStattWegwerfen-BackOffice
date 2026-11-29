@@ -1,7 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address;
 
-import org.springframework.data.domain.Sort;
-
 import java.util.List;
 
 /**
@@ -9,7 +7,7 @@ import java.util.List;
  * @since 13.10.2026
  */
 public interface BusinessPartnerAddressCountryRepository {
-	List<BusinessPartnerAddressCountry> findAll(Sort sort);
+	List<BusinessPartnerAddressCountry> findAll();
 
 	BusinessPartnerAddressCountry getById(Integer id);
 

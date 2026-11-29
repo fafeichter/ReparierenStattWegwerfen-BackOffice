@@ -2,6 +2,9 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastr
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.model.BusinessPartnerAddressCountryEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import java.util.List;
 
 /**
  * @author Fabian Feichter
@@ -9,4 +12,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
  */
 public interface SpringDataBusinessPartnerAddressCountryRepository extends JpaRepository<BusinessPartnerAddressCountryEntity, Integer> {
 	BusinessPartnerAddressCountryEntity getByCode(String code);
+
+	@Query("""
+		from BusinessPartnerAddressCountryEntity c
+		order by c.sortOrder
+		""")
+	List<BusinessPartnerAddressCountryEntity> findAll();
 }

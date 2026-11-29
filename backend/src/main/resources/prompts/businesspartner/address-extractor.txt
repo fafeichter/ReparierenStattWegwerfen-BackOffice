@@ -17,8 +17,8 @@ exact visible spelling for street names unless geographical validation proves it
 </input>
 
 <reference_data>
-    See attached CSV file containing the country codes. This dataset contains a comma-separated list of valid ISO
-    alpha-2 country codes (e.g., "AT", "DE", "FR").
+    See attached JSON containing the country codes. This dataset contains a list of valid ISO alpha-2 country codes
+    (e.g., "AT", "DE", "FR").
 </reference_data>
 
 <procedure>
@@ -41,8 +41,8 @@ exact visible spelling for street names unless geographical validation proves it
 
     STEP 3 — Normalize Country Code.
     Determine the final `country_code` for the sender using these priority rules:
-    - Rule A: If the country name is explicitly stated, match it against the attached CSV file to find the correct
-    2-letter ISO code.
+    - Rule A: If the country name is explicitly stated, match it against the attached JSON attachment to find the
+    correct 2-letter ISO code.
     - Rule B: If the country name is absent or implicit, analyze the postal code format or the overall address
     layout/syntax to deduce the country.
     - Rule C (Fallback): If absolutely no country code can be determined, or if the country field is entirely missing
