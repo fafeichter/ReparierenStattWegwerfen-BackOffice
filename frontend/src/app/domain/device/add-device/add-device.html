@@ -14,7 +14,8 @@
           <label class="clr-required-mark">
             URL
           </label>
-          <input (focusout)="resolveModelDetails()" appAutofocus clrInput formControlName="url" required size="999"
+          <input #input (click)="input.select()" (focusout)="resolveModelDetails()" appAutofocus clrInput
+                 formControlName="url" required size="999"
                  type="url"/>
           <clr-control-helper>
             From Kleinanzeigen, Willhaben etc.
