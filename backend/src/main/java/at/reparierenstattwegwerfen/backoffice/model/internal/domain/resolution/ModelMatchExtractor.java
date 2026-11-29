@@ -34,7 +34,7 @@ public class ModelMatchExtractor {
 	private final ModelReferenceDataProvider modelReferenceDataProvider;
 	private final ObjectMapper objectMapper;
 
-	@Value("classpath:prompts/model/apple-model-extractor.txt")
+	@Value("classpath:ai.prompts/model/model-extractor.md")
 	private Resource prompt;
 
 	public ModelMatchResponse extractModelDetails(String adUrl) {
