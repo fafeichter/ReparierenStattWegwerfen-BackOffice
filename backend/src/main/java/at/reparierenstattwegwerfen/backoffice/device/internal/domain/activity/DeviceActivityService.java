@@ -42,7 +42,6 @@ import at.reparierenstattwegwerfen.backoffice.model.ModelUnifiedMemoryDetailsSer
 import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
 import at.reparierenstattwegwerfen.backoffice.sparepart.SparePartService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -61,7 +60,6 @@ import static java.time.format.DateTimeFormatter.ofPattern;
  */
 @Service
 @RequiredArgsConstructor
-@RegisterReflectionForBinding(DeviceCreated.class)
 public class DeviceActivityService {
 
 	private final DeviceActivityRepository deviceActivityRepository;
