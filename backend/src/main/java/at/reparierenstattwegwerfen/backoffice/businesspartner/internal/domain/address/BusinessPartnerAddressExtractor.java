@@ -35,7 +35,7 @@ public class BusinessPartnerAddressExtractor {
 	private final CountryProvider countryProvider;
 	private final ObjectMapper objectMapper;
 
-	@Value("classpath:ai.prompts/businesspartner/address-extractor.md")
+	@Value("classpath:ai.prompts/businesspartner/address-extractor.txt")
 	private Resource prompt;
 
 	public BusinessPartnerAddressExtractResponse extractAddress(Resource shippingLabel) {
