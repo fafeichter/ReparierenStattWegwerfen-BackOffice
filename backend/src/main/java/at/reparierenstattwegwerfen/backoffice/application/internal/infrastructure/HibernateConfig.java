@@ -1,15 +1,14 @@
 package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure;
 
+import org.hibernate.persister.entity.JoinedSubclassEntityPersister;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.User;
 
 /**
  * @author Fabian Feichter
- * @since 26.11.2026
+ * @since 29.11.2026
  */
 @Configuration
-@RegisterReflectionForBinding(classes = {SimpleGrantedAuthority.class, User.class})
-class NativeHintsConfig {
+@RegisterReflectionForBinding(JoinedSubclassEntityPersister.class)
+public class HibernateConfig {
 }
