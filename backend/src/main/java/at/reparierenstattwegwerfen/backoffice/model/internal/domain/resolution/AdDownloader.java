@@ -16,13 +16,13 @@ public class AdDownloader {
 	@Qualifier("adDownloaderRestClient")
 	private final RestClient restClient;
 
-	public AdHtml downloadAd(String adUrl) {
+	public AdPlainText downloadAd(String adUrl) {
 		String rawHtml = restClient
 			.get()
 			.uri(adUrl)
 			.retrieve()
 			.body(String.class);
 
-		return new AdHtml(rawHtml);
+		return new AdPlainText(rawHtml);
 	}
 }

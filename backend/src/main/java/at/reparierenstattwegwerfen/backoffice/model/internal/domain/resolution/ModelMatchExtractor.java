@@ -39,7 +39,7 @@ public class ModelMatchExtractor {
 
 	public ModelMatchResponse extractModelDetails(String adUrl) {
 		// 1. Fetch and clean data
-		String adText = adDownloader.downloadAd(adUrl).webpageHtml();
+		String adText = adDownloader.downloadAd(adUrl).text();
 
 		// 3. Determine the correct reference data resource
 		ModelReferenceData referenceData = resolveReferenceResource(adUrl);

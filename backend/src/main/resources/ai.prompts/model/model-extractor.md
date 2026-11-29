@@ -8,7 +8,7 @@ Follow the [Procedure](#procedure) exactly. It is a fixed checklist, not optiona
 
 ## Input
 
-See the attached HTML page.
+See the attached HTML page (HTML tags were removed to speed up the extraction).
 
 - Read **only** the ad's title, main description text, and any structured spec/attribute fields.
 - Ignore CSS, `<script>` blocks, nav/menu chrome, and images.
