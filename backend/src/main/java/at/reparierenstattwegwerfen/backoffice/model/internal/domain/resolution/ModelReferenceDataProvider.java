@@ -5,6 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelReposit
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelAvailableAppleSilicon;
 import at.reparierenstattwegwerfen.backoffice.shared.NamedId;
 import lombok.RequiredArgsConstructor;
+import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.stereotype.Component;
 
 import java.time.YearMonth;
@@ -20,6 +21,7 @@ import java.util.stream.Stream;
  */
 @Component
 @RequiredArgsConstructor
+@RegisterReflectionForBinding(ModelReferenceData.class)
 public class ModelReferenceDataProvider {
 
 	private final ModelRepository modelRepository;
