@@ -7,7 +7,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { DatePipe, NgTemplateOutlet } from '@angular/common';
+import { DatePipe } from '@angular/common';
 
 import {
   ClrAlertModule,
@@ -22,7 +22,7 @@ import {
   ClrTooltipModule,
 } from '@clr/angular';
 
-import { Alternative, ModelResolutionControllerService, ResolvedModelMatch } from '@api/model';
+import { ModelResolutionControllerService, ResolvedModelMatch } from '@api/model';
 import {
   BusinessPartnerPlaceholderDto,
   CreateNewDeviceDto,
@@ -43,7 +43,6 @@ import { Autofocus } from '../../../clarity-addons/input/autofocus';
     ClrSpinnerModule,
     OrElsePipe,
     ClrTooltipModule,
-    NgTemplateOutlet,
     ClrButtonModule,
     RouterLink,
     DatePipe,
@@ -114,9 +113,6 @@ export class AddDevice {
       return;
     }
 
-    const candidate = this.getSelectedCandidate();
-    if (!candidate) return;
-
     this.isSubmitting.set(true);
 
     const businessPartnerPlaceholder: BusinessPartnerPlaceholderDto = {
@@ -130,16 +126,16 @@ export class AddDevice {
     const newDevice: CreateNewDeviceDto = {
       businessPartnerPlaceholder: businessPartnerPlaceholder,
       buyingDate: buyingDateIso,
-      modelId: candidate.model!.id,
+      modelId: this.found()!.model!.id,
       purchasePrice: Number(this.form.controls.price.value),
-      modelColorId: candidate.modelColor?.id,
-      modelAppleSiliconId: candidate.modelAppleSilicon?.id,
-      modelAppleSiliconUnifiedMemoryId: candidate.modelAppleSiliconUnifiedMemory?.id,
-      modelStorageId: candidate.modelStorage?.id,
+      modelColorId: this.found()!.modelColor?.id,
+      modelAppleSiliconId: this.found()!.modelAppleSilicon?.id,
+      modelAppleSiliconUnifiedMemoryId: this.found()!.modelAppleSiliconUnifiedMemory?.id,
+      modelStorageId: this.found()!.modelStorage?.id,
       url: this.form.controls.url.value,
-      serialNumber: candidate.serialNumber,
-      batteryMaximumCapacity: candidate.batteryMaximumCapacity,
-      batteryCycleCount: candidate.batteryCycleCount,
+      serialNumber: this.found()!.serialNumber,
+      batteryMaximumCapacity: this.found()!.batteryMaximumCapacity,
+      batteryCycleCount: this.found()!.batteryCycleCount,
       defect: this.found()!.reportedDefect!,
     };
 
@@ -171,16 +167,6 @@ export class AddDevice {
     if (confidence >= 8) return 'YellowGreen';
     if (confidence >= 5) return 'BlanchedAlmond';
     return 'Tomato';
-  }
-
-  private getSelectedCandidate(): Alternative | ResolvedModelMatch | undefined {
-    const currentFound = this.found();
-    const altIdx = this.selectedAlternative();
-
-    if (altIdx === -1) {
-      return currentFound;
-    }
-    return currentFound?.alternativeCandidates?.[altIdx];
   }
 
   private resetFormState(): void {

@@ -84,23 +84,27 @@
       @if (isLoadingModel()) {
         <clr-progress-bar class="mt-2!" clrLoop/>
       } @else {
-        @if (found(); as mainFound) {
-          <ng-container *ngTemplateOutlet="modelCard; context: { $implicit: mainFound }"/>
-        }
-        @if (found()?.alternativeCandidates?.length) {
-          <div class="mt-5 mb-1">
-            Alternatives:
+        @if (found(); as model) {
+          <div [style.background-color]="getConfidenceColor(model.confidence)" class="found">
+            <div class="font-bold mb-1">
+              {{ model.model?.name }}
+              {{ model.modelAppleSiliconUnifiedMemory?.name | orElse }} / {{ model.modelStorage?.name | orElse }}
+              <a [routerLink]="['/models', model.model.id]" class="ml-1" target="_blank">
+                <cds-icon shape="pop-out"/>
+              </a>
+            </div>
+            Chip: {{ model.modelAppleSilicon?.name | orElse }}
+            <br>
+            Color: {{ model.modelColor?.name | orElse }}
+            <br>
+            Battery: {{ model.batteryMaximumCapacity | orElse }} % ({{ model.batteryCycleCount | orElse }} cycles)
+            <br>
+            Serial Number: {{ model.serialNumber | orElse }}
+            <hr>
+            Seller: {{ model.sellerFirstName | orElse }} {{ model.sellerLastName | orElse }}
+            <hr>
+            {{ model.reportedDefect | orElse }}
           </div>
-          @for (alternative of found()?.alternativeCandidates; track alternative; let i = $index) {
-            <clr-radio-wrapper>
-              <input (change)="selectedAlternative.set(i)" [checked]="selectedAlternative() === i" [id]="'option-' + i"
-                     [value]="i" clrRadio name="options" type="radio"/>
-              <label [for]="'option-' + i">
-                Alternative {{ i + 1 }}
-              </label>
-            </clr-radio-wrapper>
-            <ng-container *ngTemplateOutlet="modelCard; context: { $implicit: alternative }"/>
-          }
         }
       }
     </div>
@@ -118,26 +122,3 @@
     </div>
   </clr-modal>
 }
-
-<ng-template #modelCard let-model>
-  <div [style.background-color]="getConfidenceColor(model.confidence)" class="found">
-    <div class="font-bold mb-1">
-      {{ model.model?.name }}
-      {{ model.modelAppleSiliconUnifiedMemory?.name | orElse }} / {{ model.modelStorage?.name | orElse }}
-      <a [routerLink]="['/models', model.model.id]" class="ml-1" target="_blank">
-        <cds-icon shape="pop-out"/>
-      </a>
-    </div>
-    Chip: {{ model.modelAppleSilicon?.name | orElse }}
-    <br>
-    Color: {{ model.modelColor?.name | orElse }}
-    <br>
-    Battery: {{ model.batteryMaximumCapacity | orElse }} % ({{ model.batteryCycleCount | orElse }} cycles)
-    <br>
-    Serial Number: {{ model.serialNumber | orElse }}
-    <hr>
-    Seller: {{ model.sellerFirstName | orElse }} {{ model.sellerLastName | orElse }}
-    <hr>
-    {{ model.reportedDefect | orElse }}
-  </div>
-</ng-template>

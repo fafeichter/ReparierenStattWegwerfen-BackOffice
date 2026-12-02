@@ -8,11 +8,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.stereotype.Component;
 
-import java.time.YearMonth;
-import java.util.LinkedHashMap;
+import java.time.Year;
 import java.util.List;
 import java.util.Map;
-import java.util.function.BiFunction;
+import java.util.TreeMap;
 import java.util.stream.Stream;
 
 /**
@@ -21,7 +20,11 @@ import java.util.stream.Stream;
  */
 @Component
 @RequiredArgsConstructor
-@RegisterReflectionForBinding(ModelReferenceData.class)
+@RegisterReflectionForBinding({
+	ModelReferenceData.class,
+	ModelReferenceData.Device.class,
+	ModelReferenceData.Reference.class
+})
 public class ModelReferenceDataProvider {
 
 	private final ModelRepository modelRepository;
@@ -33,32 +36,27 @@ public class ModelReferenceDataProvider {
 			model.getId(),
 			model.getModelNumber(),
 			model.getName(),
-			YearMonth.of(model.getReleaseYear(), model.getReleaseMonth()),
+			Year.of(model.getReleaseYear()),
 			model.getDisplaySizeExact(),
-			ids(silicons.stream().map(ModelAvailableAppleSilicon::getModelAppleSilicon)),
-			ids(model.getAvailableColors().stream()),
-			ids(silicons.stream().flatMap(silicon -> silicon.getAvailableStorages().stream())),
-			ids(silicons.stream().flatMap(silicon -> silicon.getAvailableUnifiedMemories().stream()))
+			references(silicons.stream().map(ModelAvailableAppleSilicon::getModelAppleSilicon)),
+			references(model.getAvailableColors().stream()),
+			references(silicons.stream().flatMap(silicon -> silicon.getAvailableStorages().stream())),
+			references(silicons.stream().flatMap(silicon -> silicon.getAvailableUnifiedMemories().stream()))
 		);
 	}
 
 	/**
-	 * Distinct (by id) id/name references, in order of first occurrence.
+	 * Distinct (by id) id/name references, sorted by id ascending. The deterministic order keeps the serialized
+	 * catalog byte-identical between calls, which is required for prompt caching.
 	 */
-	private static <T extends NamedId, R> List<R> toReferences(Stream<T> elements, BiFunction<Integer, String, R> factory) {
-		Map<Integer, String> namesById = new LinkedHashMap<>();
+	private static List<ModelReferenceData.Reference> references(Stream<? extends NamedId> elements) {
+		Map<Integer, String> namesById = new TreeMap<>();
 
 		elements.forEach(element -> namesById.putIfAbsent(element.getId(), element.getName()));
 
 		return namesById.entrySet()
 			.stream()
-			.map(entry -> factory.apply(entry.getKey(), entry.getValue()))
-			.toList();
-	}
-
-	private static List<Integer> ids(Stream<? extends NamedId> elements) {
-		return elements.map(NamedId::getId)
-			.distinct()
+			.map(entry -> new ModelReferenceData.Reference(entry.getKey(), entry.getValue()))
 			.toList();
 	}
 
@@ -75,16 +73,10 @@ public class ModelReferenceDataProvider {
 			}
 		};
 
-		List<ModelAvailableAppleSilicon> availableAppleSilicons = models.stream()
-			.flatMap(model -> model.getAvailableAppleSilicons().stream())
-			.toList();
-
 		return new ModelReferenceData(
-			toReferences(availableAppleSilicons.stream().map(ModelAvailableAppleSilicon::getModelAppleSilicon), ModelReferenceData.Silicon::new),
-			toReferences(availableAppleSilicons.stream().flatMap(silicon -> silicon.getAvailableStorages().stream()), ModelReferenceData.Storage::new),
-			toReferences(availableAppleSilicons.stream().flatMap(silicon -> silicon.getAvailableUnifiedMemories().stream()), ModelReferenceData.Memory::new),
-			toReferences(models.stream().flatMap(model -> model.getAvailableColors().stream()), ModelReferenceData.Color::new),
-			models.stream().map(ModelReferenceDataProvider::toDevice).toList()
+			models.stream()
+				.map(ModelReferenceDataProvider::toDevice)
+				.toList()
 		);
 	}
 

@@ -23,10 +23,7 @@ import tools.jackson.databind.ObjectMapper;
  */
 @Component
 @RequiredArgsConstructor
-@RegisterReflectionForBinding({
-	ModelMatchResponse.class,
-	ModelMatchResponse.AlternativeCandidate.class
-})
+@RegisterReflectionForBinding(ModelMatchResponse.class)
 public class ModelMatchExtractor {
 
 	private final ChatClient.Builder aiClientBuilder;
