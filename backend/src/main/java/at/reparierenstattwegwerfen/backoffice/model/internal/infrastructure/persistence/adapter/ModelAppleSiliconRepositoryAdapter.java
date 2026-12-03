@@ -38,4 +38,20 @@ public class ModelAppleSiliconRepositoryAdapter implements ModelAppleSiliconRepo
 			.map(mapper::toDomain)
 			.toList();
 	}
+
+	@Override
+	public List<ModelAppleSilicon> getAppleSiliconsForMacbooks() {
+		return jpaRepository.getAppleSiliconsForMacbooks()
+			.stream()
+			.map(mapper::toDomain)
+			.toList();
+	}
+
+	@Override
+	public List<ModelAppleSilicon> getAppleSiliconsForIPads() {
+		return jpaRepository.getAppleSiliconsForIPads()
+			.stream()
+			.map(mapper::toDomain)
+			.toList();
+	}
 }

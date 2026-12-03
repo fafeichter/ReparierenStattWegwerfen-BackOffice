@@ -38,4 +38,20 @@ public class ModelAppleSiliconUnifiedMemoryRepositoryAdapter implements ModelApp
 			.map(mapper::toDomain)
 			.toList();
 	}
+
+	@Override
+	public List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForMacbooks() {
+		return jpaRepository.getUnifiedMemoriesForMacbooks()
+			.stream()
+			.map(mapper::toDomain)
+			.toList();
+	}
+
+	@Override
+	public List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForIPads() {
+		return jpaRepository.getUnifiedMemoriesForIPads()
+			.stream()
+			.map(mapper::toDomain)
+			.toList();
+	}
 }

@@ -14,4 +14,8 @@ public interface ModelStorageRepository {
 	ModelStorage getStorage(Integer modelStorageId);
 
 	List<ModelStorage> getStoragesForModelAndAppleSilicon(Integer modelId, Integer appleSiliconId);
+
+	List<ModelStorage> getStoragesForMacbooks();
+
+	List<ModelStorage> getStoragesForIPads();
 }

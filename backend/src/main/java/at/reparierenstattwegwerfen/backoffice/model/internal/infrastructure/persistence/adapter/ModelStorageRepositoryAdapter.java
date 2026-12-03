@@ -38,4 +38,20 @@ public class ModelStorageRepositoryAdapter implements ModelStorageRepository {
 			.map(mapper::toDomain)
 			.toList();
 	}
+
+	@Override
+	public List<ModelStorage> getStoragesForMacbooks() {
+		return jpaRepository.getStoragesForMacbooks()
+			.stream()
+			.map(mapper::toDomain)
+			.toList();
+	}
+
+	@Override
+	public List<ModelStorage> getStoragesForIPads() {
+		return jpaRepository.getStoragesForIPads()
+			.stream()
+			.map(mapper::toDomain)
+			.toList();
+	}
 }

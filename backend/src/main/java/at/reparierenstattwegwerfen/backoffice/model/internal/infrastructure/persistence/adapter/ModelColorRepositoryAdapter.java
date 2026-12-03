@@ -38,4 +38,20 @@ public class ModelColorRepositoryAdapter implements ModelColorRepository {
 			.map(mapper::toDomain)
 			.toList();
 	}
+
+	@Override
+	public List<ModelColor> getColorsForMacbooks() {
+		return jpaRepository.getColorsForMacbooks()
+			.stream()
+			.map(mapper::toDomain)
+			.toList();
+	}
+
+	@Override
+	public List<ModelColor> getColorsForIPads() {
+		return jpaRepository.getColorsForIPads()
+			.stream()
+			.map(mapper::toDomain)
+			.toList();
+	}
 }

@@ -14,4 +14,8 @@ public interface ModelAppleSiliconRepository {
 	ModelAppleSilicon getAppleSilicon(Integer modelAppleSiliconId);
 
 	List<ModelAppleSilicon> getAppleSiliconsForModel(Integer modelId);
+
+	List<ModelAppleSilicon> getAppleSiliconsForMacbooks();
+
+	List<ModelAppleSilicon> getAppleSiliconsForIPads();
 }

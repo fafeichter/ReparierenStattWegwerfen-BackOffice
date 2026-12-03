@@ -14,4 +14,8 @@ public interface ModelAppleSiliconUnifiedMemoryRepository {
 	ModelAppleSiliconUnifiedMemory getUnifiedMemory(Integer modelUnifiedMemoryId);
 
 	List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForModelAndAppleSilicon(Integer modelId, Integer appleSiliconId);
+
+	List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForMacbooks();
+
+	List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForIPads();
 }

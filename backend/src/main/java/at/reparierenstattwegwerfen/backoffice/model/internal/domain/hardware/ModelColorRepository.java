@@ -14,4 +14,8 @@ public interface ModelColorRepository {
 	ModelColor getColor(Integer modelColorId);
 
 	List<ModelColor> getColorsForModel(Integer modelId);
+
+	List<ModelColor> getColorsForMacbooks();
+
+	List<ModelColor> getColorsForIPads();
 }

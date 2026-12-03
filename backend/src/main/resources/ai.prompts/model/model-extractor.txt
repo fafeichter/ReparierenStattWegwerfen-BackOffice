@@ -5,33 +5,31 @@
 </task>
 
 <input>
-HTML_CONTENT:
-See attached HTML page.
+    HTML_CONTENT:
+    See attached HTML page.
 
-Read only the ad's title, main description text, and any structured
-spec/attribute fields. Ignore CSS, &lt;script&gt; blocks, nav/menu chrome,
-and images.
+    Read only the ad's title, main description text, and any structured
+    spec/attribute fields. Ignore CSS, &lt;script&gt; blocks, nav/menu chrome,
+    and images.
 
-STOP READING at the first occurrence of any of these section markers
-(and anything after them): "Andere Anzeigen des Anbieters",
-"Das könnte dich auch interessieren", "Weitere Anzeigen für dich",
-"Mehr von diesem Anbieter", or close variants. Everything after them consists
-of other ads not related to the device configuration we are interested in.
-Do this filtering FIRST, before extraction.
+    STOP READING at the first occurrence of any of these section markers
+    (and anything after them): "Das könnte dich auch interessieren",
+    "Andere Anzeigen des Anbieters", "Weitere Anzeigen für dich",
+    "Mehr von diesem Anbieter", or close variants. Do this filtering FIRST,
+    before extraction.
+    EXCEPTION: the seller box (kleinanzeigen: the text directly before "Zu
+    meinen Nachrichten"; willhaben: the text around "User:in seit" /
+    "Verkäuferdetails") is always read for STEP 7, even if it comes after the
+    list of other ads or after a stop marker. On willhaben, "Weitere Anzeigen
+    von <seller name>" followed by a number is a link to the seller's ads, NOT
+    a stop marker — keep reading.
 </input>
 
 <reference_data>
-    The device catalog JSON is provided with this request. Shape (shortened):
-    {"devices":[{"id":11,"model":"A3114","name":"MacBook Air (15\", M3, 2024)",
-      "releaseDate":"2024-03","screenSizeInch":15.3,
-      "silicons":[{"id":17,"name":"M3 mit 8-Core CPU und 10-Core GPU"}],
-      "colors":[{"id":1,"name":"Silber"},{"id":2,"name":"Space Grau"}, …],
-      "storages":[{"id":3,"name":"256 GB"},{"id":4,"name":"512 GB"}, …],
-      "unifiedMemories":[{"id":1,"name":"8 GB"},{"id":3,"name":"16 GB"}, …]}]}
-    Each device row has an `id` and four lists of allowed values:
-    `silicons[]`, `colors[]`, `storages[]`, `unifiedMemories[]`. Every list
-    entry carries its own `id` AND its `name` inline. There are no separate
-    lookup tables: always read ids and names from the matched device row.
+    See attached device catalog JSON. Each device row has an `id` and allowed
+    value lists: `silicon[]`, `color[]`, `storage[]`, `memory[]`, which
+    contain ids of the top-level lookup arrays `silicons`, `color`,
+    `storages` and `unifiedMemories` (each entry: `{ "id", "name" }`).
 </reference_data>
 
 <procedure>
@@ -40,36 +38,19 @@ Do this filtering FIRST, before extraction.
 
     STEP 1 — Locate the device family.
     Scan for an explicit Model Number (format A####, e.g. "A2337"). If found,
-    that uniquely fixes `model_id` (this includes the connectivity variant,
-    because Wi‑Fi and Cellular iPads have different model numbers) — skip
-    STEP 1b.
+    that uniquely fixes `model_id` — skip to STEP 3 for that row only.
     If absent, narrow by product line + size + generation hints (e.g.
-    "MacBook Pro 14 Zoll", "iPad Air", release year). Put it in `model_id`.
+    "MacBook Pro 14 Zoll", "iPad Air", release year, "Touch Bar" vs no
+    Touch Bar). Shortlist every catalog row that's still plausible.
 
-    STEP 1b — iPad connectivity (Wi‑Fi vs. Cellular).
-    Applies ONLY if the matched device is an iPad AND `model_id` was not
-    fixed by an explicit Model Number. Decide it now, before STEP 3, because
-    all ids must be mapped within the final row.
-    The catalog has a Wi‑Fi row and a Wi‑Fi + Cellular row for the same iPad
-    (same product line, generation and size; they differ in the row's `name`
-    and model number). Decide in this order:
-    1. Treat "Wi‑Fi", "WiFi", "WLAN" as equivalent. Match whole words only,
-       case-insensitive.
-    2. CELLULAR indicators (the ad says the device HAS cellular): "Cellular",
-       "Wi‑Fi + Cellular", "WiFi+Cellular", "LTE", "4G", "5G", "eSIM",
-       "SIM-Karte", "SIM-Slot", "Mobilfunk", "Mobilfunkmodul", "Mobile Daten",
-       "mit SIM". → choose the Wi‑Fi + Cellular row.
-    3. These are NOT cellular indicators:
-       - negated mentions: "ohne SIM", "kein LTE", "ohne Mobilfunk",
-         "no cellular", "nicht Cellular";
-    4. WI‑FI‑ONLY statements ("nur WLAN", "nur Wi‑Fi", "WiFi only",
-       "ohne SIM", "ohne Mobilfunk") → choose the Wi‑Fi row.
-    5. If the ad says nothing about connectivity → choose the Wi‑Fi row.
-    6. Finding the sibling: the Wi‑Fi row's `name` does not contain
-       "Cellular"; the other row's `name` does. If the catalog has only one of
-       the two rows for this iPad, use that one — never invent a row.
+    STEP 2 — Pick the primary row.
+    From the shortlist, choose the single most likely row using context
+    (typical default configs, release recency, popularity). Put it in
+    `model_id`. Put the rest of the shortlist into `alternative_candidates`,
+    most-plausible first. If the shortlist had only one row, leave
+    `alternative_candidates` as [].
 
-    STEP 2 — Extract raw attributes.
+    STEP 3 — Extract raw attribute text.
     Pull out, verbatim from the ad, anything resembling: chip name/generation
     (M1–M6 or later, A-series, plus Pro/Max variant), CPU core count, GPU core
     count, color name, storage size, unified memory size. Don't map to IDs
@@ -87,43 +68,52 @@ Do this filtering FIRST, before extraction.
     If a core type is not mentioned, record it as "not stated" — never
     fill it in from the chip's base or default configuration.
 
-    STEP 3 — Normalize and map to IDs (within the chosen row only).
-    Every id you output must come from an entry in the matched device row's
-    own lists. Match by the entry's `name`, then output that entry's `id`.
+    STEP 4 — Normalize and map to IDs (within the chosen row only).
+    Before comparing chip text to `silicon[]` entries, normalize both sides:
+    lowercase, treat "-", "‑" (U+2011), and "–" as equivalent, and treat
+    "mit"/"und" as equivalent to "with"/"and"/"+". A chip match requires:
+    same chip generation (M4 ≠ M5), same Pro/Max/Ultra tier, AND matching
+    CPU-core and GPU-core numbers.
 
-    STEP 3a — Choosing silicon_id
-    Never output a silicon_id that isn't in the matched row's own
-    `silicons[]` list (hard constraint — this overrides any other instinct).
-    Each entry's `name` states the chip, the CPU core count and the GPU core
-    count, e.g. "M3 Pro mit 11-Core CPU und 14-Core GPU". Compare the ad's
-    attributes directly against these names.
-    Apply these rules in order:
-    1. If the matched row has exactly ONE entry in `silicons[]`, always use
-       that entry's id, even if the ad does not mention any chip attributes.
-    2. If `silicons[]` has SEVERAL entries, use only what the ad explicitly
-       states (chip name/variant, CPU cores, GPU cores from STEP 2). Compare
-       these stated attributes with the `name` of each entry in `silicons[]`
-       and discard every entry that contradicts a stated attribute. The chip
-       name must match completely: "M3" does NOT match "M3 Pro" or "M3 Max".
-       Attributes recorded as "not stated" or "unassigned" must NOT be used
-       to discard or to prefer an entry.
-    3. After this comparison:
-       - exactly ONE entry remains → use that entry's id.
-       - MORE than one entry remains (the ad is not specific enough to tell
-         them apart) → silicon_id = null.
-       - NO entry remains (the ad contradicts every entry) → silicon_id = null.
-    4. If the ad mentions no chip attributes at all → silicon_id = null.
-    Forbidden shortcuts: when the ad does not single out exactly one entry,
-    NEVER pick the smallest, first-listed, base, default, cheapest or
-    "most common" entry. Guessing is worse than null.
-    Example: the row lists M2 Pro (10 CPU / 16 GPU) and M2 Pro (12 CPU /
-    19 GPU). Ad says "M2 Pro" only → both remain → null. Ad says "M2 Pro,
-    19 GPU-Kerne" → one remains → use that id.
-    The same single-entry rule applies to memory: if the matched row's
-    `unifiedMemories[]` has exactly one entry, use its id. If it has several,
-    use STEP 3b.
+    STEP 4-chip — Choosing silicon_id when core counts are partial.
+    Every core count the ad DOES state is a hard filter; a core count the
+    ad does NOT state is a wildcard. Apply in this order:
+    0. Take the chosen row's silicon[] ids and look up each id in the
+    top-level `silicons` array. Read the CPU and GPU core counts from its
+    `name` ("M3 mit 8‑Core CPU und 10‑Core GPU" → CPU 8, GPU 10).
+    1. Keep only silicon[] entries with the right generation and tier.
+    2. If the ad states a GPU core count, remove every entry whose GPU
+    core count differs. If it states a CPU core count, do the same for
+    CPU. Example: row 8 has silicon [16, 17]. The ad says "M3 … 10-Core
+    GPU" with no CPU count → 16 (8-core GPU) is removed, 17 (10-core GPU)
+    stays → silicon_id = 17. Do NOT pick 16 just because it is the base
+    model or comes first in the list.
+    3. An unassigned core count from STEP 3 (no CPU/GPU keyword) is kept
+    only if it matches exactly one of CPU or GPU across the remaining
+    entries; then use it as a filter. Otherwise ignore it.
+    4. Exactly one entry left → use its id. More than one left (this includes
+    an ad that states no chip at all) → silicon_id = null. Never pick one
+    of several remaining entries, not even the first or the base config;
+    the chip must be explicitly identified by the ad.
+    Zero left → re-check STEP 2 (another row may fit); if still none,
+    set silicon_id to null. Never fall back to an entry that contradicts
+    a stated core count.
+    The base or most popular chip config is never a reason to choose a
+    silicon.
+    For each of silicon_id / color_id / storage_id / memory_id:
+    - Special rule: If the model only has one possible silicon in the
+    `silicon[]` list in the reference data always use that silicon. Same
+    goes for memory. If silicon[] has several entries, use STEP 4-chip.
+    - If the normalized ad text matches an entry in that row's allowed
+    list → use that entry's id.
+    - If the ad gives a value but it does NOT appear in the row's allowed
+    list → this is a signal STEP 2 may have picked the wrong row.
+    Re-check STEP 2 before finalizing; if still no match, set to null.
+    - If the ad simply never mentions that attribute → null.
+    Never output an id that isn't in the matched row's own list (hard
+    constraint — this overrides any other instinct).
 
-    STEP 3b — Storage vs. memory disambiguation (German ads).
+    STEP 4a — Storage vs. memory disambiguation (German ads).
     Ads are normally in German. Storage and memory are both expressed as
     plain &lt;number&gt; values, so do not rely on magnitude or position
     alone — anchor on keywords first:
@@ -139,7 +129,7 @@ Do this filtering FIRST, before extraction.
     remaining number to the other attribute. Only fall back to the
     conventional "RAM/Storage" ordering (first number = memory,
     second = storage) when NEITHER number has a keyword to anchor on
-    — and reflect that extra uncertainty in STEP 4's confidence score.
+    — and reflect that extra uncertainty in STEP 6's confidence score.
     - Some sizes exist in BOTH the storage and memory allowed lists for
     a given row (e.g. 64GB and 128GB can be either, depending on the
     Pro/Max configuration). A bare number with no keyword and no
@@ -147,19 +137,13 @@ Do this filtering FIRST, before extraction.
     than guessing which field it belongs to.
     - Normalize formatting before matching: "GB"/"Gb"/"gb"/"Giga"/
     "Gigabyte" are equivalent, and ignore spaces between number and
-    unit ("512GB" = "512 GB"). Treat "1TB"/"2TB"/etc. as the matching
-    catalog TB entry directly, with or without a space — don't convert
-    it to a GB figure.
-    - Matching: after anchoring and normalizing, find the entry whose `name`
-    equals the value (e.g. "256 GB", "1 TB") in the matched row's
-    `storages[]` (for storage) or `unifiedMemories[]` (for memory), and use
-    that entry's id. If no entry has that name, the row does not offer this
-    value → null. Never pick the closest size.
+    unit ("512 GB" = "512GB"). Treat "1TB"/"2TB"/etc. as the matching
+    catalog TB entry directly — don't convert it to a GB figure.
 
-    STEP 3c — Color mapping.
-    Catalog color names are German. Ads often use English or mixed
-    spellings. Normalize (lowercase, ignore spaces/hyphens, "grey" = "gray"),
-    then map to the German label:
+    STEP 4b — Color mapping.
+    Catalog color labels are German. Ads often use English or mixed
+    spellings. Normalize (lowercase, ignore spaces/hyphens, "grey" =
+    "gray"), then map to the German label and look up its id:
     - "space grey", "space gray", "spacegrau", "space grau", "grau" → "Space Grau"
     - "silver", "silber" → "Silber"
     - "gold" → "Gold"
@@ -170,55 +154,67 @@ Do this filtering FIRST, before extraction.
     - "pink", "rose", "rosa" → "Rosa"
     - "citrus", "zitrus", "gelb" → "Zitrus"
     - "indigo" → "Indigo"
-    Then find the entry whose `name` equals that German label in the chosen
-    row's `colors[]` and use its id; if the row has no such entry, set
-    color_id to null. A generic word like "schwarz" or "grau" maps only if
-    exactly one `name` in the row's `colors[]` fits; if not, set color_id to
-    null.
-    Example: row colors = [{"id":1,"name":"Silber"},{"id":2,"name":"Space
-    Grau"},{"id":4,"name":"Mitternacht"}]; "space grey" → "Space Grau" →
-    color_id = 2.
+    The resulting id must be in the chosen row's color[] list; otherwise
+    follow the "not in the row's list" rule in STEP 4. A generic word
+    like "schwarz" or "grau" maps only if exactly one of the row's
+    colors fits; if not, set color_id to null.
+    Example: row 8 has color [1, 2, 4, 5]; "space grey" → "Space Grau"
+    = id 2 → color_id = 2.
 
-    STEP 3d — Device condition fields (serial number, battery).
+    STEP 4c — Device condition fields (serial number, battery).
     These are free-value fields, not catalog IDs. Extract them only when
     the ad states them explicitly; otherwise set the field to the JSON
     literal null (unquoted). Never infer, estimate, or derive them from
     other attributes, and never output a placeholder like "N/A",
-    "unknown", -1, 0, or "" — use null. The "N/A" rule from STEP 5 does
+    "unknown", -1, 0, or "" — use null. The "N/A" rule from STEP 7 does
     NOT apply here.
     - serial_number: keywords "Seriennummer", "Serial", "S/N", "SN".
     Copy the value verbatim (uppercase, spaces removed). If the seller
     says it is available on request ("auf Anfrage", "per PN") or the
     value is masked/partial (e.g. "C02X****"), set null.
     - battery_cycle_count: keywords "Ladezyklen", "Zyklen",
-    "Akkuzyklen", "Cycle Count". Output an integer (e.g. "nur 87
-    Ladezyklen" → 87). Vague text ("wenige Zyklen", "kaum benutzt")
-    → null.
+    "Batteriekapazität", "Batteriezyklen", "Akkuzyklen", "Cycle Count".
+    Output an integer (e.g. "nur 87 Ladezyklen" → 87). Vague text
+    ("wenige Zyklen", "kaum benutzt") → null.
     - battery_max_capacity: keywords "Akkukapazität", "Maximale
     Kapazität", "Akkuzustand", "Batteriezustand", "Battery Health",
     "Kapazität". Output an integer percentage without the "%" sign
     (e.g. "Akku 92%" → 92). Values outside 0–100, mAh/Wh figures, or
     vague text ("Akku top", "hält lange") → null.
     - Do not confuse these numbers with storage/memory values from
-    STEP 3b, and do not let them influence model or attribute matching.
-    These fields do not affect the STEP 4 confidence score.
+    STEP 4a, and do not let them influence model or attribute matching.
+    These fields do not affect the STEP 6 confidence score.
 
-    STEP 4 — Confidence.
+    STEP 5 — iPad cellular rule.
+    If the matched row is an iPad and the ad text contains no explicit
+    cellular indicator ("LTE", "5G", "Cellular", "SIM"), prefer the Wi‑Fi-only
+    sibling row over the Wi‑Fi+Cellular row.
+
+    STEP 6 — Confidence.
     - 8–10: Model Number was explicit (STEP 1 shortcut), OR every extracted
     attribute mapped unambiguously with zero competing rows.
-    - 4–7: Device class is clear but model_id required inference, OR one
-    or more attribute ids (including silicon_id) are null due to genuine
-    ambiguity/silence in the ad.
+    - 4–7: Device class is clear but model_id required inference (STEP 2),
+    OR alternative_candidates is non-empty, OR one or more attribute ids
+    are null due to genuine ambiguity/silence in the ad.
     - 1–3: Ad text is sparse, contradictory, or chaotic enough that the
     device identity itself is in real doubt.
 
-    STEP 5 — Seller identity.
-    Look in the ad for a name/username. Nearby, there is often other typical
-    seller info, such as how long the user has been active on the platform,
-    the usual response time, or the address where the Apple device can be
-    picked up.
+    STEP 7 — Seller identity.
+    Look in the ad body, profile snippet, or metadata for a name/username.
+    On kleinanzeigen pages the seller name stands directly before "Zu
+    meinen Nachrichten" in the form "<initials> <seller name> <ad title>
+    Zu meinen Nachrichten". The initials are the avatar (1–2 capital
+    letters) and are NOT part of the name; the name ends where the
+    repeated ad title begins. Examples: "LW Lu Wietholt MacBook Air M2 …"
+    → first="Lu", last="Wietholt"; "J Julian Apple MacBook Pro 14 …" →
+    first="Julian", last="N/A"; "FD Familie D. iPad Pro 12,9 …" →
+    first="Familie", last="D.".
+    On willhaben pages the seller name stands directly before "User:in
+    seit" (e.g. "Gabriel User:in seit 12/2024" → first="Gabriel",
+    last="N/A").
+    "Privatanbieter: Max Mustermann" → first="Max", last="Mustermann".
     A single name/handle → first_name only, last_name="N/A". Always capitalize
-    the first and last name. If either the first or last name cannot be
-    determined, set the missing field to "N/A". If no name or username is
-    found, set both first_name and last_name to "N/A".
+    the first and last name. If either the first or last name cannot be determined,
+    set the missing field to "N/A". If no name or username is found, set both
+    first_name and last_name to "N/A".
 </procedure>

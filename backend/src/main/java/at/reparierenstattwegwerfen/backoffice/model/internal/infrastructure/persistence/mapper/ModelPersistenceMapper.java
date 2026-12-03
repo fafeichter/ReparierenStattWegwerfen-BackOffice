@@ -27,7 +27,7 @@ public interface ModelPersistenceMapper {
 	Model toDomain(ModelEntity entity);
 
 	/**
-	 * Also maps availableColors, features and chips with their options, each in {@code sort_order}.
+	 * Also maps colors, features and chips with their options, each in {@code sort_order}.
 	 */
 	@Named("withDetails")
 	Model toDomainWithDetails(ModelEntity entity);

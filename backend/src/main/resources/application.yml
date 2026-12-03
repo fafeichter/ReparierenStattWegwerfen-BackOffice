@@ -11,8 +11,9 @@ spring:
   ai:
     openai:
       chat:
-        model: gpt-5.6
+        model: gpt-6.1-terra
         reasoning-effort: medium
+        service-tier: fast
     google:
       genai:
         chat:

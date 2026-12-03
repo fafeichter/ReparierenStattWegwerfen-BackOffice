@@ -28,4 +28,20 @@ public interface SpringDataModelStorageRepository extends JpaRepository<ModelSto
 		order by available_storage.storage.sortOrder
 		""")
 	List<ModelStorageEntity> getStoragesForModelAndAppleSilicon(Integer modelId, Integer appleSiliconId);
+
+	@Query("""
+		select available_storage.storage
+		from ModelSiliconAvailableStorageEntity available_storage
+		where available_storage.availableAppleSilicon.model.modelSeries.id in (1, 2, 3)
+		order by available_storage.storage.sortOrder
+		""")
+	List<ModelStorageEntity> getStoragesForMacbooks();
+
+	@Query("""
+		select available_storage.storage
+		from ModelSiliconAvailableStorageEntity available_storage
+		where available_storage.availableAppleSilicon.model.modelSeries.id in (1, 2, 3)
+		order by available_storage.storage.sortOrder
+		""")
+	List<ModelStorageEntity> getStoragesForIPads();
 }

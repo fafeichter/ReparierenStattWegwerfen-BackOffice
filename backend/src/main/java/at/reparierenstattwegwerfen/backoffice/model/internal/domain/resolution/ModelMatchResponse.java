@@ -7,6 +7,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.Value;
 import lombok.experimental.Accessors;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
@@ -66,4 +67,9 @@ public class ModelMatchResponse {
 	@JsonProperty(required = true, value = "confidence")
 	@JsonPropertyDescription("Confidence level of the match.")
 	Integer confidence;
+
+	@JsonProperty(required = true, value = "alternative_candidates")
+	@JsonPropertyDescription("Alternative candidate matches, ordered by descending plausibility. Empty if the match is unambiguous.")
+	List<Integer> alternativeCandidates;
+
 }
