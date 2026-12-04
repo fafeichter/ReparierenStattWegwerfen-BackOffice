@@ -167,7 +167,7 @@ tasks.register("generateApiClients") {
 plantuml {
     options {
         // where should the .svg be generated to (defaults to build/plantuml)
-        outputDir = project.file("docs/spring-modulith/")
+        outputDir = project.file("../docs/spring-modulith/")
 
         // output format (lowercase, defaults to svg)
         format = "svg"

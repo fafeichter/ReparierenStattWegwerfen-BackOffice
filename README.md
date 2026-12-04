@@ -72,7 +72,8 @@ The following domains have been identified:
 | **Spare Part**       | `sparepart`       | Manages spare parts required for device repair and refurbishment, sourced from business partners or harvested from disassembled devices.                                     |
 | **Accounting**       | `accounting`      | Keeps track of balances, taxes, and invoices.                                                                                                                                |
 
-![Application Modules](./backend/docs/spring-modulith/modules.svg)
+![Application Modules](docs/spring-modulith/modules.svg)
+![CodeFlow](docs/codeflow/codeflow-card.svg)
 
 ---
 

@@ -1,0 +1,20 @@
+name: CodeFlow Card
+on:
+  workflow_dispatch:
+
+jobs:
+  card:
+    name: Generate CodeFlow Card
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - uses: braedonsaunders/codeflow/card@v1
+        with:
+          output: docs/codeflow/codeflow-card.svg
+          state: docs/codeflow/codeflow-card.json
+          style: detailed
+          panels: grade, scale, languages, fragility, hidden-costs, patterns
+          exclude: docs/codeflow/codeflow-card.json, frontend/public/**, frontend/package-lock.json, keycloak-realm.json
