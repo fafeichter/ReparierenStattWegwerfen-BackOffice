@@ -28,6 +28,6 @@ export class Header {
   }
 
   logout() {
-    this.oidcSecurityService.logoff().subscribe((result) => console.log(result));
+    this.oidcSecurityService.logoff().subscribe();
   }
 }
