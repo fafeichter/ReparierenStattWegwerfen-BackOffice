@@ -121,6 +121,7 @@ public class SystemInfoService {
 			.model(openAiModelOptions.getModel())
 			.reasoningEffort(openAiModelOptions.getReasoningEffort())
 			.temperature(openAiModelOptions.getTemperature())
+			.serviceTier(openAiModelOptions.getServiceTier())
 			.build();
 	}
 

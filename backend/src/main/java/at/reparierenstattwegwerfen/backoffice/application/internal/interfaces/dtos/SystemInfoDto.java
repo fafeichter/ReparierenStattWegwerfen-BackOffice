@@ -77,6 +77,7 @@ public class SystemInfoDto {
 			private String model;
 			private String reasoningEffort;
 			private Double temperature;
+			private String serviceTier;
 		}
 
 		@Data
