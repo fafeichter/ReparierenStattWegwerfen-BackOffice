@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "runs": [
+    {
+      "at": "2026-12-04T20:29:58.171Z",
+      "sha": "e5a20a49bb2c628daf1a8cbe6c874801ab37aa5a",
+      "pr": null,
+      "actor": "fafeichter",
+      "files": 614,
+      "functions": 315,
+      "loc": 24392,
+      "languages": 20,
+      "topLanguages": [
+        {
+          "ext": "java",
+          "pct": 52,
+          "lines": 12790
+        },
+        {
+          "ext": "ts",
+          "pct": 15,
+          "lines": 3604
+        },
+        {
+          "ext": "sql",
+          "pct": 14,
+          "lines": 3519
+        },
+        {
+          "ext": "html",
+          "pct": 10,
+          "lines": 2537
+        },
+        {
+          "ext": "kts",
+          "pct": 1,
+          "lines": 293
+        }
+      ],
+      "dead": 0,
+      "deadPct": 0,
+      "circular": 0,
+      "godObjects": 1,
+      "avgCoupling": 0.3,
+      "securityIssues": 0,
+      "patterns": 7,
+      "duplicates": 9,
+      "layerViolations": 0,
+      "connections": 183,
+      "avgFnLines": 11.1,
+      "longestFn": 16,
+      "testFiles": 13,
+      "testRatio": 2.1,
+      "topFolders": [
+        {
+          "name": "backend",
+          "count": 402
+        },
+        {
+          "name": "frontend",
+          "count": 191
+        },
+        {
+          "name": "root",
+          "count": 12
+        },
+        {
+          "name": ".run",
+          "count": 7
+        },
+        {
+          "name": "gradle",
+          "count": 2
+        }
+      ],
+      "folders": 5,
+      "grade": "A",
+      "score": 97,
+      "topBlast": {
+        "path": "backend/src/main/java/at/reparierenstattwegwerfen/backoffice/businesspartner/internal/infrastructure/persistence/adapter/BusinessPartnerRepositoryAdapter.java",
+        "direct": 35,
+        "transitive": 59,
+        "total": 94
+      },
+      "fragility": [
+        {
+          "path": "backend/src/main/java/at/reparierenstattwegwerfen/backoffice/businesspartner/internal/infrastructure/persistence/adapter/BusinessPartnerRepositoryAdapter.java",
+          "direct": 35,
+          "transitive": 59,
+          "total": 94
+        },
+        {
+          "path": "backend/src/main/java/at/reparierenstattwegwerfen/backoffice/shared/SystemUser.java",
+          "direct": 21,
+          "transitive": 27,
+          "total": 48
+        },
+        {
+          "path": "backend/src/main/java/at/reparierenstattwegwerfen/backoffice/shared/NamedIdDto.java",
+          "direct": 17,
+          "transitive": 27,
+          "total": 44
+        }
+      ]
+    }
+  ]
+}
