@@ -46,8 +46,6 @@ public class BatteryHealthDto {
 			}
 		}
 
-		// TODO: iPad nie tauschen (außer bei Defekt)?
-
 		return null;
 	}
 }
