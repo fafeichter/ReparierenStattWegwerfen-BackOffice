@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address;
+package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.llm.model;
 
 import lombok.Builder;
 import lombok.Data;
@@ -9,7 +9,7 @@ import lombok.Data;
  */
 @Data
 @Builder
-public class Country {
+public class CountryReferenceData {
 	private final String name;
 	private final String code;
 }

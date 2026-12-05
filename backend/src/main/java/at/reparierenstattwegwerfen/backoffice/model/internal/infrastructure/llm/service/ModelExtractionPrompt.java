@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
  */
 @Component
 @LlmPrompt(
-	promptLocation = "classpath:ai.prompts/model/model-extractor.txt",
+	promptLocation = "classpath:ai.prompts/model/model-extraction.txt",
 	dataProvider = ModelExtractionPromptDataProvider.class,
 	model = LlmModel.OPENAI
 )

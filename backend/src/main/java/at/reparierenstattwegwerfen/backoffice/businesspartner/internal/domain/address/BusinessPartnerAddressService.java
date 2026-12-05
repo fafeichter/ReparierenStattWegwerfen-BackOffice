@@ -2,12 +2,14 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.a
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartner;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartnerRepository;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.extraction.BusinessPartnerAddressExtractionService;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.extraction.BusinessPartnerAddressFromShippingLabel;
 import at.reparierenstattwegwerfen.backoffice.shared.SystemUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /**
  * @author Fabian Feichter
@@ -19,53 +21,52 @@ public class BusinessPartnerAddressService {
 
 	private final BusinessPartnerRepository businessPartnerRepository;
 	private final BusinessPartnerAddressRepository addressRepository;
-	private final BusinessPartnerAddressCountryRepository countryRepository;
-	private final BusinessPartnerAddressExtractor addressExtractor;
+	private final BusinessPartnerAddressExtractionService addressExtractionService;
+	private final TransactionTemplate transactionTemplate;
 	private final ApplicationEventPublisher events;
 
-	@Transactional
 	public void extractAddressFromImage(Integer businessPartnerId, Resource shippingLabelImage) {
-		BusinessPartnerAddressExtractResponse address = addressExtractor.extractAddress(shippingLabelImage);
+		BusinessPartnerAddressFromShippingLabel address = addressExtractionService.extractAddress(shippingLabelImage);
 
-		BusinessPartner businessPartner = businessPartnerRepository.getById(businessPartnerId);
-		BusinessPartnerAddressCountry country = countryRepository.getByCode(address.countryCode());
+		transactionTemplate.executeWithoutResult(_ -> {
+			BusinessPartner businessPartner = businessPartnerRepository.getById(businessPartnerId);
+			businessPartner.setFirstName(address.getFirstName());
+			businessPartner.setLastName(address.getLastName());
 
-		businessPartner.setFirstName(address.firstName());
-		businessPartner.setLastName(address.lastName());
+			BusinessPartnerAddress businessPartnerAddress;
+			if (businessPartner.getAddress() == null) {
+				businessPartnerAddress = new BusinessPartnerAddress();
+			} else {
+				businessPartnerAddress = addressRepository.getById(businessPartner.getAddress().getId());
+			}
 
-		BusinessPartnerAddress businessPartnerAddress;
-		if (businessPartner.getAddress() == null) {
-			businessPartnerAddress = new BusinessPartnerAddress();
-		} else {
-			businessPartnerAddress = addressRepository.getById(businessPartner.getAddress().getId());
-		}
+			businessPartnerAddress.setStreet(address.getStreet());
+			businessPartnerAddress.setHouseNumber(address.getHouseNumber());
+			businessPartnerAddress.setCity(address.getCity());
+			businessPartnerAddress.setZipCode(address.getZipCode());
+			businessPartnerAddress.setCountry(address.getCountry());
 
-		businessPartnerAddress.setStreet(address.street());
-		businessPartnerAddress.setHouseNumber(address.houseNumber());
-		businessPartnerAddress.setCity(address.city());
-		businessPartnerAddress.setZipCode(address.zipCode());
-		businessPartnerAddress.setCountry(country);
+			BusinessPartnerAddress savedBusinessPartnerAddress = addressRepository.save(businessPartnerAddress);
+			businessPartner.setAddress(savedBusinessPartnerAddress);
 
-		BusinessPartnerAddress savedBusinessPartnerAddress = addressRepository.save(businessPartnerAddress);
-		businessPartner.setAddress(savedBusinessPartnerAddress);
+			businessPartnerRepository.save(businessPartner);
 
-		businessPartnerRepository.save(businessPartner);
+			BusinessPartnerNameChanged businessPartnerNameChangedEvent = BusinessPartnerNameChanged.builder()
+				.source(this)
+				.actor(SystemUser.get())
+				.businessPartnerId(businessPartnerId)
+				.firstName(address.getFirstName())
+				.lastName(address.getLastName())
+				.build();
+			BusinessPartnerAddressChanged businessPartnerAddressChangedEvent = BusinessPartnerAddressChanged.builder()
+				.source(this)
+				.actor(SystemUser.get())
+				.businessPartnerId(businessPartnerId)
+				.businessPartnerAddressId(savedBusinessPartnerAddress.getId())
+				.build();
 
-		BusinessPartnerNameChanged businessPartnerNameChangedEvent = BusinessPartnerNameChanged.builder()
-			.source(this)
-			.actor(SystemUser.get())
-			.businessPartnerId(businessPartnerId)
-			.firstName(address.firstName())
-			.lastName(address.lastName())
-			.build();
-		BusinessPartnerAddressChanged businessPartnerAddressChangedEvent = BusinessPartnerAddressChanged.builder()
-			.source(this)
-			.actor(SystemUser.get())
-			.businessPartnerId(businessPartnerId)
-			.businessPartnerAddressId(savedBusinessPartnerAddress.getId())
-			.build();
-
-		events.publishEvent(businessPartnerNameChangedEvent);
-		events.publishEvent(businessPartnerAddressChangedEvent);
+			events.publishEvent(businessPartnerNameChangedEvent);
+			events.publishEvent(businessPartnerAddressChangedEvent);
+		});
 	}
 }

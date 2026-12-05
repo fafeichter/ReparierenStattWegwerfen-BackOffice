@@ -16,12 +16,12 @@ public class ChatClientsConfig {
 
 	@Bean
 	@Primary
-	ChatClient.Builder openaiChatClientBuilder(OpenAiChatModel openaiChatModel) {
-		return ChatClient.builder(openaiChatModel);
+	ChatClient openAiChatClient(OpenAiChatModel openAiChatModel) {
+		return ChatClient.create(openAiChatModel);
 	}
 
 	@Bean
-	ChatClient.Builder geminiChatClientBuilder(GoogleGenAiChatModel geminiChatModel) {
-		return ChatClient.builder(geminiChatModel);
+	ChatClient geminiChatClient(GoogleGenAiChatModel geminiChatModel) {
+		return ChatClient.create(geminiChatModel);
 	}
 }
