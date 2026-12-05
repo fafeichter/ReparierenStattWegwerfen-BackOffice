@@ -1,5 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware;
 
+import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
+
 import java.util.List;
 import java.util.Optional;
 
@@ -10,6 +12,8 @@ import java.util.Optional;
 public interface ModelAppleSiliconRepository {
 
 	Optional<ModelAppleSilicon> findById(Integer id);
+
+	NamedIdDto getReferenceById(Integer id);
 
 	ModelAppleSilicon getAppleSilicon(Integer modelAppleSiliconId);
 

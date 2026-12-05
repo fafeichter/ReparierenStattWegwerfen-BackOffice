@@ -6,6 +6,8 @@ spring:
     url: jdbc:mysql://localhost:3306/reparieren-statt-wegwefen?serverTimezone=Europe/Vienna
     username: reparieren-statt-wegwerfen
     password: reparieren-statt-wegwerfen
+    hikari:
+      leak-detection-threshold: 3000
   security:
     oauth2:
       resourceserver:

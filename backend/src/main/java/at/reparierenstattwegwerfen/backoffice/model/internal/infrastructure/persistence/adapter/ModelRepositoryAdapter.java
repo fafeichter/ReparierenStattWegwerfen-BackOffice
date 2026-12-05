@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.Model;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.mapper.ModelPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository.SpringDataModelRepository;
+import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
@@ -24,6 +25,11 @@ public class ModelRepositoryAdapter implements ModelRepository {
 	@Override
 	public Optional<Model> findById(Integer id) {
 		return jpaRepository.findById(id).map(mapper::toDomain);
+	}
+
+	@Override
+	public NamedIdDto getReferenceById(Integer id) {
+		return NamedIdDto.from(jpaRepository.getReferenceById(id));
 	}
 
 	@Override

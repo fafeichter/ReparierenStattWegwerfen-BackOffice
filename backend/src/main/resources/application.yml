@@ -23,6 +23,8 @@ spring:
     multipart:
       max-file-size: 15MB
       max-request-size: 15MB
+  jpa:
+    open-in-view: false
 
 springdoc:
   default-produces-media-type: application/json

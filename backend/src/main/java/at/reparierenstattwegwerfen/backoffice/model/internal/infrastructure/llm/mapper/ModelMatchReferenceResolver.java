@@ -5,14 +5,13 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.Mod
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelAppleSiliconUnifiedMemoryRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelColorRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelStorageRepository;
-import at.reparierenstattwegwerfen.backoffice.shared.NamedId;
 import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
 import lombok.RequiredArgsConstructor;
 import org.mapstruct.Named;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
-import java.util.function.Function;
 
 /**
  * @author Fabian Feichter
@@ -20,40 +19,37 @@ import java.util.function.Function;
  */
 @Component
 @RequiredArgsConstructor
+@Transactional(readOnly = true)
 public class ModelMatchReferenceResolver {
 
 	private final ModelRepository modelRepository;
 	private final ModelColorRepository modelColorRepository;
 	private final ModelAppleSiliconRepository modelAppleSiliconRepository;
 	private final ModelStorageRepository modelStorageRepository;
-	private final ModelAppleSiliconUnifiedMemoryRepository memoryRepository;
+	private final ModelAppleSiliconUnifiedMemoryRepository modelMemoryRepository;
 
 	@Named("model")
 	public NamedIdDto model(Integer id) {
-		return lookup(Optional.ofNullable(id), modelRepository::findById);
+		return modelRepository.getReferenceById(id);
 	}
 
 	@Named("color")
 	public NamedIdDto color(Optional<Integer> id) {
-		return lookup(id, modelColorRepository::findById);
+		return id.map(modelColorRepository::getReferenceById).orElse(null);
 	}
 
 	@Named("storage")
 	public NamedIdDto storage(Optional<Integer> id) {
-		return lookup(id, modelStorageRepository::findById);
+		return id.map(modelStorageRepository::getReferenceById).orElse(null);
 	}
 
 	@Named("silicon")
 	public NamedIdDto silicon(Optional<Integer> id) {
-		return lookup(id, modelAppleSiliconRepository::findById);
+		return id.map(modelAppleSiliconRepository::getReferenceById).orElse(null);
 	}
 
 	@Named("memory")
 	public NamedIdDto memory(Optional<Integer> id) {
-		return lookup(id, memoryRepository::findById);
-	}
-
-	private <T extends NamedId> NamedIdDto lookup(Optional<Integer> id, Function<Integer, Optional<T>> finder) {
-		return id.flatMap(finder).map(NamedIdDto::from).orElse(null);
+		return id.map(modelMemoryRepository::getReferenceById).orElse(null);
 	}
 }

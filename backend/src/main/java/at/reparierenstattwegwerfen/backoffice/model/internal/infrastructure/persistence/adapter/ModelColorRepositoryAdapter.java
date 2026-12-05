@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.Mod
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelColorRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.mapper.ModelPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository.SpringDataModelColorRepository;
+import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
@@ -24,6 +25,11 @@ public class ModelColorRepositoryAdapter implements ModelColorRepository {
 	@Override
 	public Optional<ModelColor> findById(Integer id) {
 		return jpaRepository.findById(id).map(mapper::toDomain);
+	}
+
+	@Override
+	public NamedIdDto getReferenceById(Integer id) {
+		return NamedIdDto.from(jpaRepository.getReferenceById(id));
 	}
 
 	@Override
