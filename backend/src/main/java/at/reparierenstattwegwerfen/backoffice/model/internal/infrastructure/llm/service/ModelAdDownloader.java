@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.model.internal.domain.resolution;
+package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -11,18 +11,18 @@ import org.springframework.web.client.RestClient;
  */
 @Service
 @RequiredArgsConstructor
-public class AdDownloader {
+public class ModelAdDownloader {
 
-	@Qualifier("adDownloaderRestClient")
+	@Qualifier("modelAdDownloaderRestClient")
 	private final RestClient restClient;
 
-	public AdPlainText downloadAd(String adUrl) {
+	public ModelAdPlainText downloadAd(String adUrl) {
 		String rawHtml = restClient
 			.get()
 			.uri(adUrl)
 			.retrieve()
 			.body(String.class);
 
-		return new AdPlainText(rawHtml);
+		return new ModelAdPlainText(rawHtml);
 	}
 }

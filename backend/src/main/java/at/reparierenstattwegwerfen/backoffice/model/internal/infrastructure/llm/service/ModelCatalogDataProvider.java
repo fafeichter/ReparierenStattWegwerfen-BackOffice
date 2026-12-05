@@ -1,8 +1,9 @@
-package at.reparierenstattwegwerfen.backoffice.model.internal.domain.resolution;
+package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.service;
 
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.Model;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.*;
+import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.model.ModelReferenceData;
 import at.reparierenstattwegwerfen.backoffice.shared.NamedId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
@@ -25,7 +26,7 @@ import java.util.stream.Stream;
 @Component
 @RequiredArgsConstructor
 @RegisterReflectionForBinding(ModelReferenceData.class)
-public class ModelReferenceDataProvider {
+public class ModelCatalogDataProvider {
 
 	private final ModelRepository modelRepository;
 	private final ModelStorageRepository modelStorageRepository;
@@ -33,10 +34,10 @@ public class ModelReferenceDataProvider {
 	private final ModelAppleSiliconUnifiedMemoryRepository modelAppleSiliconUnifiedMemoryRepository;
 	private final ModelAppleSiliconRepository modelAppleSiliconRepository;
 
-	private static ModelReferenceData.Device toDevice(Model model) {
+	private static ModelReferenceData.Model provide(Model model) {
 		List<ModelAvailableAppleSilicon> available = model.getAvailableAppleSilicons();
 
-		return new ModelReferenceData.Device(
+		return new ModelReferenceData.Model(
 			model.getId(),
 			model.getModelNumber(),
 			model.getName(),
@@ -122,8 +123,8 @@ public class ModelReferenceDataProvider {
 			ModelReferenceData.Color::new
 		);
 
-		List<ModelReferenceData.Device> devices = models.stream()
-			.map(ModelReferenceDataProvider::toDevice)
+		List<ModelReferenceData.Model> devices = models.stream()
+			.map(ModelCatalogDataProvider::provide)
 			.toList();
 
 		return new ModelReferenceData(silicons, storages, unifiedMemories, colors, devices);

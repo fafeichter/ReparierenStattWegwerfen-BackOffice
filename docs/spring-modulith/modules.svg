@@ -26,230 +26,254 @@
             <text fill="#444444" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
                   textLength="69" x="425" y="147.7109">[Container]
             </text>
+        </g><!--entity ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.SparePart-->
+        <g id="elem_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.SparePart">
+            <rect fill="#85BBF0" height="52.9766" rx="2.5" ry="2.5" style="stroke:#78A8D8;stroke-width:0.5;" width="102"
+                  x="520" y="295.2456"/>
+            <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
+                  textLength="45" x="530" y="320.7144">Spare
+            </text>
+            <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
+                  textLength="5" x="575" y="320.7144">&#160;
+            </text>
+            <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
+                  textLength="32" x="580" y="320.7144">Part
+            </text>
+            <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing"
+                  textLength="50" x="546" y="335.6909">[Module]
+            </text>
         </g><!--entity ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device-->
         <g id="elem_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device">
             <rect fill="#85BBF0" height="52.9766" rx="2.5" ry="2.5" style="stroke:#78A8D8;stroke-width:0.5;" width="74"
-                  x="389" y="166.2656"/>
+                  x="439" y="166.2656"/>
             <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
-                  textLength="54" x="399" y="191.7344">Device
+                  textLength="54" x="449" y="191.7344">Device
             </text>
             <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing"
-                  textLength="50" x="401" y="206.7109">[Module]
+                  textLength="50" x="451" y="206.7109">[Module]
             </text>
         </g><!--entity ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Accounting-->
         <g id="elem_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Accounting">
             <rect fill="#85BBF0" height="52.9766" rx="2.5" ry="2.5" style="stroke:#78A8D8;stroke-width:0.5;" width="115"
-                  x="46.5" y="295.2456"/>
+                  x="177.5" y="295.2456"/>
             <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
-                  textLength="95" x="56.5" y="320.7144">Accounting
+                  textLength="95" x="187.5" y="320.7144">Accounting
             </text>
             <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing"
-                  textLength="50" x="79" y="335.6909">[Module]
+                  textLength="50" x="210" y="335.6909">[Module]
             </text>
         </g><!--entity ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Event-->
         <g id="elem_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Event">
             <rect fill="#85BBF0" height="52.9766" rx="2.5" ry="2.5" style="stroke:#78A8D8;stroke-width:0.5;" width="70"
-                  x="372" y="424.2156"/>
+                  x="70" y="424.2156"/>
             <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
-                  textLength="45" x="384.5" y="449.6844">Event
+                  textLength="45" x="82.5" y="449.6844">Event
             </text>
             <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing"
-                  textLength="50" x="382" y="464.6609">[Module]
+                  textLength="50" x="80" y="464.6609">[Module]
+            </text>
+        </g><!--entity ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.PromptEngine-->
+        <g id="elem_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.PromptEngine">
+            <rect fill="#85BBF0" height="52.9766" rx="2.5" ry="2.5" style="stroke:#78A8D8;stroke-width:0.5;" width="142"
+                  x="730" y="424.2156"/>
+            <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
+                  textLength="60" x="740" y="449.6844">Prompt
+            </text>
+            <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
+                  textLength="5" x="800" y="449.6844">&#160;
+            </text>
+            <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
+                  textLength="57" x="805" y="449.6844">Engine
+            </text>
+            <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing"
+                  textLength="50" x="776" y="464.6609">[Module]
             </text>
         </g><!--entity ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared-->
         <g id="elem_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared">
             <rect fill="#85BBF0" height="52.9766" rx="2.5" ry="2.5" style="stroke:#78A8D8;stroke-width:0.5;" width="76"
-                  x="588" y="424.2156"/>
+                  x="584" y="424.2156"/>
             <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
-                  textLength="56" x="598" y="449.6844">Shared
+                  textLength="56" x="594" y="449.6844">Shared
             </text>
             <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing"
-                  textLength="50" x="601" y="464.6609">[Module]
+                  textLength="50" x="597" y="464.6609">[Module]
             </text>
         </g><!--entity ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.BusinessPartner-->
         <g id="elem_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.BusinessPartner">
             <rect fill="#85BBF0" height="52.9766" rx="2.5" ry="2.5" style="stroke:#78A8D8;stroke-width:0.5;" width="157"
-                  x="432.5" y="295.2456"/>
+                  x="327.5" y="295.2456"/>
             <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
-                  textLength="73" x="442.5" y="320.7144">Business
+                  textLength="73" x="337.5" y="320.7144">Business
             </text>
             <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
-                  textLength="5" x="515.5" y="320.7144">&#160;
+                  textLength="5" x="410.5" y="320.7144">&#160;
             </text>
             <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
-                  textLength="59" x="520.5" y="320.7144">Partner
+                  textLength="59" x="415.5" y="320.7144">Partner
             </text>
             <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing"
-                  textLength="50" x="486" y="335.6909">[Module]
+                  textLength="50" x="381" y="335.6909">[Module]
             </text>
         </g><!--entity ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model-->
         <g id="elem_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model">
             <rect fill="#85BBF0" height="52.9766" rx="2.5" ry="2.5" style="stroke:#78A8D8;stroke-width:0.5;" width="70"
-                  x="327" y="295.2456"/>
+                  x="802" y="295.2456"/>
             <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
-                  textLength="50" x="337" y="320.7144">Model
+                  textLength="50" x="812" y="320.7144">Model
             </text>
             <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing"
-                  textLength="50" x="337" y="335.6909">[Module]
-            </text>
-        </g><!--entity ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.SparePart-->
-        <g id="elem_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.SparePart">
-            <rect fill="#85BBF0" height="52.9766" rx="2.5" ry="2.5" style="stroke:#78A8D8;stroke-width:0.5;" width="102"
-                  x="625" y="295.2456"/>
-            <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
-                  textLength="45" x="635" y="320.7144">Spare
-            </text>
-            <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
-                  textLength="5" x="680" y="320.7144">&#160;
-            </text>
-            <text fill="#000000" font-family="sans-serif" font-size="16" font-weight="bold" lengthAdjust="spacing"
-                  textLength="32" x="685" y="320.7144">Part
-            </text>
-            <text fill="#000000" font-family="sans-serif" font-size="12" font-style="italic" lengthAdjust="spacing"
-                  textLength="50" x="651" y="335.6909">[Module]
-            </text>
-        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared-->
-        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared">
-            <path d="M357.6,348.4956 C356.55,363.5856 358.13,382.0256 369,394.2156 C383.5,410.4956 511.5147,432.1384 579.6047,442.7084 "
-                  fill="none"
-                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared"
-                  style="stroke:#666666;stroke-width:1.0;"/>
-            <polygon fill="#666666" points="587.51,443.9356,580.0649,439.7439,579.1445,445.6729,587.51,443.9356"
-                     style="stroke:#666666;stroke-width:1.0;"/>
-            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="53" x="370" y="390.8172">depends
-            </text>
-            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="4" x="423" y="390.8172">&#160;
-            </text>
-            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="16" x="427" y="390.8172">on
-            </text>
-        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.SparePart to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared-->
-        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.SparePart_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared">
-            <path d="M665.88,348.4256 C657.21,370.4556 647.702,394.5923 639.032,416.6023 " fill="none"
-                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.SparePart-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared"
-                  style="stroke:#666666;stroke-width:1.0;"/>
-            <polygon fill="#666666" points="636.1,424.0456,641.8233,417.7018,636.2408,415.5028,636.1,424.0456"
-                     style="stroke:#666666;stroke-width:1.0;"/>
-            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="53" x="654.99" y="390.8172">depends
-            </text>
-            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="4" x="707.99" y="390.8172">&#160;
-            </text>
-            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="16" x="711.99" y="390.8172">on
-            </text>
-        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Event-->
-        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Event">
-            <path d="M388.59,203.1156 C346.14,215.9656 278.92,243.5956 249,295.2456 C212.85,357.6456 307.6447,408.5493 364.4747,432.8593 "
-                  fill="none"
-                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Event"
-                  style="stroke:#666666;stroke-width:1.0;"/>
-            <polygon fill="#666666" points="371.83,436.0056,365.6546,430.101,363.2948,435.6175,371.83,436.0056"
-                     style="stroke:#666666;stroke-width:1.0;"/>
-            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="42" x="250" y="326.3372">listens
-            </text>
-            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="4" x="292" y="326.3372">&#160;
-            </text>
-            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="13" x="296" y="326.3372">to
-            </text>
-        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared-->
-        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared">
-            <path d="M463.38,199.9956 C540.19,213.6856 711.39,248.8156 745,295.2456 C770.88,330.9856 763.35,358.8156 737,394.2156 C719.38,417.8956 696.4278,429.6208 671.8278,437.7308 "
-                  fill="none"
-                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared"
-                  style="stroke:#666666;stroke-width:1.0;"/>
-            <polygon fill="#666666" points="664.23,440.2356,672.7671,440.58,670.8885,434.8817,664.23,440.2356"
-                     style="stroke:#666666;stroke-width:1.0;"/>
-            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="53" x="762.01" y="326.3372">depends
-            </text>
-            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="4" x="815.01" y="326.3372">&#160;
-            </text>
-            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="16" x="819.01" y="326.3372">on
-            </text>
-        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model-->
-        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model">
-            <path d="M412.89,219.7256 C408.19,229.0356 402.86,239.6056 398,249.2456 C390.37,264.3856 385.4408,274.1818 378.5908,287.7718 "
-                  fill="none"
-                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model"
-                  style="stroke:#666666;stroke-width:1.0;"/>
-            <polygon fill="#666666" points="374.99,294.9156,381.2698,289.1221,375.9119,286.4215,374.99,294.9156"
-                     style="stroke:#666666;stroke-width:1.0;"/>
-            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="29" x="399" y="261.8472">uses
-            </text>
-        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.BusinessPartner-->
-        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.BusinessPartner">
-            <path d="M443.2,219.4456 C457.95,241.4756 474.6299,266.4076 489.3699,288.4276 " fill="none"
-                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.BusinessPartner"
-                  style="stroke:#666666;stroke-width:1.0;"/>
-            <polygon fill="#666666" points="493.82,295.0756,491.8629,286.7588,486.8769,290.0964,493.82,295.0756"
-                     style="stroke:#666666;stroke-width:1.0;"/>
-            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="29" x="474.59" y="261.8472">uses
-            </text>
-        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.SparePart-->
-        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.SparePart">
-            <path d="M463.43,212.7656 C506.33,234.5556 569.777,266.7834 617.727,291.1334 " fill="none"
-                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.SparePart"
-                  style="stroke:#666666;stroke-width:1.0;"/>
-            <polygon fill="#666666" points="624.86,294.7556,619.0854,288.4585,616.3687,293.8082,624.86,294.7556"
-                     style="stroke:#666666;stroke-width:1.0;"/>
-            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="29" x="566.97" y="261.8472">uses
-            </text>
-        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Accounting-->
-        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Accounting">
-            <path d="M388.82,197.2756 C340.95,202.9456 256.18,216.9656 191,249.2456 C167.7,260.7856 150.9379,274.124 134.6279,289.574 "
-                  fill="none"
-                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Accounting"
-                  style="stroke:#666666;stroke-width:1.0;"/>
-            <polygon fill="#666666" points="128.82,295.0756,136.691,291.7519,132.5648,287.396,128.82,295.0756"
-                     style="stroke:#666666;stroke-width:1.0;"/>
-            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="29" x="192" y="261.8472">uses
+                  textLength="50" x="812" y="335.6909">[Module]
             </text>
         </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.BusinessPartner to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Event-->
         <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.BusinessPartner_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Event">
-            <path d="M489.41,348.6556 C481.69,357.9556 472.94,368.5456 465,378.2156 C452.64,393.2956 443.9115,404.016 432.9015,417.626 "
-                  fill="none"
+            <path d="M344.73,348.5756 C283.19,374.5356 197.8709,410.526 147.6909,431.696 " fill="none"
                   id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.BusinessPartner-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Event"
                   style="stroke:#666666;stroke-width:1.0;"/>
-            <polygon fill="#666666" points="427.87,423.8456,435.2339,419.5128,430.5691,415.7392,427.87,423.8456"
+            <polygon fill="#666666" points="140.32,434.8056,148.857,434.4601,146.5248,428.9319,140.32,434.8056"
                      style="stroke:#666666;stroke-width:1.0;"/>
             <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="42" x="466" y="390.8172">listens
+                  textLength="42" x="274.52" y="390.8172">listens
             </text>
             <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="4" x="508" y="390.8172">&#160;
+                  textLength="4" x="316.52" y="390.8172">&#160;
             </text>
             <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="13" x="512" y="390.8172">to
+                  textLength="13" x="320.52" y="390.8172">to
             </text>
         </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.BusinessPartner to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared-->
         <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.BusinessPartner_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared">
-            <path d="M528.65,348.4456 C538.71,362.4756 551.89,379.8556 565,394.2156 C574.36,404.4756 579.4313,409.5876 589.5113,418.6176 "
+            <path d="M440.8,348.4956 C460.63,362.6956 486.2,380.2356 510,394.2156 C533.86,408.2356 554.4916,418.6489 576.4616,428.9889 "
                   fill="none"
                   id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.BusinessPartner-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared"
                   style="stroke:#666666;stroke-width:1.0;"/>
-            <polygon fill="#666666" points="595.47,423.9556,591.5131,416.3831,587.5096,420.8521,595.47,423.9556"
+            <polygon fill="#666666" points="583.7,432.3956,577.7391,426.2745,575.1841,431.7033,583.7,432.3956"
                      style="stroke:#666666;stroke-width:1.0;"/>
             <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="53" x="566" y="390.8172">depends
+                  textLength="53" x="511" y="390.8172">depends
             </text>
             <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="4" x="619" y="390.8172">&#160;
+                  textLength="4" x="564" y="390.8172">&#160;
             </text>
             <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
-                  textLength="16" x="623" y="390.8172">on
+                  textLength="16" x="568" y="390.8172">on
+            </text>
+        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared-->
+        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared">
+            <path d="M801.84,340.8456 C781.77,351.3956 756.24,365.1556 734,378.2156 C709.14,392.8256 688.5499,405.834 667.1399,419.804 "
+                  fill="none"
+                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared"
+                  style="stroke:#666666;stroke-width:1.0;"/>
+            <polygon fill="#666666" points="660.44,424.1756,668.7793,422.3164,665.5005,417.2915,660.44,424.1756"
+                     style="stroke:#666666;stroke-width:1.0;"/>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="53" x="735" y="390.8172">depends
+            </text>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="4" x="788" y="390.8172">&#160;
+            </text>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="16" x="792" y="390.8172">on
+            </text>
+        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.PromptEngine-->
+        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.PromptEngine">
+            <path d="M829.71,348.4256 C823.47,370.4556 816.7053,394.3399 810.4553,416.3499 " fill="none"
+                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.PromptEngine"
+                  style="stroke:#666666;stroke-width:1.0;"/>
+            <polygon fill="#666666" points="808.27,424.0456,813.3412,417.1694,807.5694,415.5304,808.27,424.0456"
+                     style="stroke:#666666;stroke-width:1.0;"/>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="29" x="822.16" y="390.8172">uses
+            </text>
+        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.SparePart to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared-->
+        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.SparePart_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared">
+            <path d="M581.32,348.4256 C590.17,370.4556 599.8684,394.612 608.7084,416.622 " fill="none"
+                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.SparePart-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared"
+                  style="stroke:#666666;stroke-width:1.0;"/>
+            <polygon fill="#666666" points="611.69,424.0456,611.4923,415.5039,605.9246,417.7401,611.69,424.0456"
+                     style="stroke:#666666;stroke-width:1.0;"/>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="53" x="600.55" y="390.8172">depends
+            </text>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="4" x="653.55" y="390.8172">&#160;
+            </text>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="16" x="657.55" y="390.8172">on
+            </text>
+        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Event-->
+        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Event">
+            <path d="M438.63,198.1056 C351.82,209.0556 140.7,240.8356 99,295.2456 C70.59,332.3056 81.0191,382.7632 92.2491,416.1432 "
+                  fill="none"
+                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Event"
+                  style="stroke:#666666;stroke-width:1.0;"/>
+            <polygon fill="#666666" points="94.8,423.7256,95.0925,415.1866,89.4057,417.0998,94.8,423.7256"
+                     style="stroke:#666666;stroke-width:1.0;"/>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="42" x="100" y="326.3372">listens
+            </text>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="4" x="142" y="326.3372">&#160;
+            </text>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="13" x="146" y="326.3372">to
+            </text>
+        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared-->
+        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared">
+            <path d="M513.23,209.1156 C549.62,225.7256 604.56,255.2956 640,295.2456 C671.49,330.7356 698.64,350.5856 680,394.2156 C675.18,405.4956 672.6414,410.0882 663.7514,418.4682 "
+                  fill="none"
+                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Shared"
+                  style="stroke:#666666;stroke-width:1.0;"/>
+            <polygon fill="#666666" points="657.93,423.9556,665.8091,420.6512,661.6936,416.2852,657.93,423.9556"
+                     style="stroke:#666666;stroke-width:1.0;"/>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="53" x="682.81" y="326.3372">depends
+            </text>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="4" x="735.81" y="326.3372">&#160;
+            </text>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="16" x="739.81" y="326.3372">on
+            </text>
+        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model-->
+        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model">
+            <path d="M513.47,200.1156 C558.82,208.4656 637.06,224.9656 701,249.2456 C736.66,262.7856 768.0103,279.4737 794.8303,295.1237 "
+                  fill="none"
+                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Model"
+                  style="stroke:#666666;stroke-width:1.0;"/>
+            <polygon fill="#666666" points="801.74,299.1556,796.3423,292.5326,793.3184,297.7148,801.74,299.1556"
+                     style="stroke:#666666;stroke-width:1.0;"/>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="29" x="736.81" y="261.8472">uses
+            </text>
+        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.BusinessPartner-->
+        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.BusinessPartner">
+            <path d="M461.83,219.4456 C449.69,241.4756 436.1424,266.0498 424.0024,288.0698 " fill="none"
+                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.BusinessPartner"
+                  style="stroke:#666666;stroke-width:1.0;"/>
+            <polygon fill="#666666" points="420.14,295.0756,426.6296,289.5182,421.3752,286.6214,420.14,295.0756"
+                     style="stroke:#666666;stroke-width:1.0;"/>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="29" x="446.19" y="261.8472">uses
+            </text>
+        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.SparePart-->
+        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.SparePart">
+            <path d="M495.22,219.4456 C511.71,241.4756 530.5384,266.6493 547.0084,288.6693 " fill="none"
+                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.SparePart"
+                  style="stroke:#666666;stroke-width:1.0;"/>
+            <polygon fill="#666666" points="551.8,295.0756,549.4107,286.8725,544.606,290.4662,551.8,295.0756"
+                     style="stroke:#666666;stroke-width:1.0;"/>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="29" x="530.19" y="261.8472">uses
+            </text>
+        </g><!--link ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device to ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Accounting-->
+        <g id="link_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device_ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Accounting">
+            <path d="M438.61,213.4556 C397.09,235.3256 336.9974,266.9859 291.2474,291.0959 " fill="none"
+                  id="ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Device-to-ReparierenStattWegwerfenBackoffice.ReparierenStattWegwerfenBackoffice.Accounting"
+                  style="stroke:#666666;stroke-width:1.0;"/>
+            <polygon fill="#666666" points="284.17,294.8256,292.646,293.7499,289.8487,288.4419,284.17,294.8256"
+                     style="stroke:#666666;stroke-width:1.0;"/>
+            <text fill="#666666" font-family="sans-serif" font-size="12" font-weight="bold" lengthAdjust="spacing"
+                  textLength="29" x="370.93" y="261.8472">uses
             </text>
         </g>
         <rect fill="none" height="16.4883" style="stroke:none;stroke-width:1.0;" width="204" x="683" y="541.1956"/>
@@ -311,6 +335,6 @@
         <line style="stroke:none;stroke-width:1.0;" x1="683" x2="887" y1="607.1488" y2="607.1488"/>
         <line style="stroke:none;stroke-width:1.0;" x1="683" x2="683" y1="541.1956" y2="607.1488"/>
         <line style="stroke:none;stroke-width:1.0;" x1="887" x2="887" y1="541.1956"
-              y2="607.1488"/><!--SRC=[tPTDJzj048Rl-oi6bqEGMf1GJYX4QaBQ7lg1aWF7QB4doOhDZhKx1jAA_zxPJKBIqaejCiY9PMdNir_F-wuzjjcmHUW4yntFJjlT8PRQ6_JeOCIQ6QvmUeT-8jVleAVp6vfCJ8wTapYWgrH0XX37Q2OFZXmgfXAOu9gOQGw5yPYp8QTK9_32oY00JyJmGogGvfnwgbpH9ql-3DvCqf4QFv3ZTRYT3Wa_A5bzEPCwC2wtLI42-ksJVhlxUs3Sbndmdl_KC2-5racJ6Yq2utpSYnJQBrhPneLamgC76mF6rwlEsLl8_j4qwNh8UXhEi-megOzmsZZq_xNqyIlHHRwLHwrQg8uly5OAGLfMqegOpznvzeMAogP0WI7tmh2XaPerxYPolGZL-pmNjzYugP1jBXf2DxYLkGGibGrX6isqnqAWbfM6KFMg8CzI29VQipnJWhUEm2hK451P6wtWfR8fMoezCDeKTpNMasVFWdjGIiuXsdhjgldMBR14LmGWjoNoBvhgqx9byrxeMMVqUdETDV8-Ta6-8dPNorvjp3fZLG73xgfu-eBORJtRENktbVpo2VRQKfxS5lkGp5v8rBEocXfz-dOr_ZpuEFXwqM9VuP6Q6VaJ4ryy4YzA33y1]-->
+              y2="607.1488"/><!--SRC=[xPTDJnin48Rl_XN3jeSWjI1LEQ4GYOIqFRG5iGUEqR8xsLWudfKzIviY_ZjZ9o5f0G5LY9QegvNyFNxUyJThDWWTht_ZmQTszmohp6bqQ27bZ1dEiVo9RYJfZz3ByaiQZNIEdVtGeAkKHmOVscHC3YnPL4mLCC45CTC42kqmPqrMgOxdgP5608w8uLeY46sMZcfRzCcGEu1te_Z5mizaUP7TZfzatoZfVMP9xMYRcxeG0VtsVh_T_JjZs1SB-8iVAfXKGckbIALJppWPzW95vgQjPEc5w8Gx7omTCBoOLqu-GF9CfqdLzvoL_Z19TgFw09TfY-v5NUzjY2xmpNtKMWlLNYery3HpB5Gn3Y4HEyPyR0-JxrJK9f8Kw7CdA4ieYHbjBmFUgy0TuvK4GZQBD8JgACzbA5dRKiYMYORG3Qx4be35i25CfquCyi2Mih04RPQ4MReXYEbOvduH5a6CD8IgLtjnaVTXJSgU97YB79XdDGHK-aOZU37y9wORfUG_G_DQhbllyZ9QpYVhvLHTKVk8kCQBkfly1LPe2mzaDwbgFdd-QtbYtwmz-argMRaRRCNOBAuJsx0Jh5VBLWtCuYpQz79PhuhxH__RrhFwq7ZRIlwu_pzFYag_dfmFlms-37uSjzZLkAl6MXw-idCu99vMw6y1]-->
     </g>
 </svg>

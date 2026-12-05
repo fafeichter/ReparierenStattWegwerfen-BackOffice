@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.model.internal.domain.resolution;
+package at.reparierenstattwegwerfen.backoffice.model.internal.domain.extraction;
 
 import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
 import jakarta.validation.constraints.NotNull;
@@ -11,7 +11,7 @@ import lombok.Value;
  */
 @Value
 @Builder
-public class ResolvedModelMatch implements DeviceInspection {
+public class ModelMatch {
 
 	@NotNull
 	NamedIdDto model;

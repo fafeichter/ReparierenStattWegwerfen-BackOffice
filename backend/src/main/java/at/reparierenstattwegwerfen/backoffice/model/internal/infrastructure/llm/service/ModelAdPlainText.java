@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.model.internal.domain.resolution;
+package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.service;
 
 import java.util.regex.Pattern;
 
@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
  * @author Fabian Feichter
  * @since 20.06.2026
  */
-public record AdPlainText(String text) {
+public record ModelAdPlainText(String text) {
 
 	// Pre-compile patterns for performance
 	private static final Pattern CODE_BLOCKS = Pattern.compile("<(script|style|noscript|meta|link|iframe|header|footer|nav|aside|img)[^>]*?>[\\s\\S]*?</\\1>", Pattern.CASE_INSENSITIVE);
@@ -17,13 +17,11 @@ public record AdPlainText(String text) {
 	private static final Pattern HTML_ENTITIES = Pattern.compile("&nbsp;|&amp;|&lt;|&gt;|&quot;|&#\\d+;");
 	private static final Pattern WHITESPACE = Pattern.compile("\\s+");
 
-	public AdPlainText(String text) {
+	public ModelAdPlainText(String text) {
 		this.text = stripHtmlTrash(text);
 	}
 
 	private static String stripHtmlTrash(String html) {
-		if (html == null || html.isBlank()) return "";
-
 		// 1. Nukes scripts, styles, headers, footers, and nav bars entirely (including content inside them)
 		String clean = CODE_BLOCKS.matcher(html).replaceAll(" ");
 

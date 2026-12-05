@@ -26,7 +26,7 @@
 </input>
 
 <reference_data>
-    See attached device catalog JSON. Each device row has an `id` and allowed
+    See attached model catalog JSON. Each model row has an `id` and allowed
     value lists: `silicon[]`, `color[]`, `storage[]`, `memory[]`, which
     contain ids of the top-level lookup arrays `silicons`, `color`,
     `storages` and `unifiedMemories` (each entry: `{ "id", "name" }`).
@@ -36,7 +36,7 @@
     Work through these steps in order. Keep work internal; output only the
     final JSON.
 
-    STEP 1 — Locate the device family.
+    STEP 1 — Locate the model family.
     Scan for an explicit Model Number (format A####, e.g. "A2337"). If found,
     that uniquely fixes `model_id` — skip to STEP 3 for that row only.
     If absent, narrow by product line + size + generation hints (e.g.
@@ -166,8 +166,7 @@
     the ad states them explicitly; otherwise set the field to the JSON
     literal null (unquoted). Never infer, estimate, or derive them from
     other attributes, and never output a placeholder like "N/A",
-    "unknown", -1, 0, or "" — use null. The "N/A" rule from STEP 7 does
-    NOT apply here.
+    "unknown", -1, 0, or "" — use null.
     - serial_number: keywords "Seriennummer", "Serial", "S/N", "SN".
     Copy the value verbatim (uppercase, spaces removed). If the seller
     says it is available on request ("auf Anfrage", "per PN") or the
@@ -201,20 +200,20 @@
 
     STEP 7 — Seller identity.
     Look in the ad body, profile snippet, or metadata for a name/username.
+    "Privatanbieter: Max Mustermann" → first="Max", last="Mustermann".
+    A single name/handle → first_name only, last_name=null. Always capitalize
+    the first and last name. If either the first or last name cannot be determined,
+    set the missing field to null. If no name or username is found, set both
+    first_name and last_name to null.
     On kleinanzeigen pages the seller name stands directly before "Zu
     meinen Nachrichten" in the form "<initials> <seller name> <ad title>
     Zu meinen Nachrichten". The initials are the avatar (1–2 capital
     letters) and are NOT part of the name; the name ends where the
     repeated ad title begins. Examples: "LW Lu Wietholt MacBook Air M2 …"
     → first="Lu", last="Wietholt"; "J Julian Apple MacBook Pro 14 …" →
-    first="Julian", last="N/A"; "FD Familie D. iPad Pro 12,9 …" →
+    first="Julian", last="null; "FD Familie D. iPad Pro 12,9 …" →
     first="Familie", last="D.".
     On willhaben pages the seller name stands directly before "User:in
     seit" (e.g. "Gabriel User:in seit 12/2024" → first="Gabriel",
-    last="N/A").
-    "Privatanbieter: Max Mustermann" → first="Max", last="Mustermann".
-    A single name/handle → first_name only, last_name="N/A". Always capitalize
-    the first and last name. If either the first or last name cannot be determined,
-    set the missing field to "N/A". If no name or username is found, set both
-    first_name and last_name to "N/A".
+    last=null).
 </procedure>

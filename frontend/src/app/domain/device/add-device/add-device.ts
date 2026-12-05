@@ -22,7 +22,7 @@ import {
   ClrTooltipModule,
 } from '@clr/angular';
 
-import { ModelResolutionControllerService, ResolvedModelMatch } from '@api/model';
+import { ModelMatch, ModelResolutionControllerService } from '@api/model';
 import {
   BusinessPartnerPlaceholderDto,
   CreateNewDeviceDto,
@@ -60,7 +60,7 @@ export class AddDevice {
   isSubmitting = signal<boolean>(false);
   isLoadingModel = signal<boolean>(false);
   isLoadingDevicesWithSameUrl = signal<boolean>(false);
-  found = signal<ResolvedModelMatch | undefined>(undefined);
+  found = signal<ModelMatch | undefined>(undefined);
   devicesWithSameAdUrl = signal<number[] | undefined>(undefined);
   selectedAlternative = signal<number>(-1);
 

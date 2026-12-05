@@ -9,10 +9,10 @@ import org.springframework.web.client.RestClient;
  * @since 19.06.2026
  */
 @Configuration
-public class AdDownloaderConfig {
+public class ModelAdDownloaderConfig {
 
 	@Bean
-	public RestClient adDownloaderRestClient() {
+	public RestClient modelAdDownloaderRestClient() {
 		return RestClient.create();
 	}
 }

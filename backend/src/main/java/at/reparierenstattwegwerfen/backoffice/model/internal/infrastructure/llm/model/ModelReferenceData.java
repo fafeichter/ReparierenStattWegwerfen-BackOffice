@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.model.internal.domain.resolution;
+package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.model;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -18,7 +18,7 @@ public record ModelReferenceData(
 	List<Storage> storages,
 	List<Memory> unifiedMemories,
 	List<Color> colors,
-	List<Device> devices
+	List<Model> models
 ) {
 
 	@JsonCreator
@@ -27,14 +27,14 @@ public record ModelReferenceData(
 		@JsonProperty("storages") Map<Integer, String> storages,
 		@JsonProperty("unifiedMemories") Map<Integer, String> unifiedMemories,
 		@JsonProperty("color") Map<Integer, String> colors,
-		@JsonProperty("devices") List<Device> devices
+		@JsonProperty("models") List<Model> models
 	) {
 		return new ModelReferenceData(
 			toList(silicons, Silicon::new),
 			toList(storages, Storage::new),
 			toList(unifiedMemories, Memory::new),
 			toList(colors, Color::new),
-			devices
+			models
 		);
 	}
 
@@ -57,7 +57,7 @@ public record ModelReferenceData(
 	public record Color(Integer id, String name) {
 	}
 
-	public record Device(
+	public record Model(
 		Integer id,
 		String model,
 		String name,
