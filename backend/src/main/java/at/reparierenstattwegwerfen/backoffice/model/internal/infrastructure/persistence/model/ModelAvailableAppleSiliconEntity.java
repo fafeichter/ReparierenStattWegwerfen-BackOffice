@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.per
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.BatchSize;
 
 import java.util.Set;
 
@@ -34,6 +35,7 @@ public class ModelAvailableAppleSiliconEntity {
 		joinColumns = @JoinColumn(name = "model_available_apple_silicon_id"),
 		inverseJoinColumns = @JoinColumn(name = "model_storage_id"))
 	@OrderBy("sortOrder")
+	@BatchSize(size = 100)
 	private Set<ModelStorageEntity> availableStorages;
 
 	@ManyToMany
@@ -41,5 +43,6 @@ public class ModelAvailableAppleSiliconEntity {
 		joinColumns = @JoinColumn(name = "model_available_apple_silicon_id"),
 		inverseJoinColumns = @JoinColumn(name = "model_apple_silicon_unified_memory_id"))
 	@OrderBy("sortOrder")
+	@BatchSize(size = 100)
 	private Set<ModelAppleSiliconUnifiedMemoryEntity> availableUnifiedMemories;
 }

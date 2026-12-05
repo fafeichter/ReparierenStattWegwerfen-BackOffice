@@ -86,26 +86,6 @@ public class ModelCatalogDataProvider {
 
 	@Transactional(readOnly = true)
 	public ModelReferenceData getModelReferenceData(ModelType modelType) {
-		List<Model> models = switch (modelType) {
-			case MACBOOK -> modelRepository.findAllMacBooksWithRelations();
-			case IPAD -> modelRepository.findAllIPadsWithRelations();
-			case ALL -> {
-				List<Model> macbooks = modelRepository.findAllMacBooksWithRelations();
-				List<Model> ipads = modelRepository.findAllIPadsWithRelations();
-
-				yield Stream.concat(macbooks.stream(), ipads.stream())
-					.toList();
-			}
-		};
-
-		// Silicons are not loaded separately: only the ones actually offered by the selected models are relevant.
-		List<ModelReferenceData.Silicon> silicons = toReferences(
-			select(modelType,
-				modelAppleSiliconRepository::getAppleSiliconsForMacbooks,
-				modelAppleSiliconRepository::getAppleSiliconsForIPads),
-			ModelReferenceData.Silicon::new
-		);
-
 		List<ModelReferenceData.Storage> storages = toReferences(
 			select(modelType, modelStorageRepository::getStoragesForMacbooks, modelStorageRepository::getStoragesForIPads),
 			ModelReferenceData.Storage::new
@@ -120,16 +100,24 @@ public class ModelCatalogDataProvider {
 			ModelReferenceData.Memory::new
 		);
 
+		List<ModelReferenceData.Silicon> silicons = toReferences(
+			select(modelType,
+				modelAppleSiliconRepository::getAppleSiliconsForMacbooks,
+				modelAppleSiliconRepository::getAppleSiliconsForIPads),
+			ModelReferenceData.Silicon::new
+		);
+
 		List<ModelReferenceData.Color> colors = toReferences(
 			select(modelType, modelColorRepository::getColorsForMacbooks, modelColorRepository::getColorsForIPads),
 			ModelReferenceData.Color::new
 		);
 
-		List<ModelReferenceData.Model> devices = models.stream()
+		List<ModelReferenceData.Model> models = select(modelType, modelRepository::findAllMacBooksWithRelations,
+			modelRepository::findAllIPadsWithRelations)
 			.map(ModelCatalogDataProvider::provide)
 			.toList();
 
-		return new ModelReferenceData(silicons, storages, unifiedMemories, colors, devices);
+		return new ModelReferenceData(silicons, storages, unifiedMemories, colors, models);
 	}
 
 	public enum ModelType {
