@@ -23,12 +23,11 @@ public interface ModelMatchMapper {
 	@Mapping(target = "modelAppleSiliconUnifiedMemory", source = "modelAppleSiliconUnifiedMemoryId", qualifiedByName = "memory")
 	@Mapping(target = "sellerFirstName", source = "sellerFirstName", qualifiedByName = "orNotAvailable")
 	@Mapping(target = "sellerLastName", source = "sellerLastName", qualifiedByName = "orNotAvailable")
-	@Mapping(target = "reportedDefect", source = "reportedDefect", qualifiedByName = "orNotAvailable")
 	ModelMatch toDomain(ModelMatchLlmResponse response);
 
 	@Named("orNotAvailable")
 	default String orNotAvailable(Optional<String> value) {
-		return value.isEmpty() ? "N/A" : value.orElse("N/A");
+		return value.orElse("N/A");
 	}
 
 	default <T> T unwrap(Optional<T> value) {

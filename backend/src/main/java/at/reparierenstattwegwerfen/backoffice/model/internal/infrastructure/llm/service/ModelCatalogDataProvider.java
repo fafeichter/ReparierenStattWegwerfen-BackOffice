@@ -8,6 +8,7 @@ import at.reparierenstattwegwerfen.backoffice.shared.NamedId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.YearMonth;
 import java.util.Collection;
@@ -83,6 +84,7 @@ public class ModelCatalogDataProvider {
 			.toList();
 	}
 
+	@Transactional(readOnly = true)
 	public ModelReferenceData getModelReferenceData(ModelType modelType) {
 		List<Model> models = switch (modelType) {
 			case MACBOOK -> modelRepository.findAllMacBooksWithRelations();

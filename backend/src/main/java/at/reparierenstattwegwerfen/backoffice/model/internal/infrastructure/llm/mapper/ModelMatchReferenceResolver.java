@@ -54,6 +54,6 @@ public class ModelMatchReferenceResolver {
 	}
 
 	private <T extends NamedId> NamedIdDto lookup(Optional<Integer> id, Function<Integer, Optional<T>> finder) {
-		return id.isEmpty() ? null : id.flatMap(finder).map(NamedIdDto::from).orElse(null);
+		return id.flatMap(finder).map(NamedIdDto::from).orElse(null);
 	}
 }
