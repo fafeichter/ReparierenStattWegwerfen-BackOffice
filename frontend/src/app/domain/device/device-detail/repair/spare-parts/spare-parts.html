@@ -18,7 +18,7 @@
   <clr-dg-row *clrDgItems="let deviceSparePart of deviceSpareParts()">
     <clr-dg-cell>
       {{ deviceSparePart.name }}
-      <button (click)="deleteDeviceSparePart(deviceSparePart.deviceSparePartId)" class="btn btn-link btn-icon"
+      <button (click)="deleteDeviceSparePart(deviceSparePart.deviceSparePartId)" class="btn btn-link btn-icon ml-1!"
               type="button">
         <cds-icon shape="trash" size="xs"/>
         Delete
