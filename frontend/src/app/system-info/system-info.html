@@ -116,6 +116,9 @@
                   </li>
                   <li>
                     Idle Timeout: {{ pool?.idleTimeout }} ms
+                    @if (pool?.idleTimeout === 0) {
+                      (= idle connections are never removed from the pool)
+                    }
                   </li>
                   <li>
                     Max Lifetime: {{ pool?.maxLifetime }} ms
@@ -125,6 +128,9 @@
                   </li>
                   <li>
                     Leak Detection Threshold: {{ pool?.leakDetectionThreshold }} ms
+                    @if (pool?.leakDetectionThreshold === 0) {
+                      (= leak detection is disabled)
+                    }
                   </li>
                   <li>
                     Connections:
