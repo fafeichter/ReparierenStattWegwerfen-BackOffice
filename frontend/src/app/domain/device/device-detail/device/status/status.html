@@ -1,0 +1,38 @@
+<dl>
+  <dt>
+    Status
+  </dt>
+  <dd>
+    @if (!statusEditModeActive()) {
+      <clr-label>
+        {{ device()?.status?.name }}
+      </clr-label>
+      <button (click)="activateStatusEditMode()" class="btn btn-link">
+        <cds-icon shape="edit"/>
+        Edit
+      </button>
+    } @else {
+      <form #statusFormRef (ngSubmit)="changeStatus()" [formGroup]="statusForm" autocomplete="off" clrForm
+            clrLayout="vertical">
+        <select (change)="statusFormRef.requestSubmit(); statusSelected($event)" formControlName="newStatusId">
+          @for (deviceStatus of deviceStatus(); track deviceStatus.id) {
+            @if (deviceStatus.id === 7) {
+              <hr>
+            }
+            <option [value]="deviceStatus.id">
+              {{ deviceStatus.name }}
+            </option>
+          }
+        </select>
+        <button (click)="statusEditModeActive.set(false)" class="btn btn-link" type="button">
+          <cds-icon shape="close"/>
+          Cancel
+        </button>
+      </form>
+    }
+  </dd>
+</dl>
+
+@if (statusSellingModeActive()) {
+  <app-selling-status-changed-modal [deviceId]="deviceId()" [modalOpen]="statusSellingModeActive()"/>
+}

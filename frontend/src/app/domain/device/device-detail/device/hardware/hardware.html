@@ -1,0 +1,108 @@
+@if (!hardwareConfigEditModeActive()) {
+  <dl>
+    <dt>
+      Chip
+    </dt>
+    <dd>
+      {{ device()?.appleSilicon?.name | orElse }}
+    </dd>
+    <dt>
+      Unified Memory
+    </dt>
+    <dd>
+      {{ device()?.unifiedMemory?.name | orElse }}
+    </dd>
+    <dt>
+      Storage
+    </dt>
+    <dd>
+      {{ device()?.storage?.name | orElse }}
+    </dd>
+    <dt>
+      Color
+    </dt>
+    <dd>
+      {{ device()?.color?.name | orElse }}
+    </dd>
+    <dt></dt>
+    <dd>
+      <button (click)="activateHardwareConfigEditMode()" class="btn btn-link">
+        <cds-icon shape="edit"/>
+        Edit
+      </button>
+    </dd>
+  </dl>
+} @else {
+  <form (ngSubmit)="changeHardwareConfig()" [formGroup]="hardwareConfigForm" autocomplete="off" class="p-0!" clrForm
+        clrLayout="vertical">
+    <dl class="form-multi">
+      <dt>
+        Chip
+      </dt>
+      <dd>
+        <clr-select-container>
+          <select (change)="loadMemoryOptions($event)" clrSelect formControlName="newAppleSiliconId">
+            @for (appleSilicon of modelAppleSilicons(); track appleSilicon.id) {
+              <option [value]="appleSilicon.id">
+                {{ appleSilicon.name }}
+              </option>
+            }
+          </select>
+        </clr-select-container>
+      </dd>
+      <dt>
+        Unified Memory
+      </dt>
+      <dd>
+        <clr-select-container>
+          <select (change)="loadStorageOptions()" clrSelect formControlName="newMemoryId">
+            @for (memory of modelMemories(); track memory.id) {
+              <option [value]="memory.id">
+                {{ memory.name }}
+              </option>
+            }
+          </select>
+        </clr-select-container>
+      </dd>
+      <dt>
+        Storage
+      </dt>
+      <dd>
+        <clr-select-container>
+          <select clrSelect formControlName="newStorageId">
+            @for (storage of modelStorages(); track storage.id) {
+              <option [value]="storage.id">
+                {{ storage.name }}
+              </option>
+            }
+          </select>
+        </clr-select-container>
+      </dd>
+      <dt>
+        Color
+      </dt>
+      <dd>
+        <clr-select-container>
+          <select clrSelect formControlName="newColorId">
+            @for (color of modelColors(); track color.id) {
+              <option [value]="color.id">
+                {{ color.name }}
+              </option>
+            }
+          </select>
+        </clr-select-container>
+      </dd>
+      <dt></dt>
+      <dd>
+        <button (click)="hardwareConfigEditModeActive.set(false)" class="btn btn-link" type="button">
+          <cds-icon shape="close"/>
+          Cancel
+        </button>
+        <button [disabled]="hardwareConfigForm.invalid" class="btn btn-link ml-1!" type="submit">
+          <cds-icon shape="check"/>
+          Save
+        </button>
+      </dd>
+    </dl>
+  </form>
+}

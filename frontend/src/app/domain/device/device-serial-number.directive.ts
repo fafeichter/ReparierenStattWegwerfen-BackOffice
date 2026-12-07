@@ -5,7 +5,7 @@ import { NgControl } from '@angular/forms';
   selector: '[deviceSerialNumber]',
   host: { '(input)': 'onInputChange($event)' },
 })
-export class SerialNumber {
+export class DeviceSerialNumber {
   constructor(private control: NgControl) {}
 
   onInputChange(event: Event) {

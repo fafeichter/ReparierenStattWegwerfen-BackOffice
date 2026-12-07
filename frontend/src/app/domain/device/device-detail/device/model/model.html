@@ -1,0 +1,20 @@
+<dl>
+  <dt>
+    Model
+  </dt>
+  <dd>
+    <a [routerLink]="['/models', device()?.model?.id]" target="_blank">
+      {{ device()?.modelNumber }}
+      <cds-icon shape="pop-out"/>
+    </a>
+  </dd>
+  <dt>
+    Technical Specs
+  </dt>
+  <dd>
+    <a [href]=" device()?.technicalSpecsUrl" target="_blank">
+      {{ device()?.technicalSpecsUrl }}
+      <cds-icon shape="pop-out"/>
+    </a>
+  </dd>
+</dl>

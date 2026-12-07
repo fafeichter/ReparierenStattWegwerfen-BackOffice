@@ -1,0 +1,33 @@
+<dl>
+  <dt>
+    Grade
+  </dt>
+  <dd>
+    @if (!gradeEditModeActive()) {
+      <clr-label>
+        {{ device()?.grade?.name | orElse }}
+      </clr-label>
+      <button (click)="activateGradeEditMode()" class="btn btn-link">
+        <cds-icon shape="edit"/>
+        Edit
+      </button>
+    } @else {
+      <form #gradeFormRef (ngSubmit)="changeGrade()" [formGroup]="gradeForm" autocomplete="off" clrForm>
+        <select (change)="gradeFormRef.requestSubmit()" formControlName="newGradeId">
+          <option disabled selected value="null">
+            -- Choose --
+          </option>
+          @for (deviceGrade of deviceGrades(); track deviceGrade.id) {
+            <option [value]="deviceGrade.id">
+              {{ deviceGrade.name }}
+            </option>
+          }
+        </select>
+        <button (click)="gradeEditModeActive.set(false)" class="btn btn-link" type="button">
+          <cds-icon shape="close"/>
+          Cancel
+        </button>
+      </form>
+    }
+  </dd>
+</dl>

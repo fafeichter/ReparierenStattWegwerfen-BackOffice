@@ -1,0 +1,72 @@
+<dl>
+  <dt>
+    Battery Health
+  </dt>
+  <dd>
+    @if (!batteryEditModeActive()) {
+      {{ device()?.batteryMaximumCapacity | orElse }} %
+        /
+      {{ device()?.batteryCycleCount | orElse }}
+      cycles
+      <button (click)="activateBatteryEditMode()" class="btn btn-link">
+        <cds-icon shape="edit"/>
+        Edit
+      </button>
+    } @else {
+      <form (ngSubmit)="changeBattery()" [formGroup]="batteryForm" autocomplete="off" clrForm clrLayout="vertical">
+        <clr-input-container>
+          <input appAutofocus clrInput formControlName="newCycleCount"/>
+          <div clrInputSuffix>
+            cycles
+          </div>
+        </clr-input-container>
+        <clr-input-container>
+          <input clrInput formControlName="newMaximumCapacity"/>
+          <div clrInputSuffix>
+            %
+          </div>
+        </clr-input-container>
+        <button (click)="batteryEditModeActive.set(false)" class="btn btn-link" type="button">
+          <cds-icon shape="close"/>
+          Cancel
+        </button>
+        <button [disabled]="batteryForm.invalid" class="btn btn-link" type="submit">
+          <cds-icon shape="check"/>
+          Save
+        </button>
+      </form>
+    }
+  </dd>
+  <dt>
+    Battery Status
+  </dt>
+  <dd>
+    @if (!batteryStatusEditModeActive()) {
+      <clr-label>
+        {{ device()?.batteryStatus?.name | orElse }}
+      </clr-label>
+      <button (click)="activateBatteryStatusEditMode()" class="btn btn-link">
+        <cds-icon shape="edit"/>
+        Edit
+      </button>
+    } @else {
+      <form #batteryStatusFormRef (ngSubmit)="changeBatteryStatus()" [formGroup]="batteryStatusForm"
+            autocomplete="off" clrForm>
+        <select (change)="batteryStatusFormRef.requestSubmit()" formControlName="newBatteryStatusId">
+          <option disabled selected value="null">
+            -- Choose --
+          </option>
+          @for (deviceBatteryStatus of deviceBatteryStatus(); track deviceBatteryStatus.id) {
+            <option [value]="deviceBatteryStatus.id">
+              {{ deviceBatteryStatus.name }}
+            </option>
+          }
+        </select>
+        <button (click)="batteryStatusEditModeActive.set(false)" class="btn btn-link" type="button">
+          <cds-icon shape="close"/>
+          Cancel
+        </button>
+      </form>
+    }
+  </dd>
+</dl>

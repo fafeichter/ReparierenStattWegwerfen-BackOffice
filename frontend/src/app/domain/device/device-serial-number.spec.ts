@@ -1,9 +1,9 @@
 import { NgControl } from '@angular/forms';
-import { SerialNumber } from './serial-number';
+import { DeviceSerialNumber } from './device-serial-number.directive';
 import { beforeEach, expect } from 'vitest';
 
 describe('SerialNumber Directive', () => {
-  let directive: SerialNumber;
+  let directive: DeviceSerialNumber;
   let mockNgControl: { control: { setValue: ReturnType<typeof vi.fn> } };
   let inputElement: HTMLInputElement;
 
@@ -15,7 +15,7 @@ describe('SerialNumber Directive', () => {
       },
     };
 
-    directive = new SerialNumber(mockNgControl as unknown as NgControl);
+    directive = new DeviceSerialNumber(mockNgControl as unknown as NgControl);
     inputElement = document.createElement('input');
   });
 
