@@ -1,0 +1,27 @@
+<clr-card [id]="navItem().id">
+  <clr-card-header>
+    <cds-icon [shape]="navItem().icon" size="lg"/>
+    {{ navItem().label }}
+  </clr-card-header>
+  <clr-card-body>
+    <clr-card-body-text>
+      <ul>
+        <li>
+          Angular: {{ angularVersion }}
+        </li>
+        <li>
+          Clarity UI: {{ clarityUiVersion }}
+        </li>
+        <li>
+          Clarity Angular: {{ clarityAngularVersion }}
+        </li>
+        <li>
+          Production: {{ frontendProduction }}
+        </li>
+        <li>
+          Locale: {{ currentLocale }}
+        </li>
+      </ul>
+    </clr-card-body-text>
+  </clr-card-body>
+</clr-card>

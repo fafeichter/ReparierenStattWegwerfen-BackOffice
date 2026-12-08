@@ -1,9 +1,5 @@
-li {
+:host ::ng-deep li {
   margin: .2rem 0;
-}
-
-hr {
-  margin: .5rem 0 !important;
 }
 
 :host {

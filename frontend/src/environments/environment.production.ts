@@ -1,5 +1,9 @@
+const backendHost = 'office.fabian-feichter.at';
+const backendPort = '8080';
+
 export const environment = {
   production: true,
   oidcIssuerUrl: 'https://iam.fabian-feichter.at/realms/reparieren-statt-wegwerfen-backoffice',
-  backendUrl: 'https://office.fabian-feichter.at',
+  backendRestUrl: `https://${backendHost}:${backendPort}`,
+  backendWebSocketUrl: `ws://${backendHost}:${backendPort}/ws`,
 };

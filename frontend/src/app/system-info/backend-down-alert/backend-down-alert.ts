@@ -17,7 +17,7 @@ const HEALTH_POLL_INTERVAL_MS = 10_000;
 })
 export class BackendDownAlert {
   private readonly health = httpResource<ActuatorHealth>(
-    () => `${environment.backendUrl}/actuator/health`,
+    () => `${environment.backendRestUrl}/actuator/health`,
   );
   readonly isBackendUp = computed(() => {
     if (this.health.error()) return false;

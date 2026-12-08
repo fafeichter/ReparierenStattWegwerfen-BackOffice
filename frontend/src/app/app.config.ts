@@ -31,21 +31,21 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withXhr(), withInterceptors([authInterceptor()])),
     provideAuth(authConfig, withAppInitializerAuthCheck()),
     { provide: AbstractSecurityStorage, useClass: DefaultLocalStorageService },
-    { provide: ModelConfig, useValue: new ModelConfig({ basePath: environment.backendUrl }) },
+    { provide: ModelConfig, useValue: new ModelConfig({ basePath: environment.backendRestUrl }) },
     {
       provide: BusinesspartnerConfig,
-      useValue: new BusinesspartnerConfig({ basePath: environment.backendUrl }),
+      useValue: new BusinesspartnerConfig({ basePath: environment.backendRestUrl }),
     },
-    { provide: DeviceConfig, useValue: new DeviceConfig({ basePath: environment.backendUrl }) },
+    { provide: DeviceConfig, useValue: new DeviceConfig({ basePath: environment.backendRestUrl }) },
     {
       provide: AccountingConfig,
-      useValue: new AccountingConfig({ basePath: environment.backendUrl }),
+      useValue: new AccountingConfig({ basePath: environment.backendRestUrl }),
     },
     {
       provide: SparePartConfig,
-      useValue: new SparePartConfig({ basePath: environment.backendUrl }),
+      useValue: new SparePartConfig({ basePath: environment.backendRestUrl }),
     },
-    { provide: AppConfig, useValue: new AppConfig({ basePath: environment.backendUrl }) },
+    { provide: AppConfig, useValue: new AppConfig({ basePath: environment.backendRestUrl }) },
     { provide: LOCALE_ID, useValue: 'de-AT' },
   ],
 };

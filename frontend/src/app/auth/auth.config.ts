@@ -13,6 +13,6 @@ export const authConfig: PassedInitialConfig = {
     useRefreshToken: true,
     renewTimeBeforeTokenExpiresInSeconds: 30,
     autoUserInfo: true,
-    secureRoutes: [environment.backendUrl + '/api/'],
+    secureRoutes: [environment.backendRestUrl + '/api/'],
   },
 };

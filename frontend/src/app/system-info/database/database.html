@@ -1,0 +1,60 @@
+<clr-card [id]="navItem().id">
+  <clr-card-header>
+    <cds-icon [shape]="navItem().icon" size="lg"/>
+    {{ navItem().label }}
+  </clr-card-header>
+  <clr-card-body>
+    <clr-card-body-text>
+      <clr-card-body-text>
+        @let database = backendSystemInfo()?.database;
+        @let pool = database?.connectionPool;
+        <ul>
+          <li>
+            Name: {{ database?.name }}
+          </li>
+          <li>
+            Version: {{ database?.version }}
+          </li>
+          <li>
+            URL: {{ database?.url }}
+          </li>
+          <li>
+            Connection Pool:
+            <ul>
+              <li>
+                Maximum Pool Size: {{ pool?.maximumPoolSize }}
+              </li>
+              <li>
+                Minimum Idle: {{ pool?.minimumIdle }}
+              </li>
+              <li>
+                Idle Timeout: {{ pool?.idleTimeout }} ms
+                @if (pool?.idleTimeout === 0) {
+                  (= idle connections are never removed from the pool)
+                }
+              </li>
+              <li>
+                Max Lifetime: {{ pool?.maxLifetime }} ms
+              </li>
+              <li>
+                Connection Timeout: {{ pool?.connectionTimeout }} ms
+              </li>
+              <li>
+                Leak Detection Threshold: {{ pool?.leakDetectionThreshold }} ms
+                @if (pool?.leakDetectionThreshold === 0) {
+                  (= leak detection is disabled)
+                }
+              </li>
+              <li>
+                Connections:
+                {{ pool?.activeConnections }} active,
+                {{ pool?.idleConnections }} idle,
+                {{ pool?.totalConnections }} total
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </clr-card-body-text>
+    </clr-card-body-text>
+  </clr-card-body>
+</clr-card>

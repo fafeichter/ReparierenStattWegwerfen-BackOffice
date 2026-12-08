@@ -27,6 +27,9 @@ management:
         allowed-origins: http://localhost:4200
         allowed-methods: GET
 
+websocket:
+  allowed-origins: http://localhost:4200
+
 logging:
   level:
     at.reparierenstattwegwerfen.backoffice: DEBUG

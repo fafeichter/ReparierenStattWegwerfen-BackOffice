@@ -1,5 +1,9 @@
+const backendHost = 'localhost';
+const backendPort = '8080';
+
 export const environment = {
   production: false,
   oidcIssuerUrl: 'http://localhost:9000/realms/reparieren-statt-wegwerfen-backoffice',
-  backendUrl: 'http://localhost:8080',
+  backendRestUrl: `http://${backendHost}:${backendPort}`,
+  backendWebSocketUrl: `ws://${backendHost}:${backendPort}/ws`,
 };

@@ -1,0 +1,29 @@
+<clr-card [id]="navItem().id">
+  <clr-card-header>
+    <cds-icon [shape]="navItem().icon" size="lg"/>
+    {{ navItem().label }}
+  </clr-card-header>
+  <clr-card-body>
+    <clr-card-body-text>
+      <ul>
+        <li>
+          Spring Boot: {{ backendSystemInfo()?.spring?.bootVersion }}
+        </li>
+        <li>
+          Spring Framework: {{ backendSystemInfo()?.spring?.frameworkVersion }}
+        </li>
+        <li>
+          Spring Active Profiles: {{ backendSystemInfo()?.spring?.activeProfiles!.join(', ') }}
+        </li>
+        <li>
+          Java: {{ backendSystemInfo()?.java?.runtimeName }} {{ backendSystemInfo()?.java?.version }}
+          ({{ backendSystemInfo()?.java?.vendor }})
+        </li>
+        <li>
+          OS: {{ backendSystemInfo()?.os?.name }} {{ backendSystemInfo()?.os?.version }}
+          ({{ backendSystemInfo()?.os?.arch }})
+        </li>
+      </ul>
+    </clr-card-body-text>
+  </clr-card-body>
+</clr-card>

@@ -16,7 +16,7 @@ public class DeviceOpenApiConfig {
 		return GroupedOpenApi
 			.builder()
 			.group("device")
-			.packagesToScan("at.reparierenstattwegwerfen.backoffice.device.internal.interfaces")
+			.packagesToScan("at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest")
 			.build();
 	}
 }

@@ -1,0 +1,89 @@
+<clr-card [id]="navItem().id">
+  <clr-card-header>
+    <cds-icon [shape]="navItem().icon" size="lg"/>
+    {{ navItem().label }}
+  </clr-card-header>
+  <clr-card-body>
+    <clr-card-body-text>
+      <ul>
+        <li>
+          URL: {{ stompConfig.brokerURL }}
+        </li>
+        <li>
+          Connection Status:
+          @if (webSocketService.connected()) {
+            connected
+          } @else {
+            not connected
+          }
+        </li>
+        <li>
+          Active Sessions: {{ backendSystemInfo()?.webSocket?.stomp?.activeSessions }}
+        </li>
+        <li>
+          User Sessions:
+          @if (hasUserSessions()) {
+            <ul>
+              @for (userSession of backendSystemInfo()?.webSocket?.stomp?.userSessions | keyvalue; track userSession.key) {
+                <li>
+                  {{ userSession.key }}: {{ userSession.value.length }}
+                </li>
+              }
+            </ul>
+          } @else {
+            -
+          }
+        </li>
+        <li>
+          Subscribed Topics:
+          @if (hasSubscribedTopics()) {
+            <ul>
+              @for (subscribedTopic of backendSystemInfo()?.webSocket?.stomp?.subscribedTopics | keyvalue; track subscribedTopic.key) {
+                <li>
+                  {{ subscribedTopic.key }}: {{ subscribedTopic.value }}
+                </li>
+              }
+            </ul>
+          } @else {
+            -
+          }
+        </li>
+        <li>
+          Heartbeat:
+          <ul>
+            <li>
+            <li>
+              Incoming Interval: {{ stompConfig.heartbeatIncoming }} ms
+              @if (stompConfig.heartbeatIncoming === 0) {
+                (= disabled)
+              }
+            </li>
+            <li>
+              Outgoing Interval: {{ stompConfig.heartbeatOutgoing }} ms
+              @if (stompConfig.heartbeatOutgoing === 0) {
+                (= disabled)
+              }
+            </li>
+          </ul>
+        </li>
+        <li>
+          Reconnection:
+          <ul>
+            <li>
+              Delay: {{ stompConfig.reconnectDelay }} ms
+              @if (stompConfig.reconnectDelay === 0) {
+                (= disabled)
+              }
+            </li>
+            <li>
+              Max Delay: {{ stompConfig.maxReconnectDelay }} ms
+            </li>
+            <li>
+              Time Mode: {{ ReconnectionTimeMode[stompConfig.reconnectTimeMode!] }}
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </clr-card-body-text>
+  </clr-card-body>
+</clr-card>

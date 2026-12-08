@@ -42,6 +42,7 @@ import at.reparierenstattwegwerfen.backoffice.model.ModelUnifiedMemoryDetailsSer
 import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
 import at.reparierenstattwegwerfen.backoffice.sparepart.SparePartService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
@@ -76,6 +77,7 @@ public class DeviceActivityService {
 	private final DeviceInstalledSparePartRepository deviceInstalledSparePartRepository;
 	private final SparePartService sparePartService;
 	private final BusinessPartnerDetailsService businessPartnerDetailsService;
+	private final ApplicationEventPublisher events;
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
 	public void on(DeviceCreated event) {
@@ -84,7 +86,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(1));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -94,7 +96,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(2));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -111,7 +113,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(3));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -129,7 +131,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(4));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -139,7 +141,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(5));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -149,7 +151,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(6));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -159,7 +161,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(7));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -169,7 +171,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(8));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -179,7 +181,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(9));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -189,7 +191,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(10));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -199,7 +201,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(11));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -212,7 +214,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(27));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -222,7 +224,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(12));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -232,7 +234,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(13));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -242,7 +244,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(14));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -252,7 +254,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(15));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -262,7 +264,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(25));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -272,7 +274,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(16));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -282,7 +284,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(26));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -292,7 +294,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(17));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -305,7 +307,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(18));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -316,7 +318,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(19));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -327,7 +329,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(20));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -338,7 +340,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(21));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -349,7 +351,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(29));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -359,7 +361,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(28));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -369,7 +371,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(22));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -379,7 +381,7 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(23));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
@@ -390,12 +392,12 @@ public class DeviceActivityService {
 		deviceActivity.setDeviceId(event.getDeviceId());
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(24));
 
-		deviceActivityRepository.save(deviceActivity);
+		save(deviceActivity);
 	}
 
 	@Transactional(readOnly = true)
 	public List<DeviceActivityDto> getActivitiesForDevice(Integer deviceId) {
-		return deviceActivityRepository.getByIdWithRelations(deviceId)
+		return deviceActivityRepository.getByDeviceIdWithRelations(deviceId)
 			.stream()
 			.map(activity ->
 				DeviceActivityDto.builder()
@@ -425,5 +427,15 @@ public class DeviceActivityService {
 					.date(activity.getDate())
 					.build())
 			.toList();
+	}
+
+	private void save(DeviceActivity deviceActivity) {
+		Integer deviceActivityId = deviceActivityRepository.save(deviceActivity);
+
+		DeviceActivityCreated deviceActivityCreatedEvent = DeviceActivityCreated.builder()
+			.source(this)
+			.deviceActivityId(deviceActivityId)
+			.build();
+		events.publishEvent(deviceActivityCreatedEvent);
 	}
 }

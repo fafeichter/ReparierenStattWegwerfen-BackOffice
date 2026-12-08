@@ -18,12 +18,21 @@ import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.SpringBootVersion;
 import org.springframework.core.SpringVersion;
 import org.springframework.core.env.Environment;
+import org.springframework.messaging.simp.user.SimpSession;
+import org.springframework.messaging.simp.user.SimpSubscription;
+import org.springframework.messaging.simp.user.SimpUser;
+import org.springframework.messaging.simp.user.SimpUserRegistry;
 import org.springframework.stereotype.Service;
+import org.springframework.web.socket.config.WebSocketMessageBrokerStats;
 
 import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.SQLException;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 /**
  * @author Fabian Feichter
@@ -35,6 +44,8 @@ public class SystemInfoService {
 
 	private final Environment environment;
 	private final DataSource dataSource;
+	private final WebSocketMessageBrokerStats webSocketStats;
+	private final SimpUserRegistry webSocketRegistry;
 
 	@Qualifier("openAiChatModel")
 	private final OpenAiChatModel openAiChatModel;
@@ -44,12 +55,14 @@ public class SystemInfoService {
 
 	private String cachedDatabaseName;
 	private String cachedDatabaseVersion;
+	private String cachedDatabaseUrl;
 
 	@PostConstruct
 	void init() throws SQLException {
 		try (Connection connection = dataSource.getConnection()) {
 			DatabaseMetaData metaData = connection.getMetaData();
 
+			this.cachedDatabaseUrl = metaData.getURL();
 			this.cachedDatabaseName = metaData.getDatabaseProductName();
 			this.cachedDatabaseVersion = metaData.getDatabaseProductVersion();
 		}
@@ -61,6 +74,7 @@ public class SystemInfoService {
 			.javaInfo(getJavaInfo())
 			.os(getOsInfo())
 			.database(getDatabaseInfo())
+			.webSocket(getWebSocketInfo())
 			.aiModels(getAiModelsInfo())
 			.build();
 	}
@@ -98,10 +112,46 @@ public class SystemInfoService {
 	private DatabaseInfo getDatabaseInfo() {
 		ConnectionPoolInfo connectionPoolInfo = getConnectionPoolInfo();
 		return DatabaseInfo.builder()
-			.name(this.cachedDatabaseName)
-			.version(this.cachedDatabaseVersion)
+			.name(cachedDatabaseName)
+			.version(cachedDatabaseVersion)
+			.url(cachedDatabaseUrl)
 			.connectionPool(connectionPoolInfo)
 			.build();
+	}
+
+	private WebSocketInfo getWebSocketInfo() {
+		WebSocketInfo.StompInfo stompInfo = WebSocketInfo.StompInfo.builder()
+			.activeSessions(webSocketStats.getWebSocketSessionStats().getWebSocketSessions())
+			.userSessions(getUserSessions())
+			.subscribedTopics(getSubscribedTopics())
+			.build();
+
+		return WebSocketInfo.builder()
+			.stomp(stompInfo)
+			.build();
+	}
+
+	private Map<String, Long> getSubscribedTopics() {
+		return webSocketRegistry.getUsers()
+			.stream()
+			.flatMap(user -> user.getSessions().stream())
+			.flatMap(session -> session.getSubscriptions().stream())
+			.collect(Collectors.groupingBy(
+				SimpSubscription::getDestination,
+				TreeMap::new,
+				Collectors.counting()));
+	}
+
+	private Map<String, List<String>> getUserSessions() {
+		return webSocketRegistry.getUsers()
+			.stream()
+			.collect(Collectors.toMap(
+				SimpUser::getName,
+				u -> u.getSessions().stream()
+					.map(SimpSession::getId)
+					.collect(Collectors.toList()),
+				(a, b) -> a,
+				TreeMap::new));
 	}
 
 	private AiModelsInfo getAiModelsInfo() {

@@ -25,6 +25,7 @@ dependencies {
     implementation(libs.springdoc.openapi.webmvc.ui)
     implementation("org.springframework.ai:spring-ai-starter-model-openai")
     implementation("org.springframework.ai:spring-ai-starter-model-google-genai")
+    implementation("org.springframework.boot:spring-boot-starter-websocket")
     implementation(libs.mapstruct)
     compileOnly("org.projectlombok:lombok")
     compileOnly("org.hibernate.orm:hibernate-processor")

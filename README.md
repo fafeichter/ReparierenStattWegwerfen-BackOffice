@@ -112,12 +112,6 @@ Implement the Spare Parts domain.
 
 ---
 
-### Backlog (not yet scheduled)
-
-- **Real-Time Updates:** Push changes to the client via WebSockets (or a similar technology) instead of reloading the data.
-
----
-
 > **Note:** Every milestone includes ongoing work to keep the codebase healthy and stable, and strict adherence to DDD principles.
 
 ## 🛠️ Tech Stack

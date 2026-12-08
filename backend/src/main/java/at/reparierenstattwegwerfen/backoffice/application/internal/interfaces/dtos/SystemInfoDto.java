@@ -4,6 +4,9 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Builder;
 import lombok.Data;
 
+import java.util.List;
+import java.util.Map;
+
 /**
  * @author Fabian Feichter
  * @since 22.09.2026
@@ -16,6 +19,7 @@ public class SystemInfoDto {
 	private JavaInfo javaInfo; // can not be named "java" because of Lombok
 	private OsInfo os;
 	private DatabaseInfo database;
+	private WebSocketInfo webSocket;
 	private AiModelsInfo aiModels;
 
 	@Data
@@ -46,6 +50,7 @@ public class SystemInfoDto {
 	@Builder
 	public static class DatabaseInfo {
 		private String name;
+		private String url;
 		private String version;
 		private ConnectionPoolInfo connectionPool;
 
@@ -62,6 +67,20 @@ public class SystemInfoDto {
 			private Integer activeConnections;
 			private Integer idleConnections;
 			private Integer totalConnections;
+		}
+	}
+
+	@Data
+	@Builder
+	public static class WebSocketInfo {
+		private StompInfo stomp;
+
+		@Data
+		@Builder
+		public static class StompInfo {
+			private Integer activeSessions;
+			private Map<String, List<String>> userSessions;
+			private Map<String, Long> subscribedTopics;
 		}
 	}
 

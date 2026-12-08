@@ -19,20 +19,29 @@ import org.springframework.web.cors.CorsUtils;
 public class RestApiSecurityConfig {
 
 	@Bean
-	public SecurityFilterChain filterChain(HttpSecurity http) {
+	public SecurityFilterChain filterChain(HttpSecurity http, KeycloakJwtAuthenticationConverter converter) {
 		return http
 			.csrf(AbstractHttpConfigurer::disable)
 			.cors(Customizer.withDefaults())
 			.authorizeHttpRequests(auth -> auth
-				.requestMatchers(CorsUtils::isPreFlightRequest)
-				.permitAll()
+				.requestMatchers(CorsUtils::isPreFlightRequest).permitAll()
 				.requestMatchers("/api/**")
 				.authenticated()
-				.anyRequest()
+				.requestMatchers("/ws/**")
 				.permitAll()
+				.requestMatchers("/actuator/**")
+				.permitAll()
+				.requestMatchers(
+					"/v3/api-docs",
+					"/v3/api-docs/**",
+					"/swagger-ui.html",
+					"/swagger-ui/**")
+				.permitAll()
+				.anyRequest()
+				.denyAll()
 			)
 			.oauth2ResourceServer(oauth2 -> oauth2
-				.jwt(jwt -> jwt.jwtAuthenticationConverter(new KeycloakJwtAuthenticationConverter()))
+				.jwt(jwt -> jwt.jwtAuthenticationConverter(converter))
 			)
 			.sessionManagement(session -> session
 				.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
