@@ -3,14 +3,14 @@ package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructu
 import at.reparierenstattwegwerfen.backoffice.application.internal.domain.WebSocketSessionRegistry;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
-import org.springframework.aop.SpringProxy;
-import org.springframework.aop.framework.Advised;
-import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
+import org.springframework.aop.framework.AopProxyUtils;
+import org.springframework.aot.hint.RuntimeHints;
+import org.springframework.aot.hint.RuntimeHintsRegistrar;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.ImportRuntimeHints;
 import org.springframework.context.annotation.Lazy;
-import org.springframework.core.DecoratingProxy;
 import org.springframework.messaging.simp.config.ChannelRegistration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
 import org.springframework.scheduling.TaskScheduler;
@@ -29,12 +29,7 @@ import org.springframework.web.socket.handler.WebSocketHandlerDecorator;
 @Configuration
 @EnableWebSocketMessageBroker
 @RequiredArgsConstructor
-@RegisterReflectionForBinding({
-	TaskScheduler.class,
-	SpringProxy.class,
-	Advised.class,
-	DecoratingProxy.class
-})
+@ImportRuntimeHints(WebSocketConfig.Hints.class)
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
 	private final WebSocketJwtInboundChannelInterceptor jwtInboundChangnelInterceptor;
@@ -80,5 +75,13 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 				super.afterConnectionClosed(session, status);
 			}
 		});
+	}
+
+	static class Hints implements RuntimeHintsRegistrar {
+		@Override
+		public void registerHints(RuntimeHints hints, ClassLoader classLoader) {
+			hints.proxies().registerJdkProxy(
+				AopProxyUtils.completeJdkProxyInterfaces(TaskScheduler.class));
+		}
 	}
 }
