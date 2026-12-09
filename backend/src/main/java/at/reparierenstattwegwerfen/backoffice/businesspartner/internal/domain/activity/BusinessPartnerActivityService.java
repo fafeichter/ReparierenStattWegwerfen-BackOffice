@@ -15,6 +15,7 @@ import at.reparierenstattwegwerfen.backoffice.event.DeviceBusinessPartnerSetAsSe
 import at.reparierenstattwegwerfen.backoffice.event.DeviceBusinessPartnerUnsetAsBuyer;
 import lombok.RequiredArgsConstructor;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.event.TransactionPhase;
@@ -35,6 +36,7 @@ public class BusinessPartnerActivityService {
 	private final BusinessPartnerActivityTypeRepository businessPartnerActivityTypeRepository;
 	private final BusinessPartnerAddressRepository businessPartnerAddressRepository;
 	private final BusinessPartnerRepository businessPartnerRepository;
+	private final ApplicationEventPublisher events;
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
 	public void on(BusinessPartnerCreated event) {
@@ -44,7 +46,7 @@ public class BusinessPartnerActivityService {
 		businessPartnerActivity.setBusinessPartnerId(event.getBusinessPartnerId());
 		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(1));
 
-		businessPartnerActivityRepository.save(businessPartnerActivity);
+		save(businessPartnerActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -55,7 +57,7 @@ public class BusinessPartnerActivityService {
 		businessPartnerActivity.setBusinessPartnerId(event.getBusinessPartnerId());
 		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(3));
 
-		businessPartnerActivityRepository.save(businessPartnerActivity);
+		save(businessPartnerActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -65,7 +67,7 @@ public class BusinessPartnerActivityService {
 		businessPartnerActivity.setBusinessPartnerId(event.getBusinessPartnerId());
 		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(2));
 
-		businessPartnerActivityRepository.save(businessPartnerActivity);
+		save(businessPartnerActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -75,7 +77,7 @@ public class BusinessPartnerActivityService {
 		businessPartnerActivity.setBusinessPartnerId(event.getSellerBusinessPartnerId());
 		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(4));
 
-		businessPartnerActivityRepository.save(businessPartnerActivity);
+		save(businessPartnerActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -85,7 +87,7 @@ public class BusinessPartnerActivityService {
 		businessPartnerActivity.setBusinessPartnerId(event.getBuyerBusinessPartnerId());
 		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(5));
 
-		businessPartnerActivityRepository.save(businessPartnerActivity);
+		save(businessPartnerActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -95,7 +97,7 @@ public class BusinessPartnerActivityService {
 		businessPartnerActivity.setBusinessPartnerId(event.getOldBuyerBusinessPartnerId());
 		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(8));
 
-		businessPartnerActivityRepository.save(businessPartnerActivity);
+		save(businessPartnerActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -105,7 +107,7 @@ public class BusinessPartnerActivityService {
 		businessPartnerActivity.setBusinessPartnerId(event.getBusinessPartnerId());
 		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(6));
 
-		businessPartnerActivityRepository.save(businessPartnerActivity);
+		save(businessPartnerActivity);
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
@@ -115,16 +117,26 @@ public class BusinessPartnerActivityService {
 		businessPartnerActivity.setBusinessPartnerId(event.getBusinessPartnerId());
 		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(7));
 
-		businessPartnerActivityRepository.save(businessPartnerActivity);
+		save(businessPartnerActivity);
+	}
+
+	private void save(BusinessPartnerActivity businessPartnerActivity) {
+		Integer businessPartnerActivityId = businessPartnerActivityRepository.save(businessPartnerActivity);
+
+		BusinessPartnerActivityCreated businessPartnerActivityCreatedEvent = BusinessPartnerActivityCreated.builder()
+			.source(this)
+			.businessPartnerActivityId(businessPartnerActivityId)
+			.build();
+		events.publishEvent(businessPartnerActivityCreatedEvent);
 	}
 
 	@Transactional(readOnly = true)
 	public List<BusinessPartnerActivityDto> getActivitiesForBusinessPartner(Integer businessPartnerId) {
-		return businessPartnerActivityRepository.getByIdWithRelations(businessPartnerId)
+		return businessPartnerActivityRepository.getByBusinessPartnerIdWithRelations(businessPartnerId)
 			.stream()
 			.map(activity ->
 				BusinessPartnerActivityDto.builder()
-					.id(activity.getId())
+					.businessPartnerActivityId(activity.getId())
 					.action(activity.getActivityType().getName())
 					.value(activity.getName())
 					.actor(activity.getActor())

@@ -23,9 +23,11 @@ import { StompService } from '../../../../websocket/stomp-service';
 export class Activity implements OnInit {
   deviceId = input.required<number>();
   navItem = input.required<NavItem>();
-  readonly deviceActivities = signal<DeviceActivityDto[]>([]);
+
   protected readonly visibleRowCount = 10;
+
   protected readonly expanded = signal(false);
+  private readonly deviceActivities = signal<DeviceActivityDto[]>([]);
   protected readonly hiddenRowCount = computed(() =>
     Math.max(0, this.deviceActivities().length - this.visibleRowCount),
   );
@@ -35,11 +37,11 @@ export class Activity implements OnInit {
       ? this.deviceActivities()
       : this.deviceActivities().slice(0, this.visibleRowCount),
   );
-  private readonly maxActivities = 100;
   private readonly activitiesResource = inject(
     DeviceActivityControllerService,
   ).getActivitiesForDeviceResource(() => ({ deviceId: this.deviceId() }));
-  private readonly ws = inject(StompService);
+
+  private readonly webSocket = inject(StompService);
   private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
@@ -51,13 +53,11 @@ export class Activity implements OnInit {
   }
 
   ngOnInit(): void {
-    this.ws
+    this.webSocket
       .stream<DeviceActivityDto>(`/topic/device/${this.deviceId()}/activities`)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((activity) => {
-        this.deviceActivities.update((activities) =>
-          [activity, ...activities].slice(0, this.maxActivities),
-        );
+        this.deviceActivities.update((activities) => [activity, ...activities]);
       });
   }
 }

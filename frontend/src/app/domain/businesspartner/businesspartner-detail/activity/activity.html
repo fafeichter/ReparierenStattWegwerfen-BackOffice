@@ -22,7 +22,7 @@
       </tr>
       </thead>
       <tbody>
-        @for (activity of businessPartnerActivities(); track activity.id; let i = $index) {
+        @for (activity of visibleBusinessPartnerActivities(); track activity.businessPartnerActivityId; let i = $index) {
           <tr [class.collapsed]="!expanded() && i >= visibleRowCount">
             <td class="left">
               {{ activity.action }}

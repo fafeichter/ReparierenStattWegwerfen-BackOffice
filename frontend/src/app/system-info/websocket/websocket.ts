@@ -28,5 +28,5 @@ export class Websocket {
     () =>
       Object.keys(this.backendSystemInfo()?.webSocket?.stomp?.subscribedTopics ?? {}).length > 0,
   );
-  private readonly webSocketService = inject(StompService);
+  private readonly webSocket = inject(StompService);
 }

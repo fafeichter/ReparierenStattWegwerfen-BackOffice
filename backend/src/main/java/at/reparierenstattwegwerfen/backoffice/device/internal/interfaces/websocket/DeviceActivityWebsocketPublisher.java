@@ -25,10 +25,10 @@ public class DeviceActivityWebsocketPublisher {
 		DeviceActivity deviceActivity = deviceActivityRepository.getById(event.getDeviceActivityId());
 
 		DeviceActivityDto deviceActivityDto = DeviceActivityDto.builder()
+			.deviceActivityId(deviceActivity.getId())
 			.action(deviceActivity.getActivityType().getName())
 			.value(deviceActivity.getName())
 			.actor(deviceActivity.getActor())
-			.deviceActivityId(deviceActivity.getDeviceId())
 			.date(deviceActivity.getDate())
 			.build();
 

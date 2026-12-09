@@ -16,7 +16,7 @@ public class BusinessPartnerOpenApiConfig {
 		return GroupedOpenApi
 			.builder()
 			.group("businesspartner")
-			.packagesToScan("at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces")
+			.packagesToScan("at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.rest")
 			.build();
 	}
 }

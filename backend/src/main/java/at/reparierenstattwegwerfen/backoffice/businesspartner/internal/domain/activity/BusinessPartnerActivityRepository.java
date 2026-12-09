@@ -7,7 +7,9 @@ import java.util.List;
  * @since 13.10.2026
  */
 public interface BusinessPartnerActivityRepository {
-	List<BusinessPartnerActivity> getByIdWithRelations(Integer businessPartnerId);
+	BusinessPartnerActivity getById(Integer businessPartnerActivityId);
 
-	void save(BusinessPartnerActivity activity);
+	List<BusinessPartnerActivity> getByBusinessPartnerIdWithRelations(Integer businessPartnerId);
+
+	Integer save(BusinessPartnerActivity activity);
 }

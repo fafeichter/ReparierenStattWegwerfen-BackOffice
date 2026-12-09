@@ -18,5 +18,5 @@ public interface SpringDataBusinessPartnerActivityRepository extends JpaReposito
 		where a.businessPartnerId = :businessPartnerId
 		order by a.date desc
 		""")
-	List<BusinessPartnerActivityEntity> getByIdWithRelations(Integer businessPartnerId);
+	List<BusinessPartnerActivityEntity> getByBusinessPartnerIdWithRelations(Integer businessPartnerId);
 }

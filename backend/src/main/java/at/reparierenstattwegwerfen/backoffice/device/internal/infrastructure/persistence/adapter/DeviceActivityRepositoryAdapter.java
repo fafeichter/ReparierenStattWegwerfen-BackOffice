@@ -30,7 +30,7 @@ public class DeviceActivityRepositoryAdapter implements DeviceActivityRepository
 
 	@Override
 	public DeviceActivity getById(Integer deviceActivityId) {
-		return mapper.toDomain(jpaRepository.getById(deviceActivityId));
+		return mapper.toDomain(jpaRepository.getReferenceById(deviceActivityId));
 	}
 
 	@Override

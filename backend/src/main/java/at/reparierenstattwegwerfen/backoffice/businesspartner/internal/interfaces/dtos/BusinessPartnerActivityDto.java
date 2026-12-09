@@ -15,6 +15,9 @@ import java.time.LocalDateTime;
 @Builder
 public class BusinessPartnerActivityDto {
 
+	@NotNull
+	private Integer businessPartnerActivityId;
+
 	@NotEmpty
 	private final String action;
 
@@ -23,9 +26,6 @@ public class BusinessPartnerActivityDto {
 
 	@NotEmpty
 	private final String actor;
-
-	@NotNull
-	private Integer id;
 
 	@NotNull
 	private LocalDateTime date;

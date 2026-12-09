@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces;
+package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.rest;
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartnerSearchService;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerCompanyDto;
