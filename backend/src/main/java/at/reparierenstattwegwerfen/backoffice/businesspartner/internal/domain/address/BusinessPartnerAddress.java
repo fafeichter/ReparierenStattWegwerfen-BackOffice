@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address;
 
+import at.reparierenstattwegwerfen.backoffice.shared.NamedId;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -9,7 +10,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-public class BusinessPartnerAddress {
+public class BusinessPartnerAddress implements NamedId {
 	private Integer id;
 	private String street;
 	private String houseNumber;
@@ -18,7 +19,7 @@ public class BusinessPartnerAddress {
 	private BusinessPartnerAddressCountry country;
 
 	@Override
-	public String toString() {
+	public String getName() {
 		String streetVal = getValueOrDefault(street);
 		String houseNumberVal = getValueOrDefault(houseNumber);
 		String zipCodeVal = getValueOrDefault(zipCode);

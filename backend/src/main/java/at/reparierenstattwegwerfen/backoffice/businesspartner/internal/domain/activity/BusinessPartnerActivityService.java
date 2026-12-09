@@ -53,7 +53,7 @@ public class BusinessPartnerActivityService {
 	public void on(BusinessPartnerAddressChanged event) {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event);
 		BusinessPartnerAddress address = businessPartnerAddressRepository.getById(event.getBusinessPartnerAddressId());
-		businessPartnerActivity.setName(address.toString());
+		businessPartnerActivity.setName(address.getName());
 		businessPartnerActivity.setBusinessPartnerId(event.getBusinessPartnerId());
 		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(3));
 
