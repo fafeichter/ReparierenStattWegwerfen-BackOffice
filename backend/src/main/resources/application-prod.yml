@@ -23,8 +23,12 @@ spring:
       genai:
         # Gemini API key must be provided via environment variables (https://aistudio.google.com/api-keys)
         api-key: ...
+
 springdoc:
   api-docs:
     enabled: false
   swagger-ui:
     enabled: false
+
+websocket:
+  allowed-origins: https://office.fabian-feichter.at
