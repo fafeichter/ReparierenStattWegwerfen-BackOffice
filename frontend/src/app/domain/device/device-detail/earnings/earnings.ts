@@ -1,7 +1,9 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, DestroyRef, effect, inject, input, OnInit, signal } from '@angular/core';
 import { ClrIcon } from '@clr/angular';
 import { CurrencyPipe } from '@angular/common';
 import { DeviceEarningsControllerService } from '@api/device';
+import { StompService } from '../../../../websocket/stomp-service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [ClrIcon, CurrencyPipe],
@@ -9,14 +11,32 @@ import { DeviceEarningsControllerService } from '@api/device';
   styleUrl: './earnings.css',
   templateUrl: './earnings.html',
 })
-export class Earnings {
+export class Earnings implements OnInit {
   deviceId = input.required<number>();
 
   private readonly earningsResource = inject(
     DeviceEarningsControllerService,
   ).getDeviceEarningsResource(() => ({ deviceId: this.deviceId() }));
 
-  readonly earnings = computed(() =>
-    this.earningsResource.hasValue() ? this.earningsResource.value() : 0,
-  );
+  private readonly earnings = signal<number>(0);
+
+  private readonly webSocket = inject(StompService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  constructor() {
+    effect(() => {
+      if (this.earningsResource.hasValue()) {
+        this.earnings.set(this.earningsResource.value());
+      }
+    });
+  }
+
+  ngOnInit(): void {
+    this.webSocket
+      .stream<number>(`/topic/device/${this.deviceId()}/earnings`)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((earnings) => {
+        this.earningsResource.update(() => earnings);
+      });
+  }
 }

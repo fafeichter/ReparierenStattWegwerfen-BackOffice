@@ -81,9 +81,10 @@ public class DeviceActivityService {
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
 	public void on(DeviceCreated event) {
+		Integer deviceId = event.getDeviceId();
 		DeviceActivity deviceActivity = new DeviceActivity(event);
-		deviceActivity.setName("#" + event.getDeviceId());
-		deviceActivity.setDeviceId(event.getDeviceId());
+		deviceActivity.setName("#" + deviceId);
+		deviceActivity.setDeviceId(deviceId);
 		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(1));
 
 		save(deviceActivity);
