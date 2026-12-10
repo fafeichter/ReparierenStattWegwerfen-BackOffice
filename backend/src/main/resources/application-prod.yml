@@ -15,6 +15,9 @@ spring:
         jwt:
           # OAuth2 / OpenID Connect issuer URI must be provided via environment variables.
           issuer-uri: ...
+  modulith:
+    runtime:
+      verification-enabled: true
   ai:
     openai:
       # OpenAI API key must be provided via environment variables (https://platform.openai.com/api-keys)
