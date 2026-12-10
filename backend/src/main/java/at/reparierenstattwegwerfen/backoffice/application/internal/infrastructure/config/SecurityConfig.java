@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure;
+package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config;
 
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.context.annotation.Configuration;

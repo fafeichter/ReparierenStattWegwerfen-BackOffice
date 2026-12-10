@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.application.internal.domain;
+package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.websocket;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;

@@ -15,18 +15,14 @@ import java.time.LocalDateTime;
 @Builder
 public class DeviceActivityDto {
 
-	@NotNull
-	private Integer deviceActivityId;
-
 	@NotEmpty
 	private final String action;
-
 	@NotEmpty
 	private final String value;
-
 	@NotEmpty
 	private final String actor;
-
+	@NotNull
+	private Integer deviceActivityId;
 	@NotNull
 	private LocalDateTime date;
 }

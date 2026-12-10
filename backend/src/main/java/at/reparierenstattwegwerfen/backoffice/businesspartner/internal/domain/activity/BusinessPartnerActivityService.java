@@ -9,6 +9,7 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.ad
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerNameChanged;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.creation.BusinessPartnerCreated;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.config.BusinessPartnerActivityListener;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerActivityDto;
 import at.reparierenstattwegwerfen.backoffice.event.DeviceBusinessPartnerSetAsBuyer;
 import at.reparierenstattwegwerfen.backoffice.event.DeviceBusinessPartnerSetAsSeller;
@@ -18,8 +19,6 @@ import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.event.TransactionPhase;
-import org.springframework.transaction.event.TransactionalEventListener;
 
 import java.util.List;
 
@@ -38,7 +37,7 @@ public class BusinessPartnerActivityService {
 	private final BusinessPartnerRepository businessPartnerRepository;
 	private final ApplicationEventPublisher events;
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerCreated event) {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event);
 		BusinessPartner businessPartner = businessPartnerRepository.getById(event.getBusinessPartnerId());
@@ -49,7 +48,7 @@ public class BusinessPartnerActivityService {
 		save(businessPartnerActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerAddressChanged event) {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event);
 		BusinessPartnerAddress address = businessPartnerAddressRepository.getById(event.getBusinessPartnerAddressId());
@@ -60,7 +59,7 @@ public class BusinessPartnerActivityService {
 		save(businessPartnerActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerNameChanged event) {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event);
 		businessPartnerActivity.setName(event.getNameFormatted());
@@ -70,7 +69,7 @@ public class BusinessPartnerActivityService {
 		save(businessPartnerActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@BusinessPartnerActivityListener
 	public void on(DeviceBusinessPartnerSetAsSeller event) {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event.getExactTimestamp(), event.getActor());
 		businessPartnerActivity.setName("#" + event.getDeviceId());
@@ -80,7 +79,7 @@ public class BusinessPartnerActivityService {
 		save(businessPartnerActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@BusinessPartnerActivityListener
 	public void on(DeviceBusinessPartnerSetAsBuyer event) {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event.getExactTimestamp(), event.getActor());
 		businessPartnerActivity.setName("#" + event.getDeviceId());
@@ -90,7 +89,7 @@ public class BusinessPartnerActivityService {
 		save(businessPartnerActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@BusinessPartnerActivityListener
 	public void on(DeviceBusinessPartnerUnsetAsBuyer event) {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event.getExactTimestamp(), event.getActor());
 		businessPartnerActivity.setName("#" + event.getDeviceId());
@@ -100,7 +99,7 @@ public class BusinessPartnerActivityService {
 		save(businessPartnerActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerMarkedAsScammer event) {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event);
 		businessPartnerActivity.setName(businessPartnerRepository.getById(event.getBusinessPartnerId()).getName());
@@ -110,7 +109,7 @@ public class BusinessPartnerActivityService {
 		save(businessPartnerActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerUnmarkedAsScammer event) {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event);
 		businessPartnerActivity.setName(businessPartnerRepository.getById(event.getBusinessPartnerId()).getName());

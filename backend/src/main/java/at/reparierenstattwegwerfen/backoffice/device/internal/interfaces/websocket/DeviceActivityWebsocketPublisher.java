@@ -20,7 +20,7 @@ public class DeviceActivityWebsocketPublisher {
 	private final SimpMessagingTemplate template;
 	private final DeviceActivityRepository deviceActivityRepository;
 
-	@ApplicationModuleListener
+	@ApplicationModuleListener(readOnlyTransaction = true)
 	void on(DeviceActivityCreated event) {
 		DeviceActivity deviceActivity = deviceActivityRepository.getById(event.getDeviceActivityId());
 

@@ -25,7 +25,7 @@ public class DeviceEarningsWebsocketPublisher {
 	private final DeviceEarningsService deviceEarningsService;
 
 	@Async
-	@Transactional(propagation = Propagation.REQUIRES_NEW)
+	@Transactional(propagation = Propagation.REQUIRES_NEW, readOnly = true)
 	@TransactionalEventListener({
 		DeviceSparePartAdded.class,
 		DeviceSparePartDeleted.class,

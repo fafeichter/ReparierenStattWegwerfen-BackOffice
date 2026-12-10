@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure;
+package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config;
 
 import org.jspecify.annotations.NonNull;
 import org.springframework.context.annotation.Configuration;

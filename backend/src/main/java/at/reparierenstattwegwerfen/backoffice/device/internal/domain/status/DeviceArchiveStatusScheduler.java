@@ -14,7 +14,7 @@ public class DeviceArchiveStatusScheduler {
 
 	private final DeviceArchivalService deviceArchivalService;
 
-	// Runs daily at 2:00 AM
+	// daily at 2:00 AM
 	@Scheduled(cron = "0 0 2 * * ?")
 	public void archiveSoldDevices() {
 		deviceArchivalService.archiveSoldDevices();

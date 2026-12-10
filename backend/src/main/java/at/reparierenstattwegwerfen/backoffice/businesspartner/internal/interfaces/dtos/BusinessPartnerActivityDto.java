@@ -15,18 +15,14 @@ import java.time.LocalDateTime;
 @Builder
 public class BusinessPartnerActivityDto {
 
-	@NotNull
-	private Integer businessPartnerActivityId;
-
 	@NotEmpty
 	private final String action;
-
 	@NotEmpty
 	private final String value;
-
 	@NotEmpty
 	private final String actor;
-
+	@NotNull
+	private Integer businessPartnerActivityId;
 	@NotNull
 	private LocalDateTime date;
 }

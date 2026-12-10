@@ -20,7 +20,7 @@ public class BusinessPartnerActivityWebsocketPublisher {
 	private final SimpMessagingTemplate template;
 	private final BusinessPartnerActivityRepository businessPartnerActivityRepository;
 
-	@ApplicationModuleListener
+	@ApplicationModuleListener(readOnlyTransaction = true)
 	void on(BusinessPartnerActivityCreated event) {
 		BusinessPartnerActivity businessPartnerActivity = businessPartnerActivityRepository.getById(event.getBusinessPartnerActivityId());
 

@@ -1,6 +1,7 @@
-package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure;
+package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config;
 
-import at.reparierenstattwegwerfen.backoffice.application.internal.domain.WebSocketSessionRegistry;
+import at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.websocket.WebSocketJwtInboundChannelInterceptor;
+import at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.websocket.WebSocketSessionRegistry;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.aop.framework.AopProxyUtils;

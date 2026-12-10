@@ -30,6 +30,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.Devi
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagAdded;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagRemoved;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagRepository;
+import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.config.DeviceActivityListener;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceActivityDto;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceLastActivityDto;
 import at.reparierenstattwegwerfen.backoffice.event.DeviceBusinessPartnerSetAsBuyer;
@@ -47,7 +48,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.event.TransactionPhase;
 import org.springframework.transaction.event.TransactionalEventListener;
 
 import java.time.LocalDateTime;
@@ -79,7 +79,7 @@ public class DeviceActivityService {
 	private final BusinessPartnerDetailsService businessPartnerDetailsService;
 	private final ApplicationEventPublisher events;
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceCreated event) {
 		Integer deviceId = event.getDeviceId();
 		DeviceActivity deviceActivity = new DeviceActivity(event);
@@ -90,7 +90,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceStatusChanged event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(deviceStatusRepository.getById(event.getNewStatusId()).getName());
@@ -100,7 +100,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceBatteryStatusChanged event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		Integer newBatteryStatusId = event.getNewBatteryStatusId();
@@ -117,7 +117,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceGradeChanged event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 
@@ -135,7 +135,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceTagAdded event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(deviceTagRepository.getById(event.getNewDeviceTagId()).getName());
@@ -145,7 +145,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceTagRemoved event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(deviceTagRepository.getById(event.getOldDeviceTagId()).getName());
@@ -155,7 +155,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceAppleSiliconChanged event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(modelAppleSiliconDetailsService.getAppleSilicon(event.getModelAppleSiliconId()).name());
@@ -165,7 +165,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceUnifiedMemoryChanged event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(modelUnifiedMemoryDetailsService.getUnifiedMemory(event.getModelUnifiedMemoryId()).name());
@@ -175,7 +175,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceStorageChanged event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(modelStorageDetailsService.getStorage(event.getModelStorageId()).name());
@@ -185,7 +185,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceColorChanged event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(modelColorDetailsService.getColor(event.getModelColorId()).name());
@@ -195,7 +195,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceSerialNumberChanged event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getSerialNumber());
@@ -205,7 +205,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceBatteryHealthChanged event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		Object batteryMaximumCapacity = event.getMaximumCapacity() != null ? event.getMaximumCapacity() : "-";
@@ -218,7 +218,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceReportedDefectChanged event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getReportedDefect());
@@ -228,7 +228,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceCorrectedDefectChanged event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getCorrectedDefect());
@@ -238,7 +238,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceBuyingDateChanged event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getBuyingDate().format(ofPattern("dd.MM.yyyy")));
@@ -248,7 +248,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceSellingDateChanged event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getSellingDate().format(ofPattern("dd.MM.yyyy")));
@@ -258,7 +258,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceSellingPriceChanged event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(new Price(event.getSellingPrice()).formatAsEuro());
@@ -268,7 +268,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceNoteAdded event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(deviceNoteRepository.getById(event.getNewNoteId()).getName());
@@ -278,7 +278,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceNoteEdited event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getNoteNewText());
@@ -288,7 +288,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceNoteDeleted event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getOldNoteText());
@@ -298,7 +298,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceSparePartAdded event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		DeviceInstalledSparePart deviceInstalledSparePart = deviceInstalledSparePartRepository.getById(event.getDeviceSparePartId());
@@ -311,7 +311,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceSparePartDeleted event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		Price oldSparePartPriceNetto = new Price(event.getOldDeviceSparePartPriceNetto());
@@ -322,7 +322,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceBusinessPartnerSetAsSeller event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event.getExactTimestamp(), event.getActor());
 		NamedIdDto businessPartner = businessPartnerDetailsService.getBusinessPartner(event.getSellerBusinessPartnerId());
@@ -333,7 +333,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceBusinessPartnerSetAsBuyer event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event.getExactTimestamp(), event.getActor());
 		NamedIdDto businessPartner = businessPartnerDetailsService.getBusinessPartner(event.getBuyerBusinessPartnerId());
@@ -344,7 +344,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceBusinessPartnerUnsetAsBuyer event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event.getExactTimestamp(), event.getActor());
 		NamedIdDto businessPartner = businessPartnerDetailsService.getBusinessPartner(event.getOldBuyerBusinessPartnerId());
@@ -355,7 +355,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceAccessoriesChanged event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getNameFormatted());
@@ -365,7 +365,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceReportedDefectConfirmed event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getReportedDefect());
@@ -375,7 +375,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@DeviceActivityListener
 	public void on(DeviceReportedDefectNotConfirmed event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getReportedDefect());
@@ -385,7 +385,7 @@ public class DeviceActivityService {
 		save(deviceActivity);
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.AFTER_COMMIT)
+	@TransactionalEventListener
 	@Transactional(propagation = Propagation.REQUIRES_NEW)
 	public void on(DeviceSellingInvoiceNumberAssigned event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);

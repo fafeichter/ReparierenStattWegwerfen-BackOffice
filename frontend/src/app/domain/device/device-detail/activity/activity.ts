@@ -47,7 +47,7 @@ export class Activity implements OnInit {
   constructor() {
     effect(() => {
       if (this.activitiesResource.hasValue()) {
-        this.deviceActivities.set(this.activitiesResource.value());
+        this.addActivities(this.activitiesResource.value());
       }
     });
   }
@@ -56,8 +56,23 @@ export class Activity implements OnInit {
     this.webSocket
       .stream<DeviceActivityDto>(`/topic/device/${this.deviceId()}/activities`)
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((activity) => {
-        this.deviceActivities.update((activities) => [activity, ...activities]);
-      });
+      .subscribe((activity) => this.addActivities([activity]));
+  }
+
+  private addActivities(incomingActivities: DeviceActivityDto[]): void {
+    this.deviceActivities.update((currentActivities) => {
+      const activitiesById = new Map(
+        currentActivities.map((activity) => [activity.deviceActivityId, activity]),
+      );
+      incomingActivities.forEach((activity) =>
+        activitiesById.set(activity.deviceActivityId, activity),
+      );
+
+      return [...activitiesById.values()].sort(
+        (first, second) =>
+          Date.parse(second.date) - Date.parse(first.date) ||
+          second.deviceActivityId - first.deviceActivityId,
+      );
+    });
   }
 }
