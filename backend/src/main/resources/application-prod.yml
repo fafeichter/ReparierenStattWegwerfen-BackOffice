@@ -39,3 +39,9 @@ springdoc:
     enabled: false
   swagger-ui:
     enabled: false
+
+server:
+  request:
+    header:
+      forwarded:
+        strategy: framework
