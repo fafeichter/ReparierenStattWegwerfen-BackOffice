@@ -26,19 +26,19 @@ public class DeviceSellingInvoiceService {
 
 	@Transactional(readOnly = true)
 	public Integer getDeviceSellingInvoiceNumber(Integer deviceId) {
-		return deviceRepository.getById(deviceId).getInvoiceNumber();
+		return deviceRepository.getDeviceById(deviceId).getInvoiceNumber();
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
 	public void setDeviceInvoiceNumber(DeviceSold event) {
 		Integer deviceId = event.getDeviceId();
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 
 		if (device.getInvoiceNumber() == null) {
 			Integer nextInvoiceNumber = accountingInvoiceService.requestNextInvoiceNumber();
 			device.setInvoiceNumber(nextInvoiceNumber);
 
-			deviceRepository.save(device);
+			deviceRepository.saveDevice(device);
 
 			DeviceSellingInvoiceNumberAssigned deviceSellingInvoiceNumberAssignedEvent =
 				DeviceSellingInvoiceNumberAssigned.builder()

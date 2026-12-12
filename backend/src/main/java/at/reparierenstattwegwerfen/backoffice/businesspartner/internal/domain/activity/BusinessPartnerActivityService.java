@@ -40,10 +40,10 @@ public class BusinessPartnerActivityService {
 	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerCreated event) {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event);
-		BusinessPartner businessPartner = businessPartnerRepository.getById(event.getBusinessPartnerId());
+		BusinessPartner businessPartner = businessPartnerRepository.getBusinessPartnerById(event.getBusinessPartnerId());
 		businessPartnerActivity.setName(businessPartner.getName());
 		businessPartnerActivity.setBusinessPartnerId(event.getBusinessPartnerId());
-		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(1));
+		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getBusinessPartnerActivityTypeById(1));
 
 		save(businessPartnerActivity);
 	}
@@ -51,10 +51,10 @@ public class BusinessPartnerActivityService {
 	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerAddressChanged event) {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event);
-		BusinessPartnerAddress address = businessPartnerAddressRepository.getById(event.getBusinessPartnerAddressId());
+		BusinessPartnerAddress address = businessPartnerAddressRepository.getBusinessPartnerAddressById(event.getBusinessPartnerAddressId());
 		businessPartnerActivity.setName(address.getName());
 		businessPartnerActivity.setBusinessPartnerId(event.getBusinessPartnerId());
-		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(3));
+		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getBusinessPartnerActivityTypeById(3));
 
 		save(businessPartnerActivity);
 	}
@@ -64,7 +64,7 @@ public class BusinessPartnerActivityService {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event);
 		businessPartnerActivity.setName(event.getNameFormatted());
 		businessPartnerActivity.setBusinessPartnerId(event.getBusinessPartnerId());
-		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(2));
+		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getBusinessPartnerActivityTypeById(2));
 
 		save(businessPartnerActivity);
 	}
@@ -74,7 +74,7 @@ public class BusinessPartnerActivityService {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event.getExactTimestamp(), event.getActor());
 		businessPartnerActivity.setName("#" + event.getDeviceId());
 		businessPartnerActivity.setBusinessPartnerId(event.getSellerBusinessPartnerId());
-		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(4));
+		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getBusinessPartnerActivityTypeById(4));
 
 		save(businessPartnerActivity);
 	}
@@ -84,7 +84,7 @@ public class BusinessPartnerActivityService {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event.getExactTimestamp(), event.getActor());
 		businessPartnerActivity.setName("#" + event.getDeviceId());
 		businessPartnerActivity.setBusinessPartnerId(event.getBuyerBusinessPartnerId());
-		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(5));
+		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getBusinessPartnerActivityTypeById(5));
 
 		save(businessPartnerActivity);
 	}
@@ -94,7 +94,7 @@ public class BusinessPartnerActivityService {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event.getExactTimestamp(), event.getActor());
 		businessPartnerActivity.setName("#" + event.getDeviceId());
 		businessPartnerActivity.setBusinessPartnerId(event.getOldBuyerBusinessPartnerId());
-		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(8));
+		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getBusinessPartnerActivityTypeById(8));
 
 		save(businessPartnerActivity);
 	}
@@ -102,9 +102,9 @@ public class BusinessPartnerActivityService {
 	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerMarkedAsScammer event) {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event);
-		businessPartnerActivity.setName(businessPartnerRepository.getById(event.getBusinessPartnerId()).getName());
+		businessPartnerActivity.setName(businessPartnerRepository.getBusinessPartnerById(event.getBusinessPartnerId()).getName());
 		businessPartnerActivity.setBusinessPartnerId(event.getBusinessPartnerId());
-		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(6));
+		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getBusinessPartnerActivityTypeById(6));
 
 		save(businessPartnerActivity);
 	}
@@ -112,15 +112,15 @@ public class BusinessPartnerActivityService {
 	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerUnmarkedAsScammer event) {
 		BusinessPartnerActivity businessPartnerActivity = new BusinessPartnerActivity(event);
-		businessPartnerActivity.setName(businessPartnerRepository.getById(event.getBusinessPartnerId()).getName());
+		businessPartnerActivity.setName(businessPartnerRepository.getBusinessPartnerById(event.getBusinessPartnerId()).getName());
 		businessPartnerActivity.setBusinessPartnerId(event.getBusinessPartnerId());
-		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getById(7));
+		businessPartnerActivity.setActivityType(businessPartnerActivityTypeRepository.getBusinessPartnerActivityTypeById(7));
 
 		save(businessPartnerActivity);
 	}
 
 	private void save(BusinessPartnerActivity businessPartnerActivity) {
-		Integer businessPartnerActivityId = businessPartnerActivityRepository.save(businessPartnerActivity);
+		Integer businessPartnerActivityId = businessPartnerActivityRepository.saveBusinessPartnerActivity(businessPartnerActivity);
 
 		BusinessPartnerActivityCreated businessPartnerActivityCreatedEvent = BusinessPartnerActivityCreated.builder()
 			.source(this)
@@ -131,7 +131,7 @@ public class BusinessPartnerActivityService {
 
 	@Transactional(readOnly = true)
 	public List<BusinessPartnerActivityDto> getActivitiesForBusinessPartner(Integer businessPartnerId) {
-		return businessPartnerActivityRepository.getByBusinessPartnerIdWithRelations(businessPartnerId)
+		return businessPartnerActivityRepository.getBusinessPartnerActivitiesForBusinessPartner(businessPartnerId)
 			.stream()
 			.map(activity ->
 				BusinessPartnerActivityDto.builder()

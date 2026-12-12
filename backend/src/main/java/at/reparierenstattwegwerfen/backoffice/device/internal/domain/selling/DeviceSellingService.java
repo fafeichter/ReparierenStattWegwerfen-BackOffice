@@ -25,7 +25,7 @@ public class DeviceSellingService {
 
 	@Transactional(readOnly = true)
 	public DeviceSellingDetailsDto load(Integer deviceId) {
-		Device device = deviceRepository.getByIdWithRelations(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 		Integer buyerBusinessPartnerId = device.getBuyerBusinessPartnerId();
 
 		return DeviceSellingDetailsDto.builder()
@@ -37,11 +37,11 @@ public class DeviceSellingService {
 
 	@Transactional
 	public void setSellingDetails(Integer deviceId, DeviceSellingDto sellingDto, UserDetails actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 
 		device.setSellingDate(sellingDto.getSellingDate());
 		device.setSellingPrice(sellingDto.getSellingPrice());
-		deviceRepository.save(device);
+		deviceRepository.saveDevice(device);
 
 		DeviceSellingDateChanged sellingDateChangedEvent = DeviceSellingDateChanged.builder()
 			.source(this)

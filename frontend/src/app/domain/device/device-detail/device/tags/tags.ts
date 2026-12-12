@@ -18,11 +18,11 @@ export class Tags {
     newTagId: new FormControl<number | null>(null, [Validators.required]),
   });
   private tagsApi = inject(DeviceTagsControllerService);
-  private readonly availableDeviceTagsResource = this.tagsApi.getAvailableTagsResource(() =>
+  private readonly remainingDeviceTagsResource = this.tagsApi.getRemainingTagsResource(() =>
     this.tagEditModeActive() ? { deviceId: this.deviceId() } : undefined,
   );
-  readonly availableDeviceTags = computed(() =>
-    this.availableDeviceTagsResource.hasValue() ? this.availableDeviceTagsResource.value() : [],
+  readonly remainingDeviceTags = computed(() =>
+    this.remainingDeviceTagsResource.hasValue() ? this.remainingDeviceTagsResource.value() : [],
   );
 
   activateTagEditMode() {
@@ -36,7 +36,7 @@ export class Tags {
     const selectedTagId = this.tagForm.controls.newTagId.value!;
     this.tagsApi.addTag(this.deviceId(), selectedTagId).subscribe(() => {
       // read the tag first: closing the edit mode unloads the available tags
-      const addedTag: NamedIdDto = this.availableDeviceTags().find((deviceTag) => {
+      const addedTag: NamedIdDto = this.remainingDeviceTags().find((deviceTag) => {
         return deviceTag.id == selectedTagId;
       })!;
       this.tagEditModeActive.set(false);

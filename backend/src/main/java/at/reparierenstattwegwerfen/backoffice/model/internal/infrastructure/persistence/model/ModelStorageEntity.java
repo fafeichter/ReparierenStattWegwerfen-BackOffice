@@ -1,6 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.model;
 
-import at.reparierenstattwegwerfen.backoffice.shared.NamedId;
 import at.reparierenstattwegwerfen.backoffice.shared.Sortable;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -15,7 +14,7 @@ import org.springframework.util.unit.DataUnit;
 @Table(name = "model_storage")
 @Getter
 @Setter
-public class ModelStorageEntity implements NamedId, Sortable {
+public class ModelStorageEntity implements Sortable {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -31,9 +30,4 @@ public class ModelStorageEntity implements NamedId, Sortable {
 
 	@Column(name = "sort_order")
 	private Integer sortOrder;
-
-	@Override
-	public String getName() {
-		return size + " " + (unit == DataUnit.GIGABYTES ? "GB" : "TB");
-	}
 }

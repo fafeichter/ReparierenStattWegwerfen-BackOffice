@@ -14,6 +14,7 @@ public record NamedIdDto(@NotNull Integer id, @NotNull String name) implements S
 		if (namedId == null) {
 			return null;
 		}
+
 		return new NamedIdDto(namedId.getId(), namedId.getName());
 	}
 }

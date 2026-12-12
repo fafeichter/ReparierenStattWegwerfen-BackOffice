@@ -34,9 +34,9 @@ public class DeviceBusinessPartnerCompanyService {
 		Integer buyerBusinessPartnerId = businessPartnerService.createBusinessPartnerCompany(businessPartnerCompanyDto,
 			actor);
 
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 		device.setBuyerBusinessPartnerId(buyerBusinessPartnerId);
-		deviceRepository.save(device);
+		deviceRepository.saveDevice(device);
 
 		DeviceBusinessPartnerSetAsBuyer businessPartnerSetAsBuyerEvent = DeviceBusinessPartnerSetAsBuyer.builder()
 			.source(this)

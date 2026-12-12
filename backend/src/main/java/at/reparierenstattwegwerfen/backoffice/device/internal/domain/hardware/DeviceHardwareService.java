@@ -27,11 +27,11 @@ public class DeviceHardwareService {
 
 	@Transactional
 	public void updateSerialNumber(Integer deviceId, String newSerialNumber, UserDetails actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 
 		if (!Objects.equals(newSerialNumber, device.getSerialNumber())) {
 			device.setSerialNumber(newSerialNumber);
-			deviceRepository.save(device);
+			deviceRepository.saveDevice(device);
 
 			DeviceSerialNumberChanged serialNumberChangedEvent = DeviceSerialNumberChanged.builder()
 				.source(this)
@@ -46,7 +46,7 @@ public class DeviceHardwareService {
 
 	@Transactional
 	public void updateHardwareConfigOfDevice(Integer deviceId, UpdateHardwareConfigDto updateHardwareConfigDto, UserDetails actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 
 		Integer newModelAppleSiliconId = updateHardwareConfigDto.getModelAppleSiliconId();
 		boolean updateModelAppleSilicon = !Objects.equals(newModelAppleSiliconId, device.getModelAppleSiliconId());
@@ -74,7 +74,7 @@ public class DeviceHardwareService {
 		}
 
 		if (updateModelAppleSilicon || updateModelAppleSiliconUnifiedMemory || updateModelStorage || updateModelColor) {
-			deviceRepository.save(device);
+			deviceRepository.saveDevice(device);
 
 			List<AbstractDeviceActivityEvent> deviceEvents = new ArrayList<>();
 			if (updateModelAppleSilicon) {

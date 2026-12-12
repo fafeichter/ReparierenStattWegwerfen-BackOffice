@@ -18,7 +18,7 @@ public class BusinessPartnerActivityTypeRepositoryAdapter implements BusinessPar
 	private final BusinessPartnerActivityTypePersistenceMapper mapper;
 
 	@Override
-	public BusinessPartnerActivityType getById(Integer id) {
-		return mapper.toDomain(jpaRepository.getReferenceById(id));
+	public BusinessPartnerActivityType getBusinessPartnerActivityTypeById(Integer businessPartnerActivityTypeId) {
+		return mapper.toDomain(jpaRepository.getReferenceById(businessPartnerActivityTypeId));
 	}
 }

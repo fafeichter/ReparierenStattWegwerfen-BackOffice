@@ -20,6 +20,6 @@ public class BusinessPartnerAddressCountryReferenceResolver {
 
 	@Named("country")
 	public BusinessPartnerAddressCountry model(String countryCode) {
-		return businessPartnerAddressCountryRepository.getByCode(countryCode);
+		return businessPartnerAddressCountryRepository.getBusinessPartnerAddressCountryByCode(countryCode);
 	}
 }

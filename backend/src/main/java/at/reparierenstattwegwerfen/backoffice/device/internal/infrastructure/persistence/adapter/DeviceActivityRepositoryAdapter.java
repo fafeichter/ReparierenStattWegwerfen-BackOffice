@@ -23,19 +23,19 @@ public class DeviceActivityRepositoryAdapter implements DeviceActivityRepository
 	private final DeviceActivityPersistenceMapper mapper;
 
 	@Override
-	public Integer save(DeviceActivity activity) {
+	public Integer saveDeviceActivity(DeviceActivity activity) {
 		var entity = mapper.toEntity(activity);
 		return jpaRepository.save(entity).getId();
 	}
 
 	@Override
-	public DeviceActivity getById(Integer deviceActivityId) {
+	public DeviceActivity getDeviceActivityById(Integer deviceActivityId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(deviceActivityId));
 	}
 
 	@Override
-	public List<DeviceActivity> getByDeviceIdWithRelations(Integer deviceId) {
-		return jpaRepository.getByIdWithRelations(deviceId)
+	public List<DeviceActivity> getDeviceActivitiesForDevice(Integer deviceId) {
+		return jpaRepository.getDeviceById(deviceId)
 			.stream()
 			.map(mapper::toDomain)
 			.toList();

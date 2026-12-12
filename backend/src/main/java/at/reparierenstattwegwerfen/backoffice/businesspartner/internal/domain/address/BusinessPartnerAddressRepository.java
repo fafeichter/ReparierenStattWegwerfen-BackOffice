@@ -5,7 +5,7 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.a
  * @since 13.10.2026
  */
 public interface BusinessPartnerAddressRepository {
-	BusinessPartnerAddress getById(Integer id);
+	BusinessPartnerAddress getBusinessPartnerAddressById(Integer businessPartnerAddressId);
 
-	BusinessPartnerAddress save(BusinessPartnerAddress address);
+	BusinessPartnerAddress saveBusinessPartnerAddress(BusinessPartnerAddress address);
 }

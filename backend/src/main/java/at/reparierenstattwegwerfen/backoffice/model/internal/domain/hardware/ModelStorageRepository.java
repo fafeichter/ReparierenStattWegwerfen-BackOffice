@@ -1,9 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware;
 
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
-
 import java.util.List;
-import java.util.Optional;
 
 /**
  * @author Fabian Feichter
@@ -11,15 +8,13 @@ import java.util.Optional;
  */
 public interface ModelStorageRepository {
 
-	Optional<ModelStorage> findById(Integer id);
+	ModelStorage getStorageById(Integer modelStorageId);
 
-	NamedIdDto getReferenceById(Integer id);
+	List<ModelStorage> getStoragesForModel(Integer modelId);
 
-	ModelStorage getStorage(Integer modelStorageId);
+	List<ModelStorage> getStoragesForModelAndAppleSilicon(Integer modelId, Integer modelAppleSiliconId);
 
-	List<ModelStorage> getStoragesForModelAndAppleSilicon(Integer modelId, Integer appleSiliconId);
-
-	List<ModelStorage> getStoragesForMacbooks();
+	List<ModelStorage> getStoragesForMacBooks();
 
 	List<ModelStorage> getStoragesForIPads();
 }

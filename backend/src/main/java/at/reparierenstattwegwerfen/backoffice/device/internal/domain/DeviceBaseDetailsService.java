@@ -28,7 +28,7 @@ public class DeviceBaseDetailsService {
 
 	@Transactional(readOnly = true)
 	public DeviceBaseDetailsDto load(Integer deviceId) {
-		Device device = deviceRepository.getByIdWithRelations(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 		Integer deviceModelId = device.getModelId();
 
 		return DeviceBaseDetailsDto.builder()
@@ -52,6 +52,6 @@ public class DeviceBaseDetailsService {
 
 	@Transactional(readOnly = true)
 	public List<Integer> getDeviceIdsWithUrl(String deviceUrl) {
-		return deviceRepository.findDeviceIdsWithUrl(deviceUrl);
+		return deviceRepository.findDeviceIdsByUrl(deviceUrl);
 	}
 }

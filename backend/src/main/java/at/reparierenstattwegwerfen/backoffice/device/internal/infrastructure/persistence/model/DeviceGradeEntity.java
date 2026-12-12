@@ -1,6 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.model;
 
-import at.reparierenstattwegwerfen.backoffice.shared.NamedId;
 import at.reparierenstattwegwerfen.backoffice.shared.Sortable;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -14,7 +13,7 @@ import lombok.Setter;
 @Table(name = "device_grade")
 @Getter
 @Setter
-public class DeviceGradeEntity implements NamedId, Sortable {
+public class DeviceGradeEntity implements Sortable {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -29,9 +28,4 @@ public class DeviceGradeEntity implements NamedId, Sortable {
 
 	@Column(name = "sort_order")
 	private Integer sortOrder;
-
-	@Override
-	public String getName() {
-		return tier + " - " + description;
-	}
 }

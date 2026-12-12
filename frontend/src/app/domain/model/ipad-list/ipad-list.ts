@@ -14,7 +14,7 @@ import { ReleaseDateFilter } from '../models-list/ReleaseDateFilter';
   styleUrl: './ipad-list.css',
   templateUrl: './ipad-list.html',
 })
-export class IpadList {
+export class IPadList {
   public releaseDateComparator = new ReleaseDateComparator();
   public nameFilter = new NameFilter();
   public releaseDateFilter = new ReleaseDateFilter();

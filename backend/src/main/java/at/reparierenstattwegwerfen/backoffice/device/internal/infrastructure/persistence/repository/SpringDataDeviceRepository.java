@@ -17,7 +17,7 @@ import java.util.List;
 @Repository
 public interface SpringDataDeviceRepository extends JpaRepository<DeviceEntity, Integer> {
 
-	List<DeviceEntity> findBySellerBusinessPartnerId(Integer sellerBusinessPartnerId);
+	List<DeviceEntity> getDeviceBySellerBusinessPartnerId(Integer sellerBusinessPartnerId);
 
 	@Query("""
 		from DeviceEntity d
@@ -40,7 +40,7 @@ public interface SpringDataDeviceRepository extends JpaRepository<DeviceEntity, 
 		""")
 	List<DeviceEntity> getDevicesOfferedForSale();
 
-	List<DeviceEntity> findByBuyerBusinessPartnerId(Integer sellerBusinessPartnerId);
+	List<DeviceEntity> getByBuyerBusinessPartnerId(Integer sellerBusinessPartnerId);
 
 	@Query("""
 		update DeviceEntity d

@@ -20,7 +20,7 @@ public class BusinessPartnerAddressCountriesProvider {
 
 	@Transactional(readOnly = true)
 	public List<CountryReferenceData> getCountries() {
-		return countryRepository.findAll()
+		return countryRepository.getAllBusinessPartnerAddressCountries()
 			.stream()
 			.map(country -> CountryReferenceData.builder()
 				.name(country.getName())

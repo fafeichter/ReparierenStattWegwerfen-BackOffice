@@ -18,12 +18,12 @@ public class BusinessPartnerAddressRepositoryAdapter implements BusinessPartnerA
 	private final BusinessPartnerAddressPersistenceMapper mapper;
 
 	@Override
-	public BusinessPartnerAddress getById(Integer id) {
-		return mapper.toDomain(jpaRepository.getReferenceById(id));
+	public BusinessPartnerAddress getBusinessPartnerAddressById(Integer businessPartnerAddressId) {
+		return mapper.toDomain(jpaRepository.getReferenceById(businessPartnerAddressId));
 	}
 
 	@Override
-	public BusinessPartnerAddress save(BusinessPartnerAddress address) {
+	public BusinessPartnerAddress saveBusinessPartnerAddress(BusinessPartnerAddress address) {
 		return mapper.toDomain(jpaRepository.save(mapper.toEntity(address)));
 	}
 }

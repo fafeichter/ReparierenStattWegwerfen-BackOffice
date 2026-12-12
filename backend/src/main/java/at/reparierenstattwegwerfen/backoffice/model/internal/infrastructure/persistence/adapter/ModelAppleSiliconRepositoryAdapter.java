@@ -4,12 +4,10 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.Mod
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelAppleSiliconRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.mapper.ModelPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository.SpringDataModelAppleSiliconRepository;
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 
 /**
  * @author Fabian Feichter
@@ -23,18 +21,8 @@ public class ModelAppleSiliconRepositoryAdapter implements ModelAppleSiliconRepo
 	private final ModelPersistenceMapper mapper;
 
 	@Override
-	public Optional<ModelAppleSilicon> findById(Integer id) {
-		return jpaRepository.findById(id).map(mapper::toDomain);
-	}
-
-	@Override
-	public NamedIdDto getReferenceById(Integer id) {
-		return NamedIdDto.from(jpaRepository.getReferenceById(id));
-	}
-
-	@Override
-	public ModelAppleSilicon getAppleSilicon(Integer modelAppleSiliconId) {
-		return mapper.toDomain(jpaRepository.getAppleSilicon(modelAppleSiliconId));
+	public ModelAppleSilicon getAppleSiliconById(Integer modelAppleSiliconId) {
+		return mapper.toDomain(jpaRepository.getReferenceById(modelAppleSiliconId));
 	}
 
 	@Override
@@ -46,8 +34,8 @@ public class ModelAppleSiliconRepositoryAdapter implements ModelAppleSiliconRepo
 	}
 
 	@Override
-	public List<ModelAppleSilicon> getAppleSiliconsForMacbooks() {
-		return jpaRepository.getAppleSiliconsForMacbooks()
+	public List<ModelAppleSilicon> getAppleSiliconsForMacBooks() {
+		return jpaRepository.getAppleSiliconsForMacBooks()
 			.stream()
 			.map(mapper::toDomain)
 			.toList();

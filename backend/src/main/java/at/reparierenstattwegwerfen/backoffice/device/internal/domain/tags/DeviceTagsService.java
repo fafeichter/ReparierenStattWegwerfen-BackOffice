@@ -28,9 +28,9 @@ public class DeviceTagsService {
 	@Transactional
 	public void addTagToDevice(Integer deviceId, Integer newDeviceTagId, UserDetails actor) {
 		DeviceAddedTag deviceAddedTag = new DeviceAddedTag();
-		deviceAddedTag.setDevice(deviceRepository.getById(deviceId));
-		deviceAddedTag.setDeviceTag(deviceTagRepository.getById(newDeviceTagId));
-		deviceAddedTagRepository.save(deviceAddedTag);
+		deviceAddedTag.setDevice(deviceRepository.getDeviceById(deviceId));
+		deviceAddedTag.setDeviceTag(deviceTagRepository.getTagById(newDeviceTagId));
+		deviceAddedTagRepository.saveDeviceTag(deviceAddedTag);
 
 		DeviceTagAdded deviceTagAddedEvent = DeviceTagAdded.builder()
 			.source(this)
@@ -55,11 +55,11 @@ public class DeviceTagsService {
 	}
 
 	@Transactional(readOnly = true)
-	public List<NamedIdDto> getAvailableTagsForDevice(Integer deviceId) {
-		Integer deviceModelId = deviceRepository.getById(deviceId).getModelId();
+	public List<NamedIdDto> getRemainingTagsForDevice(Integer deviceId) {
+		Integer deviceModelId = deviceRepository.getDeviceById(deviceId).getModelId();
 		Integer deviceModelSeriesId = modelDetailsService.getModelSeries(deviceModelId).id();
 
-		return deviceTagRepository.getAvailableTagsForDevice(deviceId, deviceModelSeriesId)
+		return deviceTagRepository.getRemainingTagsForDevice(deviceId, deviceModelSeriesId)
 			.stream()
 			.map(NamedIdDto::from)
 			.toList();

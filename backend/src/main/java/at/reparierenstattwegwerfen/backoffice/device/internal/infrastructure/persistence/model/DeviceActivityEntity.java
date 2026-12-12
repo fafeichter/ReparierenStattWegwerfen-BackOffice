@@ -1,6 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.model;
 
-import at.reparierenstattwegwerfen.backoffice.shared.NamedId;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,7 +14,7 @@ import java.time.LocalDateTime;
 @Table(name = "device_activity")
 @Getter
 @Setter
-public class DeviceActivityEntity implements NamedId {
+public class DeviceActivityEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

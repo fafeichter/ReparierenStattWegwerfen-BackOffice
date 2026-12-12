@@ -43,7 +43,7 @@ public class DeviceSearchService {
 		return deviceRepository.search(page, includeInactiveDevices)
 			.map(device -> {
 				List<DeviceInstalledSparePart> spareParts = deviceInstalledSparePartRepository
-					.getSparePartsForDevice(device.getId());
+					.getInstalledSparePartsForDevice(device.getId());
 				DeviceEarning deviceEarning = new DeviceEarning(device, spareParts);
 
 				return DeviceDto.builder()
@@ -116,6 +116,6 @@ public class DeviceSearchService {
 
 	@Transactional(readOnly = true)
 	public List<Integer> findDeviceIdsByUrl(String url) {
-		return deviceRepository.findDeviceIdsWithUrl(url);
+		return deviceRepository.findDeviceIdsByUrl(url);
 	}
 }

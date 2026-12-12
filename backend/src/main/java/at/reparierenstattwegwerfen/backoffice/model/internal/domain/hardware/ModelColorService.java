@@ -29,6 +29,6 @@ public class ModelColorService implements ModelColorDetailsService {
 	@Transactional(readOnly = true)
 	@Override
 	public NamedIdDto getColor(Integer modelColorId) {
-		return NamedIdDto.from(modelColorRepository.getColor(modelColorId));
+		return NamedIdDto.from(modelColorRepository.getColorById(modelColorId));
 	}
 }

@@ -21,7 +21,7 @@ public class DeviceBuyingDetailsService {
 
 	@Transactional(readOnly = true)
 	public DeviceBuyingDetailsDto load(Integer deviceId) {
-		Device device = deviceRepository.getByIdWithRelations(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 
 		return DeviceBuyingDetailsDto.builder()
 			.url(device.getUrl())

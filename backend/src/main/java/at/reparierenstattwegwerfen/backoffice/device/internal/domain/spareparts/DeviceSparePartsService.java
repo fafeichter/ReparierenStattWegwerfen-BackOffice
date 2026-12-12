@@ -35,7 +35,7 @@ public class DeviceSparePartsService {
 
 	@Transactional(readOnly = true)
 	public List<DeviceSparePartDto> load(Integer deviceId) {
-		return deviceInstalledSparePartRepository.getSparePartsForDevice(deviceId)
+		return deviceInstalledSparePartRepository.getInstalledSparePartsForDevice(deviceId)
 			.stream()
 			.map(deviceSparePart -> {
 				NamedIdDto sparePart = sparePartService.getSparePartById(deviceSparePart.getSparePartId());
@@ -51,12 +51,12 @@ public class DeviceSparePartsService {
 	@Transactional(readOnly = true)
 	public List<NamedIdDto> getAvailableSparePartsForDevice(@NonNull Integer deviceId) {
 		Set<Integer> alreadyAddedSparePartsIds = deviceInstalledSparePartRepository
-			.getSparePartsForDevice(deviceId)
+			.getInstalledSparePartsForDevice(deviceId)
 			.stream()
 			.map(DeviceInstalledSparePart::getSparePartId)
 			.collect(toUnmodifiableSet());
 
-		Integer modelId = deviceRepository.getById(deviceId).getModelId();
+		Integer modelId = deviceRepository.getDeviceById(deviceId).getModelId();
 		Integer modelSeriesId = modelDetailsService.getModelSeries(modelId).id();
 
 		return sparePartService.getSparePartsForModelSeriesExcluding(
@@ -72,7 +72,7 @@ public class DeviceSparePartsService {
 		deviceInstalledSparePart.setPriceNetto(newDeviceSparePartDto.getPriceNetto());
 		deviceInstalledSparePart.setDate(LocalDateTime.now());
 
-		Integer newDeviceSparePartsId = deviceInstalledSparePartRepository.save(deviceInstalledSparePart).getId();
+		Integer newDeviceSparePartsId = deviceInstalledSparePartRepository.saveInstalledSparePart(deviceInstalledSparePart).getId();
 
 		DeviceSparePartAdded deviceSparePartAddedEvent = DeviceSparePartAdded.builder()
 			.source(this)
@@ -85,7 +85,7 @@ public class DeviceSparePartsService {
 
 	@Transactional
 	public void deleteDeviceSparePart(Integer deviceId, Integer oldDeviceSparePartId, UserDetails actor) {
-		DeviceInstalledSparePart deviceSparePart = deviceInstalledSparePartRepository.getById(oldDeviceSparePartId);
+		DeviceInstalledSparePart deviceSparePart = deviceInstalledSparePartRepository.getInstalledSparePartById(oldDeviceSparePartId);
 		String oldSparePartName = sparePartService.getSparePartById(deviceSparePart.getSparePartId()).name();
 		Double oldSparePartPriceNetto = deviceSparePart.getPriceNetto();
 
@@ -99,6 +99,6 @@ public class DeviceSparePartsService {
 			.build();
 		events.publishEvent(deviceSparePartDeletedEvent);
 
-		deviceInstalledSparePartRepository.deleteById(oldDeviceSparePartId);
+		deviceInstalledSparePartRepository.deleteInstalledSparePartById(oldDeviceSparePartId);
 	}
 }

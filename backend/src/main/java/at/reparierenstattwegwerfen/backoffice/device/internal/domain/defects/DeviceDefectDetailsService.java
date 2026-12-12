@@ -29,7 +29,7 @@ public class DeviceDefectDetailsService {
 
 	@Transactional(readOnly = true)
 	public DeviceDefectsDetailsDto load(Integer deviceId) {
-		Device device = deviceRepository.getByIdWithRelations(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 
 		return DeviceDefectsDetailsDto.builder()
 			.reportedDefect(device.getReportedDefect())
@@ -40,7 +40,7 @@ public class DeviceDefectDetailsService {
 
 	@Transactional
 	public void update(Integer deviceId, DeviceDefectsDto deviceDefectsDto, UserDetails actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 
 		boolean reportedDefectChanged = !deviceDefectsDto.getReportedDefect().equals(device.getReportedDefect());
 		if (reportedDefectChanged) {
@@ -56,7 +56,7 @@ public class DeviceDefectDetailsService {
 		}
 
 		if (reportedDefectChanged || correctedDefectChanged) {
-			deviceRepository.save(device);
+			deviceRepository.saveDevice(device);
 
 			List<AbstractDeviceActivityEvent> deviceEvents = new ArrayList<>();
 			if (reportedDefectChanged) {
@@ -99,11 +99,11 @@ public class DeviceDefectDetailsService {
 
 	@Transactional
 	public void confirmReportedDefect(Integer deviceId, UserDetails actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 		device.setReportedDefectConfirmed(true);
 		device.setCorrectedDefect(null);
 
-		deviceRepository.save(device);
+		deviceRepository.saveDevice(device);
 
 		DeviceReportedDefectConfirmed reportedDefectConfirmedEvent = DeviceReportedDefectConfirmed.builder()
 			.source(this)

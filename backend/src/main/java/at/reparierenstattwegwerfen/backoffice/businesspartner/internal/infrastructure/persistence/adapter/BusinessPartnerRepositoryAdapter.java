@@ -23,7 +23,7 @@ public class BusinessPartnerRepositoryAdapter implements BusinessPartnerReposito
 	private final BusinessPartnerPersistenceMapper mapper;
 
 	@Override
-	public Page<BusinessPartner> search(Pageable page) {
+	public Page<BusinessPartner> searchBusinessPartners(Pageable page) {
 		return jpaRepository.search(page)
 			.map(this::toDomain);
 	}
@@ -34,7 +34,7 @@ public class BusinessPartnerRepositoryAdapter implements BusinessPartnerReposito
 	}
 
 	@Override
-	public BusinessPartner getById(Integer businessPartnerId) {
+	public BusinessPartner getBusinessPartnerById(Integer businessPartnerId) {
 		// findById instead of getReferenceById: BusinessPartnerEntity is abstract (JOINED inheritance),
 		// so Hibernate can't use an enhanced proxy and would need a runtime-generated HibernateProxy,
 		// which is not possible in a GraalVM native image.
@@ -43,7 +43,7 @@ public class BusinessPartnerRepositoryAdapter implements BusinessPartnerReposito
 	}
 
 	@Override
-	public BusinessPartner save(BusinessPartner businessPartner) {
+	public BusinessPartner saveBusinessPartner(BusinessPartner businessPartner) {
 		return toDomain(jpaRepository.save(mapper.toEntity(businessPartner)));
 	}
 

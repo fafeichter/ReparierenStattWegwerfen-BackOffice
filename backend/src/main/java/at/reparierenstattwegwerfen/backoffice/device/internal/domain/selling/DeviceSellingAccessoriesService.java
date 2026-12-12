@@ -23,7 +23,7 @@ public class DeviceSellingAccessoriesService {
 
 	@Transactional(readOnly = true)
 	public DeviceSellingAccessoriesDto getSellingAccessoriesForDevice(Integer deviceId) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 
 		return DeviceSellingAccessoriesDto.builder()
 			.charger(device.getSellingAccessoryCharger())
@@ -35,7 +35,7 @@ public class DeviceSellingAccessoriesService {
 	@Transactional
 	public void updateSellingAccessories(Integer deviceId, DeviceSellingAccessoriesFormDto accessoriesFormDto,
 										 UserDetails actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 
 		boolean accessoriesChanged = device.getSellingAccessoryCharger() != accessoriesFormDto.getCharger() ||
 			device.getSellingAccessoryChargingCable() != accessoriesFormDto.getChargingCable() ||
@@ -46,7 +46,7 @@ public class DeviceSellingAccessoriesService {
 			device.setSellingAccessoryChargingCable(accessoriesFormDto.getChargingCable());
 			device.setSellingAccessoryOriginalPackaging(accessoriesFormDto.getOriginalPackaging());
 
-			deviceRepository.save(device);
+			deviceRepository.saveDevice(device);
 
 			DeviceAccessoriesChanged deviceAccessoriesChangedEvent = DeviceAccessoriesChanged.builder()
 				.source(this)

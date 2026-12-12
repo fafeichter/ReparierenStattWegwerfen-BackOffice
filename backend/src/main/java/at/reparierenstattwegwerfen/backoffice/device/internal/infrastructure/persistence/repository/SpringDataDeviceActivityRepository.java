@@ -22,7 +22,7 @@ public interface SpringDataDeviceActivityRepository extends JpaRepository<Device
 		where a.deviceId = :deviceId
 		order by a.date desc
 		""")
-	List<DeviceActivityEntity> getByIdWithRelations(Integer deviceId);
+	List<DeviceActivityEntity> getDeviceById(Integer deviceId);
 
 	@Query("""
 		select max(a.date)

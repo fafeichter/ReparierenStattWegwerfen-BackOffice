@@ -14,7 +14,7 @@ import { ReleaseDateFilter } from '../models-list/ReleaseDateFilter';
   styleUrl: './macbook-list.css',
   templateUrl: './macbook-list.html',
 })
-export class MacbookList {
+export class MacBookList {
   public releaseDateComparator = new ReleaseDateComparator();
   public nameFilter = new NameFilter();
   public releaseDateFilter = new ReleaseDateFilter();

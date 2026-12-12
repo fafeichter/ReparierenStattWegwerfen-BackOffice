@@ -22,7 +22,7 @@ public class BusinessPartnerActivityWebsocketPublisher {
 
 	@ApplicationModuleListener(readOnlyTransaction = true)
 	void on(BusinessPartnerActivityCreated event) {
-		BusinessPartnerActivity businessPartnerActivity = businessPartnerActivityRepository.getById(event.getBusinessPartnerActivityId());
+		BusinessPartnerActivity businessPartnerActivity = businessPartnerActivityRepository.getBusinessPartnerActivityById(event.getBusinessPartnerActivityId());
 
 		BusinessPartnerActivityDto businessPartnerActivityDto = BusinessPartnerActivityDto.builder()
 			.businessPartnerActivityId(event.getBusinessPartnerActivityId())

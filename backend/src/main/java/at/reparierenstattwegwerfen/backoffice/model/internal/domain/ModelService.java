@@ -28,25 +28,25 @@ public class ModelService implements ModelDetailsService {
 	@Transactional(readOnly = true)
 	@Override
 	public NamedIdDto getModel(Integer modelId) {
-		return NamedIdDto.from(modelRepository.getModel(modelId));
+		return NamedIdDto.from(modelRepository.getModelById(modelId));
 	}
 
 	@Transactional(readOnly = true)
 	@Override
 	public String getTechnicalSpecsUrl(Integer modelId) {
-		return modelRepository.getModel(modelId).getTechnicalSpecsUrl();
+		return modelRepository.getModelById(modelId).getTechnicalSpecsUrl();
 	}
 
 	@Transactional(readOnly = true)
 	@Override
 	public String getModelNumber(Integer modelId) {
-		return modelRepository.getModel(modelId).getModelNumber();
+		return modelRepository.getModelById(modelId).getModelNumber();
 	}
 
 	@Transactional(readOnly = true)
 	@Override
 	public NamedIdDto getModelSeries(Integer modelId) {
-		return NamedIdDto.from(modelRepository.getModel(modelId).getModelSeries());
+		return NamedIdDto.from(modelRepository.getModelById(modelId).getModelSeries());
 	}
 
 	@Transactional(readOnly = true)
@@ -73,7 +73,7 @@ public class ModelService implements ModelDetailsService {
 
 	@Transactional(readOnly = true)
 	public ModelDetailDto getModelDetails(Integer modelId) {
-		Model model = modelRepository.getModelDetails(modelId);
+		Model model = modelRepository.getModelById(modelId);
 
 		return ModelDetailDto.builder()
 			.id(model.getId())

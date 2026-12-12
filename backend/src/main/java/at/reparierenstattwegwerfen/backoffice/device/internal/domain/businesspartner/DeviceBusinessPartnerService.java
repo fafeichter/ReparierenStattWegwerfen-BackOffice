@@ -31,11 +31,11 @@ public class DeviceBusinessPartnerService {
 
 	@Transactional(readOnly = true)
 	public DeviceBusinesspartnerDto getDevicesOfBusinessPartner(Integer businessPartnerId) {
-		List<NamedIdDto> soldDevices = deviceRepository.findBySellerBusinessPartnerId(businessPartnerId)
+		List<NamedIdDto> soldDevices = deviceRepository.getDeviceBySellerBusinessPartnerId(businessPartnerId)
 			.stream()
 			.map(NamedIdDto::from)
 			.toList();
-		List<NamedIdDto> boughtDevices = deviceRepository.findByBuyerBusinessPartnerId(businessPartnerId)
+		List<NamedIdDto> boughtDevices = deviceRepository.getByBuyerBusinessPartnerId(businessPartnerId)
 			.stream()
 			.map(NamedIdDto::from)
 			.toList();
@@ -48,10 +48,10 @@ public class DeviceBusinessPartnerService {
 
 	@Transactional
 	public NamedIdDto setBuyerToAsGoodAsNew(Integer deviceId, UserDetails actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 		int asgoodasnewBusinessPartnerId = businessPartnerService.getAsGoodAsNewBusinessPartnerId();
 		device.setBuyerBusinessPartnerId(asgoodasnewBusinessPartnerId);
-		deviceRepository.save(device);
+		deviceRepository.saveDevice(device);
 
 		DeviceBusinessPartnerSetAsBuyer businessPartnerSetAsBuyerEvent = DeviceBusinessPartnerSetAsBuyer.builder()
 			.source(this)
@@ -66,10 +66,10 @@ public class DeviceBusinessPartnerService {
 
 	@Transactional
 	public void unsetBuyer(Integer deviceId, UserDetails actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 		Integer oldBuyerBusinessPartnerId = device.getBuyerBusinessPartnerId();
 		device.setBuyerBusinessPartnerId(null);
-		deviceRepository.save(device);
+		deviceRepository.saveDevice(device);
 
 		DeviceBusinessPartnerUnsetAsBuyer businessPartnerUnsetAsBuyer = DeviceBusinessPartnerUnsetAsBuyer.builder()
 			.source(this)

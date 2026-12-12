@@ -29,6 +29,6 @@ public class ModelStorageService implements ModelStorageDetailsService {
 	@Transactional(readOnly = true)
 	@Override
 	public NamedIdDto getStorage(Integer modelStorageId) {
-		return NamedIdDto.from(modelStorageRepository.getStorage(modelStorageId));
+		return NamedIdDto.from(modelStorageRepository.getStorageById(modelStorageId));
 	}
 }

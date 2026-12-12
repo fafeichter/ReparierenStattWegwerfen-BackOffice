@@ -18,5 +18,5 @@ public interface SpringDataDeviceGradeRepository extends JpaRepository<DeviceGra
 		from DeviceGradeEntity g
 		order by g.sortOrder
 		""")
-	List<DeviceGradeEntity> getAllGrades();
+	List<DeviceGradeEntity> getAllDeviceGrades();
 }

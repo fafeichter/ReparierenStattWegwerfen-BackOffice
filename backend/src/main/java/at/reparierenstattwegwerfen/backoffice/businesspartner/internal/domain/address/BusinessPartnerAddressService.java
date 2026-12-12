@@ -29,7 +29,7 @@ public class BusinessPartnerAddressService {
 		BusinessPartnerAddressFromShippingLabel address = addressExtractionService.extractAddress(shippingLabelImage);
 
 		transactionTemplate.executeWithoutResult(_ -> {
-			BusinessPartner businessPartner = businessPartnerRepository.getById(businessPartnerId);
+			BusinessPartner businessPartner = businessPartnerRepository.getBusinessPartnerById(businessPartnerId);
 			businessPartner.setFirstName(address.getFirstName());
 			businessPartner.setLastName(address.getLastName());
 
@@ -37,7 +37,7 @@ public class BusinessPartnerAddressService {
 			if (businessPartner.getAddress() == null) {
 				businessPartnerAddress = new BusinessPartnerAddress();
 			} else {
-				businessPartnerAddress = addressRepository.getById(businessPartner.getAddress().getId());
+				businessPartnerAddress = addressRepository.getBusinessPartnerAddressById(businessPartner.getAddress().getId());
 			}
 
 			businessPartnerAddress.setStreet(address.getStreet());
@@ -46,10 +46,10 @@ public class BusinessPartnerAddressService {
 			businessPartnerAddress.setZipCode(address.getZipCode());
 			businessPartnerAddress.setCountry(address.getCountry());
 
-			BusinessPartnerAddress savedBusinessPartnerAddress = addressRepository.save(businessPartnerAddress);
+			BusinessPartnerAddress savedBusinessPartnerAddress = addressRepository.saveBusinessPartnerAddress(businessPartnerAddress);
 			businessPartner.setAddress(savedBusinessPartnerAddress);
 
-			businessPartnerRepository.save(businessPartner);
+			businessPartnerRepository.saveBusinessPartner(businessPartner);
 
 			BusinessPartnerNameChanged businessPartnerNameChangedEvent = BusinessPartnerNameChanged.builder()
 				.source(this)

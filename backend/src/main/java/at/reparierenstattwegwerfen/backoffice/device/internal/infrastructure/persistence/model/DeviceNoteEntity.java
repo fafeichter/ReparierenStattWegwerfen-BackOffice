@@ -1,6 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.model;
 
-import at.reparierenstattwegwerfen.backoffice.shared.NamedId;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,7 +14,7 @@ import java.time.LocalDateTime;
 @Table(name = "device_note")
 @Getter
 @Setter
-public class DeviceNoteEntity implements NamedId {
+public class DeviceNoteEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,8 +29,4 @@ public class DeviceNoteEntity implements NamedId {
 
 	@Column(name = "date")
 	private LocalDateTime date;
-
-	public String getName() {
-		return text;
-	}
 }

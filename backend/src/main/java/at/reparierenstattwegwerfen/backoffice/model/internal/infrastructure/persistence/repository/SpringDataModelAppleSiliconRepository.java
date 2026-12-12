@@ -34,7 +34,7 @@ public interface SpringDataModelAppleSiliconRepository extends JpaRepository<Mod
 		where available_silicon.model.id in (1, 2, 3)
 		order by available_silicon.modelAppleSilicon.sortOrder
 		""")
-	List<ModelAppleSiliconEntity> getAppleSiliconsForMacbooks();
+	List<ModelAppleSiliconEntity> getAppleSiliconsForMacBooks();
 
 	@Query("""
 		select available_silicon.modelAppleSilicon

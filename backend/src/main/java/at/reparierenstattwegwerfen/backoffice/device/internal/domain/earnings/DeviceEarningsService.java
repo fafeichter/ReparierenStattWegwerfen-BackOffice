@@ -23,8 +23,8 @@ public class DeviceEarningsService {
 
 	@Transactional(readOnly = true)
 	public Double getDeviceEarnings(Integer deviceId) {
-		Device device = deviceRepository.getById(deviceId);
-		List<DeviceInstalledSparePart> spareParts = deviceInstalledSparePartRepository.getSparePartsForDevice(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
+		List<DeviceInstalledSparePart> spareParts = deviceInstalledSparePartRepository.getInstalledSparePartsForDevice(deviceId);
 
 		return new DeviceEarning(device, spareParts).getEarning();
 	}

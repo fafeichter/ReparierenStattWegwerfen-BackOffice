@@ -27,7 +27,7 @@ public class BusinessPartnerService implements BusinessPartnerDetailsService {
 	@Transactional(readOnly = true)
 	@Override
 	public NamedIdDto getBusinessPartner(Integer businessPartnerId) {
-		return NamedIdDto.from(businessPartnerRepository.getById(businessPartnerId));
+		return NamedIdDto.from(businessPartnerRepository.getBusinessPartnerById(businessPartnerId));
 	}
 
 	@Transactional(readOnly = true)

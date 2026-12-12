@@ -27,7 +27,7 @@ public class DeviceGradeService {
 
 	@Transactional(readOnly = true)
 	public List<DeviceGradeDto> getAllGrades() {
-		return deviceGradeRepository.getAllGrades()
+		return deviceGradeRepository.getAllDeviceGrades()
 			.stream()
 			.map(deviceStatus -> DeviceGradeDto.builder()
 				.id(deviceStatus.getId())
@@ -38,15 +38,15 @@ public class DeviceGradeService {
 
 	@Transactional
 	public void updateGrade(Integer deviceId, Integer newGradeId, UserDetails actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 
 		Integer currentGradeId = Optional.ofNullable(device.getGrade())
 			.map(DeviceGrade::getId)
 			.orElse(null);
 
 		if (!Objects.equals(currentGradeId, newGradeId)) {
-			device.setGrade(deviceGradeRepository.getById(newGradeId));
-			deviceRepository.save(device);
+			device.setGrade(deviceGradeRepository.getDeviceGradeById(newGradeId));
+			deviceRepository.saveDevice(device);
 
 			DeviceGradeChanged deviceGradeChangedEvent = DeviceGradeChanged.builder()
 				.source(this)

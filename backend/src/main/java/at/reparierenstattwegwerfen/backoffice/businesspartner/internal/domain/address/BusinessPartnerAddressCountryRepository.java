@@ -7,9 +7,9 @@ import java.util.List;
  * @since 13.10.2026
  */
 public interface BusinessPartnerAddressCountryRepository {
-	List<BusinessPartnerAddressCountry> findAll();
+	List<BusinessPartnerAddressCountry> getAllBusinessPartnerAddressCountries();
 
-	BusinessPartnerAddressCountry getById(Integer id);
+	BusinessPartnerAddressCountry getBusinessPartnerAddressCountryById(Integer businessPartnerAddressId);
 
-	BusinessPartnerAddressCountry getByCode(String code);
+	BusinessPartnerAddressCountry getBusinessPartnerAddressCountryByCode(String businessPartnerAddressCode);
 }

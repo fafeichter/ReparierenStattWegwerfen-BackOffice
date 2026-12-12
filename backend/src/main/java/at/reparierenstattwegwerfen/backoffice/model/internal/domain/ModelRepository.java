@@ -1,9 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.domain;
 
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
-
 import java.util.List;
-import java.util.Optional;
 
 /**
  * @author Fabian Feichter
@@ -11,19 +8,9 @@ import java.util.Optional;
  */
 public interface ModelRepository {
 
-	Optional<Model> findById(Integer id);
-
-	NamedIdDto getReferenceById(Integer id);
-
-	Model getModel(Integer modelId);
-
-	Model getModelDetails(Integer modelId);
+	Model getModelById(Integer modelId);
 
 	List<Model> findAllMacBooks();
 
-	List<Model> findAllMacBooksWithRelations();
-
 	List<Model> findAllIPads();
-
-	List<Model> findAllIPadsWithRelations();
 }

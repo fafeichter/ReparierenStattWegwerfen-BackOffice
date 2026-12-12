@@ -85,7 +85,7 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName("#" + deviceId);
 		deviceActivity.setDeviceId(deviceId);
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(1));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(1));
 
 		save(deviceActivity);
 	}
@@ -93,9 +93,9 @@ public class DeviceActivityService {
 	@DeviceActivityListener
 	public void on(DeviceStatusChanged event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
-		deviceActivity.setName(deviceStatusRepository.getById(event.getNewStatusId()).getName());
+		deviceActivity.setName(deviceStatusRepository.getDeviceStatusById(event.getNewStatusId()).getName());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(2));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(2));
 
 		save(deviceActivity);
 	}
@@ -106,13 +106,13 @@ public class DeviceActivityService {
 		Integer newBatteryStatusId = event.getNewBatteryStatusId();
 		String activityValue;
 		if (newBatteryStatusId != null) {
-			activityValue = deviceBatteryStatusRepository.getById(newBatteryStatusId).getName();
+			activityValue = deviceBatteryStatusRepository.getBatteryStatusById(newBatteryStatusId).getName();
 		} else {
 			activityValue = "-";
 		}
 		deviceActivity.setName(activityValue);
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(3));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(3));
 
 		save(deviceActivity);
 	}
@@ -124,13 +124,13 @@ public class DeviceActivityService {
 		Integer newGradeId = event.getNewGradeId();
 		String activityValue;
 		if (newGradeId != null) {
-			activityValue = deviceGradeRepository.getById(newGradeId).getName();
+			activityValue = deviceGradeRepository.getDeviceGradeById(newGradeId).getName();
 		} else {
 			activityValue = "-";
 		}
 		deviceActivity.setName(activityValue);
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(4));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(4));
 
 		save(deviceActivity);
 	}
@@ -138,9 +138,9 @@ public class DeviceActivityService {
 	@DeviceActivityListener
 	public void on(DeviceTagAdded event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
-		deviceActivity.setName(deviceTagRepository.getById(event.getNewDeviceTagId()).getName());
+		deviceActivity.setName(deviceTagRepository.getTagById(event.getNewDeviceTagId()).getName());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(5));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(5));
 
 		save(deviceActivity);
 	}
@@ -148,9 +148,9 @@ public class DeviceActivityService {
 	@DeviceActivityListener
 	public void on(DeviceTagRemoved event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
-		deviceActivity.setName(deviceTagRepository.getById(event.getOldDeviceTagId()).getName());
+		deviceActivity.setName(deviceTagRepository.getTagById(event.getOldDeviceTagId()).getName());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(6));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(6));
 
 		save(deviceActivity);
 	}
@@ -160,7 +160,7 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(modelAppleSiliconDetailsService.getAppleSilicon(event.getModelAppleSiliconId()).name());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(7));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(7));
 
 		save(deviceActivity);
 	}
@@ -170,7 +170,7 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(modelUnifiedMemoryDetailsService.getUnifiedMemory(event.getModelUnifiedMemoryId()).name());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(8));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(8));
 
 		save(deviceActivity);
 	}
@@ -180,7 +180,7 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(modelStorageDetailsService.getStorage(event.getModelStorageId()).name());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(9));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(9));
 
 		save(deviceActivity);
 	}
@@ -190,7 +190,7 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(modelColorDetailsService.getColor(event.getModelColorId()).name());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(10));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(10));
 
 		save(deviceActivity);
 	}
@@ -200,7 +200,7 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getSerialNumber());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(11));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(11));
 
 		save(deviceActivity);
 	}
@@ -213,7 +213,7 @@ public class DeviceActivityService {
 
 		deviceActivity.setName(batteryMaximumCapacity + " % / " + batteryCycleCount + " cycles");
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(27));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(27));
 
 		save(deviceActivity);
 	}
@@ -223,7 +223,7 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getReportedDefect());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(12));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(12));
 
 		save(deviceActivity);
 	}
@@ -233,7 +233,7 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getCorrectedDefect());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(13));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(13));
 
 		save(deviceActivity);
 	}
@@ -243,7 +243,7 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getBuyingDate().format(ofPattern("dd.MM.yyyy")));
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(14));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(14));
 
 		save(deviceActivity);
 	}
@@ -253,7 +253,7 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getSellingDate().format(ofPattern("dd.MM.yyyy")));
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(15));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(15));
 
 		save(deviceActivity);
 	}
@@ -263,7 +263,7 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(new Price(event.getSellingPrice()).formatAsEuro());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(25));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(25));
 
 		save(deviceActivity);
 	}
@@ -271,9 +271,9 @@ public class DeviceActivityService {
 	@DeviceActivityListener
 	public void on(DeviceNoteAdded event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
-		deviceActivity.setName(deviceNoteRepository.getById(event.getNewNoteId()).getName());
+		deviceActivity.setName(deviceNoteRepository.getDeviceNoteById(event.getNewNoteId()).getName());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(16));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(16));
 
 		save(deviceActivity);
 	}
@@ -283,7 +283,7 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getNoteNewText());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(26));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(26));
 
 		save(deviceActivity);
 	}
@@ -293,7 +293,7 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getOldNoteText());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(17));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(17));
 
 		save(deviceActivity);
 	}
@@ -301,12 +301,12 @@ public class DeviceActivityService {
 	@DeviceActivityListener
 	public void on(DeviceSparePartAdded event) {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
-		DeviceInstalledSparePart deviceInstalledSparePart = deviceInstalledSparePartRepository.getById(event.getDeviceSparePartId());
+		DeviceInstalledSparePart deviceInstalledSparePart = deviceInstalledSparePartRepository.getInstalledSparePartById(event.getDeviceSparePartId());
 		Price sparePartPriceNetto = new Price(deviceInstalledSparePart.getPriceNetto());
 		deviceActivity.setName(sparePartService.getSparePartById(deviceInstalledSparePart.getSparePartId()).name() + ": " +
 			sparePartPriceNetto.formatAsEuro());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(18));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(18));
 
 		save(deviceActivity);
 	}
@@ -317,7 +317,7 @@ public class DeviceActivityService {
 		Price oldSparePartPriceNetto = new Price(event.getOldDeviceSparePartPriceNetto());
 		deviceActivity.setName(event.getOldDeviceSparePartName() + " / " + oldSparePartPriceNetto.formatAsEuro());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(19));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(19));
 
 		save(deviceActivity);
 	}
@@ -328,7 +328,7 @@ public class DeviceActivityService {
 		NamedIdDto businessPartner = businessPartnerDetailsService.getBusinessPartner(event.getSellerBusinessPartnerId());
 		deviceActivity.setName(businessPartner.name());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(20));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(20));
 
 		save(deviceActivity);
 	}
@@ -339,7 +339,7 @@ public class DeviceActivityService {
 		NamedIdDto businessPartner = businessPartnerDetailsService.getBusinessPartner(event.getBuyerBusinessPartnerId());
 		deviceActivity.setName(businessPartner.name());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(21));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(21));
 
 		save(deviceActivity);
 	}
@@ -350,7 +350,7 @@ public class DeviceActivityService {
 		NamedIdDto businessPartner = businessPartnerDetailsService.getBusinessPartner(event.getOldBuyerBusinessPartnerId());
 		deviceActivity.setName(businessPartner.name());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(29));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(29));
 
 		save(deviceActivity);
 	}
@@ -360,7 +360,7 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getNameFormatted());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(28));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(28));
 
 		save(deviceActivity);
 	}
@@ -370,7 +370,7 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getReportedDefect());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(22));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(22));
 
 		save(deviceActivity);
 	}
@@ -380,7 +380,7 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(event.getReportedDefect());
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(23));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(23));
 
 		save(deviceActivity);
 	}
@@ -391,14 +391,14 @@ public class DeviceActivityService {
 		DeviceActivity deviceActivity = new DeviceActivity(event);
 		deviceActivity.setName(String.valueOf(event.getInvoiceNumber()));
 		deviceActivity.setDeviceId(event.getDeviceId());
-		deviceActivity.setActivityType(deviceActivityTypeRepository.getById(24));
+		deviceActivity.setActivityType(deviceActivityTypeRepository.getDeviceActivityById(24));
 
 		save(deviceActivity);
 	}
 
 	@Transactional(readOnly = true)
 	public List<DeviceActivityDto> getActivitiesForDevice(Integer deviceId) {
-		return deviceActivityRepository.getByDeviceIdWithRelations(deviceId)
+		return deviceActivityRepository.getDeviceActivitiesForDevice(deviceId)
 			.stream()
 			.map(activity ->
 				DeviceActivityDto.builder()
@@ -431,7 +431,7 @@ public class DeviceActivityService {
 	}
 
 	private void save(DeviceActivity deviceActivity) {
-		Integer deviceActivityId = deviceActivityRepository.save(deviceActivity);
+		Integer deviceActivityId = deviceActivityRepository.saveDeviceActivity(deviceActivity);
 
 		DeviceActivityCreated deviceActivityCreatedEvent = DeviceActivityCreated.builder()
 			.source(this)

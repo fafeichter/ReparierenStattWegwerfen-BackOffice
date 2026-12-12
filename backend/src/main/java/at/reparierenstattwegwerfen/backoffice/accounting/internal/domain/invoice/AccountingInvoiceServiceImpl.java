@@ -18,7 +18,8 @@ public class AccountingInvoiceServiceImpl implements AccountingInvoiceService {
 	@Transactional
 	@Override
 	public synchronized Integer requestNextInvoiceNumber() {
-		AccountingInvoiceNumber currentNumberInvoiceNumber = accountingInvoiceNumberRepository.getCurrentNumberInvoiceNumber();
+		AccountingInvoiceNumber currentNumberInvoiceNumber = accountingInvoiceNumberRepository
+			.getCurrentAccountingInvoiceNumber();
 		AccountingInvoiceNumber nextInvoiceNumber = currentNumberInvoiceNumber.nextInvoiceNumber();
 		accountingInvoiceNumberRepository.save(nextInvoiceNumber);
 

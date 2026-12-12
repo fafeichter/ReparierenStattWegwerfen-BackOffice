@@ -34,7 +34,7 @@ public interface SpringDataModelColorRepository extends JpaRepository<ModelColor
 		where available_color.model.modelSeries.id in (1, 2, 3)
 		order by available_color.color.sortOrder
 		""")
-	List<ModelColorEntity> getColorsForMacbooks();
+	List<ModelColorEntity> getColorsForMacBooks();
 
 	@Query("""
 		select available_color.color

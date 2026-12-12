@@ -8,11 +8,11 @@ import java.util.List;
  */
 public interface DeviceNoteRepository {
 
-	DeviceNote getById(Integer id);
+	DeviceNote getDeviceNoteById(Integer deviceNoteId);
 
-	DeviceNote save(DeviceNote note);
+	DeviceNote saveDeviceNote(DeviceNote note);
 
-	void deleteById(Integer id);
+	void deleteDeviceNoteById(Integer deviceNoteId);
 
-	List<DeviceNote> getNotesForDevice(Integer deviceId);
+	List<DeviceNote> getDeviceNotesForDevice(Integer deviceId);
 }

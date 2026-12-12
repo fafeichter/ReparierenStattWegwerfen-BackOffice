@@ -11,11 +11,11 @@ import java.util.List;
  */
 public interface DeviceRepository {
 
-	Device getById(Integer id);
+	Device getDeviceById(Integer deviceId);
 
-	Device save(Device device);
+	Device saveDevice(Device device);
 
-	List<Device> findBySellerBusinessPartnerId(Integer sellerBusinessPartnerId);
+	List<Device> getDeviceBySellerBusinessPartnerId(Integer sellerBusinessPartnerId);
 
 	List<Device> getDevicesOrdered();
 
@@ -23,7 +23,7 @@ public interface DeviceRepository {
 
 	List<Device> getDevicesOfferedForSale();
 
-	List<Device> findByBuyerBusinessPartnerId(Integer buyerBusinessPartnerId);
+	List<Device> getByBuyerBusinessPartnerId(Integer buyerBusinessPartnerId);
 
 	void archiveSoldDevices(List<Integer> deviceIds);
 
@@ -31,9 +31,7 @@ public interface DeviceRepository {
 
 	Page<Device> search(Pageable page, Boolean includeInactiveDevices);
 
-	Device getByIdWithRelations(Integer id);
-
 	List<Integer> findDeviceIdsBySerialNumber(String serialNumber);
 
-	List<Integer> findDeviceIdsWithUrl(String deviceUrl);
+	List<Integer> findDeviceIdsByUrl(String deviceUrl);
 }

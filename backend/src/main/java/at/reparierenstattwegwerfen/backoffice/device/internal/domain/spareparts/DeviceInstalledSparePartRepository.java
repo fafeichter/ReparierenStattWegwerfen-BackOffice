@@ -8,11 +8,11 @@ import java.util.List;
  */
 public interface DeviceInstalledSparePartRepository {
 
-	DeviceInstalledSparePart getById(Integer id);
+	DeviceInstalledSparePart getInstalledSparePartById(Integer installedSparePartId);
 
-	DeviceInstalledSparePart save(DeviceInstalledSparePart sparePart);
+	DeviceInstalledSparePart saveInstalledSparePart(DeviceInstalledSparePart sparePart);
 
-	void deleteById(Integer id);
+	void deleteInstalledSparePartById(Integer installedSparePartId);
 
-	List<DeviceInstalledSparePart> getSparePartsForDevice(Integer deviceId);
+	List<DeviceInstalledSparePart> getInstalledSparePartsForDevice(Integer deviceId);
 }

@@ -8,13 +8,13 @@ import org.springframework.data.domain.Pageable;
  * @since 13.10.2026
  */
 public interface BusinessPartnerRepository {
-	Page<BusinessPartner> search(Pageable page);
+	Page<BusinessPartner> searchBusinessPartners(Pageable page);
 
 	BusinessPartner getBusinessPartnerDetails(Integer businessPartnerId);
 
-	BusinessPartner getById(Integer businessPartnerId);
+	BusinessPartner getBusinessPartnerById(Integer businessPartnerId);
 
-	BusinessPartner save(BusinessPartner businessPartner);
+	BusinessPartner saveBusinessPartner(BusinessPartner businessPartner);
 
 	void markBusinessPartnerAsScammer(Integer businessPartnerId);
 

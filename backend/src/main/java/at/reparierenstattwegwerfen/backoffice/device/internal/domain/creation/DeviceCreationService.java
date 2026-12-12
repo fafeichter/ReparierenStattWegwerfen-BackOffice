@@ -49,7 +49,7 @@ public class DeviceCreationService {
 
 		device.setBuyingDate(newDevice.getBuyingDate());
 		device.setUrl(newDevice.getUrl());
-		device.setStatus(deviceStatusRepository.getById(1));
+		device.setStatus(deviceStatusRepository.getDeviceStatusById(1));
 		device.setStatusDate(LocalDateTime.now());
 
 		device.setModelId(newDevice.getModelId());
@@ -91,7 +91,7 @@ public class DeviceCreationService {
 		}
 
 		if (setBatteryStatus) {
-			device.setBatteryStatus(deviceBatteryStatusRepository.getById(batteryHealth.determineStatusId()));
+			device.setBatteryStatus(deviceBatteryStatusRepository.getBatteryStatusById(batteryHealth.determineStatusId()));
 		}
 
 		boolean setSerialNumber = newDevice.getSerialNumber() != null;
@@ -110,7 +110,7 @@ public class DeviceCreationService {
 			businessPartnerPlaceholder, system);
 		device.setSellerBusinessPartnerId(sellerBusinessPartnerId);
 
-		Integer newDeviceId = deviceRepository.save(device).getId();
+		Integer newDeviceId = deviceRepository.saveDevice(device).getId();
 
 		DeviceCreated deviceCreatedEvent = DeviceCreated.builder()
 			.source(this)

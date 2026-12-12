@@ -5,5 +5,5 @@ package at.reparierenstattwegwerfen.backoffice.accounting.internal.domain.invoic
  * @since 13.10.2026
  */
 public interface AccountingInvoiceRepository {
-	AccountingInvoice getById(Integer id);
+	AccountingInvoice getAccountingInvoiceById(Integer accountingInvoiceId);
 }

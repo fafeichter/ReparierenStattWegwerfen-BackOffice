@@ -27,7 +27,7 @@ public class DeviceBatteryStatusService {
 
 	@Transactional(readOnly = true)
 	public List<NamedIdDto> getAllStatus() {
-		return deviceBatteryStatusRepository.getAllStatus()
+		return deviceBatteryStatusRepository.getAllBatteryStatus()
 			.stream()
 			.map(NamedIdDto::from)
 			.toList();
@@ -35,15 +35,15 @@ public class DeviceBatteryStatusService {
 
 	@Transactional
 	public void updateBatteryStatus(Integer deviceId, Integer newBatteryStatusId, UserDetails actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 
 		Integer currentBatteryStatusId = Optional.ofNullable(device.getBatteryStatus())
 			.map(DeviceBatteryStatus::getId)
 			.orElse(null);
 
 		if (!Objects.equals(currentBatteryStatusId, newBatteryStatusId)) {
-			device.setBatteryStatus(deviceBatteryStatusRepository.getById(newBatteryStatusId));
-			deviceRepository.save(device);
+			device.setBatteryStatus(deviceBatteryStatusRepository.getBatteryStatusById(newBatteryStatusId));
+			deviceRepository.saveDevice(device);
 
 			DeviceBatteryStatusChanged deviceBatteryStatusChangedEvent = DeviceBatteryStatusChanged.builder()
 				.source(this).actor(actor)

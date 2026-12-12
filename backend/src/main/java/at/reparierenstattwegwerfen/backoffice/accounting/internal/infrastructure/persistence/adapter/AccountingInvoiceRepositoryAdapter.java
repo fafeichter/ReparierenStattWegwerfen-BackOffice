@@ -19,7 +19,7 @@ public class AccountingInvoiceRepositoryAdapter implements AccountingInvoiceRepo
 	private final AccountingInvoicePersistenceMapper mapper;
 
 	@Override
-	public AccountingInvoice getById(Integer id) {
-		return mapper.toDomain(jpaRepository.getReferenceById(id));
+	public AccountingInvoice getAccountingInvoiceById(Integer accountingInvoiceId) {
+		return mapper.toDomain(jpaRepository.getReferenceById(accountingInvoiceId));
 	}
 }

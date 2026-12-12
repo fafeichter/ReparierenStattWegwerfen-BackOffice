@@ -35,7 +35,7 @@ public interface SpringDataModelAppleSiliconUnifiedMemoryRepository extends JpaR
 		where mem.availableAppleSilicon.model.modelSeries.id in (1, 2, 3)
 		order by mem.unifiedMemory.sortOrder
 		""")
-	List<ModelAppleSiliconUnifiedMemoryEntity> getUnifiedMemoriesForMacbooks();
+	List<ModelAppleSiliconUnifiedMemoryEntity> getUnifiedMemoriesForMacBooks();
 
 	@Query("""
 		select mem.unifiedMemory

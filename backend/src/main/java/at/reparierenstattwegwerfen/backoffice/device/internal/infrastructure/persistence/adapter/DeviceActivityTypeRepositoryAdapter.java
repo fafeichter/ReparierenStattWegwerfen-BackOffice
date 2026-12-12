@@ -7,8 +7,6 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.per
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
-import java.util.Optional;
-
 /**
  * @author Fabian Feichter
  * @since 12.10.2026
@@ -21,12 +19,7 @@ public class DeviceActivityTypeRepositoryAdapter implements DeviceActivityTypeRe
 	private final DeviceActivityPersistenceMapper mapper;
 
 	@Override
-	public Optional<DeviceActivityType> findById(Integer id) {
-		return jpaRepository.findById(id).map(mapper::toDomain);
-	}
-
-	@Override
-	public DeviceActivityType getById(Integer id) {
-		return mapper.toDomain(jpaRepository.getReferenceById(id));
+	public DeviceActivityType getDeviceActivityById(Integer deviceActivityId) {
+		return mapper.toDomain(jpaRepository.getReferenceById(deviceActivityId));
 	}
 }

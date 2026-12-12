@@ -21,8 +21,8 @@ public class DeviceTagsController {
 	private final DeviceTagsService deviceTagsService;
 
 	@GetMapping("/available")
-	public List<NamedIdDto> getAvailableTags(@PathVariable Integer deviceId) {
-		return deviceTagsService.getAvailableTagsForDevice(deviceId);
+	public List<NamedIdDto> getRemainingTags(@PathVariable Integer deviceId) {
+		return deviceTagsService.getRemainingTagsForDevice(deviceId);
 	}
 
 	@PostMapping("/")

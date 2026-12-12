@@ -3,8 +3,8 @@ import { ClrTabsModule } from '@clr/angular';
 import { ActivatedRoute, Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
-import { MacbookList } from '../macbook-list/macbook-list';
-import { IpadList } from '../ipad-list/ipad-list';
+import { MacBookList } from '../macbook-list/macbook-list';
+import { IPadList } from '../ipad-list/ipad-list';
 
 export enum ModelTab {
   MacBook = 'macbook',
@@ -13,7 +13,7 @@ export enum ModelTab {
 
 @Component({
   selector: 'app-models',
-  imports: [ClrTabsModule, MacbookList, IpadList],
+  imports: [ClrTabsModule, MacBookList, IPadList],
   templateUrl: './models.html',
   styleUrl: './models.css',
 })

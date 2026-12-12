@@ -29,6 +29,6 @@ public class ModelAppleSiliconService implements ModelAppleSiliconDetailsService
 	@Transactional(readOnly = true)
 	@Override
 	public NamedIdDto getAppleSilicon(Integer modelAppleSiliconId) {
-		return NamedIdDto.from(modelAppleSiliconRepository.getAppleSilicon(modelAppleSiliconId));
+		return NamedIdDto.from(modelAppleSiliconRepository.getAppleSiliconById(modelAppleSiliconId));
 	}
 }

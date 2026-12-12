@@ -20,20 +20,20 @@ public class BusinessPartnerActivityRepositoryAdapter implements BusinessPartner
 	private final BusinessPartnerActivityPersistenceMapper mapper;
 
 	@Override
-	public BusinessPartnerActivity getById(Integer businessPartnerActivityId) {
+	public BusinessPartnerActivity getBusinessPartnerActivityById(Integer businessPartnerActivityId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(businessPartnerActivityId));
 	}
 
 	@Override
-	public List<BusinessPartnerActivity> getByBusinessPartnerIdWithRelations(Integer businessPartnerId) {
-		return jpaRepository.getByBusinessPartnerIdWithRelations(businessPartnerId)
+	public List<BusinessPartnerActivity> getBusinessPartnerActivitiesForBusinessPartner(Integer businessPartnerId) {
+		return jpaRepository.getBusinessPartnerActivitiesForBusinessPartner(businessPartnerId)
 			.stream()
 			.map(mapper::toDomain)
 			.toList();
 	}
 
 	@Override
-	public Integer save(BusinessPartnerActivity activity) {
+	public Integer saveBusinessPartnerActivity(BusinessPartnerActivity activity) {
 		var entity = mapper.toEntity(activity);
 		return jpaRepository.save(entity).getId();
 	}

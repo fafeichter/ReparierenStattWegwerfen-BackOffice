@@ -23,7 +23,7 @@ public class BusinessPartnerSearchService {
 
 	@Transactional(readOnly = true)
 	public Page<BusinessPartnerDto> search(Pageable page) {
-		return businessPartnerRepository.search(page)
+		return businessPartnerRepository.searchBusinessPartners(page)
 			.map(this::toDto);
 	}
 

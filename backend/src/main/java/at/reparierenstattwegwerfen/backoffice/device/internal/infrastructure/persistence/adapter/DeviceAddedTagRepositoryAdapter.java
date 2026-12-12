@@ -24,7 +24,7 @@ public class DeviceAddedTagRepositoryAdapter implements DeviceAddedTagRepository
 	}
 
 	@Override
-	public void save(DeviceAddedTag deviceAddedTag) {
+	public void saveDeviceTag(DeviceAddedTag deviceAddedTag) {
 		var entity = mapper.toEntity(deviceAddedTag);
 		jpaRepository.save(entity);
 	}

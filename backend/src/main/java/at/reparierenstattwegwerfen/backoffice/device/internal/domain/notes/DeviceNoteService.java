@@ -23,7 +23,7 @@ public class DeviceNoteService {
 
 	@Transactional(readOnly = true)
 	public List<DeviceNoteDto> getNotesForDevice(Integer deviceId) {
-		return deviceNoteRepository.getNotesForDevice(deviceId)
+		return deviceNoteRepository.getDeviceNotesForDevice(deviceId)
 			.stream()
 			.map(note ->
 				DeviceNoteDto.builder()
@@ -41,7 +41,7 @@ public class DeviceNoteService {
 		note.setText(text);
 		note.setDate(LocalDateTime.now());
 
-		Integer newNoteId = deviceNoteRepository.save(note).getId();
+		Integer newNoteId = deviceNoteRepository.saveDeviceNote(note).getId();
 
 		DeviceNoteAdded noteAddedEvent = DeviceNoteAdded.builder()
 			.source(this)
@@ -54,9 +54,9 @@ public class DeviceNoteService {
 
 	@Transactional
 	public void editNote(Integer deviceId, Integer deviceNoteId, String noteNewText, UserDetails actor) {
-		DeviceNote note = deviceNoteRepository.getById(deviceNoteId);
+		DeviceNote note = deviceNoteRepository.getDeviceNoteById(deviceNoteId);
 		note.setText(noteNewText);
-		deviceNoteRepository.save(note);
+		deviceNoteRepository.saveDeviceNote(note);
 
 		DeviceNoteEdited noteEditedEvent = DeviceNoteEdited.builder()
 			.source(this)
@@ -70,8 +70,8 @@ public class DeviceNoteService {
 
 	@Transactional
 	public void deleteNote(Integer deviceId, Integer oldDeviceNoteId, UserDetails actor) {
-		String oldDeviceNoteText = deviceNoteRepository.getById(oldDeviceNoteId).getName();
-		deviceNoteRepository.deleteById(oldDeviceNoteId);
+		String oldDeviceNoteText = deviceNoteRepository.getDeviceNoteById(oldDeviceNoteId).getName();
+		deviceNoteRepository.deleteDeviceNoteById(oldDeviceNoteId);
 
 		DeviceNoteDeleted noteDeletedEvent = DeviceNoteDeleted.builder()
 			.source(this)

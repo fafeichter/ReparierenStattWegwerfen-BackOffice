@@ -1,6 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.model;
 
-import at.reparierenstattwegwerfen.backoffice.shared.NamedId;
 import at.reparierenstattwegwerfen.backoffice.shared.Sortable;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -14,7 +13,7 @@ import lombok.Setter;
 @Table(name = "device_tag")
 @Getter
 @Setter
-public class DeviceTagEntity implements NamedId, Sortable {
+public class DeviceTagEntity implements Sortable {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

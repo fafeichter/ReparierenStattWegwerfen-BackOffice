@@ -21,25 +21,25 @@ public class DeviceNoteRepositoryAdapter implements DeviceNoteRepository {
 	private final DeviceNotePersistenceMapper mapper;
 
 	@Override
-	public DeviceNote getById(Integer id) {
-		return mapper.toDomain(jpaRepository.getReferenceById(id));
+	public DeviceNote getDeviceNoteById(Integer deviceNoteId) {
+		return mapper.toDomain(jpaRepository.getReferenceById(deviceNoteId));
 	}
 
 	@Override
-	public DeviceNote save(DeviceNote note) {
-		var entity = mapper.toEntity(note);
+	public DeviceNote saveDeviceNote(DeviceNote deviceNote) {
+		var entity = mapper.toEntity(deviceNote);
 		var saved = jpaRepository.save(entity);
 		return mapper.toDomain(saved);
 	}
 
 	@Override
-	public void deleteById(Integer id) {
-		jpaRepository.deleteById(id);
+	public void deleteDeviceNoteById(Integer deviceNoteId) {
+		jpaRepository.deleteById(deviceNoteId);
 	}
 
 	@Override
-	public List<DeviceNote> getNotesForDevice(Integer deviceId) {
-		return jpaRepository.getNotesForDevice(deviceId)
+	public List<DeviceNote> getDeviceNotesForDevice(Integer deviceId) {
+		return jpaRepository.getDeviceNotesForDevice(deviceId)
 			.stream()
 			.map(mapper::toDomain)
 			.toList();

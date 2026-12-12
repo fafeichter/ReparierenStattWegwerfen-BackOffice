@@ -22,7 +22,7 @@ public class DeviceActivityWebsocketPublisher {
 
 	@ApplicationModuleListener(readOnlyTransaction = true)
 	void on(DeviceActivityCreated event) {
-		DeviceActivity deviceActivity = deviceActivityRepository.getById(event.getDeviceActivityId());
+		DeviceActivity deviceActivity = deviceActivityRepository.getDeviceActivityById(event.getDeviceActivityId());
 
 		DeviceActivityDto deviceActivityDto = DeviceActivityDto.builder()
 			.deviceActivityId(deviceActivity.getId())

@@ -34,5 +34,5 @@ public interface SpringDataDeviceTagRepository extends JpaRepository<DeviceTagEn
 		)
 		order by t.sortOrder
 		""")
-	List<DeviceTagEntity> getAvailableTagsForDevice(Integer deviceId, Integer modelSeriesId);
+	List<DeviceTagEntity> getRemainingTagsForDevice(Integer deviceId, Integer modelSeriesId);
 }

@@ -25,7 +25,7 @@
           <option disabled selected value="null">
             -- Choose --
           </option>
-          @for (deviceTag of availableDeviceTags(); track deviceTag.id) {
+          @for (deviceTag of remainingDeviceTags(); track deviceTag.id) {
             <option [value]="deviceTag.id">
               {{ deviceTag.name }}
             </option>

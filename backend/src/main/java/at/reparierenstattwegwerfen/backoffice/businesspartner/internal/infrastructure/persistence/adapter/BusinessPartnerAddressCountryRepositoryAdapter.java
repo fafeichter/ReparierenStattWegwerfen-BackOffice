@@ -20,7 +20,7 @@ public class BusinessPartnerAddressCountryRepositoryAdapter implements BusinessP
 	private final BusinessPartnerAddressCountryPersistenceMapper mapper;
 
 	@Override
-	public List<BusinessPartnerAddressCountry> findAll() {
+	public List<BusinessPartnerAddressCountry> getAllBusinessPartnerAddressCountries() {
 		return jpaRepository.findAll()
 			.stream()
 			.map(mapper::toDomain)
@@ -28,12 +28,12 @@ public class BusinessPartnerAddressCountryRepositoryAdapter implements BusinessP
 	}
 
 	@Override
-	public BusinessPartnerAddressCountry getById(Integer id) {
-		return mapper.toDomain(jpaRepository.getReferenceById(id));
+	public BusinessPartnerAddressCountry getBusinessPartnerAddressCountryById(Integer businessPartnerAddressId) {
+		return mapper.toDomain(jpaRepository.getReferenceById(businessPartnerAddressId));
 	}
 
 	@Override
-	public BusinessPartnerAddressCountry getByCode(String code) {
-		return mapper.toDomain(jpaRepository.getByCode(code));
+	public BusinessPartnerAddressCountry getBusinessPartnerAddressCountryByCode(String businessPartnerAddressCode) {
+		return mapper.toDomain(jpaRepository.getByCode(businessPartnerAddressCode));
 	}
 }

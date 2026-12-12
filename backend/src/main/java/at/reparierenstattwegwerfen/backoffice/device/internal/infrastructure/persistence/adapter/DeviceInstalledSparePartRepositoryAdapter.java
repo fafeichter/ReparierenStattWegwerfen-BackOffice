@@ -21,24 +21,24 @@ public class DeviceInstalledSparePartRepositoryAdapter implements DeviceInstalle
 	private final DeviceInstalledSparePartPersistenceMapper mapper;
 
 	@Override
-	public DeviceInstalledSparePart getById(Integer id) {
-		return mapper.toDomain(jpaRepository.getReferenceById(id));
+	public DeviceInstalledSparePart getInstalledSparePartById(Integer installedSparePartId) {
+		return mapper.toDomain(jpaRepository.getReferenceById(installedSparePartId));
 	}
 
 	@Override
-	public DeviceInstalledSparePart save(DeviceInstalledSparePart sparePart) {
+	public DeviceInstalledSparePart saveInstalledSparePart(DeviceInstalledSparePart sparePart) {
 		var entity = mapper.toEntity(sparePart);
 		var saved = jpaRepository.save(entity);
 		return mapper.toDomain(saved);
 	}
 
 	@Override
-	public void deleteById(Integer id) {
-		jpaRepository.deleteById(id);
+	public void deleteInstalledSparePartById(Integer installedSparePartId) {
+		jpaRepository.deleteById(installedSparePartId);
 	}
 
 	@Override
-	public List<DeviceInstalledSparePart> getSparePartsForDevice(Integer deviceId) {
+	public List<DeviceInstalledSparePart> getInstalledSparePartsForDevice(Integer deviceId) {
 		return jpaRepository.getSparePartsForDevice(deviceId)
 			.stream()
 			.map(mapper::toDomain)

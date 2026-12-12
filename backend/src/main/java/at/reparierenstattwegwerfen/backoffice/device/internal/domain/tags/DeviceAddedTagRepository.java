@@ -8,5 +8,5 @@ public interface DeviceAddedTagRepository {
 
 	void removeTagFromDevice(Integer deviceTagId);
 
-	void save(DeviceAddedTag deviceAddedTag);
+	void saveDeviceTag(DeviceAddedTag deviceAddedTag);
 }

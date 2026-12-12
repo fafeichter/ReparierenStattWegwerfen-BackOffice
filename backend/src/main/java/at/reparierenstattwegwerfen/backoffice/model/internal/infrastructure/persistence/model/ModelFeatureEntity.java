@@ -1,6 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.model;
 
-import at.reparierenstattwegwerfen.backoffice.shared.NamedId;
 import at.reparierenstattwegwerfen.backoffice.shared.Sortable;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -14,7 +13,7 @@ import lombok.Setter;
 @Table(name = "model_feature")
 @Getter
 @Setter
-public class ModelFeatureEntity implements NamedId, Sortable {
+public class ModelFeatureEntity implements Sortable {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

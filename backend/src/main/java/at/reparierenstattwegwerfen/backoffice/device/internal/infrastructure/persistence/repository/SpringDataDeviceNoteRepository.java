@@ -19,5 +19,5 @@ public interface SpringDataDeviceNoteRepository extends JpaRepository<DeviceNote
 		where n.deviceId = :deviceId
 		order by n.date desc
 		""")
-	List<DeviceNoteEntity> getNotesForDevice(Integer deviceId);
+	List<DeviceNoteEntity> getDeviceNotesForDevice(Integer deviceId);
 }

@@ -26,7 +26,7 @@ public class DeviceBatteryHealthService {
 
 	@Transactional
 	public void updateBatteryHealth(Integer deviceId, BatteryHealthDto newDeviceBaseBattery, UserDetails actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 
 		if (!Objects.equals(newDeviceBaseBattery.getCycleCount(), device.getBatteryCycleCount()) ||
 			!Objects.equals(newDeviceBaseBattery.getMaximumCapacity(), device.getBatteryMaximumCapacity())) {
@@ -42,10 +42,10 @@ public class DeviceBatteryHealthService {
 
 			if (batteryStatusAutomaticallySetOrUpdated) {
 				device.setBatteryStatus(newDeviceBaseBattery.determineStatusId() != null ?
-					deviceBatteryStatusRepository.getById(newDeviceBaseBattery.determineStatusId()) : null);
+					deviceBatteryStatusRepository.getBatteryStatusById(newDeviceBaseBattery.determineStatusId()) : null);
 			}
 
-			deviceRepository.save(device);
+			deviceRepository.saveDevice(device);
 
 			DeviceBatteryHealthChanged batteryHealthChangedEvent = DeviceBatteryHealthChanged.builder()
 				.source(this)

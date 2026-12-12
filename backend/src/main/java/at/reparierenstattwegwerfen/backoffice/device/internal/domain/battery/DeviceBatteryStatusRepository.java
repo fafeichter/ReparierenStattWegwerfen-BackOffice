@@ -8,7 +8,7 @@ import java.util.List;
  */
 public interface DeviceBatteryStatusRepository {
 
-	DeviceBatteryStatus getById(Integer id);
+	DeviceBatteryStatus getBatteryStatusById(Integer deviceBatteryStatusId);
 
-	List<DeviceBatteryStatus> getAllStatus();
+	List<DeviceBatteryStatus> getAllBatteryStatus();
 }

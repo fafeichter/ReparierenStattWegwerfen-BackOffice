@@ -4,12 +4,10 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.Mod
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelColorRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.mapper.ModelPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository.SpringDataModelColorRepository;
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 
 /**
  * @author Fabian Feichter
@@ -23,18 +21,8 @@ public class ModelColorRepositoryAdapter implements ModelColorRepository {
 	private final ModelPersistenceMapper mapper;
 
 	@Override
-	public Optional<ModelColor> findById(Integer id) {
-		return jpaRepository.findById(id).map(mapper::toDomain);
-	}
-
-	@Override
-	public NamedIdDto getReferenceById(Integer id) {
-		return NamedIdDto.from(jpaRepository.getReferenceById(id));
-	}
-
-	@Override
-	public ModelColor getColor(Integer modelColorId) {
-		return mapper.toDomain(jpaRepository.getColor(modelColorId));
+	public ModelColor getColorById(Integer modelColorId) {
+		return mapper.toDomain(jpaRepository.getReferenceById(modelColorId));
 	}
 
 	@Override
@@ -46,8 +34,8 @@ public class ModelColorRepositoryAdapter implements ModelColorRepository {
 	}
 
 	@Override
-	public List<ModelColor> getColorsForMacbooks() {
-		return jpaRepository.getColorsForMacbooks()
+	public List<ModelColor> getColorsForMacBooks() {
+		return jpaRepository.getColorsForMacBooks()
 			.stream()
 			.map(mapper::toDomain)
 			.toList();

@@ -29,6 +29,6 @@ public class ModelUnifiedMemoryService implements ModelUnifiedMemoryDetailsServi
 	@Transactional(readOnly = true)
 	@Override
 	public NamedIdDto getUnifiedMemory(Integer modelUnifiedMemoryId) {
-		return NamedIdDto.from(modelAppleSiliconUnifiedMemoryRepository.getUnifiedMemory(modelUnifiedMemoryId));
+		return NamedIdDto.from(modelAppleSiliconUnifiedMemoryRepository.getUnifiedMemoryById(modelUnifiedMemoryId));
 	}
 }

@@ -54,11 +54,11 @@ public class ModelCatalogDataProvider {
 	/**
 	 * Only invokes the suppliers that are needed for the given type, so no unnecessary queries are executed.
 	 */
-	private static <T> Stream<T> select(ModelType modelType, Supplier<List<T>> forMacbooks, Supplier<List<T>> forIPads) {
+	private static <T> Stream<T> select(ModelType modelType, Supplier<List<T>> forMacBooks, Supplier<List<T>> forIPads) {
 		return switch (modelType) {
-			case MACBOOK -> forMacbooks.get().stream();
+			case MACBOOK -> forMacBooks.get().stream();
 			case IPAD -> forIPads.get().stream();
-			case ALL -> Stream.concat(forMacbooks.get().stream(), forIPads.get().stream());
+			case ALL -> Stream.concat(forMacBooks.get().stream(), forIPads.get().stream());
 		};
 	}
 
@@ -87,14 +87,14 @@ public class ModelCatalogDataProvider {
 	@Transactional(readOnly = true)
 	public ModelReferenceData getModelReferenceData(ModelType modelType) {
 		List<ModelReferenceData.Storage> storages = toReferences(
-			select(modelType, modelStorageRepository::getStoragesForMacbooks, modelStorageRepository::getStoragesForIPads),
+			select(modelType, modelStorageRepository::getStoragesForMacBooks, modelStorageRepository::getStoragesForIPads),
 			ModelReferenceData.Storage::new
 		);
 
 		List<ModelReferenceData.Memory> unifiedMemories = toReferences(
 			select(
 				modelType,
-				modelAppleSiliconUnifiedMemoryRepository::getUnifiedMemoriesForMacbooks,
+				modelAppleSiliconUnifiedMemoryRepository::getUnifiedMemoriesForMacBooks,
 				modelAppleSiliconUnifiedMemoryRepository::getUnifiedMemoriesForIPads
 			),
 			ModelReferenceData.Memory::new
@@ -102,18 +102,18 @@ public class ModelCatalogDataProvider {
 
 		List<ModelReferenceData.Silicon> silicons = toReferences(
 			select(modelType,
-				modelAppleSiliconRepository::getAppleSiliconsForMacbooks,
+				modelAppleSiliconRepository::getAppleSiliconsForMacBooks,
 				modelAppleSiliconRepository::getAppleSiliconsForIPads),
 			ModelReferenceData.Silicon::new
 		);
 
 		List<ModelReferenceData.Color> colors = toReferences(
-			select(modelType, modelColorRepository::getColorsForMacbooks, modelColorRepository::getColorsForIPads),
+			select(modelType, modelColorRepository::getColorsForMacBooks, modelColorRepository::getColorsForIPads),
 			ModelReferenceData.Color::new
 		);
 
-		List<ModelReferenceData.Model> models = select(modelType, modelRepository::findAllMacBooksWithRelations,
-			modelRepository::findAllIPadsWithRelations)
+		List<ModelReferenceData.Model> models = select(modelType, modelRepository::findAllMacBooks,
+			modelRepository::findAllIPads)
 			.map(ModelCatalogDataProvider::provide)
 			.toList();
 

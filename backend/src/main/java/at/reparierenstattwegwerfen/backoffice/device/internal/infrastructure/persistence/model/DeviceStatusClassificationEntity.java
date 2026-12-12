@@ -1,6 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.model;
 
-import at.reparierenstattwegwerfen.backoffice.shared.NamedId;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,7 +12,7 @@ import lombok.Setter;
 @Table(name = "device_status_classification")
 @Getter
 @Setter
-public class DeviceStatusClassificationEntity implements NamedId {
+public class DeviceStatusClassificationEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

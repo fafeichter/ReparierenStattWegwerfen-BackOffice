@@ -1,6 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.sparepart.internal.infrastructure.persistence.model;
 
-import at.reparierenstattwegwerfen.backoffice.shared.NamedId;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,7 +12,7 @@ import lombok.Setter;
 @Table(name = "spare_part")
 @Getter
 @Setter
-public class SparePartEntity implements NamedId {
+public class SparePartEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -11,11 +11,11 @@ import java.util.List;
  */
 public interface DeviceActivityRepository {
 
-	Integer save(DeviceActivity activity);
+	Integer saveDeviceActivity(DeviceActivity activity);
 
-	DeviceActivity getById(Integer deviceActivityId);
+	DeviceActivity getDeviceActivityById(Integer deviceActivityId);
 
-	List<DeviceActivity> getByDeviceIdWithRelations(Integer deviceId);
+	List<DeviceActivity> getDeviceActivitiesForDevice(Integer deviceId);
 
 	LocalDateTime getLastActivityDateForDevice(Integer deviceId);
 

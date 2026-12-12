@@ -19,7 +19,7 @@ public class BusinessPartnerAddressCountryService {
 
 	@Transactional(readOnly = true)
 	public List<BusinessPartnerAddressCountryDto> getAllCountries() {
-		return addressCountryRepository.findAll()
+		return addressCountryRepository.getAllBusinessPartnerAddressCountries()
 			.stream()
 			.map(address -> BusinessPartnerAddressCountryDto.builder()
 				.id(address.getId())

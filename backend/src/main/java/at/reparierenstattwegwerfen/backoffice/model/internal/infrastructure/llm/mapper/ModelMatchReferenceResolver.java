@@ -29,27 +29,27 @@ public class ModelMatchReferenceResolver {
 	private final ModelAppleSiliconUnifiedMemoryRepository modelMemoryRepository;
 
 	@Named("model")
-	public NamedIdDto model(Integer id) {
-		return modelRepository.getReferenceById(id);
+	public NamedIdDto model(Integer modelId) {
+		return NamedIdDto.from(modelRepository.getModelById(modelId));
 	}
 
 	@Named("color")
-	public NamedIdDto color(Optional<Integer> id) {
-		return id.map(modelColorRepository::getReferenceById).orElse(null);
+	public NamedIdDto color(Optional<Integer> modelColorId) {
+		return NamedIdDto.from(modelColorId.map(modelColorRepository::getColorById).orElse(null));
 	}
 
 	@Named("storage")
-	public NamedIdDto storage(Optional<Integer> id) {
-		return id.map(modelStorageRepository::getReferenceById).orElse(null);
+	public NamedIdDto storage(Optional<Integer> modelStorageId) {
+		return NamedIdDto.from(modelStorageId.map(modelStorageRepository::getStorageById).orElse(null));
 	}
 
 	@Named("silicon")
-	public NamedIdDto silicon(Optional<Integer> id) {
-		return id.map(modelAppleSiliconRepository::getReferenceById).orElse(null);
+	public NamedIdDto silicon(Optional<Integer> modelAppleSiliconId) {
+		return NamedIdDto.from(modelAppleSiliconId.map(modelAppleSiliconRepository::getAppleSiliconById).orElse(null));
 	}
 
 	@Named("memory")
-	public NamedIdDto memory(Optional<Integer> id) {
-		return id.map(modelMemoryRepository::getReferenceById).orElse(null);
+	public NamedIdDto memory(Optional<Integer> modelMemoryId) {
+		return NamedIdDto.from(modelMemoryId.map(modelMemoryRepository::getUnifiedMemoryById).orElse(null));
 	}
 }

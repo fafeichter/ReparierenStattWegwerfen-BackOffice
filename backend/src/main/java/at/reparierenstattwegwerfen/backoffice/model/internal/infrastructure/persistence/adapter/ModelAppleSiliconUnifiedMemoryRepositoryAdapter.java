@@ -4,12 +4,10 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.Mod
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelAppleSiliconUnifiedMemoryRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.mapper.ModelPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository.SpringDataModelAppleSiliconUnifiedMemoryRepository;
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 
 /**
  * @author Fabian Feichter
@@ -23,31 +21,21 @@ public class ModelAppleSiliconUnifiedMemoryRepositoryAdapter implements ModelApp
 	private final ModelPersistenceMapper mapper;
 
 	@Override
-	public Optional<ModelAppleSiliconUnifiedMemory> findById(Integer id) {
-		return jpaRepository.findById(id).map(mapper::toDomain);
+	public ModelAppleSiliconUnifiedMemory getUnifiedMemoryById(Integer modelUnifiedMemoryId) {
+		return mapper.toDomain(jpaRepository.getReferenceById(modelUnifiedMemoryId));
 	}
 
 	@Override
-	public NamedIdDto getReferenceById(Integer id) {
-		return NamedIdDto.from(jpaRepository.getReferenceById(id));
-	}
-
-	@Override
-	public ModelAppleSiliconUnifiedMemory getUnifiedMemory(Integer modelUnifiedMemoryId) {
-		return mapper.toDomain(jpaRepository.getUnifiedMemory(modelUnifiedMemoryId));
-	}
-
-	@Override
-	public List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForModelAndAppleSilicon(Integer modelId, Integer appleSiliconId) {
-		return jpaRepository.getUnifiedMemoriesForModelAndAppleSilicon(modelId, appleSiliconId)
+	public List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForModelAndAppleSilicon(Integer modelId, Integer modelAppleSiliconId) {
+		return jpaRepository.getUnifiedMemoriesForModelAndAppleSilicon(modelId, modelAppleSiliconId)
 			.stream()
 			.map(mapper::toDomain)
 			.toList();
 	}
 
 	@Override
-	public List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForMacbooks() {
-		return jpaRepository.getUnifiedMemoriesForMacbooks()
+	public List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForMacBooks() {
+		return jpaRepository.getUnifiedMemoriesForMacBooks()
 			.stream()
 			.map(mapper::toDomain)
 			.toList();

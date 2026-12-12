@@ -18,5 +18,5 @@ public interface SpringDataDeviceBatteryStatusRepository extends JpaRepository<D
 		from DeviceBatteryStatusEntity n
 		order by n.sortOrder asc
 		""")
-	List<DeviceBatteryStatusEntity> getAllStatus();
+	List<DeviceBatteryStatusEntity> getAllBatteryStatus();
 }

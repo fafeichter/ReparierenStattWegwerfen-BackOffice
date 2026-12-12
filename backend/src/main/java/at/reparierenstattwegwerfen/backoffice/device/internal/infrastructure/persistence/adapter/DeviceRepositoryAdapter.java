@@ -3,7 +3,6 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.pe
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.mapper.DevicePersistenceMapper;
-import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceBaseDetailsRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -21,16 +20,15 @@ import java.util.List;
 public class DeviceRepositoryAdapter implements DeviceRepository {
 
 	private final SpringDataDeviceRepository jpaRepository;
-	private final SpringDataDeviceBaseDetailsRepository baseDetailsRepository;
 	private final DevicePersistenceMapper mapper;
 
 	@Override
-	public Device getById(Integer id) {
-		return mapper.toDomain(jpaRepository.getReferenceById(id));
+	public Device getDeviceById(Integer deviceId) {
+		return mapper.toDomain(jpaRepository.getReferenceById(deviceId));
 	}
 
 	@Override
-	public Device save(Device device) {
+	public Device saveDevice(Device device) {
 		var entity = mapper.toEntity(device);
 		var saved = jpaRepository.save(entity);
 		return mapper.toDomain(saved);
@@ -38,8 +36,8 @@ public class DeviceRepositoryAdapter implements DeviceRepository {
 
 
 	@Override
-	public List<Device> findBySellerBusinessPartnerId(Integer sellerBusinessPartnerId) {
-		return jpaRepository.findBySellerBusinessPartnerId(sellerBusinessPartnerId)
+	public List<Device> getDeviceBySellerBusinessPartnerId(Integer sellerBusinessPartnerId) {
+		return jpaRepository.getDeviceBySellerBusinessPartnerId(sellerBusinessPartnerId)
 			.stream()
 			.map(mapper::toDomain)
 			.toList();
@@ -70,8 +68,8 @@ public class DeviceRepositoryAdapter implements DeviceRepository {
 	}
 
 	@Override
-	public List<Device> findByBuyerBusinessPartnerId(Integer buyerBusinessPartnerId) {
-		return jpaRepository.findByBuyerBusinessPartnerId(buyerBusinessPartnerId)
+	public List<Device> getByBuyerBusinessPartnerId(Integer buyerBusinessPartnerId) {
+		return jpaRepository.getByBuyerBusinessPartnerId(buyerBusinessPartnerId)
 			.stream()
 			.map(mapper::toDomain)
 			.toList();
@@ -94,18 +92,12 @@ public class DeviceRepositoryAdapter implements DeviceRepository {
 	}
 
 	@Override
-	public Device getByIdWithRelations(Integer id) {
-		var entity = baseDetailsRepository.getByIdWithRelations(id);
-		return mapper.toDomain(entity);
-	}
-
-	@Override
 	public List<Integer> findDeviceIdsBySerialNumber(String serialNumber) {
 		return jpaRepository.findDeviceIdsBySerialNumber(serialNumber);
 	}
 
 	@Override
-	public List<Integer> findDeviceIdsWithUrl(String deviceUrl) {
+	public List<Integer> findDeviceIdsByUrl(String deviceUrl) {
 		return jpaRepository.findDeviceIdsByUrl(deviceUrl);
 	}
 }

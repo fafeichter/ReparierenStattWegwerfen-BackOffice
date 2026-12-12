@@ -36,12 +36,12 @@ public class DeviceStatusService {
 
 	@Transactional
 	public void updateStatusOfDevice(Integer deviceId, Integer newStatusId, UserDetails actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getDeviceById(deviceId);
 
 		if (!newStatusId.equals(device.getStatus().getId())) {
-			device.setStatus(deviceStatusRepository.getById(newStatusId));
+			device.setStatus(deviceStatusRepository.getDeviceStatusById(newStatusId));
 			device.setStatusDate(LocalDateTime.now());
-			deviceRepository.save(device);
+			deviceRepository.saveDevice(device);
 
 			DeviceStatusChanged deviceStatusChangedEvent = DeviceStatusChanged.builder()
 				.source(this)
@@ -55,9 +55,9 @@ public class DeviceStatusService {
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
 	public void setDeviceStatusDate(DeviceStatusChanged event) {
-		Device device = deviceRepository.getById(event.getDeviceId());
+		Device device = deviceRepository.getDeviceById(event.getDeviceId());
 		device.setStatusDate(event.getExactTimestamp());
 
-		deviceRepository.save(device);
+		deviceRepository.saveDevice(device);
 	}
 }

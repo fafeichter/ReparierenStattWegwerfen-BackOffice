@@ -42,7 +42,7 @@ public class BusinessPartnerCreationService implements at.reparierenstattwegwerf
 		businessPartner.setFirstName(businessPartnerPlaceholder.getFirstName());
 		businessPartner.setLastName(businessPartnerPlaceholder.getLastName());
 
-		Integer businessPartnerId = businessPartnerRepository.save(businessPartner).getId();
+		Integer businessPartnerId = businessPartnerRepository.saveBusinessPartner(businessPartner).getId();
 
 		BusinessPartnerCreated businessPartnerCreatedEvent = BusinessPartnerCreated.builder()
 			.source(this)
@@ -70,7 +70,7 @@ public class BusinessPartnerCreationService implements at.reparierenstattwegwerf
 		businessPartnerAddress.setZipCode(address.getZipCode());
 		businessPartnerAddress.setCity(address.getCity());
 		businessPartnerAddress.setStreet(address.getStreet());
-		businessPartnerAddress.setCountry(businessPartnerAddressCountryRepository.getById(address.getCountryId()));
+		businessPartnerAddress.setCountry(businessPartnerAddressCountryRepository.getBusinessPartnerAddressCountryById(address.getCountryId()));
 
 		return saveBusinessPartner(businessPartner, businessPartnerAddress, actor);
 	}
@@ -92,7 +92,7 @@ public class BusinessPartnerCreationService implements at.reparierenstattwegwerf
 		businessPartnerAddress.setZipCode(address.getZipCode());
 		businessPartnerAddress.setCity(address.getCity());
 		businessPartnerAddress.setStreet(address.getStreet());
-		businessPartnerAddress.setCountry(businessPartnerAddressCountryRepository.getById(address.getCountryId()));
+		businessPartnerAddress.setCountry(businessPartnerAddressCountryRepository.getBusinessPartnerAddressCountryById(address.getCountryId()));
 
 		CreateBusinessPartnerCompanyDto.CompanyDto company = businessPartnerCompany.getCompany();
 		businessPartner.setName(company.getName());
@@ -103,10 +103,10 @@ public class BusinessPartnerCreationService implements at.reparierenstattwegwerf
 
 	private Integer saveBusinessPartner(BusinessPartner businessPartner, BusinessPartnerAddress businessPartnerAddress,
 										UserDetails actor) {
-		businessPartnerAddress = businessPartnerAddressRepository.save(businessPartnerAddress);
+		businessPartnerAddress = businessPartnerAddressRepository.saveBusinessPartnerAddress(businessPartnerAddress);
 		businessPartner.setAddress(businessPartnerAddress);
 
-		Integer businessPartnerId = businessPartnerRepository.save(businessPartner).getId();
+		Integer businessPartnerId = businessPartnerRepository.saveBusinessPartner(businessPartner).getId();
 
 		BusinessPartnerCreated businessPartnerCreatedEvent = BusinessPartnerCreated.builder()
 			.source(this)
