@@ -79,14 +79,14 @@ export class Person {
 
     const businessPartnerPerson: CreateBusinessPartnerPersonBuyerDto = {
       person: {
-        firstName: personValues!.firstName!,
-        lastName: personValues!.lastName!,
+        firstName: personValues!.firstName!.trim(),
+        lastName: personValues!.lastName!.trim(),
       },
       address: {
-        street: addressValues!.street!,
-        houseNumber: addressValues!.houseNumber!,
-        zipCode: addressValues!.zipCode!,
-        city: addressValues!.city!,
+        street: addressValues!.street!.trim(),
+        houseNumber: addressValues!.houseNumber!.trim(),
+        zipCode: addressValues!.zipCode!.trim(),
+        city: addressValues!.city!.trim(),
         countryId: country!.id as number,
       },
     };

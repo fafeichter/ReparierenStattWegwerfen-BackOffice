@@ -85,13 +85,13 @@ export class DeviceSearch {
     this.isSubmitting.set(true);
     const deviceId = this.deviceSearchForm.controls.deviceId.value;
     if (deviceId !== null) {
-      this.router.navigate(['/devices', deviceId]);
+      this.router.navigate(['/devices', deviceId.trim()]);
     } else {
       const serialNumberFormControl = this.deviceSearchForm.controls.deviceSerialNumber;
       const deviceSerialNumber = serialNumberFormControl.value;
       if (deviceSerialNumber !== null) {
         this.deviceSearchApi
-          .findDeviceIdsBySerialNumber(deviceSerialNumber)
+          .findDeviceIdsBySerialNumber(deviceSerialNumber.trim())
           .subscribe((deviceIds) => {
             if (deviceIds.length === 1) {
               this.router.navigate(['/devices', deviceIds[0]]);
@@ -109,7 +109,7 @@ export class DeviceSearch {
         const urlFormControl = this.deviceSearchForm.controls.deviceUrl;
         const deviceUrl = urlFormControl.value;
         if (deviceUrl !== null) {
-          this.deviceSearchApi.findDeviceIdsByUrl(deviceUrl).subscribe((deviceIds) => {
+          this.deviceSearchApi.findDeviceIdsByUrl(deviceUrl.trim()).subscribe((deviceIds) => {
             if (deviceIds.length === 1) {
               this.router.navigate(['/devices', deviceIds[0]]);
               return;

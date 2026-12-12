@@ -102,18 +102,18 @@ export class Company {
 
     const businessPartnerCompany: CreateBusinessPartnerCompanyBuyerDto = {
       company: {
-        name: companyValues!.name!,
-        uid: companyValues!.uid!,
+        name: companyValues!.name!.trim(),
+        uid: companyValues!.uid!.trim(),
       },
       contactPerson: {
-        firstName: contactPersonValues!.firstName!,
-        lastName: contactPersonValues!.lastName!,
+        firstName: contactPersonValues!.firstName!.trim(),
+        lastName: contactPersonValues!.lastName!.trim(),
       },
       address: {
-        street: addressValues!.street!,
-        houseNumber: addressValues!.houseNumber!,
-        zipCode: addressValues!.zipCode!,
-        city: addressValues!.city!,
+        street: addressValues!.street!.trim(),
+        houseNumber: addressValues!.houseNumber!.trim(),
+        zipCode: addressValues!.zipCode!.trim(),
+        city: addressValues!.city!.trim(),
         countryId: country!.id as number,
       },
     };

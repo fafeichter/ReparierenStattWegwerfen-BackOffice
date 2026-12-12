@@ -69,8 +69,8 @@ export class DefectsModal {
     this.isSubmitting.set(true);
 
     const defects: DeviceDefectsDto = {
-      reportedDefect: this.defectsForm.controls.reportedDefect.value!,
-      correctedDefect: this.defectsForm.controls.correctedDefect.value!,
+      reportedDefect: this.defectsForm.controls.reportedDefect.value!.trim(),
+      correctedDefect: this.defectsForm.controls.correctedDefect.value!.trim(),
     };
 
     this.defectsApi.updateDefects(this.deviceId(), defects).subscribe(() => {

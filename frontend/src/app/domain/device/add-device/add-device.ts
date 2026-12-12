@@ -132,7 +132,7 @@ export class AddDevice {
       modelAppleSiliconId: this.found()!.modelAppleSilicon?.id,
       modelAppleSiliconUnifiedMemoryId: this.found()!.modelAppleSiliconUnifiedMemory?.id,
       modelStorageId: this.found()!.modelStorage?.id,
-      url: this.form.controls.url.value,
+      url: this.form.controls.url.value.trim(),
       serialNumber: this.found()!.serialNumber,
       batteryMaximumCapacity: this.found()!.batteryMaximumCapacity,
       batteryCycleCount: this.found()!.batteryCycleCount,
