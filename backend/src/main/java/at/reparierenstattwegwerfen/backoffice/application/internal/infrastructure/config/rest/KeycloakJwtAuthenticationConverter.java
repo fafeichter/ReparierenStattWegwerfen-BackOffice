@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config.security;
+package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config.rest;
 
 import org.jspecify.annotations.NonNull;
 import org.springframework.core.convert.converter.Converter;

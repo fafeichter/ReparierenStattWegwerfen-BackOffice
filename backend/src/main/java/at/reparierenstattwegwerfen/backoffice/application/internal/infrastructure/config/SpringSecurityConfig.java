@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config.security;
+package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config;
 
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.context.annotation.Configuration;
@@ -11,5 +11,5 @@ import org.springframework.security.core.userdetails.User;
  */
 @Configuration
 @RegisterReflectionForBinding(classes = {SimpleGrantedAuthority.class, User.class})
-class SecurityConfig {
+public class SpringSecurityConfig {
 }

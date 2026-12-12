@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.websocket;
 
-import at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config.security.KeycloakJwtAuthenticationConverter;
+import at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config.rest.KeycloakJwtAuthenticationConverter;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.http.HttpHeaders;

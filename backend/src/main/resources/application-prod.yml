@@ -24,6 +24,16 @@ spring:
         # Gemini API key must be provided via environment variables (https://aistudio.google.com/api-keys)
         api-key: ...
 
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+  endpoint:
+    health:
+      show-details: never
+
 springdoc:
   api-docs:
     enabled: false
