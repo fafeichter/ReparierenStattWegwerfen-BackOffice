@@ -1,6 +1,7 @@
+import { Injector, runInInjectionContext } from '@angular/core';
 import { NgControl } from '@angular/forms';
 import { DeviceSerialNumber } from './device-serial-number.directive';
-import { beforeEach, expect } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 describe('SerialNumber Directive', () => {
   let directive: DeviceSerialNumber;
@@ -8,14 +9,17 @@ describe('SerialNumber Directive', () => {
   let inputElement: HTMLInputElement;
 
   beforeEach(() => {
-    // Create a mock NgControl object with a Vitest spy function
     mockNgControl = {
       control: {
         setValue: vi.fn(),
       },
     };
 
-    directive = new DeviceSerialNumber(mockNgControl as unknown as NgControl);
+    const injector = Injector.create({
+      providers: [{ provide: NgControl, useValue: mockNgControl }],
+    });
+
+    directive = runInInjectionContext(injector, () => new DeviceSerialNumber());
     inputElement = document.createElement('input');
   });
 
