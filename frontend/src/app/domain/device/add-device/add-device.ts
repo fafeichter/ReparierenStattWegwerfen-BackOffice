@@ -77,14 +77,10 @@ export class AddDevice {
       ],
     }),
     price: new FormControl<number | null>(null, [Validators.required, Validators.min(0.01)]),
-    buyingDate: new FormControl<string | null>(null, [
-      Validators.required,
-      (control) => {
-        if (!control.value) return null;
-        const [day, month, year] = control.value.split('.').map(Number);
-        return new Date(year, month - 1, day) <= new Date() ? null : { futureDate: true };
-      },
-    ]),
+    buyingDate: new FormControl<string>(this.today(), {
+      nonNullable: true,
+      validators: [Validators.required],
+    }),
   });
 
   private deviceApi = inject(DeviceControllerService);
@@ -171,9 +167,14 @@ export class AddDevice {
 
   private resetFormState(): void {
     this.form.reset();
-    this.form.controls.buyingDate.setValue(new Date().toLocaleDateString('de-AT'));
+    this.form.controls.buyingDate.setValue(this.today());
     this.found.set(undefined);
     this.selectedAlternative.set(-1);
     this.isSubmitting.set(false);
+  }
+
+  private today(): string {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate()).toLocaleDateString();
   }
 }
