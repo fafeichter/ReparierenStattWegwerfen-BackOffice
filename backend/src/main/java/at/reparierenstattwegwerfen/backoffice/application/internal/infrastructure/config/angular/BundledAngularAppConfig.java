@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config;
+package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config.angular;
 
 import org.jspecify.annotations.NonNull;
 import org.springframework.context.annotation.Configuration;
@@ -17,7 +17,7 @@ import java.io.IOException;
  */
 @Configuration
 @Profile("prod")
-public class AngularConfig implements WebMvcConfigurer {
+public class BundledAngularAppConfig implements WebMvcConfigurer {
 
 	public static final String FRONTEND_LOCATION = "/static";
 	public static final String STATIC_INDEX_HTML = FRONTEND_LOCATION + "/index.html";

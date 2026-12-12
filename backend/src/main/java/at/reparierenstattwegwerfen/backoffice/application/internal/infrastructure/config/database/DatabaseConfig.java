@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config;
+package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config.database;
 
 import jakarta.persistence.EntityManagerFactory;
 import liquibase.integration.spring.SpringLiquibase;

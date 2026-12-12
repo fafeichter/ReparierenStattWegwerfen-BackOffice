@@ -30,5 +30,5 @@ springdoc:
   swagger-ui:
     enabled: false
 
-websocket:
-  allowed-origins: https://office.fabian-feichter.at
+app:
+  httpUrl: https://office.fabian-feichter.at

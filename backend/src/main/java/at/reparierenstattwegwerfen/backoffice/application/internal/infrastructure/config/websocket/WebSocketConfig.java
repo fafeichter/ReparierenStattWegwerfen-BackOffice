@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config;
+package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config.websocket;
 
 import at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.websocket.WebSocketJwtInboundChannelInterceptor;
 import at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.websocket.WebSocketSessionRegistry;
@@ -40,13 +40,13 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 	@Qualifier("messageBrokerTaskScheduler")
 	private final TaskScheduler heartbeatScheduler;
 
-	@Value("${websocket.allowed-origins:#{null}}")
-	private String[] allowedOrigins;
+	@Value("${app.httpUrl:#{null}}")
+	private String[] appHttpUrl;
 
 	@Override
 	public void registerStompEndpoints(StompEndpointRegistry endpoints) {
 		endpoints.addEndpoint("/ws")
-			.setAllowedOriginPatterns(allowedOrigins);
+			.setAllowedOriginPatterns(appHttpUrl);
 	}
 
 	@Override

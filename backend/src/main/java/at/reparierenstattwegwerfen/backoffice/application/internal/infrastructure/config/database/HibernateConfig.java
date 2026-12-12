@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config;
+package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.config.database;
 
 import org.hibernate.persister.entity.JoinedSubclassEntityPersister;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;

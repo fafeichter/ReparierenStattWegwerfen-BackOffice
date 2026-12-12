@@ -24,11 +24,11 @@ management:
   endpoints:
     web:
       cors:
-        allowed-origins: http://localhost:4200
+        allowed-origins: ${app.httpUrl}
         allowed-methods: GET
 
-websocket:
-  allowed-origins: http://localhost:4200
+app:
+  httpUrl: http://localhost:4200
 
 logging:
   level:
