@@ -38,7 +38,7 @@
           {{ deviceBuying()?.seller?.name }}
         </a>
         <button
-          [queryParams]="{ 'edit-address': true, 'device-id':  deviceId()}"
+          [queryParams]="{ 'editAddress': true, 'deviceId':  deviceId()}"
           [routerLink]="['/businesspartners', deviceBuying()?.seller?.id]" class="btn btn-link ml-1!">
           <cds-icon shape="pop-out"/>
           Edit

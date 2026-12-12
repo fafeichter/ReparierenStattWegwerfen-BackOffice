@@ -5,10 +5,6 @@ import lombok.Getter;
 import lombok.Setter;
 
 /**
- * Basis-Entity für alle Business Partner (Class Table Inheritance / JOINED).
- * Gemeinsame Daten liegen in {@code business_partner}, typspezifische Daten in
- * {@code business_partner_person} bzw. {@code business_partner_company}.
- *
  * @author Fabian Feichter
  * @since 25.05.2026
  */

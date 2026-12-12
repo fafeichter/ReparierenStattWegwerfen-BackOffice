@@ -70,10 +70,9 @@ export class Contact {
   );
   private route = inject(ActivatedRoute);
   addressEditModeActive = signal<boolean>(
-    this.route.snapshot.queryParamMap.get('edit-address') === 'true',
+    this.route.snapshot.queryParamMap.get('editAddress') === 'true',
   );
-  private rawDeviceId = this.route.snapshot.queryParamMap.get('device-id');
-  deviceId = signal<number | undefined>(this.rawDeviceId ? Number(this.rawDeviceId) : undefined);
+  deviceId = signal(Number(this.route.snapshot.queryParamMap.get('deviceId')) || undefined);
 
   constructor() {
     effect(() => {

@@ -15,16 +15,16 @@
         <clr-input-container>
           <input appAutofocus clrInput deviceSerialNumber formControlName="newSerialNumber" type="text">
           <clr-control-error *clrIfError="'required'">
-            Serial number must be provided
+            Serial Number must be provided
           </clr-control-error>
           <clr-control-error *clrIfError="'min'">
-            Serial number must be at least 10 characters long
+            Serial Number must be at least 10 characters long
           </clr-control-error>
           <clr-control-error *clrIfError="'max'">
-            Serial number must be at max 12 characters long
+            Serial Number must be at max 12 characters long
           </clr-control-error>
           <clr-control-error *clrIfError="'pattern'">
-            Serial number must only contain characters and digits
+            Serial Number must only contain characters and digits
           </clr-control-error>
         </clr-input-container>
         <button (click)="serialNumberEditModeActive.set(false)" class="btn btn-link" type="button">

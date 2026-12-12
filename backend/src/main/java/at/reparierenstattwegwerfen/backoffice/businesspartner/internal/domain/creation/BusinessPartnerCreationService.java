@@ -1,8 +1,10 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.creation;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPartnerDto;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPartnerCompanyDto;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPartnerPersonDto;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPartnerPlaceholderDto;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartner;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartnerCompany;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartnerPerson;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartnerRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddress;
@@ -22,7 +24,10 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @RequiredArgsConstructor
-@RegisterReflectionForBinding(CreateBusinessPartnerDto.class)
+@RegisterReflectionForBinding({
+	CreateBusinessPartnerPersonDto.class,
+	CreateBusinessPartnerCompanyDto.class
+})
 public class BusinessPartnerCreationService implements at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerCreationService {
 
 	private final BusinessPartnerRepository businessPartnerRepository;
@@ -51,21 +56,55 @@ public class BusinessPartnerCreationService implements at.reparierenstattwegwerf
 
 	@Transactional
 	@Override
-	public Integer createBusinessPartner(CreateBusinessPartnerDto businessPartnerDto, UserDetails actor) {
-		BusinessPartner businessPartner = new BusinessPartnerPerson();
-		businessPartner.setFirstName(businessPartnerDto.getFirstName());
-		businessPartner.setLastName(businessPartnerDto.getLastName());
+	public Integer createBusinessPartnerPerson(CreateBusinessPartnerPersonDto businessPartnerPerson, UserDetails actor) {
+		BusinessPartnerPerson businessPartner = new BusinessPartnerPerson();
 
+		CreateBusinessPartnerPersonDto.PersonDto person = businessPartnerPerson.getPerson();
+		businessPartner.setFirstName(person.getFirstName());
+		businessPartner.setLastName(person.getLastName());
+
+		CreateBusinessPartnerPersonDto.AddressDto address = businessPartnerPerson.getAddress();
 		BusinessPartnerAddress businessPartnerAddress = new BusinessPartnerAddress();
-		businessPartnerAddress.setStreet(businessPartnerDto.getStreet());
-		businessPartnerAddress.setHouseNumber(businessPartnerDto.getHouseNumber());
-		businessPartnerAddress.setZipCode(businessPartnerDto.getZipCode());
-		businessPartnerAddress.setCity(businessPartnerDto.getCity());
-		businessPartnerAddress.setStreet(businessPartnerDto.getStreet());
-		businessPartnerAddress.setCountry(businessPartnerAddressCountryRepository.getById(businessPartnerDto.getCountryId()));
+		businessPartnerAddress.setStreet(address.getStreet());
+		businessPartnerAddress.setHouseNumber(address.getHouseNumber());
+		businessPartnerAddress.setZipCode(address.getZipCode());
+		businessPartnerAddress.setCity(address.getCity());
+		businessPartnerAddress.setStreet(address.getStreet());
+		businessPartnerAddress.setCountry(businessPartnerAddressCountryRepository.getById(address.getCountryId()));
 
-		BusinessPartnerAddress address = businessPartnerAddressRepository.save(businessPartnerAddress);
-		businessPartner.setAddress(address);
+		return saveBusinessPartner(businessPartner, businessPartnerAddress, actor);
+	}
+
+	@Transactional
+	@Override
+	public Integer createBusinessPartnerCompany(CreateBusinessPartnerCompanyDto businessPartnerCompany,
+												UserDetails actor) {
+		BusinessPartnerCompany businessPartner = new BusinessPartnerCompany();
+
+		CreateBusinessPartnerCompanyDto.ContactPersonDto contactPerson = businessPartnerCompany.getContactPerson();
+		businessPartner.setFirstName(contactPerson.getFirstName());
+		businessPartner.setLastName(contactPerson.getLastName());
+
+		CreateBusinessPartnerCompanyDto.AddressDto address = businessPartnerCompany.getAddress();
+		BusinessPartnerAddress businessPartnerAddress = new BusinessPartnerAddress();
+		businessPartnerAddress.setStreet(address.getStreet());
+		businessPartnerAddress.setHouseNumber(address.getHouseNumber());
+		businessPartnerAddress.setZipCode(address.getZipCode());
+		businessPartnerAddress.setCity(address.getCity());
+		businessPartnerAddress.setStreet(address.getStreet());
+		businessPartnerAddress.setCountry(businessPartnerAddressCountryRepository.getById(address.getCountryId()));
+
+		CreateBusinessPartnerCompanyDto.CompanyDto company = businessPartnerCompany.getCompany();
+		businessPartner.setName(company.getName());
+		businessPartner.setUid(company.getUid());
+
+		return saveBusinessPartner(businessPartner, businessPartnerAddress, actor);
+	}
+
+	private Integer saveBusinessPartner(BusinessPartner businessPartner, BusinessPartnerAddress businessPartnerAddress,
+										UserDetails actor) {
+		businessPartnerAddress = businessPartnerAddressRepository.save(businessPartnerAddress);
+		businessPartner.setAddress(businessPartnerAddress);
 
 		Integer businessPartnerId = businessPartnerRepository.save(businessPartner).getId();
 
@@ -78,7 +117,7 @@ public class BusinessPartnerCreationService implements at.reparierenstattwegwerf
 			.source(this)
 			.actor(actor)
 			.businessPartnerId(businessPartnerId)
-			.businessPartnerAddressId(address.getId())
+			.businessPartnerAddressId(businessPartnerAddress.getId())
 			.build();
 
 		events.publishEvent(businessPartnerCreatedEvent);

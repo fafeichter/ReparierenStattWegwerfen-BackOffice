@@ -37,7 +37,7 @@ export class Notes {
 
   editNoteModalOpen = signal<boolean>(false);
   noteIdInEditMode = signal<number | undefined>(undefined);
-  readonly noteInEditMode = computed(() =>
+  noteInEditMode = computed(() =>
     this.deviceNotes().find((note) => note.noteId === this.noteIdInEditMode()),
   );
   private notesApi = inject(DeviceNotesControllerService);

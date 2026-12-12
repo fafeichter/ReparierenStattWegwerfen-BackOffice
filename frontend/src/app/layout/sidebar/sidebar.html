@@ -5,11 +5,11 @@
   </a>
   <div class="nav-divider"></div>
   <a [routerLink]="['/devices']" clrVerticalNavLink routerLinkActive="active">
-    <cds-icon clrVerticalNavIcon shape="computer"/>
+    <cds-icon [shape]="DEVICE_ICONS.DEVICES" clrVerticalNavIcon/>
     Devices
   </a>
   <a [routerLink]="['/businesspartners']" clrVerticalNavLink routerLinkActive="active">
-    <cds-icon clrVerticalNavIcon shape="user"/>
+    <cds-icon [shape]="BUSINESS_PARTNER_ICONS.BUSINESS_PARTNERS" clrVerticalNavIcon/>
     Business Partners
   </a>
   <div class="nav-divider"></div>
@@ -19,7 +19,7 @@
     fragment: 'ignored',
     matrixParams: 'ignored'
   }" [routerLink]="['/models']" clrVerticalNavLink routerLinkActive="active">
-    <cds-icon clrVerticalNavIcon shape="pod"/>
+    <cds-icon [shape]="MODEL_ICONS.MODELS" clrVerticalNavIcon/>
     Models
   </a>
 </clr-vertical-nav>

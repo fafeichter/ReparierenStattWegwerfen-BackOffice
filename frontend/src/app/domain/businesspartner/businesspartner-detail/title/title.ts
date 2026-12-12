@@ -3,11 +3,13 @@ import { ActivatedRouteSnapshot } from '@angular/router';
 import {
   BusinessPartnerCompanyDetailDto,
   BusinessPartnerControllerService,
+  BusinessPartnerPersonDetailDto,
 } from '@api/businesspartner';
-import { ClrLabel } from '@clr/angular';
+import { ClrIcon, ClrLabel } from '@clr/angular';
+import { BUSINESS_PARTNER_ICONS } from '../../businesspartner-icons';
 
 @Component({
-  imports: [ClrLabel],
+  imports: [ClrLabel, ClrIcon],
   selector: 'app-title',
   styleUrl: './title.css',
   templateUrl: './title.html',
@@ -25,4 +27,6 @@ export class Title {
     this.businessPartnerResource.hasValue() ? this.businessPartnerResource.value() : undefined,
   );
   protected readonly BusinessPartnerCompanyDetailDto = BusinessPartnerCompanyDetailDto;
+  protected readonly BusinessPartnerPersonDetailDto = BusinessPartnerPersonDetailDto;
+  protected readonly BUSINESS_PARTNER_ICONS = BUSINESS_PARTNER_ICONS;
 }

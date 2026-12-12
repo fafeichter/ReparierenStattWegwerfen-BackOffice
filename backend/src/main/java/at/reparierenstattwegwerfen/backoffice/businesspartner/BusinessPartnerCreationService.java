@@ -8,7 +8,9 @@ import org.springframework.security.core.userdetails.UserDetails;
  */
 public interface BusinessPartnerCreationService {
 
-	Integer createBusinessPartner(CreateBusinessPartnerDto businessPartnerDto, UserDetails actor);
+	Integer createBusinessPartnerPerson(CreateBusinessPartnerPersonDto businessPartnerPerson, UserDetails actor);
+
+	Integer createBusinessPartnerCompany(CreateBusinessPartnerCompanyDto businessPartnerCompany, UserDetails actor);
 
 	Integer createBusinessPartnerPlaceholder(CreateBusinessPartnerPlaceholderDto businessPartnerPlaceholder, UserDetails actor);
 

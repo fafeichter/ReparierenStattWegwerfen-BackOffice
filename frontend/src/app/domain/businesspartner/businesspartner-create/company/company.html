@@ -1,0 +1,176 @@
+<form (ngSubmit)="createBusinessPartnerCompany()" [formGroup]="businessPartnerCompanyForm" autocomplete="off"
+      class="clr-form-full-width" clrForm clrLabelSize="4">
+  <clr-card>
+    <clr-card-body formGroupName="contactPerson">
+      <clr-card-body-title class="mb-0!">
+        <clr-badge clrColor="info">
+          1
+        </clr-badge>
+        Contact Person
+      </clr-card-body-title>
+      <div class="card-block">
+        <div class="clr-row">
+          <div class="clr-col-md-3">
+            <clr-input-container>
+              <label class="clr-required-mark">
+                First Name
+              </label>
+              <input clrInput formControlName="firstName" required type="text"/>
+              <clr-control-error *clrIfError="'required'">
+                First Name is required
+              </clr-control-error>
+            </clr-input-container>
+          </div>
+          <div class="clr-col-md-3">
+            <clr-input-container>
+              <label class="clr-required-mark">
+                Last Name
+              </label>
+              <input clrInput formControlName="lastName" required type="text"/>
+              <clr-control-error *clrIfError="'required'">
+                Last Name is required
+              </clr-control-error>
+            </clr-input-container>
+          </div>
+        </div>
+      </div>
+    </clr-card-body>
+    <clr-card-body formGroupName="company">
+      <clr-card-body-title class="mb-0!">
+        <clr-badge clrColor="info">
+          2
+        </clr-badge>
+        Company
+      </clr-card-body-title>
+      <div class="card-block">
+        <div class="clr-row">
+          <div class="clr-col-md-3">
+            <clr-input-container>
+              <label class="clr-required-mark">
+                Name
+              </label>
+              <input #companyName appAutofocus clrInput formControlName="name" required type="text"/>
+              <clr-control-error *clrIfError="'required'">
+                Name is required
+              </clr-control-error>
+            </clr-input-container>
+          </div>
+          <div class="clr-col-md-3">
+            <clr-input-container>
+              <label class="clr-required-mark">
+                UID
+              </label>
+              <input clrInput formControlName="uid" required type="text"/>
+              @if (companyName.value) {
+                <clr-control-helper>
+                  <a [href]="'https://www.google.com/search?q=' + encodeURIComponent(companyName.value + ' firma uid')"
+                     target="_blank">
+                    Search for company UID
+                    <cds-icon shape="pop-out"/>
+                  </a>
+                </clr-control-helper>
+              }
+              <clr-control-error *clrIfError="'required'">
+                UID is required
+              </clr-control-error>
+              <clr-control-error *clrIfError="'min'">
+                UID must be at max 8 characters long
+              </clr-control-error>
+              <clr-control-error *clrIfError="'max'">
+                UID must be at max 12 characters long
+              </clr-control-error>
+            </clr-input-container>
+          </div>
+        </div>
+      </div>
+    </clr-card-body>
+    <clr-card-body formGroupName="address">
+      <clr-card-body-title class="mb-0!">
+        <clr-badge clrColor="info">
+          3
+        </clr-badge>
+        Address
+      </clr-card-body-title>
+      <div class="card-block">
+        <div class="clr-row">
+          <div class="clr-col-md-3">
+            <clr-input-container>
+              <label class="clr-required-mark">
+                Street
+              </label>
+              <input clrInput formControlName="street" required type="text"/>
+              <clr-control-error *clrIfError="'required'">
+                Street is required
+              </clr-control-error>
+            </clr-input-container>
+          </div>
+          <div class="clr-col-md-3">
+            <clr-input-container>
+              <label class="clr-required-mark">
+                House Number
+              </label>
+              <input class="clr-col-4" clrInput formControlName="houseNumber" required type="text"/>
+              <clr-control-error *clrIfError="'required'">
+                House Number is required
+              </clr-control-error>
+            </clr-input-container>
+          </div>
+        </div>
+        <div class="clr-row">
+          <div class="clr-col-md-3">
+            <clr-input-container>
+              <label class="clr-required-mark">
+                ZIP Code
+              </label>
+              <input class="clr-col-5" clrInput formControlName="zipCode" required type="text"/>
+              <clr-control-error *clrIfError="'required'">
+                ZIP Code is required
+              </clr-control-error>
+            </clr-input-container>
+          </div>
+          <div class="clr-col-md-3">
+            <clr-input-container>
+              <label class="clr-required-mark">
+                City
+              </label>
+              <input clrInput formControlName="city" required type="text"/>
+              <clr-control-error *clrIfError="'required'">
+                City is required
+              </clr-control-error>
+            </clr-input-container>
+          </div>
+        </div>
+        <div class="clr-row">
+          <div class="clr-col-md-3">
+            <clr-datalist-container>
+              <label class="clr-required-mark">
+                Country
+              </label>
+              <input class="clr-col-7" clrDatalistInput formControlName="country" placeholder="-- Choose --"
+                     required/>
+              <datalist>
+                <datalist>
+                  @for (country of businessPartnerAddressCountries(); track country.id) {
+                    <option [value]="countryLabel(country)"></option>
+                  }
+                </datalist>
+              </datalist>
+            </clr-datalist-container>
+          </div>
+        </div>
+      </div>
+    </clr-card-body>
+  </clr-card>
+  <div>
+    <clr-button-group class="btn-primary mt-4">
+      <clr-button (click)="cancelForm()" class="btn btn-link" type="button">
+        <cds-icon shape="close"/>
+        Cancel
+      </clr-button>
+      <clr-button [clrLoading]="isSubmitting()" [disabled]="businessPartnerCompanyForm.invalid" class="btn btn-primary"
+                  type="submit">
+        Add Business Partner
+      </clr-button>
+    </clr-button-group>
+  </div>
+</form>

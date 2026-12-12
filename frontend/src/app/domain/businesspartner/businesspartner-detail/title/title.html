@@ -1,17 +1,24 @@
 @if (businessPartner(); as businessPartner) {
-  @if (businessPartner.type === BusinessPartnerCompanyDetailDto.TypeEnum.Company) {
-    <h1>
-      {{ businessPartner.name }}
-    </h1>
-    <clr-label>
-      Company
-    </clr-label>
-  } @else {
-    <h1>
-      {{ businessPartner.firstName }} {{ businessPartner.lastName }}
-    </h1>
-    <clr-label>
-      Person
-    </clr-label>
-  }
+  <h1>
+    @switch (businessPartner.type) {
+      @case (BusinessPartnerPersonDetailDto.TypeEnum.Person) {
+        {{ businessPartner.firstName }} {{ businessPartner.lastName }}
+      }
+      @case (BusinessPartnerCompanyDetailDto.TypeEnum.Company) {
+        {{ businessPartner.name }}
+      }
+    }
+  </h1>
+  <clr-label>
+    @switch (businessPartner.type) {
+      @case (BusinessPartnerPersonDetailDto.TypeEnum.Person) {
+        <cds-icon [shape]="BUSINESS_PARTNER_ICONS.BUSINESS_PARTNER_PERSON"/>
+        Person
+      }
+      @case (BusinessPartnerCompanyDetailDto.TypeEnum.Company) {
+        <cds-icon [shape]="BUSINESS_PARTNER_ICONS.BUSINESS_PARTNER_COMPANY"/>
+        Company
+      }
+    }
+  </clr-label>
 }

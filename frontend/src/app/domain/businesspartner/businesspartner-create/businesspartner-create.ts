@@ -1,23 +1,30 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, inject, signal } from '@angular/core';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { ReactiveFormsModule } from '@angular/forms';
 import {
   ClrButtonGroupModule,
   ClrDatalistModule,
   ClrInputModule,
   ClrLoadingButtonModule,
   ClrLoadingModule,
+  ClrRadioModule,
   ClrSelectModule,
 } from '@clr/angular';
-import {
-  BusinessPartnerAddressCountryControllerService,
-  BusinessPartnerAddressCountryDto,
-} from '@api/businesspartner';
 import { ActivatedRoute, Router } from '@angular/router';
-import {
-  CreateBuyerBusinessPartnerForDeviceDto,
-  DeviceBusinessPartnerControllerService,
-} from '@api/device';
-import { Autofocus } from '../../../clarity-addons/input/autofocus';
+import { map } from 'rxjs';
+import { Person } from './person/person';
+import { Company } from './company/company';
+import { BUSINESS_PARTNER_ICONS } from '../businesspartner-icons';
+
+export enum BusinessPartnerType {
+  Person = 'Person',
+  Company = 'Company',
+}
+
+export const BUSINESS_PARTNER_TYPE_ICONS: Record<BusinessPartnerType, string> = {
+  [BusinessPartnerType.Person]: BUSINESS_PARTNER_ICONS.BUSINESS_PARTNER_PERSON,
+  [BusinessPartnerType.Company]: BUSINESS_PARTNER_ICONS.BUSINESS_PARTNER_COMPANY,
+};
 
 @Component({
   selector: 'app-businesspartner-create',
@@ -26,77 +33,54 @@ import { Autofocus } from '../../../clarity-addons/input/autofocus';
     ReactiveFormsModule,
     ClrSelectModule,
     ClrButtonGroupModule,
-    Autofocus,
     ClrLoadingModule,
     ClrLoadingButtonModule,
     ClrDatalistModule,
+    ClrRadioModule,
+    Person,
+    Company,
   ],
   templateUrl: './businesspartner-create.html',
   styleUrl: './businesspartner-create.css',
 })
 export class BusinesspartnerCreate {
-  businessPartnerForm = new FormGroup({
-    firstName: new FormControl<string | null>(null, [Validators.required]),
-    lastName: new FormControl<string | null>(null, [Validators.required]),
-    street: new FormControl<string | null>(null, [Validators.required]),
-    houseNumber: new FormControl<string | null>(null, [Validators.required]),
-    zipCode: new FormControl<string | null>(null, [Validators.required]),
-    city: new FormControl<string | null>(null, [Validators.required]),
-    businessPartnerCountry: new FormControl<string | null>(null, [Validators.required]),
-  });
-  isSubmitting = signal<boolean>(false);
+  readonly businessPartnerTypes = Object.values(BusinessPartnerType);
+  businessPartnerTypeIcons = BUSINESS_PARTNER_TYPE_ICONS;
+  protected readonly BusinessPartnerType = BusinessPartnerType;
   private route = inject(ActivatedRoute);
-  private rawDeviceId = this.route.snapshot.queryParamMap.get('device-id');
-  deviceId = signal<number | undefined>(this.rawDeviceId ? Number(this.rawDeviceId) : undefined);
-  private readonly countriesResource = inject(
-    BusinessPartnerAddressCountryControllerService,
-  ).getAllCountriesResource();
-  readonly businessPartnerAddressCountries = computed(() =>
-    this.countriesResource.hasValue() ? this.countriesResource.value() : [],
+  selectedBusinessPartnerType = toSignal(
+    this.route.queryParamMap.pipe(
+      map(
+        (params) => this.parseBusinessPartnerType(params.get('type')) ?? BusinessPartnerType.Person,
+      ),
+    ),
+    { requireSync: true },
   );
-  private deviceBusinessPartnerApi = inject(DeviceBusinessPartnerControllerService);
+  deviceId = signal(Number(this.route.snapshot.queryParamMap.get('deviceId')) || undefined);
   private router = inject(Router);
 
-  countryLabel(country: BusinessPartnerAddressCountryDto): string {
-    return `${country.code} - ${country.name}`;
+  constructor() {
+    this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((params) => {
+      const businessPartnerTypeRaw = params.get('type');
+      const businessPartnerType =
+        this.parseBusinessPartnerType(businessPartnerTypeRaw) ?? BusinessPartnerType.Person;
+
+      if (businessPartnerTypeRaw !== businessPartnerType) {
+        this.selectType(businessPartnerType);
+      }
+    });
   }
 
-  createBusinessPartner() {
-    this.isSubmitting.set(true);
-
-    const countryValue = this.businessPartnerForm.value.businessPartnerCountry;
-    const country = this.businessPartnerAddressCountries().find(
-      (country) => this.countryLabel(country) === countryValue,
-    );
-
-    const businessPartner: CreateBuyerBusinessPartnerForDeviceDto = {
-      firstName: this.businessPartnerForm.controls.firstName.value!,
-      lastName: this.businessPartnerForm.controls.lastName.value!,
-      street: this.businessPartnerForm.controls.street.value!,
-      houseNumber: this.businessPartnerForm.controls.houseNumber.value!,
-      zipCode: this.businessPartnerForm.controls.zipCode.value!,
-      city: this.businessPartnerForm.controls.city.value!,
-      countryId: country?.id as number,
-    };
-
-    this.deviceBusinessPartnerApi
-      .createBuyerBusinessPartnerForDevice(this.deviceId()!, businessPartner)
-      .subscribe(() => {
-        this.isSubmitting.set(false);
-
-        if (!this.deviceId()) {
-          this.isSubmitting.set(false);
-        } else {
-          this.router.navigate(['/devices', this.deviceId()]);
-        }
-      });
+  selectType(type: BusinessPartnerType): void {
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { type },
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
   }
 
-  cancelForm() {
-    if (!this.deviceId()) {
-      this.isSubmitting.set(false);
-    } else {
-      this.router.navigate(['/devices', this.deviceId()]);
-    }
+  private parseBusinessPartnerType(value: string | null): BusinessPartnerType | undefined {
+    return this.businessPartnerTypes.find((type) => type.toLowerCase() === value?.toLowerCase());
   }
 }

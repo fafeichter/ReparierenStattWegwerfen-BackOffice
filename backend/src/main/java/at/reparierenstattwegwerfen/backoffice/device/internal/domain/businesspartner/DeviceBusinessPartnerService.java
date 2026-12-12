@@ -1,15 +1,14 @@
-package at.reparierenstattwegwerfen.backoffice.device.internal.domain;
+package at.reparierenstattwegwerfen.backoffice.device.internal.domain.businesspartner;
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerCreationService;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerDetailsService;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPartnerDto;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.CreateBuyerBusinessPartnerForDeviceDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceBusinesspartnerDto;
 import at.reparierenstattwegwerfen.backoffice.event.DeviceBusinessPartnerSetAsBuyer;
 import at.reparierenstattwegwerfen.backoffice.event.DeviceBusinessPartnerUnsetAsBuyer;
 import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.BeanUtils;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
@@ -45,28 +44,6 @@ public class DeviceBusinessPartnerService {
 			.soldDevices(soldDevices)
 			.boughtDevices(boughtDevices)
 			.build();
-	}
-
-	@Transactional
-	public void createBuyerBusinessPartnerForDevice(Integer deviceId,
-													CreateBuyerBusinessPartnerForDeviceDto buyerBusinessPartnerForDevice,
-													UserDetails actor) {
-		CreateBusinessPartnerDto createBusinessPartnerDto = new CreateBusinessPartnerDto();
-		BeanUtils.copyProperties(buyerBusinessPartnerForDevice, createBusinessPartnerDto);
-
-		Integer buyerBusinessPartnerId = businessPartnerService.createBusinessPartner(createBusinessPartnerDto, actor);
-
-		Device device = deviceRepository.getById(deviceId);
-		device.setBuyerBusinessPartnerId(buyerBusinessPartnerId);
-		deviceRepository.save(device);
-
-		DeviceBusinessPartnerSetAsBuyer businessPartnerSetAsBuyerEvent = DeviceBusinessPartnerSetAsBuyer.builder()
-			.source(this)
-			.actor(actor)
-			.buyerBusinessPartnerId(buyerBusinessPartnerId)
-			.deviceId(deviceId)
-			.build();
-		events.publishEvent(businessPartnerSetAsBuyerEvent);
 	}
 
 	@Transactional
