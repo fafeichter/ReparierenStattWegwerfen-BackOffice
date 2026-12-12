@@ -20,16 +20,6 @@ spring:
       genai:
         api-key: ${GEMINI_API_KEY} # See `secrets.env`
 
-management:
-  endpoints:
-    web:
-      cors:
-        allowed-origins: ${app.httpUrl}
-        allowed-methods: GET
-
-app:
-  httpUrl: http://localhost:4200
-
 logging:
   level:
     at.reparierenstattwegwerfen.backoffice: DEBUG

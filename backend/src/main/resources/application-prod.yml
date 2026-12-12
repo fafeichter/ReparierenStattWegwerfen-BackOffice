@@ -39,6 +39,3 @@ springdoc:
     enabled: false
   swagger-ui:
     enabled: false
-
-app:
-  httpUrl: https://office.fabian-feichter.at

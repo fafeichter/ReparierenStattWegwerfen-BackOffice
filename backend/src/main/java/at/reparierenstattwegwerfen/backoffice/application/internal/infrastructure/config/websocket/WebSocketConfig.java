@@ -8,7 +8,6 @@ import org.springframework.aop.framework.AopProxyUtils;
 import org.springframework.aot.hint.RuntimeHints;
 import org.springframework.aot.hint.RuntimeHintsRegistrar;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.ImportRuntimeHints;
 import org.springframework.context.annotation.Lazy;
@@ -40,13 +39,9 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 	@Qualifier("messageBrokerTaskScheduler")
 	private final TaskScheduler heartbeatScheduler;
 
-	@Value("${app.httpUrl:#{null}}")
-	private String[] appHttpUrl;
-
 	@Override
 	public void registerStompEndpoints(StompEndpointRegistry endpoints) {
-		endpoints.addEndpoint("/ws")
-			.setAllowedOriginPatterns(appHttpUrl);
+		endpoints.addEndpoint("/ws");
 	}
 
 	@Override
