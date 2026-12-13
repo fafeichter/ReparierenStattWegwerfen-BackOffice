@@ -21,9 +21,8 @@ import { OrElsePipe } from '../../../pipes/or-else-pipe';
 })
 export class BusinessPartners {
   protected page = signal(1);
-  protected readonly pageSize = signal(10);
+  protected readonly pageSize = signal(500);
   protected readonly BusinessPartnerCompanyDto = BusinessPartnerCompanyDto;
-  // re-requested automatically whenever page or page size changes
   private readonly businessPartnersResource = inject(
     BusinessPartnerSearchControllerService,
   ).searchResource(() => ({ page: { page: this.page() - 1, size: this.pageSize() } }));
