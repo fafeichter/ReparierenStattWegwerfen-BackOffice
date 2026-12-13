@@ -21,6 +21,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * @author Fabian Feichter
@@ -50,10 +51,15 @@ public class DeviceSearchService {
 					.deviceId(device.getId())
 					.status(NamedIdDto.from(device.getStatus()))
 					.model(modelDetailsService.getModel(device.getModelId()))
-					.appleSilicon(modelAppleSiliconDetailsService.getAppleSilicon(device.getModelAppleSiliconId()))
-					.unifiedMemory(modelUnifiedMemoryDetailsService.getUnifiedMemory(device
-						.getModelAppleSiliconUnifiedMemoryId()))
-					.storage(modelStorageDetailsService.getStorage(device.getModelStorageId()))
+					.appleSilicon(Optional.ofNullable(device.getModelAppleSiliconId())
+						.map(modelAppleSiliconDetailsService::getAppleSilicon)
+						.orElse(null))
+					.unifiedMemory(Optional.ofNullable(device.getModelAppleSiliconUnifiedMemoryId())
+						.map(modelUnifiedMemoryDetailsService::getUnifiedMemory)
+						.orElse(null))
+					.storage(Optional.ofNullable(device.getModelStorageId())
+						.map(modelStorageDetailsService::getStorage)
+						.orElse(null))
 					.earning(deviceEarning.getEarning())
 					.lastActivity(deviceActivityService.getLastActivityDateForDevice(device.getId()))
 					.build();
@@ -69,10 +75,15 @@ public class DeviceSearchService {
 					.deviceId(device.getId())
 					.status(NamedIdDto.from(device.getStatus()))
 					.model(modelDetailsService.getModel(device.getModelId()))
-					.appleSilicon(modelAppleSiliconDetailsService.getAppleSilicon(device.getModelAppleSiliconId()))
-					.unifiedMemory(modelUnifiedMemoryDetailsService.getUnifiedMemory(device
-						.getModelAppleSiliconUnifiedMemoryId()))
-					.storage(modelStorageDetailsService.getStorage(device.getModelStorageId()))
+					.appleSilicon(Optional.ofNullable(device.getModelAppleSiliconId())
+						.map(modelAppleSiliconDetailsService::getAppleSilicon)
+						.orElse(null))
+					.unifiedMemory(Optional.ofNullable(device.getModelAppleSiliconUnifiedMemoryId())
+						.map(modelUnifiedMemoryDetailsService::getUnifiedMemory)
+						.orElse(null))
+					.storage(Optional.ofNullable(device.getModelStorageId())
+						.map(modelStorageDetailsService::getStorage)
+						.orElse(null))
 					.build())
 			.toList();
 	}
@@ -86,10 +97,15 @@ public class DeviceSearchService {
 					.deviceId(device.getId())
 					.statusDate(device.getStatusDate().toLocalDate())
 					.model(modelDetailsService.getModel(device.getModelId()))
-					.appleSilicon(modelAppleSiliconDetailsService.getAppleSilicon(device.getModelAppleSiliconId()))
-					.unifiedMemory(modelUnifiedMemoryDetailsService.getUnifiedMemory(device
-						.getModelAppleSiliconUnifiedMemoryId()))
-					.storage(modelStorageDetailsService.getStorage(device.getModelStorageId()))
+					.appleSilicon(Optional.ofNullable(device.getModelAppleSiliconId())
+						.map(modelAppleSiliconDetailsService::getAppleSilicon)
+						.orElse(null))
+					.unifiedMemory(Optional.ofNullable(device.getModelAppleSiliconUnifiedMemoryId())
+						.map(modelUnifiedMemoryDetailsService::getUnifiedMemory)
+						.orElse(null))
+					.storage(Optional.ofNullable(device.getModelStorageId())
+						.map(modelStorageDetailsService::getStorage)
+						.orElse(null))
 					.build())
 			.toList();
 	}
@@ -102,9 +118,15 @@ public class DeviceSearchService {
 				.deviceId(device.getId())
 				.buyingDate(device.getBuyingDate())
 				.model(modelDetailsService.getModel(device.getModelId()))
-				.appleSilicon(modelAppleSiliconDetailsService.getAppleSilicon(device.getModelAppleSiliconId()))
-				.unifiedMemory(modelUnifiedMemoryDetailsService.getUnifiedMemory(device.getModelAppleSiliconUnifiedMemoryId()))
-				.storage(modelStorageDetailsService.getStorage(device.getModelStorageId()))
+				.appleSilicon(Optional.ofNullable(device.getModelAppleSiliconId())
+					.map(modelAppleSiliconDetailsService::getAppleSilicon)
+					.orElse(null))
+				.unifiedMemory(Optional.ofNullable(device.getModelAppleSiliconUnifiedMemoryId())
+					.map(modelUnifiedMemoryDetailsService::getUnifiedMemory)
+					.orElse(null))
+				.storage(Optional.ofNullable(device.getModelStorageId())
+					.map(modelStorageDetailsService::getStorage)
+					.orElse(null))
 				.build())
 			.toList();
 	}

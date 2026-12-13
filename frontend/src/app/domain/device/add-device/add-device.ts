@@ -175,6 +175,6 @@ export class AddDevice {
 
   private today(): string {
     const now = new Date();
-    return new Date(now.getFullYear(), now.getMonth(), now.getDate()).toLocaleDateString();
+    return new Date(now.getFullYear(), now.getMonth(), now.getDate()).toLocaleDateString('de-AT');
   }
 }
