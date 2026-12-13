@@ -19,6 +19,7 @@ spring:
         chat:
           model: gemini-3.5-flash-lite
           service-tier: priority
+          thinking-level: minimal
   servlet:
     multipart:
       max-file-size: 15MB
