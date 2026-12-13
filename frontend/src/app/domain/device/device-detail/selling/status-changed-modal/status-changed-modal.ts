@@ -45,21 +45,14 @@ export class StatusChangedModal {
   }).format(this.now);
   form = new FormGroup({
     sellingPrice: new FormControl<number | null>(null, [Validators.required, Validators.min(0.01)]),
-    sellingDate: new FormControl<string | null>(this.formattedDate, [
-      Validators.required,
-      (control) => {
-        if (!control.value) return null;
-        const [day, month, year] = control.value.split('.').map(Number);
-        return new Date(year, month - 1, day) <= new Date() ? null : { futureDate: true };
-      },
-    ]),
+    sellingDate: new FormControl<string | null>(this.formattedDate, [Validators.required]),
   });
   private deviceSellingControllerService = inject(DeviceSellingControllerService);
 
   setSellingDetails() {
     this.isSubmitting.set(true);
 
-    const [day, month, year] = this.form.controls.sellingDate.value!.split('.');
+    const [day, month, year] = this.form.controls.sellingDate.value!.split(/[./]/);
     const sellingDateIso = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
 
     const dto: DeviceSellingDto = {

@@ -116,7 +116,7 @@ export class AddDevice {
       lastName: this.found()?.sellerLastName,
     };
 
-    const [day, month, year] = this.form.controls.buyingDate.value!.split('.');
+    const [day, month, year] = this.form.controls.buyingDate.value!.split(/[./]/);
     const buyingDateIso = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
 
     const newDevice: CreateNewDeviceDto = {
