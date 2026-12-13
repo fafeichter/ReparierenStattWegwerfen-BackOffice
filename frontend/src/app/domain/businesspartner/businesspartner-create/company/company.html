@@ -15,7 +15,7 @@
               <label class="clr-required-mark">
                 First Name
               </label>
-              <input clrInput formControlName="firstName" required type="text"/>
+              <input appAutofocus clrInput formControlName="firstName" required type="text"/>
               <clr-control-error *clrIfError="'required'">
                 First Name is required
               </clr-control-error>
@@ -49,7 +49,7 @@
               <label class="clr-required-mark">
                 Name
               </label>
-              <input #companyName appAutofocus clrInput formControlName="name" required type="text"/>
+              <input #companyName clrInput formControlName="name" required type="text"/>
               <clr-control-error *clrIfError="'required'">
                 Name is required
               </clr-control-error>
