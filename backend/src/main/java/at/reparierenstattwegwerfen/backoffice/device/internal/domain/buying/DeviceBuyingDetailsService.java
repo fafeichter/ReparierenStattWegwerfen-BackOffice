@@ -20,7 +20,7 @@ public class DeviceBuyingDetailsService {
 	private final BusinessPartnerDetailsService businessPartnerDetailsService;
 
 	@Transactional(readOnly = true)
-	public DeviceBuyingDetailsDto load(Integer deviceId) {
+	public DeviceBuyingDetailsDto getDeviceBuyingDetails(Integer deviceId) {
 		Device device = deviceRepository.getDeviceById(deviceId);
 
 		return DeviceBuyingDetailsDto.builder()

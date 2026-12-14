@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
  * @since 28.10.2026
  */
 @RestController
-@RequestMapping("/api/devices/{deviceId}/selling-invoices")
+@RequestMapping("/api/devices/{deviceId}/selling/invoice")
 @RequiredArgsConstructor
 public class DeviceSellingInvoiceController {
 

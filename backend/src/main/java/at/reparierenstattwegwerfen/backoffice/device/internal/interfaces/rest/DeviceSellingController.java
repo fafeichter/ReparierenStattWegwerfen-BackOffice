@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingService;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingDetailsDto;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingDto;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -24,5 +25,10 @@ public class DeviceSellingController {
 								  @Valid @RequestBody DeviceSellingDto deviceSellingDto,
 								  @AuthenticationPrincipal UserDetails currentUser) {
 		deviceSellingService.setSellingDetails(deviceId, deviceSellingDto, currentUser);
+	}
+
+	@GetMapping("/selling")
+	public DeviceSellingDetailsDto getDeviceSellingDetails(@PathVariable Integer deviceId) {
+		return deviceSellingService.getDeviceSellingDetails(deviceId);
 	}
 }

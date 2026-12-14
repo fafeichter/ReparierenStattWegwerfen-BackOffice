@@ -11,6 +11,8 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Optional;
+
 /**
  * @author Fabian Feichter
  * @since 29.06.2026
@@ -24,13 +26,13 @@ public class DeviceSellingService {
 	private final ApplicationEventPublisher events;
 
 	@Transactional(readOnly = true)
-	public DeviceSellingDetailsDto load(Integer deviceId) {
+	public DeviceSellingDetailsDto getDeviceSellingDetails(Integer deviceId) {
 		Device device = deviceRepository.getDeviceById(deviceId);
-		Integer buyerBusinessPartnerId = device.getBuyerBusinessPartnerId();
+		Optional<Integer> buyerBusinessPartnerId = Optional.ofNullable(device.getBuyerBusinessPartnerId());
 
 		return DeviceSellingDetailsDto.builder()
 			.price(device.getSellingPrice())
-			.buyer(buyerBusinessPartnerId != null ? businessPartnerDetailsService.getBusinessPartner(buyerBusinessPartnerId) : null)
+			.buyer(buyerBusinessPartnerId.map(businessPartnerDetailsService::getBusinessPartner).orElse(null))
 			.date(device.getSellingDate())
 			.build();
 	}
@@ -55,7 +57,13 @@ public class DeviceSellingService {
 			.deviceId(deviceId)
 			.sellingPrice(sellingDto.getSellingPrice())
 			.build();
+		DeviceSellingDetailsChanged sellingDetailsChangedEvent = DeviceSellingDetailsChanged.builder()
+			.source(this)
+			.actor(actor)
+			.deviceId(deviceId)
+			.build();
 		events.publishEvent(sellingDateChangedEvent);
 		events.publishEvent(sellingPriceChangedEvent);
+		events.publishEvent(sellingDetailsChangedEvent);
 	}
 }

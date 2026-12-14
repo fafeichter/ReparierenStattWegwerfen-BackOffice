@@ -1,12 +1,15 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, DestroyRef, effect, inject, input, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ClrIcon } from '@clr/angular';
 import {
   DeviceBusinessPartnerControllerService,
-  DeviceDetailsControllerService,
+  DeviceSellingControllerService,
+  DeviceSellingDetailsDto,
 } from '@api/device';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { OrElsePipe } from '../../../../../pipes/or-else-pipe';
+import { StompService } from '../../../../../websocket/stomp-service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [RouterLink, ClrIcon, CurrencyPipe, DatePipe, OrElsePipe],
@@ -14,17 +17,33 @@ import { OrElsePipe } from '../../../../../pipes/or-else-pipe';
   styleUrl: './sale.css',
   templateUrl: './sale.html',
 })
-export class Sale {
+export class Sale implements OnInit {
   deviceId = input.required<number>();
 
   private deviceBusinessPartnerApi = inject(DeviceBusinessPartnerControllerService);
-
+  readonly deviceSelling = signal<DeviceSellingDetailsDto | undefined>(undefined);
   private readonly deviceSellingResource = inject(
-    DeviceDetailsControllerService,
+    DeviceSellingControllerService,
   ).getDeviceSellingDetailsResource(() => ({ deviceId: this.deviceId() }));
-  readonly deviceSelling = computed(() =>
-    this.deviceSellingResource.hasValue() ? this.deviceSellingResource.value() : undefined,
-  );
+  private readonly webSocket = inject(StompService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  constructor() {
+    effect(() => {
+      if (this.deviceSellingResource.hasValue()) {
+        this.deviceSelling.set(this.deviceSellingResource.value());
+      }
+    });
+  }
+
+  ngOnInit(): void {
+    this.webSocket
+      .stream<DeviceSellingDetailsDto>(`/topic/device/${this.deviceId()}/selling`)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((deviceSelling) => {
+        this.deviceSellingResource.update(() => deviceSelling);
+      });
+  }
 
   protected setBuyerToAsgoodasnew() {
     this.deviceBusinessPartnerApi
