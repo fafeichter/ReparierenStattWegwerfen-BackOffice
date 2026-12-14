@@ -24,6 +24,6 @@ public class DeviceSellingWebsocketPublisher {
 		Integer deviceId = event.getDeviceId();
 		DeviceSellingDetailsDto deviceSellingDetails = deviceSellingService.getDeviceSellingDetails(deviceId);
 
-		template.convertAndSend("/topic/device/" + deviceId + "/selling", deviceSellingDetails);
+		template.convertAndSend("/topic/devices/" + deviceId + "/selling", deviceSellingDetails);
 	}
 }

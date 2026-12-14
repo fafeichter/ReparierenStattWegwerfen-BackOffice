@@ -29,7 +29,7 @@ export class Invoice implements OnInit {
 
   ngOnInit(): void {
     this.webSocket
-      .stream<number>(`/topic/device/${this.deviceId()}/selling/invoice/number`)
+      .stream<number>(`/topic/devices/${this.deviceId()}/selling/invoice/number`)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((invoiceNumber) => {
         this.invoiceNumberResource.update(() => invoiceNumber);

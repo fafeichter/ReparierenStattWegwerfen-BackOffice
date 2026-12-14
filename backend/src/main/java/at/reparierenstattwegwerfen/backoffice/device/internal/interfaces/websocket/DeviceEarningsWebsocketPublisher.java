@@ -35,6 +35,6 @@ public class DeviceEarningsWebsocketPublisher {
 		Integer deviceId = event.getDeviceId();
 		Double deviceEarnings = deviceEarningsService.getDeviceEarnings(deviceId);
 
-		template.convertAndSend("/topic/device/" + deviceId + "/earnings", deviceEarnings);
+		template.convertAndSend("/topic/devices/" + deviceId + "/earnings", deviceEarnings);
 	}
 }

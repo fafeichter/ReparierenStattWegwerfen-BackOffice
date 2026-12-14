@@ -33,7 +33,7 @@ export class Earnings implements OnInit {
 
   ngOnInit(): void {
     this.webSocket
-      .stream<number>(`/topic/device/${this.deviceId()}/earnings`)
+      .stream<number>(`/topic/devices/${this.deviceId()}/earnings`)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((earnings) => {
         this.earningsResource.update(() => earnings);

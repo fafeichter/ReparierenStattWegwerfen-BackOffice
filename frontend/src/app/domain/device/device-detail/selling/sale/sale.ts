@@ -38,7 +38,7 @@ export class Sale implements OnInit {
 
   ngOnInit(): void {
     this.webSocket
-      .stream<DeviceSellingDetailsDto>(`/topic/device/${this.deviceId()}/selling`)
+      .stream<DeviceSellingDetailsDto>(`/topic/devices/${this.deviceId()}/selling`)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((deviceSelling) => {
         this.deviceSellingResource.update(() => deviceSelling);

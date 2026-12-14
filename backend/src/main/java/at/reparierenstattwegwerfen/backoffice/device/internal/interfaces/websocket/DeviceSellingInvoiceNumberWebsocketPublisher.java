@@ -24,6 +24,6 @@ public class DeviceSellingInvoiceNumberWebsocketPublisher {
 		Integer deviceId = event.getDeviceId();
 		Device device = deviceRepository.getDeviceById(deviceId);
 
-		template.convertAndSend("/topic/device/" + deviceId + "/selling/invoice/number", device.getInvoiceNumber());
+		template.convertAndSend("/topic/devices/" + deviceId + "/selling/invoice/number", device.getInvoiceNumber());
 	}
 }

@@ -54,7 +54,7 @@ export class Activity implements OnInit {
 
   ngOnInit(): void {
     this.webSocket
-      .stream<DeviceActivityDto>(`/topic/device/${this.deviceId()}/activities`)
+      .stream<DeviceActivityDto>(`/topic/devices/${this.deviceId()}/activities`)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((activity) => this.addActivities([activity]));
   }

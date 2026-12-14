@@ -32,6 +32,6 @@ public class DeviceActivityWebsocketPublisher {
 			.date(deviceActivity.getDate())
 			.build();
 
-		template.convertAndSend("/topic/device/" + deviceActivity.getDeviceId() + "/activities", deviceActivityDto);
+		template.convertAndSend("/topic/devices/" + deviceActivity.getDeviceId() + "/activities", deviceActivityDto);
 	}
 }
