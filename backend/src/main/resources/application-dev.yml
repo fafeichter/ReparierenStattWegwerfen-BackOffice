@@ -16,6 +16,8 @@ spring:
   ai:
     openai:
       api-key: ${OPENAI_API_KEY} # See `secrets.env`
+      chat:
+        service-tier: default
     google:
       genai:
         api-key: ${GEMINI_API_KEY} # See `secrets.env`
