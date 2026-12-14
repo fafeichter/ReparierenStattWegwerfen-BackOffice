@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 /**
  * @author Fabian Feichter
@@ -15,6 +16,7 @@ import java.time.LocalDate;
 public class DeviceOrderedDto {
 
 	private final Integer deviceId;
+	private final LocalDateTime statusDate;
 	private final LocalDate buyingDate;
 	private final NamedIdDto model;
 	private final NamedIdDto appleSilicon;

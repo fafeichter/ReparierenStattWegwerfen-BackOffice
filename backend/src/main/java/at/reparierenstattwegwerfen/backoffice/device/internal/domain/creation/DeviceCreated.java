@@ -1,7 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.creation;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
-import lombok.Builder;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusChanged;
 import lombok.Getter;
 import org.springframework.security.core.userdetails.UserDetails;
 
@@ -10,10 +9,13 @@ import org.springframework.security.core.userdetails.UserDetails;
  * @since 02.07.2026
  */
 @Getter
-public class DeviceCreated extends AbstractDeviceActivityEvent {
+public class DeviceCreated extends DeviceStatusChanged {
 
-	@Builder
 	public DeviceCreated(Object source, UserDetails actor, Integer deviceId) {
-		super(source, deviceId, actor);
+		this(source, actor, deviceId, null);
+	}
+
+	public DeviceCreated(Object source, UserDetails actor, Integer deviceId, Integer oldStatusId) {
+		super(source, actor, deviceId, oldStatusId, 1);
 	}
 }

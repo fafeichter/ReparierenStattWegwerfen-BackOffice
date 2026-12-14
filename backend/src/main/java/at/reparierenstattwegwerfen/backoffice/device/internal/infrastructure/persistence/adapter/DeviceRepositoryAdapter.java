@@ -81,7 +81,7 @@ public class DeviceRepositoryAdapter implements DeviceRepository {
 	}
 
 	@Override
-	public List<Integer> findDevicesToArchive() {
+	public List<Device> findDevicesToArchive() {
 		return jpaRepository.findDevicesToArchive();
 	}
 

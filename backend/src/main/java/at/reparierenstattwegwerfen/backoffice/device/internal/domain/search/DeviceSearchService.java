@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.search;
 
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityService;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.earnings.DeviceEarning;
@@ -67,68 +68,83 @@ public class DeviceSearchService {
 	}
 
 	@Transactional(readOnly = true)
+	public List<DeviceOrderedDto> getDevicesOrdered() {
+		return deviceRepository.getDevicesOrdered()
+			.stream()
+			.map(this::getDeviceOrdered)
+			.toList();
+	}
+
+	@Transactional(readOnly = true)
+	public DeviceOrderedDto getDeviceOrdered(Device device) {
+		return DeviceOrderedDto.builder()
+			.deviceId(device.getId())
+			.statusDate(device.getStatusDate())
+			.buyingDate(device.getBuyingDate())
+			.model(modelDetailsService.getModel(device.getModelId()))
+			.appleSilicon(Optional.ofNullable(device.getModelAppleSiliconId())
+				.map(modelAppleSiliconDetailsService::getAppleSilicon)
+				.orElse(null))
+			.unifiedMemory(Optional.ofNullable(device.getModelAppleSiliconUnifiedMemoryId())
+				.map(modelUnifiedMemoryDetailsService::getUnifiedMemory)
+				.orElse(null))
+			.storage(Optional.ofNullable(device.getModelStorageId())
+				.map(modelStorageDetailsService::getStorage)
+				.orElse(null))
+			.build();
+	}
+
+	@Transactional(readOnly = true)
 	public List<DeviceToFinishDto> getDevicesToFinish() {
 		return deviceRepository.getDevicesToFinish()
 			.stream()
-			.map(device ->
-				DeviceToFinishDto.builder()
-					.deviceId(device.getId())
-					.status(NamedIdDto.from(device.getStatus()))
-					.model(modelDetailsService.getModel(device.getModelId()))
-					.appleSilicon(Optional.ofNullable(device.getModelAppleSiliconId())
-						.map(modelAppleSiliconDetailsService::getAppleSilicon)
-						.orElse(null))
-					.unifiedMemory(Optional.ofNullable(device.getModelAppleSiliconUnifiedMemoryId())
-						.map(modelUnifiedMemoryDetailsService::getUnifiedMemory)
-						.orElse(null))
-					.storage(Optional.ofNullable(device.getModelStorageId())
-						.map(modelStorageDetailsService::getStorage)
-						.orElse(null))
-					.build())
+			.map(this::getDeviceToFinish)
 			.toList();
+	}
+
+	@Transactional(readOnly = true)
+	public DeviceToFinishDto getDeviceToFinish(Device device) {
+		return DeviceToFinishDto.builder()
+			.deviceId(device.getId())
+			.status(device.getStatus())
+			.statusDate(device.getStatusDate())
+			.model(modelDetailsService.getModel(device.getModelId()))
+			.appleSilicon(Optional.ofNullable(device.getModelAppleSiliconId())
+				.map(modelAppleSiliconDetailsService::getAppleSilicon)
+				.orElse(null))
+			.unifiedMemory(Optional.ofNullable(device.getModelAppleSiliconUnifiedMemoryId())
+				.map(modelUnifiedMemoryDetailsService::getUnifiedMemory)
+				.orElse(null))
+			.storage(Optional.ofNullable(device.getModelStorageId())
+				.map(modelStorageDetailsService::getStorage)
+				.orElse(null))
+			.build();
 	}
 
 	@Transactional(readOnly = true)
 	public List<DeviceOfferedForSaleDto> getDevicesOfferedForSale() {
 		return deviceRepository.getDevicesOfferedForSale()
 			.stream()
-			.map(device ->
-				DeviceOfferedForSaleDto.builder()
-					.deviceId(device.getId())
-					.statusDate(device.getStatusDate().toLocalDate())
-					.model(modelDetailsService.getModel(device.getModelId()))
-					.appleSilicon(Optional.ofNullable(device.getModelAppleSiliconId())
-						.map(modelAppleSiliconDetailsService::getAppleSilicon)
-						.orElse(null))
-					.unifiedMemory(Optional.ofNullable(device.getModelAppleSiliconUnifiedMemoryId())
-						.map(modelUnifiedMemoryDetailsService::getUnifiedMemory)
-						.orElse(null))
-					.storage(Optional.ofNullable(device.getModelStorageId())
-						.map(modelStorageDetailsService::getStorage)
-						.orElse(null))
-					.build())
+			.map(this::getDeviceOfferedForSale)
 			.toList();
 	}
 
 	@Transactional(readOnly = true)
-	public List<DeviceOrderedDto> getDevicesOrdered() {
-		return deviceRepository.getDevicesOrdered()
-			.stream()
-			.map(device -> DeviceOrderedDto.builder()
-				.deviceId(device.getId())
-				.buyingDate(device.getBuyingDate())
-				.model(modelDetailsService.getModel(device.getModelId()))
-				.appleSilicon(Optional.ofNullable(device.getModelAppleSiliconId())
-					.map(modelAppleSiliconDetailsService::getAppleSilicon)
-					.orElse(null))
-				.unifiedMemory(Optional.ofNullable(device.getModelAppleSiliconUnifiedMemoryId())
-					.map(modelUnifiedMemoryDetailsService::getUnifiedMemory)
-					.orElse(null))
-				.storage(Optional.ofNullable(device.getModelStorageId())
-					.map(modelStorageDetailsService::getStorage)
-					.orElse(null))
-				.build())
-			.toList();
+	public DeviceOfferedForSaleDto getDeviceOfferedForSale(Device device) {
+		return DeviceOfferedForSaleDto.builder()
+			.deviceId(device.getId())
+			.statusDate(device.getStatusDate().toLocalDate())
+			.model(modelDetailsService.getModel(device.getModelId()))
+			.appleSilicon(Optional.ofNullable(device.getModelAppleSiliconId())
+				.map(modelAppleSiliconDetailsService::getAppleSilicon)
+				.orElse(null))
+			.unifiedMemory(Optional.ofNullable(device.getModelAppleSiliconUnifiedMemoryId())
+				.map(modelUnifiedMemoryDetailsService::getUnifiedMemory)
+				.orElse(null))
+			.storage(Optional.ofNullable(device.getModelStorageId())
+				.map(modelStorageDetailsService::getStorage)
+				.orElse(null))
+			.build();
 	}
 
 	@Transactional(readOnly = true)

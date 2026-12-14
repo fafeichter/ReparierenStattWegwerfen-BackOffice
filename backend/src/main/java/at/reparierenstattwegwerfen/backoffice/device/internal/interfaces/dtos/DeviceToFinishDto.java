@@ -1,8 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos;
 
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;
 import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
 import lombok.Builder;
 import lombok.Data;
+
+import java.time.LocalDateTime;
 
 /**
  * @author Fabian Feichter
@@ -13,7 +16,8 @@ import lombok.Data;
 public class DeviceToFinishDto {
 
 	private final Integer deviceId;
-	private final NamedIdDto status;
+	private final DeviceStatus status;
+	private final LocalDateTime statusDate;
 	private final NamedIdDto model;
 	private final NamedIdDto appleSilicon;
 	private final NamedIdDto unifiedMemory;

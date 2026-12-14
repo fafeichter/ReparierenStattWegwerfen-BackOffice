@@ -1,9 +1,20 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { DeviceSearchControllerService } from '@api/device';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  linkedSignal,
+  OnInit,
+  signal,
+} from '@angular/core';
+import { DeviceOfferedForSaleDto, DeviceSearchControllerService } from '@api/device';
 import { ClrAlertModule, ClrBadge, ClrDatagridModule, ClrIcon } from '@clr/angular';
 import { DatePipe } from '@angular/common';
 import { OrElsePipe } from '../../../pipes/or-else-pipe';
 import { RouterLink } from '@angular/router';
+import { StompService } from '../../../websocket/stomp-service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { DeviceOfferedForSaleComparator } from './device-offered-for-sale-comparator';
 
 @Component({
   imports: [ClrAlertModule, ClrDatagridModule, DatePipe, OrElsePipe, RouterLink, ClrIcon, ClrBadge],
@@ -11,13 +22,14 @@ import { RouterLink } from '@angular/router';
   styleUrl: './devices-offered-for-sale.css',
   templateUrl: './devices-offered-for-sale.html',
 })
-export class DevicesOfferedForSale {
+export class DevicesOfferedForSale implements OnInit {
   protected readonly visibleRowCount = 10;
   protected readonly expanded = signal(false);
   protected readonly devicesResource = inject(
     DeviceSearchControllerService,
   ).getDevicesOfferedForSaleResource();
-  protected readonly devicesOfferedForSale = computed(() =>
+  // Seeded from the resource; writable so websocket updates can modify it locally.
+  protected readonly devicesOfferedForSale = linkedSignal<DeviceOfferedForSaleDto[]>(() =>
     this.devicesResource.hasValue() ? this.devicesResource.value() : [],
   );
   protected readonly hiddenRowCount = computed(() =>
@@ -29,4 +41,33 @@ export class DevicesOfferedForSale {
       ? this.devicesOfferedForSale()
       : this.devicesOfferedForSale().slice(0, this.visibleRowCount),
   );
+
+  private readonly webSocket = inject(StompService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  ngOnInit(): void {
+    this.webSocket
+      .stream<DeviceOfferedForSaleDto>('/topic/devices/offered-for-sale')
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((newDeviceOfferedForSale) => {
+        this.devicesOfferedForSale.update((currentDevices) =>
+          // Replace an existing entry of the same device (if any), then re-apply the order.
+          [
+            ...currentDevices.filter(
+              (device) => device.deviceId !== newDeviceOfferedForSale.deviceId,
+            ),
+            newDeviceOfferedForSale,
+          ].sort(DeviceOfferedForSaleComparator.compare),
+        );
+      });
+
+    this.webSocket
+      .stream<number>('/topic/devices/offered-for-sale!')
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((deviceIdNotOfferedForSaleAnymore) => {
+        this.devicesOfferedForSale.update((currentDevices) =>
+          currentDevices.filter((device) => device.deviceId !== deviceIdNotOfferedForSaleAnymore),
+        );
+      });
+  }
 }

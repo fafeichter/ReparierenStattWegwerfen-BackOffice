@@ -10,7 +10,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 @Getter
 public class DeviceSold extends DeviceStatusChanged {
 
-	public DeviceSold(Object source, UserDetails actor, Integer deviceId) {
-		super(source, actor, deviceId, 6);
+	public DeviceSold(Object source, UserDetails actor, Integer deviceId, Integer oldStatusId) {
+		super(source, actor, deviceId, oldStatusId, 6);
 	}
 }

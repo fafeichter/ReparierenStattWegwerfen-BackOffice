@@ -5,6 +5,8 @@ import at.reparierenstattwegwerfen.backoffice.shared.Sortable;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.Set;
+
 /**
  * @author Fabian Feichter
  * @since 12.10.2026
@@ -18,4 +20,8 @@ public class DeviceStatus implements NamedId, Sortable {
 	private Boolean isEndstatus;
 	private Integer sortOrder;
 	private DeviceStatusClassification deviceStatusClassification;
+
+	public static Set<Integer> getToFinishStatusIds() {
+		return Set.of(2, 3, 4);
+	}
 }

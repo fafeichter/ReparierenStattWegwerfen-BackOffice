@@ -37,6 +37,7 @@ public class DeviceStatusService {
 	@Transactional
 	public void updateStatusOfDevice(Integer deviceId, Integer newStatusId, UserDetails actor) {
 		Device device = deviceRepository.getDeviceById(deviceId);
+		DeviceStatus deviceOldStatus = device.getStatus();
 
 		if (!newStatusId.equals(device.getStatus().getId())) {
 			device.setStatus(deviceStatusRepository.getDeviceStatusById(newStatusId));
@@ -47,6 +48,7 @@ public class DeviceStatusService {
 				.source(this)
 				.actor(actor)
 				.deviceId(deviceId)
+				.oldStatusId(deviceOldStatus.getId())
 				.newStatusId(newStatusId)
 				.build();
 			events.publishEvent(deviceStatusChangedEvent);

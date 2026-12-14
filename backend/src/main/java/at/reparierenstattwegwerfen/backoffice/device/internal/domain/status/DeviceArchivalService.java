@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.status;
 
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.shared.SystemUser;
 import lombok.RequiredArgsConstructor;
@@ -23,17 +24,18 @@ public class DeviceArchivalService {
 
 	@Transactional
 	public void archiveSoldDevices() {
-		List<Integer> devicesToArchive = deviceRepository.findDevicesToArchive();
+		List<Device> devicesToArchive = deviceRepository.findDevicesToArchive();
 
 		if (!devicesToArchive.isEmpty()) {
-			deviceRepository.archiveSoldDevices(devicesToArchive);
+			deviceRepository.archiveSoldDevices(devicesToArchive.stream().map(Device::getId).toList());
 
 			UserDetails systemUser = SystemUser.get();
-			devicesToArchive.forEach(deviceId -> {
+			devicesToArchive.forEach(device -> {
 				DeviceStatusChanged deviceStatusChangedEvent = DeviceStatusChanged.builder()
 					.source(this)
 					.actor(systemUser)
-					.deviceId(deviceId)
+					.deviceId(device.getId())
+					.oldStatusId(device.getStatus().getId())
 					.newStatusId(8)
 					.build();
 				events.publishEvent(deviceStatusChangedEvent);

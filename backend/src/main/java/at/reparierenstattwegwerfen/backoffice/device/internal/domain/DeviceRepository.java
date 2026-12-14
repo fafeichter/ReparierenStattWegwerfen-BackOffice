@@ -27,7 +27,7 @@ public interface DeviceRepository {
 
 	void archiveSoldDevices(List<Integer> deviceIds);
 
-	List<Integer> findDevicesToArchive();
+	List<Device> findDevicesToArchive();
 
 	Page<Device> search(Pageable page, Boolean includeInactiveDevices);
 

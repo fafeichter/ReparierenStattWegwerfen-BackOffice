@@ -10,6 +10,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.Dev
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceReportedDefectChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.*;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.BatteryHealthDto;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.CreateNewDeviceDto;
@@ -112,11 +113,7 @@ public class DeviceCreationService {
 
 		Integer newDeviceId = deviceRepository.saveDevice(device).getId();
 
-		DeviceCreated deviceCreatedEvent = DeviceCreated.builder()
-			.source(this)
-			.actor(actor)
-			.deviceId(newDeviceId)
-			.build();
+		DeviceStatusChanged deviceCreatedEvent = new DeviceCreated(this, actor, newDeviceId);
 		deviceEvents.add(deviceCreatedEvent);
 
 		DeviceBuyingDateChanged deviceBuyingDateChangedEvent = DeviceBuyingDateChanged.builder()
