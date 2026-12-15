@@ -3,7 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatus;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.DeviceGrade;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;
-import at.reparierenstattwegwerfen.backoffice.shared.NamedId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
 import lombok.Getter;
 import lombok.Setter;
 

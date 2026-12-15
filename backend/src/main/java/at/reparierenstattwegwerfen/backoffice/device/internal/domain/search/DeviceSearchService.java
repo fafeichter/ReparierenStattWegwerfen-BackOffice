@@ -15,7 +15,7 @@ import at.reparierenstattwegwerfen.backoffice.model.ModelAppleSiliconDetailsServ
 import at.reparierenstattwegwerfen.backoffice.model.ModelDetailsService;
 import at.reparierenstattwegwerfen.backoffice.model.ModelStorageDetailsService;
 import at.reparierenstattwegwerfen.backoffice.model.ModelUnifiedMemoryDetailsService;
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

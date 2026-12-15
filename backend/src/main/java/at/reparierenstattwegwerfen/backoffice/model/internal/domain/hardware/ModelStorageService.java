@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware;
 
 import at.reparierenstattwegwerfen.backoffice.model.ModelStorageDetailsService;
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

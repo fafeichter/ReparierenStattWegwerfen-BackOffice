@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity;
 
-import at.reparierenstattwegwerfen.backoffice.shared.NamedId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
 import lombok.Getter;
 import lombok.Setter;
 

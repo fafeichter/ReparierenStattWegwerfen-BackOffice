@@ -3,7 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceBaseDetailsDto;
 import at.reparierenstattwegwerfen.backoffice.model.*;
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

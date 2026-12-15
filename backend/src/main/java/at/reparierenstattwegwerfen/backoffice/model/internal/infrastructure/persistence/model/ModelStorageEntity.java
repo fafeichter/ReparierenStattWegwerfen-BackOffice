@@ -1,6 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.model;
 
-import at.reparierenstattwegwerfen.backoffice.shared.Sortable;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -14,7 +13,7 @@ import org.springframework.util.unit.DataUnit;
 @Table(name = "model_storage")
 @Getter
 @Setter
-public class ModelStorageEntity implements Sortable {
+public class ModelStorageEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

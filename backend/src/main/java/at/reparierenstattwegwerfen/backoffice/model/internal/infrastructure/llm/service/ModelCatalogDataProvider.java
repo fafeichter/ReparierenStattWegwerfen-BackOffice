@@ -5,7 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.Model;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.*;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.model.ModelReferenceData;
-import at.reparierenstattwegwerfen.backoffice.shared.NamedId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.stereotype.Component;

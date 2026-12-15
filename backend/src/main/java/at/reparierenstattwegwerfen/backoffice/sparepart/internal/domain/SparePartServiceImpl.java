@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.sparepart.internal.domain;
 
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
 import at.reparierenstattwegwerfen.backoffice.sparepart.SparePartService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

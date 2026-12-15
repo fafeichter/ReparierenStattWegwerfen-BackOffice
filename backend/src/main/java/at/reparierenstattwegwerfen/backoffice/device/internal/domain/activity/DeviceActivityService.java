@@ -1,6 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity;
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerDetailsService;
+import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBusinessPartnerSetAsBuyer;
+import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBusinessPartnerSetAsSeller;
+import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBusinessPartnerUnsetAsBuyer;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryHealthChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusRepository;
@@ -33,14 +36,11 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.Device
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.config.DeviceActivityListener;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceActivityDto;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceLastActivityDto;
-import at.reparierenstattwegwerfen.backoffice.event.DeviceBusinessPartnerSetAsBuyer;
-import at.reparierenstattwegwerfen.backoffice.event.DeviceBusinessPartnerSetAsSeller;
-import at.reparierenstattwegwerfen.backoffice.event.DeviceBusinessPartnerUnsetAsBuyer;
 import at.reparierenstattwegwerfen.backoffice.model.ModelAppleSiliconDetailsService;
 import at.reparierenstattwegwerfen.backoffice.model.ModelColorDetailsService;
 import at.reparierenstattwegwerfen.backoffice.model.ModelStorageDetailsService;
 import at.reparierenstattwegwerfen.backoffice.model.ModelUnifiedMemoryDetailsService;
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
 import at.reparierenstattwegwerfen.backoffice.sparepart.SparePartService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;

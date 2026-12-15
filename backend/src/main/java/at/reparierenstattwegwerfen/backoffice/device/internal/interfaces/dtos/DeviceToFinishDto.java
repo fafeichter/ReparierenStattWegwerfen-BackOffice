@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
 import lombok.Builder;
 import lombok.Data;
 

@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address;
 
-import at.reparierenstattwegwerfen.backoffice.event.PreciseTimestampedApplicationEvent;
+import at.reparierenstattwegwerfen.backoffice.crossdomainevent.PreciseTimestampedApplicationEvent;
 import lombok.Getter;
 import org.springframework.security.core.userdetails.UserDetails;
 

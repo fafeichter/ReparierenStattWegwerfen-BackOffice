@@ -5,7 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.Mod
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelAppleSiliconUnifiedMemoryRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelColorRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelStorageRepository;
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
 import lombok.RequiredArgsConstructor;
 import org.mapstruct.Named;
 import org.springframework.stereotype.Component;

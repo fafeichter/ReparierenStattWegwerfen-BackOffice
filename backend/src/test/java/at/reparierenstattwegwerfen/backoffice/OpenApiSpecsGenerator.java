@@ -37,8 +37,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @Tag("openapi")
 public class OpenApiSpecsGenerator {
 	private static final List<String> MODULES_TO_IGNORE = List.of(
-		"shared",
-		"event",
+		"sharedapi",
+		"sharedkernel",
+		"crossdomainevent",
 		"promptengine",
 		"databasemetrics"
 	);

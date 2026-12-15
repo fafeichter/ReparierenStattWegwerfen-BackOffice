@@ -2,7 +2,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain.status;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
-import at.reparierenstattwegwerfen.backoffice.shared.SystemUser;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.SystemUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.core.userdetails.UserDetails;

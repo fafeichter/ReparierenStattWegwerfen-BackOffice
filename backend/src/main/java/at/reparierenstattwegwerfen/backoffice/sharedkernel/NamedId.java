@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.shared;
+package at.reparierenstattwegwerfen.backoffice.sharedkernel;
 
 import java.io.Serializable;
 

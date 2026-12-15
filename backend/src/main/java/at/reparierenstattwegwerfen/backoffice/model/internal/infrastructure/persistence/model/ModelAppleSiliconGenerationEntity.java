@@ -1,6 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.model;
 
-import at.reparierenstattwegwerfen.backoffice.shared.Sortable;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,7 +12,7 @@ import lombok.Setter;
 @Table(name = "model_apple_silicon_generation")
 @Getter
 @Setter
-public class ModelAppleSiliconGenerationEntity implements Sortable {
+public class ModelAppleSiliconGenerationEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

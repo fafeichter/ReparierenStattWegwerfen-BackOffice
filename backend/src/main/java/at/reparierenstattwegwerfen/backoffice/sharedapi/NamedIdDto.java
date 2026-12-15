@@ -1,5 +1,6 @@
-package at.reparierenstattwegwerfen.backoffice.shared;
+package at.reparierenstattwegwerfen.backoffice.sharedapi;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
 import jakarta.validation.constraints.NotNull;
 
 import java.io.Serializable;

@@ -1,6 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.model;
 
-import at.reparierenstattwegwerfen.backoffice.shared.Sortable;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,7 +12,7 @@ import lombok.Setter;
 @Table(name = "model_feature")
 @Getter
 @Setter
-public class ModelFeatureEntity implements Sortable {
+public class ModelFeatureEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.event;
+package at.reparierenstattwegwerfen.backoffice.crossdomainevent;
 
 import lombok.Builder;
 import lombok.Getter;

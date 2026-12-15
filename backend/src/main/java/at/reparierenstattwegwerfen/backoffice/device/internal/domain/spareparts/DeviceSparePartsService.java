@@ -4,7 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepos
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.CreateDeviceSparePartDto;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSparePartDto;
 import at.reparierenstattwegwerfen.backoffice.model.ModelDetailsService;
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
 import at.reparierenstattwegwerfen.backoffice.sparepart.SparePartService;
 import lombok.NonNull;
 import lombok.RequiredArgsConstructor;

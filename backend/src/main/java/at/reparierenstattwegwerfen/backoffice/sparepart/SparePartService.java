@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.sparepart;
 
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
 
 import java.util.List;
 import java.util.Set;

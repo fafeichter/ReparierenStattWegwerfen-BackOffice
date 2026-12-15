@@ -19,9 +19,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 })
 export class Sale implements OnInit {
   deviceId = input.required<number>();
-
-  private deviceBusinessPartnerApi = inject(DeviceBusinessPartnerControllerService);
   readonly deviceSelling = signal<DeviceSellingDetailsDto | undefined>(undefined);
+  private deviceBusinessPartnerApi = inject(DeviceBusinessPartnerControllerService);
   private readonly deviceSellingResource = inject(
     DeviceSellingControllerService,
   ).getDeviceSellingDetailsResource(() => ({ deviceId: this.deviceId() }));

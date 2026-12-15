@@ -4,7 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.Bu
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartnerRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.extraction.BusinessPartnerAddressExtractionService;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.extraction.BusinessPartnerAddressFromShippingLabel;
-import at.reparierenstattwegwerfen.backoffice.shared.SystemUser;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.SystemUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.core.io.Resource;

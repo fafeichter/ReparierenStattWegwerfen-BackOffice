@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.dtos;
 
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 import lombok.Builder;

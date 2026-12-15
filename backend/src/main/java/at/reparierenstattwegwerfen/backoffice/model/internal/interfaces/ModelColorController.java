@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.interfaces;
 
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelColorService;
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;

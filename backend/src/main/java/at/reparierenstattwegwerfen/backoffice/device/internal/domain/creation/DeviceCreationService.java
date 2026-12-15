@@ -2,6 +2,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain.creation;
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerCreationService;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPartnerPlaceholderDto;
+import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBusinessPartnerSetAsSeller;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
@@ -14,8 +15,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.Devi
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.BatteryHealthDto;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.CreateNewDeviceDto;
-import at.reparierenstattwegwerfen.backoffice.event.DeviceBusinessPartnerSetAsSeller;
-import at.reparierenstattwegwerfen.backoffice.shared.SystemUser;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.SystemUser;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEvent;
 import org.springframework.context.ApplicationEventPublisher;

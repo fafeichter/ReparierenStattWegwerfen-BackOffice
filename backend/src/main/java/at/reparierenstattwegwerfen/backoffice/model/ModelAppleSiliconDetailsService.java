@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model;
 
-import at.reparierenstattwegwerfen.backoffice.shared.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
 
 /**
  * @author Fabian Feichter

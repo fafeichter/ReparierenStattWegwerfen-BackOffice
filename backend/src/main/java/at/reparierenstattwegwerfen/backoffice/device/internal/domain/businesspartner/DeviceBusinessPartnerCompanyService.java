@@ -2,10 +2,10 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain.businesspa
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerCreationService;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPartnerCompanyDto;
+import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBusinessPartnerSetAsBuyer;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.CreateBusinessPartnerCompanyBuyerDto;
-import at.reparierenstattwegwerfen.backoffice.event.DeviceBusinessPartnerSetAsBuyer;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.core.userdetails.UserDetails;

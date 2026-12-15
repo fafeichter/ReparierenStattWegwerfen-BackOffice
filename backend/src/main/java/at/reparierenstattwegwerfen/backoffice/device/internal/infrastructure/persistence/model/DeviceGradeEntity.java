@@ -1,6 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.model;
 
-import at.reparierenstattwegwerfen.backoffice.shared.Sortable;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,7 +12,7 @@ import lombok.Setter;
 @Table(name = "device_grade")
 @Getter
 @Setter
-public class DeviceGradeEntity implements Sortable {
+public class DeviceGradeEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)

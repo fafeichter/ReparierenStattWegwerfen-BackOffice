@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.shared;
+package at.reparierenstattwegwerfen.backoffice.sharedkernel;
 
 import org.springframework.security.core.authority.AuthorityUtils;
 import org.springframework.security.core.userdetails.User;
