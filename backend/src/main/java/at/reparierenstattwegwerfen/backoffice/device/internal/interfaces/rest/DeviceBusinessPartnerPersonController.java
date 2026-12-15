@@ -1,7 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.businesspartner.DeviceBusinessPartnerPersonService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.CreateBusinessPartnerPersonBuyerDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.businesspartner.DeviceBusinessPartnerPersonUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.CreateBusinessPartnerPersonBuyerRequest;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -17,14 +18,15 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class DeviceBusinessPartnerPersonController {
 
-	private final DeviceBusinessPartnerPersonService businessPartnerPersonService;
+	private final DeviceBusinessPartnerPersonUseCase businessPartnerPersonUseCase;
+	private final DeviceCommandRestMapper commandMapper;
 
 	@PostMapping("/devices/{deviceId}/businesspartners/person/buyer")
 	public void createBuyerBusinessPartnerPersonForDevice(
 		@PathVariable Integer deviceId,
-		@Valid @RequestBody CreateBusinessPartnerPersonBuyerDto buyerBusinessPartnerPersonForDevice,
+		@Valid @RequestBody CreateBusinessPartnerPersonBuyerRequest buyerBusinessPartnerPersonForDevice,
 		@AuthenticationPrincipal UserDetails currentUser) {
-		businessPartnerPersonService.createBuyerBusinessPartnerPersonForDevice(deviceId,
-			buyerBusinessPartnerPersonForDevice, currentUser);
+		businessPartnerPersonUseCase.createBuyerBusinessPartnerPersonForDevice(deviceId,
+			commandMapper.toCommand(buyerBusinessPartnerPersonForDevice), currentUser);
 	}
 }

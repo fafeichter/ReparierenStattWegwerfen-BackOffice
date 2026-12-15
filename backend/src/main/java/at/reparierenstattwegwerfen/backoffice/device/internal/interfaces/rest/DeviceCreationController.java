@@ -1,7 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.creation.DeviceCreationService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.CreateNewDeviceDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.creation.DeviceCreationUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.CreateNewDeviceRequest;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -20,11 +21,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class DeviceCreationController {
 
-	private final DeviceCreationService deviceCreationService;
+	private final DeviceCreationUseCase deviceCreationUseCase;
+	private final DeviceCommandRestMapper commandMapper;
 
 	@PostMapping("/")
-	public Integer createNewDevice(@Valid @RequestBody CreateNewDeviceDto newDevice,
+	public Integer createNewDevice(@Valid @RequestBody CreateNewDeviceRequest newDevice,
 								   @AuthenticationPrincipal UserDetails currentUser) {
-		return deviceCreationService.createDevice(newDevice, currentUser);
+		return deviceCreationUseCase.createDevice(commandMapper.toCommand(newDevice), currentUser);
 	}
 }

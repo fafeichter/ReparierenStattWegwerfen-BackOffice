@@ -1,7 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.domain.extraction;
 
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
-import jakarta.validation.constraints.NotNull;
+import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
 import lombok.Builder;
 import lombok.Value;
 
@@ -13,26 +12,22 @@ import lombok.Value;
 @Builder
 public class ModelMatch {
 
-	@NotNull
-	NamedIdDto model;
+	NamedIdRef model;
 
-	NamedIdDto modelColor;
-	NamedIdDto modelStorage;
-	NamedIdDto modelAppleSilicon;
-	NamedIdDto modelAppleSiliconUnifiedMemory;
+	NamedIdRef modelColor;
+	NamedIdRef modelStorage;
+	NamedIdRef modelAppleSilicon;
+	NamedIdRef modelAppleSiliconUnifiedMemory;
 
 	Integer batteryMaximumCapacity;
 	Integer batteryCycleCount;
 
 	String serialNumber;
 
-	@NotNull
 	String reportedDefect;
 
-	@NotNull
 	String sellerFirstName;
 	String sellerLastName;
 
-	@NotNull
 	Integer confidence;
 }

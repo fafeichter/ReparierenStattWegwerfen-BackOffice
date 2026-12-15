@@ -4,7 +4,7 @@ import { ClrIcon } from '@clr/angular';
 import {
   DeviceBusinessPartnerControllerService,
   DeviceSellingControllerService,
-  DeviceSellingDetailsDto,
+  DeviceSellingDetailsResponse,
 } from '@api/device';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { OrElsePipe } from '../../../../../pipes/or-else-pipe';
@@ -19,7 +19,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 })
 export class Sale implements OnInit {
   deviceId = input.required<number>();
-  readonly deviceSelling = signal<DeviceSellingDetailsDto | undefined>(undefined);
+  readonly deviceSelling = signal<DeviceSellingDetailsResponse | undefined>(undefined);
   private deviceBusinessPartnerApi = inject(DeviceBusinessPartnerControllerService);
   private readonly deviceSellingResource = inject(
     DeviceSellingControllerService,
@@ -37,7 +37,7 @@ export class Sale implements OnInit {
 
   ngOnInit(): void {
     this.webSocket
-      .stream<DeviceSellingDetailsDto>(`/topic/devices/${this.deviceId()}/selling`)
+      .stream<DeviceSellingDetailsResponse>(`/topic/devices/${this.deviceId()}/selling`)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((deviceSelling) => {
         this.deviceSellingResource.update(() => deviceSelling);

@@ -1,7 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusService;
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.battery.DeviceBatteryStatusUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.NamedIdResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.NamedIdRestMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -18,17 +19,17 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DeviceBatteryStatusController {
 
-	private final DeviceBatteryStatusService deviceBatteryStatusService;
+	private final DeviceBatteryStatusUseCase deviceBatteryStatusUseCase;
+	private final NamedIdRestMapper namedIdMapper;
 
 	@GetMapping("/battery/status")
-	public List<NamedIdDto> getAllBatteryStatus() {
-		return deviceBatteryStatusService.getAllStatus();
+	public List<NamedIdResponse> getAllBatteryStatus() {
+		return namedIdMapper.toResponses(deviceBatteryStatusUseCase.getAllStatus());
 	}
-
 
 	@PostMapping("/{deviceId}/battery/status")
 	public void updateBatteryStatus(@PathVariable Integer deviceId, @RequestBody Integer newBatteryStatusId,
 									@AuthenticationPrincipal UserDetails currentUser) {
-		deviceBatteryStatusService.updateBatteryStatus(deviceId, newBatteryStatusId, currentUser);
+		deviceBatteryStatusUseCase.updateBatteryStatus(deviceId, newBatteryStatusId, currentUser);
 	}
 }

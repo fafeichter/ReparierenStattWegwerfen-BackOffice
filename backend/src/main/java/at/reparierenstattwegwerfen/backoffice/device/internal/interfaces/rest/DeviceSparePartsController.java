@@ -1,9 +1,12 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceSparePartsService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.CreateDeviceSparePartDto;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSparePartDto;
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.spareparts.DeviceSparePartsUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.CreateDeviceSparePartRequest;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSparePartResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.NamedIdResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceItemsRestMapper;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.NamedIdRestMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -21,28 +24,31 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DeviceSparePartsController {
 
-	private final DeviceSparePartsService deviceSparePartsService;
+	private final DeviceSparePartsUseCase deviceSparePartsUseCase;
+	private final DeviceItemsRestMapper mapper;
+	private final NamedIdRestMapper namedIdMapper;
+	private final DeviceCommandRestMapper commandMapper;
 
 	@GetMapping("/")
-	public List<DeviceSparePartDto> getDeviceSpareParts(@PathVariable Integer deviceId) {
-		return deviceSparePartsService.load(deviceId);
+	public List<DeviceSparePartResponse> getDeviceSpareParts(@PathVariable Integer deviceId) {
+		return mapper.toSparePartResponses(deviceSparePartsUseCase.load(deviceId));
 	}
 
 	@GetMapping("/available")
-	public List<NamedIdDto> getAvailableSparePartsForDevice(@PathVariable Integer deviceId) {
-		return deviceSparePartsService.getAvailableSparePartsForDevice(deviceId);
+	public List<NamedIdResponse> getAvailableSparePartsForDevice(@PathVariable Integer deviceId) {
+		return namedIdMapper.toResponses(deviceSparePartsUseCase.getAvailableSparePartsForDevice(deviceId));
 	}
 
 	@PostMapping("/")
 	public void addDeviceSparePart(@PathVariable Integer deviceId,
-								   @Valid @RequestBody CreateDeviceSparePartDto newDeviceSparePartDto,
+								   @Valid @RequestBody CreateDeviceSparePartRequest newDeviceSparePart,
 								   @AuthenticationPrincipal UserDetails currentUser) {
-		deviceSparePartsService.addDeviceSparePart(deviceId, newDeviceSparePartDto, currentUser);
+		deviceSparePartsUseCase.addDeviceSparePart(deviceId, commandMapper.toCommand(newDeviceSparePart), currentUser);
 	}
 
 	@DeleteMapping("/{deviceSparePartId}")
 	public void deleteDeviceSparePart(@PathVariable Integer deviceId, @PathVariable Integer deviceSparePartId,
 									  @AuthenticationPrincipal UserDetails currentUser) {
-		deviceSparePartsService.deleteDeviceSparePart(deviceId, deviceSparePartId, currentUser);
+		deviceSparePartsUseCase.deleteDeviceSparePart(deviceId, deviceSparePartId, currentUser);
 	}
 }

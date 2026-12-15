@@ -1,8 +1,8 @@
 import { ClrDatagridStringFilterInterface } from '@clr/angular';
-import { ModelDto } from '@api/model';
+import { ModelResponse } from '@api/model';
 
-export class NameFilter implements ClrDatagridStringFilterInterface<ModelDto> {
-  accepts(item: ModelDto, search: string): boolean {
+export class NameFilter implements ClrDatagridStringFilterInterface<ModelResponse> {
+  accepts(item: ModelResponse, search: string): boolean {
     return item.name.toLowerCase().includes(search.toLowerCase());
   }
 }

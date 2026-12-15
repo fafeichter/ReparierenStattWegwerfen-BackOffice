@@ -1,7 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes.DeviceNoteService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceNoteDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.notes.DeviceNoteUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceNoteResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceItemsRestMapper;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.RequiredArgsConstructor;
@@ -20,17 +21,18 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DeviceNotesController {
 
-	private final DeviceNoteService deviceNoteService;
+	private final DeviceNoteUseCase deviceNoteUseCase;
+	private final DeviceItemsRestMapper mapper;
 
 	@GetMapping("/")
-	public List<DeviceNoteDto> getDeviceNotes(@PathVariable Integer deviceId) {
-		return deviceNoteService.getNotesForDevice(deviceId);
+	public List<DeviceNoteResponse> getDeviceNotes(@PathVariable Integer deviceId) {
+		return mapper.toNoteResponses(deviceNoteUseCase.getNotesForDevice(deviceId));
 	}
 
 	@PostMapping("/")
 	public void addDeviceNote(@PathVariable Integer deviceId, @RequestBody String text,
 							  @AuthenticationPrincipal UserDetails currentUser) {
-		deviceNoteService.addNote(deviceId, text, currentUser);
+		deviceNoteUseCase.addNote(deviceId, text, currentUser);
 	}
 
 	@PutMapping("/{deviceNoteId}")
@@ -38,13 +40,13 @@ public class DeviceNotesController {
 							   @PathVariable Integer deviceNoteId,
 							   @RequestBody @Valid @NotEmpty String noteNewText,
 							   @AuthenticationPrincipal UserDetails currentUser) {
-		deviceNoteService.editNote(deviceId, deviceNoteId, noteNewText, currentUser);
+		deviceNoteUseCase.editNote(deviceId, deviceNoteId, noteNewText, currentUser);
 	}
 
 	@DeleteMapping("/{deviceNoteId}")
 	public void deleteDeviceNote(@PathVariable Integer deviceId,
 								 @PathVariable Integer deviceNoteId,
 								 @AuthenticationPrincipal UserDetails currentUser) {
-		deviceNoteService.deleteNote(deviceId, deviceNoteId, currentUser);
+		deviceNoteUseCase.deleteNote(deviceId, deviceNoteId, currentUser);
 	}
 }

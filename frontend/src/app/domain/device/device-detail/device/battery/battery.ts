@@ -1,11 +1,11 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
-  BatteryHealthDto,
-  DeviceBaseDetailsDto,
+  BatteryHealthRequest,
+  DeviceBaseDetailsResponse,
   DeviceBatteryHealthControllerService,
   DeviceBatteryStatusControllerService,
-  NamedIdDto,
+  NamedIdResponse,
 } from '@api/device';
 import { OrElsePipe } from '../../../../../pipes/or-else-pipe';
 import { ClrIcon, ClrInputModule, ClrLabel } from '@clr/angular';
@@ -18,10 +18,10 @@ import { Autofocus } from '../../../../../clarity-addons/input/autofocus';
   templateUrl: './battery.html',
 })
 export class Battery {
-  readonly device = input.required<DeviceBaseDetailsDto | undefined>();
+  readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
   readonly deviceId = computed(() => this.device()?.deviceId!);
   readonly changed = output();
-  deviceBatteryStatus = signal<NamedIdDto[]>([]);
+  deviceBatteryStatus = signal<NamedIdResponse[]>([]);
   batteryEditModeActive = signal<boolean>(false);
   batteryStatusEditModeActive = signal<boolean>(false);
   batteryForm = new FormGroup({
@@ -46,7 +46,7 @@ export class Battery {
   }
 
   changeBattery() {
-    const newBatteryHealth: BatteryHealthDto = {
+    const newBatteryHealth: BatteryHealthRequest = {
       cycleCount: this.batteryForm.controls.newCycleCount.value!,
       maximumCapacity: this.batteryForm.controls.newMaximumCapacity.value!,
     };

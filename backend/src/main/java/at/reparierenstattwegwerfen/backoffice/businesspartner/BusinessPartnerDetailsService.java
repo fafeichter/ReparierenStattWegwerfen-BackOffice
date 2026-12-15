@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner;
 
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
 
 /**
  * @author Fabian Feichter
@@ -8,5 +8,5 @@ import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
  */
 public interface BusinessPartnerDetailsService {
 
-	NamedIdDto getBusinessPartner(Integer businessPartnerId);
+	NamedIdRef getBusinessPartner(Integer businessPartnerId);
 }

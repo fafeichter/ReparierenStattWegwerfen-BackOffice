@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingInvoiceService;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingInvoiceUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -16,10 +16,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class DeviceSellingInvoiceController {
 
-	private final DeviceSellingInvoiceService deviceSellingInvoiceService;
+	private final DeviceSellingInvoiceUseCase deviceSellingInvoiceUseCase;
 
 	@GetMapping("/number")
 	public Integer getDeviceSellingInvoiceNumber(@PathVariable Integer deviceId) {
-		return deviceSellingInvoiceService.getDeviceSellingInvoiceNumber(deviceId);
+		return deviceSellingInvoiceUseCase.getDeviceSellingInvoiceNumber(deviceId);
 	}
 }

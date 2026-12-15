@@ -1,8 +1,8 @@
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import {
-  BusinessPartnerCompanyDto,
+  BusinessPartnerCompanyResponse,
   BusinessPartnerSearchControllerService,
-  PagedModelBusinessPartnerDto,
+  PagedModelBusinessPartnerResponse,
 } from '@api/businesspartner';
 import {
   ClrDatagridModule,
@@ -22,14 +22,14 @@ import { OrElsePipe } from '../../../pipes/or-else-pipe';
 export class BusinessPartners {
   protected page = signal(1);
   protected readonly pageSize = signal(500);
-  protected readonly BusinessPartnerCompanyDto = BusinessPartnerCompanyDto;
+  protected readonly BusinessPartnerCompanyResponse = BusinessPartnerCompanyResponse;
   private readonly businessPartnersResource = inject(
     BusinessPartnerSearchControllerService,
   ).searchResource(() => ({ page: { page: this.page() - 1, size: this.pageSize() } }));
   // keeps the last page while the next one loads, so the pagination does not jump back
   private readonly businessPartnersPage = linkedSignal<
-    PagedModelBusinessPartnerDto | undefined,
-    PagedModelBusinessPartnerDto | undefined
+    PagedModelBusinessPartnerResponse | undefined,
+    PagedModelBusinessPartnerResponse | undefined
   >({
     source: () =>
       this.businessPartnersResource.hasValue() ? this.businessPartnersResource.value() : undefined,

@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.sparepart;
 
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
 
 import java.util.List;
 import java.util.Set;
@@ -11,7 +11,7 @@ import java.util.Set;
  */
 public interface SparePartService {
 
-	NamedIdDto getSparePartById(Integer sparePartId);
+	NamedIdRef getSparePartById(Integer sparePartId);
 
-	List<NamedIdDto> getSparePartsForModelSeriesExcluding(Integer modelSeriesId, Set<Integer> excludeIds);
+	List<NamedIdRef> getSparePartsForModelSeriesExcluding(Integer modelSeriesId, Set<Integer> excludeIds);
 }

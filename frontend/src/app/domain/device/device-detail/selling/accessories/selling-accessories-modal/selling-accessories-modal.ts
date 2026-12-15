@@ -16,7 +16,7 @@ import {
 } from '@angular/forms';
 import {
   DeviceSellingAccessoriesControllerService,
-  DeviceSellingAccessoriesFormDto,
+  DeviceSellingAccessoriesRequest,
 } from '@api/device';
 
 @Component({
@@ -71,7 +71,7 @@ export class SellingAccessoriesModal {
   protected updateAccessories() {
     this.isSubmitting.set(true);
 
-    const deviceAccessories: DeviceSellingAccessoriesFormDto = {
+    const deviceAccessories: DeviceSellingAccessoriesRequest = {
       charger: this.accessoriesForm.controls.charger.value!,
       chargingCable: this.accessoriesForm.controls.chargingCable.value!,
       originalPackaging: this.accessoriesForm.controls.originalPackaging.value!,

@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
-import { DeviceActivityControllerService, DeviceActivityDto } from '@api/device';
+import { DeviceActivityControllerService, DeviceActivityResponse } from '@api/device';
 import { ClrCardModule, ClrIcon } from '@clr/angular';
 import { NavItem } from '../../../../clarity-addons/scrollspy/scrollspy';
 import { StompService } from '../../../../websocket/stomp-service';
@@ -27,7 +27,7 @@ export class Activity implements OnInit {
   protected readonly visibleRowCount = 10;
 
   protected readonly expanded = signal(false);
-  private readonly deviceActivities = signal<DeviceActivityDto[]>([]);
+  private readonly deviceActivities = signal<DeviceActivityResponse[]>([]);
   protected readonly hiddenRowCount = computed(() =>
     Math.max(0, this.deviceActivities().length - this.visibleRowCount),
   );
@@ -54,12 +54,12 @@ export class Activity implements OnInit {
 
   ngOnInit(): void {
     this.webSocket
-      .stream<DeviceActivityDto>(`/topic/devices/${this.deviceId()}/activities`)
+      .stream<DeviceActivityResponse>(`/topic/devices/${this.deviceId()}/activities`)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((activity) => this.addActivities([activity]));
   }
 
-  private addActivities(incomingActivities: DeviceActivityDto[]): void {
+  private addActivities(incomingActivities: DeviceActivityResponse[]): void {
     this.deviceActivities.update((currentActivities) => {
       const activitiesById = new Map(
         currentActivities.map((activity) => [activity.deviceActivityId, activity]),

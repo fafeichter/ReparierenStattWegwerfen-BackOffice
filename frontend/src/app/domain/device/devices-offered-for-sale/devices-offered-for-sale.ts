@@ -7,7 +7,7 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
-import { DeviceOfferedForSaleDto, DeviceSearchControllerService } from '@api/device';
+import { DeviceOfferedForSaleResponse, DeviceSearchControllerService } from '@api/device';
 import { ClrAlertModule, ClrBadge, ClrDatagridModule, ClrIcon } from '@clr/angular';
 import { DatePipe } from '@angular/common';
 import { OrElsePipe } from '../../../pipes/or-else-pipe';
@@ -29,7 +29,7 @@ export class DevicesOfferedForSale implements OnInit {
     DeviceSearchControllerService,
   ).getDevicesOfferedForSaleResource();
   // Seeded from the resource; writable so websocket updates can modify it locally.
-  protected readonly devicesOfferedForSale = linkedSignal<DeviceOfferedForSaleDto[]>(() =>
+  protected readonly devicesOfferedForSale = linkedSignal<DeviceOfferedForSaleResponse[]>(() =>
     this.devicesResource.hasValue() ? this.devicesResource.value() : [],
   );
   protected readonly hiddenRowCount = computed(() =>
@@ -47,7 +47,7 @@ export class DevicesOfferedForSale implements OnInit {
 
   ngOnInit(): void {
     this.webSocket
-      .stream<DeviceOfferedForSaleDto>('/topic/devices/offered-for-sale')
+      .stream<DeviceOfferedForSaleResponse>('/topic/devices/offered-for-sale')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((newDeviceOfferedForSale) => {
         this.devicesOfferedForSale.update((currentDevices) =>

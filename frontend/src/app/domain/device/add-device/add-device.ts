@@ -22,10 +22,10 @@ import {
   ClrTooltipModule,
 } from '@clr/angular';
 
-import { ModelMatch, ModelResolutionControllerService } from '@api/model';
+import { ModelMatchResponse, ModelResolutionControllerService } from '@api/model';
 import {
-  BusinessPartnerPlaceholderDto,
-  CreateNewDeviceDto,
+  BusinessPartnerPlaceholderRequest,
+  CreateNewDeviceRequest,
   DeviceControllerService,
   DeviceCreationControllerService,
 } from '@api/device';
@@ -60,7 +60,7 @@ export class AddDevice {
   isSubmitting = signal<boolean>(false);
   isLoadingModel = signal<boolean>(false);
   isLoadingDevicesWithSameUrl = signal<boolean>(false);
-  found = signal<ModelMatch | undefined>(undefined);
+  found = signal<ModelMatchResponse | undefined>(undefined);
   devicesWithSameAdUrl = signal<number[] | undefined>(undefined);
   selectedAlternative = signal<number>(-1);
 
@@ -111,7 +111,7 @@ export class AddDevice {
 
     this.isSubmitting.set(true);
 
-    const businessPartnerPlaceholder: BusinessPartnerPlaceholderDto = {
+    const businessPartnerPlaceholder: BusinessPartnerPlaceholderRequest = {
       firstName: this.found()?.sellerFirstName || '',
       lastName: this.found()?.sellerLastName,
     };
@@ -119,7 +119,7 @@ export class AddDevice {
     const [day, month, year] = this.form.controls.buyingDate.value!.split(/[./]/);
     const buyingDateIso = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
 
-    const newDevice: CreateNewDeviceDto = {
+    const newDevice: CreateNewDeviceRequest = {
       businessPartnerPlaceholder: businessPartnerPlaceholder,
       buyingDate: buyingDateIso,
       modelId: this.found()!.model!.id,

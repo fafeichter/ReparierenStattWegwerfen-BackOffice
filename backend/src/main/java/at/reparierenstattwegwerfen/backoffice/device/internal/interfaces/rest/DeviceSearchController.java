@@ -1,10 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.search.DeviceSearchService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceDto;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceOfferedForSaleDto;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceOrderedDto;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceToFinishDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.search.DeviceSearchUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceOfferedForSaleResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceOrderedResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceToFinishResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceSearchRestMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -27,36 +28,38 @@ import static org.springframework.data.domain.Sort.Direction.DESC;
 @RequiredArgsConstructor
 public class DeviceSearchController {
 
-	private final DeviceSearchService deviceSearchService;
+	private final DeviceSearchUseCase deviceSearchUseCase;
+	private final DeviceSearchRestMapper mapper;
 
 	@GetMapping
-	public Page<DeviceDto> search(@PageableDefault(direction = DESC) Pageable page,
-								  @RequestParam(defaultValue = "false") Boolean includeInactiveDevices) {
-		return deviceSearchService.search(page, includeInactiveDevices);
+	public Page<DeviceResponse> search(@PageableDefault(direction = DESC) Pageable page,
+									   @RequestParam(defaultValue = "false") Boolean includeInactiveDevices) {
+		return deviceSearchUseCase.search(page, includeInactiveDevices)
+			.map(summary -> mapper.toDeviceResponse(summary));
 	}
 
 	@GetMapping("/lookup-serial-number")
 	public List<Integer> findDeviceIdsBySerialNumber(@RequestParam String serialNumber) {
-		return deviceSearchService.findDeviceIdsBySerialNumber(serialNumber);
+		return deviceSearchUseCase.findDeviceIdsBySerialNumber(serialNumber);
 	}
 
 	@GetMapping("/lookup-url")
 	public List<Integer> findDeviceIdsByUrl(@RequestParam String url) {
-		return deviceSearchService.findDeviceIdsByUrl(url);
+		return deviceSearchUseCase.findDeviceIdsByUrl(url);
 	}
 
 	@GetMapping("/to-finish")
-	public List<DeviceToFinishDto> getDevicesToFinish() {
-		return deviceSearchService.getDevicesToFinish();
+	public List<DeviceToFinishResponse> getDevicesToFinish() {
+		return mapper.toToFinishResponses(deviceSearchUseCase.getDevicesToFinish());
 	}
 
 	@GetMapping("/offered-for-sale")
-	public List<DeviceOfferedForSaleDto> getDevicesOfferedForSale() {
-		return deviceSearchService.getDevicesOfferedForSale();
+	public List<DeviceOfferedForSaleResponse> getDevicesOfferedForSale() {
+		return mapper.toOfferedForSaleResponses(deviceSearchUseCase.getDevicesOfferedForSale());
 	}
 
 	@GetMapping("/ordered")
-	public List<DeviceOrderedDto> getDevicesOrdered() {
-		return deviceSearchService.getDevicesOrdered();
+	public List<DeviceOrderedResponse> getDevicesOrdered() {
+		return mapper.toOrderedResponses(deviceSearchUseCase.getDevicesOrdered());
 	}
 }

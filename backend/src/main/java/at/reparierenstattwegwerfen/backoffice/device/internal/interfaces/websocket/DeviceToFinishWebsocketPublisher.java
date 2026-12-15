@@ -1,10 +1,12 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.websocket;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.search.DeviceSearchService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.*;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceToFinishDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.search.DeviceSearchUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceArrived;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceInRepair;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceRepaired;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusChanged;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceToFinishResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceSearchRestMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.modulith.events.ApplicationModuleListener;
@@ -13,8 +15,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.event.TransactionalEventListener;
-
-import java.util.Set;
 
 /**
  * @author Fabian Feichter
@@ -25,8 +25,8 @@ import java.util.Set;
 public class DeviceToFinishWebsocketPublisher {
 
 	private final SimpMessagingTemplate template;
-	private final DeviceRepository deviceRepository;
-	private final DeviceSearchService deviceSearchService;
+	private final DeviceSearchUseCase deviceSearchUseCase;
+	private final DeviceSearchRestMapper mapper;
 
 	@Async
 	@Transactional(propagation = Propagation.REQUIRES_NEW, readOnly = true)
@@ -36,18 +36,15 @@ public class DeviceToFinishWebsocketPublisher {
 		DeviceRepaired.class
 	})
 	void on(DeviceStatusChanged event) {
-		Device device = deviceRepository.getDeviceById(event.getDeviceId());
-		DeviceToFinishDto deviceToFinish = deviceSearchService.getDeviceToFinish(device);
+		DeviceToFinishResponse deviceToFinish = mapper.toToFinishResponse(
+			deviceSearchUseCase.getDeviceToFinish(event.getDeviceId()));
 
 		template.convertAndSend("/topic/devices/to-finish", deviceToFinish);
 	}
 
 	@ApplicationModuleListener(readOnlyTransaction = true)
 	void sendDeviceNotToFinishAnymoreUpdate(DeviceStatusChanged event) {
-		Set<Integer> toFinishStatusIds = DeviceStatus.getToFinishStatusIds();
-
-		if (event.getOldStatusId() != null && toFinishStatusIds.contains(event.getOldStatusId()) &&
-			!toFinishStatusIds.contains(event.getNewStatusId())) {
+		if (deviceSearchUseCase.hasLeftToFinish(event.getOldStatusId(), event.getNewStatusId())) {
 			template.convertAndSend("/topic/devices/to-finish!", event.getDeviceId());
 		}
 	}

@@ -1,7 +1,11 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { ClrCommonFormsModule, ClrIcon, ClrLabel } from '@clr/angular';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { DeviceBaseDetailsDto, DeviceStatusControllerService, NamedIdDto } from '@api/device';
+import {
+  DeviceBaseDetailsResponse,
+  DeviceStatusControllerService,
+  NamedIdResponse,
+} from '@api/device';
 import { StatusChangedModal } from '../../selling/status-changed-modal/status-changed-modal';
 
 @Component({
@@ -11,11 +15,11 @@ import { StatusChangedModal } from '../../selling/status-changed-modal/status-ch
   templateUrl: './status.html',
 })
 export class Status {
-  readonly device = input.required<DeviceBaseDetailsDto | undefined>();
+  readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
   readonly deviceId = computed(() => this.device()?.deviceId!);
   readonly changed = output();
 
-  deviceStatus = signal<NamedIdDto[]>([]);
+  deviceStatus = signal<NamedIdResponse[]>([]);
   statusEditModeActive = signal<boolean>(false);
   statusSellingModeActive = signal<boolean>(false);
   statusForm = new FormGroup({

@@ -14,10 +14,10 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router } from '@angular/router';
 import {
   BusinessPartnerAddressCountryControllerService,
-  BusinessPartnerAddressCountryDto,
+  BusinessPartnerAddressCountryResponse,
 } from '@api/businesspartner';
 import {
-  CreateBusinessPartnerCompanyBuyerDto,
+  CreateBusinessPartnerCompanyBuyerRequest,
   DeviceBusinessPartnerCompanyControllerService,
 } from '@api/device';
 
@@ -84,7 +84,7 @@ export class Company {
     });
   }
 
-  countryLabel(country: BusinessPartnerAddressCountryDto): string {
+  countryLabel(country: BusinessPartnerAddressCountryResponse): string {
     return `${country.code} - ${country.name}`;
   }
 
@@ -100,7 +100,7 @@ export class Company {
       (country) => this.countryLabel(country) === countryValue,
     );
 
-    const businessPartnerCompany: CreateBusinessPartnerCompanyBuyerDto = {
+    const businessPartnerCompany: CreateBusinessPartnerCompanyBuyerRequest = {
       company: {
         name: companyValues!.name!.trim(),
         uid: companyValues!.uid!.trim(),

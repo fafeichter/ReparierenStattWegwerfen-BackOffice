@@ -1,8 +1,10 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceDefectDetailsService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceDefectsDetailsDto;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceDefectsDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.defects.DeviceDefectDetailsUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceDefectsDetailsResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceDefectsRequest;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceDetailsRestMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -18,21 +20,23 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class DeviceDefectsController {
 
-	private final DeviceDefectDetailsService defectDetailsService;
+	private final DeviceDefectDetailsUseCase defectDetailsUseCase;
+	private final DeviceDetailsRestMapper mapper;
+	private final DeviceCommandRestMapper commandMapper;
 
 	@GetMapping("/")
-	public DeviceDefectsDetailsDto getDeviceDefectDetails(@PathVariable Integer deviceId) {
-		return defectDetailsService.load(deviceId);
+	public DeviceDefectsDetailsResponse getDeviceDefectDetails(@PathVariable Integer deviceId) {
+		return mapper.toResponse(defectDetailsUseCase.load(deviceId));
 	}
 
 	@PostMapping("/")
-	public void updateDefects(@PathVariable Integer deviceId, @Valid @RequestBody DeviceDefectsDto deviceDefectsDto,
+	public void updateDefects(@PathVariable Integer deviceId, @Valid @RequestBody DeviceDefectsRequest deviceDefects,
 							  @AuthenticationPrincipal UserDetails currentUser) {
-		defectDetailsService.update(deviceId, deviceDefectsDto, currentUser);
+		defectDetailsUseCase.update(deviceId, commandMapper.toCommand(deviceDefects), currentUser);
 	}
 
 	@PostMapping("/reported/confirm")
 	public void confirmReportedDefect(@PathVariable Integer deviceId, @AuthenticationPrincipal UserDetails currentUser) {
-		defectDetailsService.confirmReportedDefect(deviceId, currentUser);
+		defectDetailsUseCase.confirmReportedDefect(deviceId, currentUser);
 	}
 }

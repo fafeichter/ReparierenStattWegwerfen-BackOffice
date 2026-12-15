@@ -1,11 +1,10 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.websocket;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.search.DeviceSearchService;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.search.DeviceSearchUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceOfferedForSale;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusChanged;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceOfferedForSaleDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceOfferedForSaleResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceSearchRestMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.modulith.events.ApplicationModuleListener;
@@ -20,13 +19,13 @@ import org.springframework.stereotype.Component;
 public class DeviceOfferedForSaleWebsocketPublisher {
 
 	private final SimpMessagingTemplate template;
-	private final DeviceRepository deviceRepository;
-	private final DeviceSearchService deviceSearchService;
+	private final DeviceSearchUseCase deviceSearchUseCase;
+	private final DeviceSearchRestMapper mapper;
 
 	@ApplicationModuleListener(readOnlyTransaction = true)
 	void on(DeviceOfferedForSale event) {
-		Device device = deviceRepository.getDeviceById(event.getDeviceId());
-		DeviceOfferedForSaleDto deviceOfferedForSale = deviceSearchService.getDeviceOfferedForSale(device);
+		DeviceOfferedForSaleResponse deviceOfferedForSale = mapper.toOfferedForSaleResponse(
+			deviceSearchUseCase.getDeviceOfferedForSale(event.getDeviceId()));
 
 		template.convertAndSend("/topic/devices/offered-for-sale", deviceOfferedForSale);
 	}

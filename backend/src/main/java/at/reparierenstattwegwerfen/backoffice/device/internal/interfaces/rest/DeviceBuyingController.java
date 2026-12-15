@@ -1,7 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.buying.DeviceBuyingDetailsService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceBuyingDetailsDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.buying.DeviceBuyingDetailsUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceBuyingDetailsResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceDetailsRestMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -17,10 +18,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class DeviceBuyingController {
 
-	private final DeviceBuyingDetailsService buyingDetailsService;
+	private final DeviceBuyingDetailsUseCase buyingDetailsUseCase;
+	private final DeviceDetailsRestMapper mapper;
 
 	@GetMapping("/buying")
-	public DeviceBuyingDetailsDto getDeviceBuyingDetails(@PathVariable Integer deviceId) {
-		return buyingDetailsService.getDeviceBuyingDetails(deviceId);
+	public DeviceBuyingDetailsResponse getDeviceBuyingDetails(@PathVariable Integer deviceId) {
+		return mapper.toResponse(buyingDetailsUseCase.getDeviceBuyingDetails(deviceId));
 	}
 }

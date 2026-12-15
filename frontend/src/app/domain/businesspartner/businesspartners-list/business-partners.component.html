@@ -9,7 +9,7 @@
     <clr-dg-row>
       <clr-dg-cell>
         <a [routerLink]="['/businesspartners', businessPartner.id]">
-          @if (businessPartner.type === BusinessPartnerCompanyDto.TypeEnum.Company) {
+          @if (businessPartner.type === BusinessPartnerCompanyResponse.TypeEnum.Company) {
             {{ businessPartner.name }}
           } @else {
             {{ businessPartner.firstName }} {{ businessPartner.lastName }}

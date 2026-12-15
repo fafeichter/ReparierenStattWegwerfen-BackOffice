@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { ClrIcon } from '@clr/angular';
-import { DeviceBaseDetailsDto } from '@api/device';
+import { DeviceBaseDetailsResponse } from '@api/device';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -10,5 +10,5 @@ import { RouterLink } from '@angular/router';
   templateUrl: './model.html',
 })
 export class Model {
-  readonly device = input.required<DeviceBaseDetailsDto | undefined>();
+  readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
 }

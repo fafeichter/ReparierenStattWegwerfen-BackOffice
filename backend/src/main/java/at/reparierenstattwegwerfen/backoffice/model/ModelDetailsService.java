@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model;
 
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
 
 /**
  * @author Fabian Feichter
@@ -8,11 +8,11 @@ import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
  */
 public interface ModelDetailsService {
 
-	NamedIdDto getModel(Integer modelId);
+	NamedIdRef getModel(Integer modelId);
 
 	String getTechnicalSpecsUrl(Integer modelId);
 
 	String getModelNumber(Integer modelId);
 
-	NamedIdDto getModelSeries(Integer modelId);
+	NamedIdRef getModelSeries(Integer modelId);
 }

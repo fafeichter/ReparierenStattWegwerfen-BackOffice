@@ -1,8 +1,10 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingDetailsDto;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingDetailsResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingRequest;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceDetailsRestMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -18,17 +20,19 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class DeviceSellingController {
 
-	private final DeviceSellingService deviceSellingService;
+	private final DeviceSellingUseCase deviceSellingUseCase;
+	private final DeviceDetailsRestMapper mapper;
+	private final DeviceCommandRestMapper commandMapper;
 
 	@PostMapping("/")
 	public void setSellingDetails(@PathVariable Integer deviceId,
-								  @Valid @RequestBody DeviceSellingDto deviceSellingDto,
+								  @Valid @RequestBody DeviceSellingRequest deviceSellingRequest,
 								  @AuthenticationPrincipal UserDetails currentUser) {
-		deviceSellingService.setSellingDetails(deviceId, deviceSellingDto, currentUser);
+		deviceSellingUseCase.setSellingDetails(deviceId, commandMapper.toCommand(deviceSellingRequest), currentUser);
 	}
 
 	@GetMapping("/selling")
-	public DeviceSellingDetailsDto getDeviceSellingDetails(@PathVariable Integer deviceId) {
-		return deviceSellingService.getDeviceSellingDetails(deviceId);
+	public DeviceSellingDetailsResponse getDeviceSellingDetails(@PathVariable Integer deviceId) {
+		return mapper.toResponse(deviceSellingUseCase.getDeviceSellingDetails(deviceId));
 	}
 }

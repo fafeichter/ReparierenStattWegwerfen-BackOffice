@@ -1,0 +1,40 @@
+package at.reparierenstattwegwerfen.backoffice.businesspartner;
+
+import lombok.Builder;
+import lombok.Value;
+
+/**
+ * @author Fabian Feichter
+ * @since 11.12.2026
+ */
+@Value
+@Builder
+public class CreateBusinessPartnerCompanyCommand {
+	Company company;
+	ContactPerson contactPerson;
+	Address address;
+
+	@Value
+	@Builder
+	public static class Company {
+		String name;
+		String uid;
+	}
+
+	@Value
+	@Builder
+	public static class ContactPerson {
+		String firstName;
+		String lastName;
+	}
+
+	@Value
+	@Builder
+	public static class Address {
+		String street;
+		String houseNumber;
+		String zipCode;
+		String city;
+		Integer countryId;
+	}
+}

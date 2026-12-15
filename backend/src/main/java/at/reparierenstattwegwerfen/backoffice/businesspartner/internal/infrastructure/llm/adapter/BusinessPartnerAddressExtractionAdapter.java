@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.llm.adapter;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.extraction.BusinessPartnerAddressExtractionService;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.extraction.BusinessPartnerAddressExtractionPort;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.extraction.BusinessPartnerAddressFromShippingLabel;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.llm.mapper.BusinessPartnerAddressExtractionMapper;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.llm.service.BusinessPartnerAddressExtractionPrompt;
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
  */
 @Component
 @RequiredArgsConstructor
-public class BusinessPartnerAddressExtractionAdapter implements BusinessPartnerAddressExtractionService {
+public class BusinessPartnerAddressExtractionAdapter implements BusinessPartnerAddressExtractionPort {
 
 	private final BusinessPartnerAddressExtractionPrompt prompt;
 	private final BusinessPartnerAddressExtractionMapper mapper;

@@ -1,0 +1,17 @@
+package at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling;
+
+import lombok.Builder;
+import lombok.Value;
+
+import java.time.LocalDate;
+
+/**
+ * @author Fabian Feichter
+ * @since 15.12.2026
+ */
+@Value
+@Builder
+public class SetDeviceSellingDetailsCommand {
+	Double sellingPrice;
+	LocalDate sellingDate;
+}

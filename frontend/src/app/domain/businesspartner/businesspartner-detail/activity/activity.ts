@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import {
   BusinessPartnerActivityControllerService,
-  BusinessPartnerActivityDto,
+  BusinessPartnerActivityResponse,
 } from '@api/businesspartner';
 import { DatePipe } from '@angular/common';
 import { ClrCardModule, ClrIcon } from '@clr/angular';
@@ -31,7 +31,7 @@ export class Activity implements OnInit {
   protected readonly visibleRowCount = 10;
 
   protected readonly expanded = signal(false);
-  private readonly businessPartnerActivities = signal<BusinessPartnerActivityDto[]>([]);
+  private readonly businessPartnerActivities = signal<BusinessPartnerActivityResponse[]>([]);
   protected readonly hiddenRowCount = computed(() =>
     Math.max(0, this.businessPartnerActivities().length - this.visibleRowCount),
   );
@@ -58,7 +58,7 @@ export class Activity implements OnInit {
 
   ngOnInit(): void {
     this.webSocket
-      .stream<BusinessPartnerActivityDto>(
+      .stream<BusinessPartnerActivityResponse>(
         `/topic/businesspartner/${this.businessPartnerId()}/activities`,
       )
       .pipe(takeUntilDestroyed(this.destroyRef))

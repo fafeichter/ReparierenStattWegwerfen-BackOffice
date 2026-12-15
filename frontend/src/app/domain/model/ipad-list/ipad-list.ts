@@ -1,7 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { ClrDatagridModule, ClrDatagridSortOrder } from '@clr/angular';
-import { ModelControllerService, ModelDto } from '@api/model';
+import { ModelControllerService, ModelResponse } from '@api/model';
 import { RouterLink } from '@angular/router';
 import { ReleaseDateComparator } from '../models-list/ReleaseDateComparator';
 import { NameFilter } from '../models-list/NameFilter';
@@ -21,7 +21,7 @@ export class IPadList {
   protected readonly ClrDatagridSortOrder = ClrDatagridSortOrder;
 
   private readonly ipadsResource = inject(ModelControllerService).getAllIPadsResource();
-  readonly ipads = computed<ModelDto[]>(() =>
+  readonly ipads = computed<ModelResponse[]>(() =>
     this.ipadsResource.hasValue() ? this.ipadsResource.value() : [],
   );
   createDate(year: number, monthIndex: number): Date {

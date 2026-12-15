@@ -14,7 +14,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { DeviceNoteDto, DeviceNotesControllerService } from '@api/device';
+import { DeviceNoteResponse, DeviceNotesControllerService } from '@api/device';
 import { Autofocus } from '../../../../../clarity-addons/input/autofocus';
 
 @Component({
@@ -35,7 +35,7 @@ import { Autofocus } from '../../../../../clarity-addons/input/autofocus';
 })
 export class NoteEditModal {
   deviceId = input.required<number>();
-  note = input.required<DeviceNoteDto>();
+  note = input.required<DeviceNoteResponse>();
   modalOpen = model.required<boolean>();
   saved = output<void>();
   isSubmitting = signal<boolean>(false);

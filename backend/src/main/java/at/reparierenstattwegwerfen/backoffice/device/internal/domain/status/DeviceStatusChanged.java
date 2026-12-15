@@ -25,12 +25,12 @@ public class DeviceStatusChanged extends AbstractDeviceActivityEvent {
 	@Builder
 	public static DeviceStatusChanged of(Object source, UserDetails actor, Integer deviceId, Integer oldStatusId, Integer newStatusId) {
 		return switch (newStatusId) {
-			case 1 -> new DeviceCreated(source, actor, deviceId, oldStatusId);
-			case 2 -> new DeviceArrived(source, actor, deviceId, oldStatusId);
-			case 3 -> new DeviceInRepair(source, actor, deviceId, oldStatusId);
-			case 4 -> new DeviceRepaired(source, actor, deviceId, oldStatusId);
-			case 5 -> new DeviceOfferedForSale(source, actor, deviceId, oldStatusId);
-			case 6 -> new DeviceSold(source, actor, deviceId, oldStatusId);
+			case DeviceStatus.ID_CREATED -> new DeviceCreated(source, actor, deviceId, oldStatusId);
+			case DeviceStatus.ID_ARRIVED -> new DeviceArrived(source, actor, deviceId, oldStatusId);
+			case DeviceStatus.ID_IN_REPAIR -> new DeviceInRepair(source, actor, deviceId, oldStatusId);
+			case DeviceStatus.ID_REPAIRED -> new DeviceRepaired(source, actor, deviceId, oldStatusId);
+			case DeviceStatus.ID_OFFERED_FOR_SALE -> new DeviceOfferedForSale(source, actor, deviceId, oldStatusId);
+			case DeviceStatus.ID_SOLD -> new DeviceSold(source, actor, deviceId, oldStatusId);
 			default -> new DeviceStatusChanged(source, actor, deviceId, oldStatusId, newStatusId);
 		};
 	}

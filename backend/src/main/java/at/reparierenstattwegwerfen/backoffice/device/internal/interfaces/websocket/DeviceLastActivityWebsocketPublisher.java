@@ -1,9 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.websocket;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivity;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.activity.DeviceActivityUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityCreated;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityRepository;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceLastActivityDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceLastActivityResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceActivityRestMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.modulith.events.ApplicationModuleListener;
@@ -18,19 +18,13 @@ import org.springframework.stereotype.Component;
 public class DeviceLastActivityWebsocketPublisher {
 
 	private final SimpMessagingTemplate template;
-	private final DeviceActivityRepository deviceActivityRepository;
+	private final DeviceActivityUseCase deviceActivityUseCase;
+	private final DeviceActivityRestMapper mapper;
 
 	@ApplicationModuleListener(readOnlyTransaction = true)
 	void on(DeviceActivityCreated event) {
-		Integer deviceActivityId = event.getDeviceActivityId();
-		DeviceActivity deviceActivity = deviceActivityRepository.getDeviceActivityById(deviceActivityId);
-
-		DeviceLastActivityDto lastActivity = DeviceLastActivityDto.builder()
-			.deviceId(deviceActivity.getDeviceId())
-			.action(deviceActivity.getActivityType().getName())
-			.actor(deviceActivity.getActor())
-			.date(deviceActivity.getDate())
-			.build();
+		DeviceLastActivityResponse lastActivity = mapper.toLastActivityResponse(
+			deviceActivityUseCase.getLastActivity(event.getDeviceActivityId()));
 
 		template.convertAndSend("/topic/devices/lastactivity", lastActivity);
 	}

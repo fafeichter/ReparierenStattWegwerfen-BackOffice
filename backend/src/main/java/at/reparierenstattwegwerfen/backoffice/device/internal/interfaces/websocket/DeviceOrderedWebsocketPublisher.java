@@ -1,11 +1,10 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.websocket;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.search.DeviceSearchUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.creation.DeviceCreated;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.search.DeviceSearchService;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusChanged;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceOrderedDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceOrderedResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceSearchRestMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.modulith.events.ApplicationModuleListener;
@@ -20,13 +19,13 @@ import org.springframework.stereotype.Component;
 public class DeviceOrderedWebsocketPublisher {
 
 	private final SimpMessagingTemplate template;
-	private final DeviceRepository deviceRepository;
-	private final DeviceSearchService deviceSearchService;
+	private final DeviceSearchUseCase deviceSearchUseCase;
+	private final DeviceSearchRestMapper mapper;
 
 	@ApplicationModuleListener(readOnlyTransaction = true)
 	void on(DeviceCreated event) {
-		Device device = deviceRepository.getDeviceById(event.getDeviceId());
-		DeviceOrderedDto deviceOrdered = deviceSearchService.getDeviceOrdered(device);
+		DeviceOrderedResponse deviceOrdered = mapper.toOrderedResponse(
+			deviceSearchUseCase.getDeviceOrdered(event.getDeviceId()));
 
 		template.convertAndSend("/topic/devices/ordered", deviceOrdered);
 	}

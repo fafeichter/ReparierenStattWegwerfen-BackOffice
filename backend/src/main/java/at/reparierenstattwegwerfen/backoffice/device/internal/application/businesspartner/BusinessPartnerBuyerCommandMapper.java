@@ -1,0 +1,30 @@
+package at.reparierenstattwegwerfen.backoffice.device.internal.application.businesspartner;
+
+import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPartnerCompanyCommand;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPartnerPersonCommand;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.businesspartner.CreateBusinessPartnerCompanyBuyerCommand;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.businesspartner.CreateBusinessPartnerPersonBuyerCommand;
+import org.mapstruct.Mapper;
+
+/**
+ * @author Fabian Feichter
+ * @since 15.12.2026
+ */
+@Mapper
+public interface BusinessPartnerBuyerCommandMapper {
+
+	CreateBusinessPartnerPersonCommand toPublishedCommand(CreateBusinessPartnerPersonBuyerCommand source);
+
+	CreateBusinessPartnerPersonCommand.Person toPublishedPerson(CreateBusinessPartnerPersonBuyerCommand.Person source);
+
+	CreateBusinessPartnerPersonCommand.Address toPublishedPersonAddress(CreateBusinessPartnerPersonBuyerCommand.Address source);
+
+	CreateBusinessPartnerCompanyCommand toPublishedCommand(CreateBusinessPartnerCompanyBuyerCommand source);
+
+	CreateBusinessPartnerCompanyCommand.Company toPublishedCompany(CreateBusinessPartnerCompanyBuyerCommand.Company source);
+
+	CreateBusinessPartnerCompanyCommand.ContactPerson toPublishedContactPerson(
+		CreateBusinessPartnerCompanyBuyerCommand.ContactPerson source);
+
+	CreateBusinessPartnerCompanyCommand.Address toPublishedCompanyAddress(CreateBusinessPartnerCompanyBuyerCommand.Address source);
+}

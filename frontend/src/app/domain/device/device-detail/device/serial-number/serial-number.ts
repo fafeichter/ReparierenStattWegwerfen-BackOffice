@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
-import { DeviceBaseDetailsDto, DeviceHardwareControllerService } from '@api/device';
+import { DeviceBaseDetailsResponse, DeviceHardwareControllerService } from '@api/device';
 import { ClrInputModule } from '@clr/angular';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { OrElsePipe } from '../../../../../pipes/or-else-pipe';
@@ -13,7 +13,7 @@ import { DeviceSerialNumber } from '../../../device-serial-number.directive';
   templateUrl: './serial-number.html',
 })
 export class SerialNumber {
-  readonly device = input.required<DeviceBaseDetailsDto | undefined>();
+  readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
   readonly deviceId = computed(() => this.device()?.deviceId!);
   readonly changed = output();
   serialNumberEditModeActive = signal<boolean>(false);

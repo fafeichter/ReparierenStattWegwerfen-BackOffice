@@ -1,7 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.DeviceHardwareService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.UpdateHardwareConfigDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.hardware.DeviceHardwareUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.UpdateHardwareConfigRequest;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -17,18 +18,20 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class DeviceHardwareController {
 
-	private final DeviceHardwareService deviceHardwareService;
+	private final DeviceHardwareUseCase deviceHardwareUseCase;
+	private final DeviceCommandRestMapper commandMapper;
 
 	@PostMapping("/")
 	public void updateHardwareConfig(@PathVariable Integer deviceId,
-									 @Valid @RequestBody UpdateHardwareConfigDto updateHardwareConfigDto,
+									 @Valid @RequestBody UpdateHardwareConfigRequest updateHardwareConfigRequest,
 									 @AuthenticationPrincipal UserDetails currentUser) {
-		deviceHardwareService.updateHardwareConfigOfDevice(deviceId, updateHardwareConfigDto, currentUser);
+		deviceHardwareUseCase.updateHardwareConfigOfDevice(deviceId, commandMapper.toCommand(updateHardwareConfigRequest),
+			currentUser);
 	}
 
 	@PostMapping("/serial-number")
 	public void updateSerialNumber(@PathVariable Integer deviceId, @RequestBody(required = false) String newSerialNumber,
 								   @AuthenticationPrincipal UserDetails currentUser) {
-		deviceHardwareService.updateSerialNumber(deviceId, newSerialNumber, currentUser);
+		deviceHardwareUseCase.updateSerialNumber(deviceId, newSerialNumber, currentUser);
 	}
 }

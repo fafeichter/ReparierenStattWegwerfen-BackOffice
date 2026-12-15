@@ -1,5 +1,5 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
-import { CreateDeviceSparePartDto, DeviceSparePartsControllerService } from '@api/device';
+import { CreateDeviceSparePartRequest, DeviceSparePartsControllerService } from '@api/device';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ClrDatagridModule, ClrIcon, ClrNumberInputModule, ClrSelectModule } from '@clr/angular';
 import { CurrencyPipe, DatePipe } from '@angular/common';
@@ -58,7 +58,7 @@ export class SpareParts {
   }
 
   saveSparePart() {
-    const newDeviceSparePart: CreateDeviceSparePartDto = {
+    const newDeviceSparePart: CreateDeviceSparePartRequest = {
       sparePartId: this.form.controls.sparePartId.value!,
       priceNetto: this.form.controls.priceNetto.value!,
     };

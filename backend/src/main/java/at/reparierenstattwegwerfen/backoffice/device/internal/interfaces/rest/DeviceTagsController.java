@@ -1,7 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagsService;
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.tags.DeviceTagsUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.NamedIdResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.NamedIdRestMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -18,22 +19,23 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DeviceTagsController {
 
-	private final DeviceTagsService deviceTagsService;
+	private final DeviceTagsUseCase deviceTagsUseCase;
+	private final NamedIdRestMapper namedIdMapper;
 
 	@GetMapping("/available")
-	public List<NamedIdDto> getRemainingTags(@PathVariable Integer deviceId) {
-		return deviceTagsService.getRemainingTagsForDevice(deviceId);
+	public List<NamedIdResponse> getRemainingTags(@PathVariable Integer deviceId) {
+		return namedIdMapper.toResponses(deviceTagsUseCase.getRemainingTagsForDevice(deviceId));
 	}
 
 	@PostMapping("/")
 	public void addTag(@PathVariable Integer deviceId, @RequestBody Integer newTagId,
 					   @AuthenticationPrincipal UserDetails currentUser) {
-		deviceTagsService.addTagToDevice(deviceId, newTagId, currentUser);
+		deviceTagsUseCase.addTagToDevice(deviceId, newTagId, currentUser);
 	}
 
 	@DeleteMapping("/")
 	public void removeTag(@PathVariable Integer deviceId, @RequestBody Integer tagId,
 						  @AuthenticationPrincipal UserDetails currentUser) {
-		deviceTagsService.removeTagFromDevice(deviceId, tagId, currentUser);
+		deviceTagsUseCase.removeTagFromDevice(deviceId, tagId, currentUser);
 	}
 }

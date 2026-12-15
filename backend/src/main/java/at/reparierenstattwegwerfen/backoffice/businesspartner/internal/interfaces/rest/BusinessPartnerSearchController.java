@@ -1,9 +1,10 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartnerSearchService;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerCompanyDto;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerDto;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerPersonDto;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.BusinessPartnerSearchUseCase;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerCompanyResponse;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerPersonResponse;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerResponse;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.mapper.BusinessPartnerRestMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.data.domain.Page;
@@ -22,13 +23,14 @@ import static org.springframework.data.domain.Sort.Direction.DESC;
 @RestController
 @RequestMapping("/api/businesspartners")
 @RequiredArgsConstructor
-@RegisterReflectionForBinding({BusinessPartnerPersonDto.class, BusinessPartnerCompanyDto.class})
+@RegisterReflectionForBinding({BusinessPartnerPersonResponse.class, BusinessPartnerCompanyResponse.class})
 public class BusinessPartnerSearchController {
 
-	private final BusinessPartnerSearchService businessPartnerSearchService;
+	private final BusinessPartnerSearchUseCase businessPartnerSearchUseCase;
+	private final BusinessPartnerRestMapper mapper;
 
 	@GetMapping("/")
-	public Page<BusinessPartnerDto> search(@PageableDefault(direction = DESC) Pageable page) {
-		return businessPartnerSearchService.search(page);
+	public Page<BusinessPartnerResponse> search(@PageableDefault(direction = DESC) Pageable page) {
+		return mapper.toSummaryResponsePage(businessPartnerSearchUseCase.search(page));
 	}
 }

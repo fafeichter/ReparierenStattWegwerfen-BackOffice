@@ -14,10 +14,10 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router } from '@angular/router';
 import {
   BusinessPartnerAddressCountryControllerService,
-  BusinessPartnerAddressCountryDto,
+  BusinessPartnerAddressCountryResponse,
 } from '@api/businesspartner';
 import {
-  CreateBusinessPartnerPersonBuyerDto,
+  CreateBusinessPartnerPersonBuyerRequest,
   DeviceBusinessPartnerPersonControllerService,
 } from '@api/device';
 
@@ -63,7 +63,7 @@ export class Person {
   private deviceBusinessPartnerPersonApi = inject(DeviceBusinessPartnerPersonControllerService);
   private router = inject(Router);
 
-  countryLabel(country: BusinessPartnerAddressCountryDto): string {
+  countryLabel(country: BusinessPartnerAddressCountryResponse): string {
     return `${country.code} - ${country.name}`;
   }
 
@@ -77,7 +77,7 @@ export class Person {
       (country) => this.countryLabel(country) === countryValue,
     );
 
-    const businessPartnerPerson: CreateBusinessPartnerPersonBuyerDto = {
+    const businessPartnerPerson: CreateBusinessPartnerPersonBuyerRequest = {
       person: {
         firstName: personValues!.firstName!.trim(),
         lastName: personValues!.lastName!.trim(),

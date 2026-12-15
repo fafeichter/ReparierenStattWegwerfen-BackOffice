@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.websocket;
 
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.earnings.DeviceEarningsUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.earnings.DeviceEarningsService;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingPriceChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceSparePartAdded;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceSparePartDeleted;
@@ -22,7 +22,7 @@ import org.springframework.transaction.event.TransactionalEventListener;
 public class DeviceEarningsWebsocketPublisher {
 
 	private final SimpMessagingTemplate template;
-	private final DeviceEarningsService deviceEarningsService;
+	private final DeviceEarningsUseCase deviceEarningsUseCase;
 
 	@Async
 	@Transactional(propagation = Propagation.REQUIRES_NEW, readOnly = true)
@@ -33,7 +33,7 @@ public class DeviceEarningsWebsocketPublisher {
 	})
 	void on(AbstractDeviceActivityEvent event) {
 		Integer deviceId = event.getDeviceId();
-		Double deviceEarnings = deviceEarningsService.getDeviceEarnings(deviceId);
+		Double deviceEarnings = deviceEarningsUseCase.getDeviceEarnings(deviceId);
 
 		template.convertAndSend("/topic/devices/" + deviceId + "/earnings", deviceEarnings);
 	}

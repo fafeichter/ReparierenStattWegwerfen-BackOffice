@@ -1,7 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusService;
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.status.DeviceStatusUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.NamedIdResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.NamedIdRestMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -18,16 +19,17 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DeviceStatusController {
 
-	private final DeviceStatusService deviceStatusService;
+	private final DeviceStatusUseCase deviceStatusUseCase;
+	private final NamedIdRestMapper namedIdMapper;
 
 	@GetMapping("/status")
-	public List<NamedIdDto> getAllNonSystemStatus() {
-		return deviceStatusService.getAllNonSystemStatus();
+	public List<NamedIdResponse> getAllNonSystemStatus() {
+		return namedIdMapper.toResponses(deviceStatusUseCase.getAllNonSystemStatus());
 	}
 
 	@PostMapping("/{deviceId}/status")
 	public void updateStatus(@PathVariable Integer deviceId, @RequestBody Integer newStatusId,
 							 @AuthenticationPrincipal UserDetails currentUser) {
-		deviceStatusService.updateStatusOfDevice(deviceId, newStatusId, currentUser);
+		deviceStatusUseCase.updateStatusOfDevice(deviceId, newStatusId, currentUser);
 	}
 }

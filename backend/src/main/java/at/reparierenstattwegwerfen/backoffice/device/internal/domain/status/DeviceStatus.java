@@ -15,6 +15,14 @@ import java.util.Set;
 @Setter
 public class DeviceStatus implements NamedId, Sortable {
 
+	public static final int ID_CREATED = 1;
+	public static final int ID_ARRIVED = 2;
+	public static final int ID_IN_REPAIR = 3;
+	public static final int ID_REPAIRED = 4;
+	public static final int ID_OFFERED_FOR_SALE = 5;
+	public static final int ID_SOLD = 6;
+	public static final int ID_ARCHIVED = 8;
+
 	private Integer id;
 	private String name;
 	private Boolean isEndstatus;
@@ -22,6 +30,6 @@ public class DeviceStatus implements NamedId, Sortable {
 	private DeviceStatusClassification deviceStatusClassification;
 
 	public static Set<Integer> getToFinishStatusIds() {
-		return Set.of(2, 3, 4);
+		return Set.of(ID_ARRIVED, ID_IN_REPAIR, ID_REPAIRED);
 	}
 }
