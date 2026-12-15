@@ -28,7 +28,7 @@ public class DeviceBaseDetailsService {
 	private final ModelStorageDetailsService modelStorageDetailsService;
 
 	@Transactional(readOnly = true)
-	public DeviceBaseDetailsDto load(Integer deviceId) {
+	public DeviceBaseDetailsDto getDeviceBaseDetails(Integer deviceId) {
 		Device device = deviceRepository.getDeviceById(deviceId);
 		Integer deviceModelId = device.getModelId();
 

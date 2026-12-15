@@ -20,7 +20,7 @@ public class DeviceController {
 
 	@GetMapping("/{deviceId}")
 	public DeviceBaseDetailsDto getDeviceBaseDetails(@PathVariable Integer deviceId) {
-		return deviceDetailsService.load(deviceId);
+		return deviceDetailsService.getDeviceBaseDetails(deviceId);
 	}
 
 	@GetMapping("/")
