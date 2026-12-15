@@ -21,6 +21,11 @@ spring:
     google:
       genai:
         api-key: ${GEMINI_API_KEY} # See `secrets.env`
+  jpa:
+    properties:
+      hibernate:
+        generate_statistics: true
+        session_factory.statement_inspector: at.reparierenstattwegwerfen.backoffice.databasemetrics.StatementCountingInspector
 
 logging:
   level:
