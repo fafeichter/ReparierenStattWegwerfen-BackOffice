@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
-import { DeviceBaseDetailsDto, DeviceTagsControllerService, NamedIdDto } from '@api/device';
+import { DeviceBaseDetailsDto, DeviceTagsControllerService } from '@api/device';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ClrFormsModule, ClrIcon, ClrLabel } from '@clr/angular';
 
@@ -35,12 +35,7 @@ export class Tags {
   addTag() {
     const selectedTagId = this.tagForm.controls.newTagId.value!;
     this.tagsApi.addTag(this.deviceId(), selectedTagId).subscribe(() => {
-      // read the tag first: closing the edit mode unloads the available tags
-      const addedTag: NamedIdDto = this.remainingDeviceTags().find((deviceTag) => {
-        return deviceTag.id == selectedTagId;
-      })!;
       this.tagEditModeActive.set(false);
-
       this.changed.emit();
     });
   }

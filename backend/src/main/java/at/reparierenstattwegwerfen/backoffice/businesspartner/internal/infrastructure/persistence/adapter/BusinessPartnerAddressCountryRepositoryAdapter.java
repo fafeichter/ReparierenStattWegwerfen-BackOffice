@@ -21,7 +21,7 @@ public class BusinessPartnerAddressCountryRepositoryAdapter implements BusinessP
 
 	@Override
 	public List<BusinessPartnerAddressCountry> getAllBusinessPartnerAddressCountries() {
-		return jpaRepository.findAll()
+		return jpaRepository.findAllBusinessPartnerAddressCountries()
 			.stream()
 			.map(mapper::toDomain)
 			.toList();

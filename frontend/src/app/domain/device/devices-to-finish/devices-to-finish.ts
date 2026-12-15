@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { DeviceSearchControllerService, DeviceToFinishDto } from '@api/device';
-import { ClrBadge, ClrDatagridModule, ClrIcon, ClrIconModule } from '@clr/angular';
+import { ClrBadge, ClrDatagridModule, ClrIcon } from '@clr/angular';
 import { OrElsePipe } from '../../../pipes/or-else-pipe';
 import { RouterLink } from '@angular/router';
 import { StompService } from '../../../websocket/stomp-service';
@@ -16,7 +16,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DeviceToFinishComparator } from './device-to-finish-comparator';
 
 @Component({
-  imports: [ClrDatagridModule, OrElsePipe, RouterLink, ClrIcon, ClrBadge, ClrIconModule],
+  imports: [ClrDatagridModule, OrElsePipe, RouterLink, ClrIcon, ClrBadge],
   selector: 'app-devices-to-finish',
   styleUrl: './devices-to-finish.css',
   templateUrl: './devices-to-finish.html',

@@ -31,6 +31,7 @@ import java.sql.DatabaseMetaData;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
 
@@ -121,7 +122,7 @@ public class SystemInfoService {
 
 	private WebSocketInfo getWebSocketInfo() {
 		WebSocketInfo.StompInfo stompInfo = WebSocketInfo.StompInfo.builder()
-			.activeSessions(webSocketStats.getWebSocketSessionStats().getWebSocketSessions())
+			.activeSessions(Objects.requireNonNull(webSocketStats.getWebSocketSessionStats()).getWebSocketSessions())
 			.userSessions(getUserSessions())
 			.subscribedTopics(getSubscribedTopics())
 			.build();

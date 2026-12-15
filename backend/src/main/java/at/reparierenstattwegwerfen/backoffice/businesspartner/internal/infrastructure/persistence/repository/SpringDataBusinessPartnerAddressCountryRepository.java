@@ -11,11 +11,11 @@ import java.util.List;
  * @since 10.07.2026
  */
 public interface SpringDataBusinessPartnerAddressCountryRepository extends JpaRepository<BusinessPartnerAddressCountryEntity, Integer> {
-	BusinessPartnerAddressCountryEntity getByCode(String code);
-
 	@Query("""
 		from BusinessPartnerAddressCountryEntity c
 		order by c.sortOrder
 		""")
-	List<BusinessPartnerAddressCountryEntity> findAll();
+	List<BusinessPartnerAddressCountryEntity> findAllBusinessPartnerAddressCountries();
+
+	BusinessPartnerAddressCountryEntity getByCode(String code);
 }

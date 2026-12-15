@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { DeviceOrderedDto, DeviceSearchControllerService } from '@api/device';
-import { ClrBadge, ClrDatagridModule, ClrIcon, ClrIconModule } from '@clr/angular';
+import { ClrBadge, ClrDatagridModule, ClrIcon } from '@clr/angular';
 import { DatePipe } from '@angular/common';
 import { OrElsePipe } from '../../../pipes/or-else-pipe';
 import { RouterLink } from '@angular/router';
@@ -17,7 +17,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DeviceOrderedComparator } from './device-ordered-comparator';
 
 @Component({
-  imports: [ClrDatagridModule, DatePipe, OrElsePipe, RouterLink, ClrIcon, ClrBadge, ClrIconModule],
+  imports: [ClrDatagridModule, DatePipe, OrElsePipe, RouterLink, ClrIcon, ClrBadge],
   selector: 'app-devices-ordered',
   styleUrl: './devices-ordered.css',
   templateUrl: './devices-ordered.html',
