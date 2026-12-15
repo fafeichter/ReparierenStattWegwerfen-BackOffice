@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.search;
 
+import at.reparierenstattwegwerfen.backoffice.databasemetrics.LogDatabaseMetrics;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityService;
@@ -67,6 +68,7 @@ public class DeviceSearchService {
 			});
 	}
 
+	@LogDatabaseMetrics
 	@Transactional(readOnly = true)
 	public List<DeviceOrderedDto> getDevicesOrdered() {
 		return deviceRepository.getDevicesOrdered()
@@ -94,6 +96,7 @@ public class DeviceSearchService {
 			.build();
 	}
 
+	@LogDatabaseMetrics
 	@Transactional(readOnly = true)
 	public List<DeviceToFinishDto> getDevicesToFinish() {
 		return deviceRepository.getDevicesToFinish()
@@ -121,6 +124,7 @@ public class DeviceSearchService {
 			.build();
 	}
 
+	@LogDatabaseMetrics
 	@Transactional(readOnly = true)
 	public List<DeviceOfferedForSaleDto> getDevicesOfferedForSale() {
 		return deviceRepository.getDevicesOfferedForSale()

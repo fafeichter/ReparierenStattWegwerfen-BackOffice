@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.service;
 
+import at.reparierenstattwegwerfen.backoffice.databasemetrics.LogDatabaseMetrics;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.Model;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.*;
@@ -35,31 +36,11 @@ public class ModelCatalogDataProvider {
 	private final ModelAppleSiliconUnifiedMemoryRepository modelAppleSiliconUnifiedMemoryRepository;
 	private final ModelAppleSiliconRepository modelAppleSiliconRepository;
 
-	private static ModelReferenceData.Model provide(Model model) {
-		List<ModelAvailableAppleSilicon> available = model.getAvailableAppleSilicons();
-
-		return new ModelReferenceData.Model(
-			model.getId(),
-			model.getModelNumber(),
-			model.getName(),
-			YearMonth.of(model.getReleaseYear(), model.getReleaseMonth()),
-			model.getDisplaySizeExact(),
-			ids(available.stream().map(ModelAvailableAppleSilicon::getModelAppleSilicon)),
-			ids(model.getAvailableColors().stream()),
-			ids(available.stream().flatMap(entry -> entry.getAvailableStorages().stream())),
-			ids(available.stream().flatMap(entry -> entry.getAvailableUnifiedMemories().stream()))
-		);
-	}
-
-	/**
-	 * Only invokes the suppliers that are needed for the given type, so no unnecessary queries are executed.
-	 */
-	private static <T> Stream<T> select(ModelType modelType, Supplier<List<T>> forMacBooks, Supplier<List<T>> forIPads) {
-		return switch (modelType) {
-			case MACBOOK -> forMacBooks.get().stream();
-			case IPAD -> forIPads.get().stream();
-			case ALL -> Stream.concat(forMacBooks.get().stream(), forIPads.get().stream());
-		};
+	private static List<Integer> ids(List<? extends NamedId> items) {
+		return items.stream()
+			.map(NamedId::getId)
+			.distinct()
+			.toList();
 	}
 
 	/**
@@ -78,12 +59,18 @@ public class ModelCatalogDataProvider {
 			.toList();
 	}
 
-	private static List<Integer> ids(Stream<? extends NamedId> items) {
-		return items.map(NamedId::getId)
-			.distinct()
-			.toList();
+	/**
+	 * Only invokes the suppliers that are needed for the given type, so no unnecessary queries are executed.
+	 */
+	private <T> Stream<T> select(ModelType modelType, Supplier<List<T>> forMacBooks, Supplier<List<T>> forIPads) {
+		return switch (modelType) {
+			case MACBOOK -> forMacBooks.get().stream();
+			case IPAD -> forIPads.get().stream();
+			case ALL -> Stream.concat(forMacBooks.get().stream(), forIPads.get().stream());
+		};
 	}
 
+	@LogDatabaseMetrics
 	@Transactional(readOnly = true)
 	public ModelReferenceData getModelReferenceData(ModelType modelType) {
 		List<ModelReferenceData.Storage> storages = toReferences(
@@ -114,11 +101,32 @@ public class ModelCatalogDataProvider {
 
 		List<ModelReferenceData.Model> models = select(modelType, modelRepository::findAllMacBooks,
 			modelRepository::findAllIPads)
-			.map(ModelCatalogDataProvider::provide)
+			.map(this::provide)
 			.toList();
 
 		return new ModelReferenceData(silicons, storages, unifiedMemories, colors, models);
 	}
+
+	private ModelReferenceData.Model provide(Model model) {
+		Integer modelId = model.getId();
+		List<ModelAppleSilicon> appleSiliconsForModel = modelAppleSiliconRepository.getAppleSiliconsForModel(modelId);
+		List<ModelStorage> storagesForModel = modelStorageRepository.getStoragesForModel(modelId);
+		List<ModelColor> colorsForModel = modelColorRepository.getColorsForModel(modelId);
+		List<ModelAppleSiliconUnifiedMemory> unifiedMemoriesForModel = modelAppleSiliconUnifiedMemoryRepository.getUnifiedMemoriesForModel(modelId);
+
+		return new ModelReferenceData.Model(
+			modelId,
+			model.getModelNumber(),
+			model.getName(),
+			YearMonth.of(model.getReleaseYear(), model.getReleaseMonth()),
+			model.getDisplaySizeExact(),
+			ids(appleSiliconsForModel),
+			ids(colorsForModel),
+			ids(storagesForModel),
+			ids(unifiedMemoriesForModel)
+		);
+	}
+
 
 	public enum ModelType {
 		MACBOOK,

@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository;
 
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.model.ModelEntity;
+import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.model.ModelSeriesEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
@@ -15,24 +16,28 @@ import java.util.List;
 public interface SpringDataModelRepository extends JpaRepository<ModelEntity, Integer> {
 
 	@Query("""
+		select m.technicalSpecsUrl
 		from ModelEntity m
-		left join fetch m.modelSeries
-		left join fetch m.availableColors
-		left join fetch m.availableFeatures
-		left join fetch m.availableAppleSilicons aas
-		left join fetch aas.modelAppleSilicon
-		left join fetch aas.availableStorages
-		left join fetch aas.availableUnifiedMemories
 		where m.id = :modelId
 		""")
-	ModelEntity getModelById(Integer modelId);
+	String getTechnicalSpecsUrlByModelId(Integer modelId);
+
+	@Query("""
+		select m.modelNumber
+		from ModelEntity m
+		where m.id = :modelId
+		""")
+	String getModelNumberByModelId(Integer modelId);
+
+	@Query("""
+		select m.modelSeries
+		from ModelEntity m
+		where m.id = :modelId
+		""")
+	ModelSeriesEntity getModelSeriesByModelId(Integer modelId);
 
 	@Query("""
 		from ModelEntity m
-		left join fetch m.modelSeries
-		left join fetch m.availableColors
-		left join fetch m.availableAppleSilicons aas
-		left join fetch aas.modelAppleSilicon
 		where m.modelSeries.id in (1, 2, 3)
 		order by m.releaseYear asc, m.releaseMonth asc, m.displaySizeExact asc, m.modelSeries.sortOrder
 		""")
@@ -40,10 +45,6 @@ public interface SpringDataModelRepository extends JpaRepository<ModelEntity, In
 
 	@Query("""
 		from ModelEntity m
-		left join fetch m.modelSeries
-		left join fetch m.availableColors
-		left join fetch m.availableAppleSilicons aas
-		left join fetch aas.modelAppleSilicon
 		where m.modelSeries.id in (4, 5)
 		order by m.releaseYear asc, m.releaseMonth asc, m.displaySizeExact asc, m.modelSeries.sortOrder
 		""")

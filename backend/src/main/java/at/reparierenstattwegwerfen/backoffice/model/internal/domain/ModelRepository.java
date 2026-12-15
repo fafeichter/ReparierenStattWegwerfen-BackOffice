@@ -10,6 +10,12 @@ public interface ModelRepository {
 
 	Model getModelById(Integer modelId);
 
+	String getTechnicalSpecsUrlByModelId(Integer modelId);
+
+	String getModelNumberByModelId(Integer modelId);
+
+	ModelSeries getModelSeriesByModelId(Integer modelId);
+
 	List<Model> findAllMacBooks();
 
 	List<Model> findAllIPads();

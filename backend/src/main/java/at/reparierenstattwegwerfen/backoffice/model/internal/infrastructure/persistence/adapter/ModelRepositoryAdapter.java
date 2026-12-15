@@ -2,6 +2,7 @@ package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.per
 
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.Model;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelRepository;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeries;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.mapper.ModelPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository.SpringDataModelRepository;
 import lombok.RequiredArgsConstructor;
@@ -39,5 +40,20 @@ public class ModelRepositoryAdapter implements ModelRepository {
 			.stream()
 			.map(mapper::toDomain)
 			.toList();
+	}
+
+	@Override
+	public String getTechnicalSpecsUrlByModelId(Integer modelId) {
+		return jpaRepository.getTechnicalSpecsUrlByModelId(modelId);
+	}
+
+	@Override
+	public String getModelNumberByModelId(Integer modelId) {
+		return jpaRepository.getModelNumberByModelId(modelId);
+	}
+
+	@Override
+	public ModelSeries getModelSeriesByModelId(Integer modelId) {
+		return mapper.toDomain(jpaRepository.getModelSeriesByModelId(modelId));
 	}
 }
