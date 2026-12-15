@@ -1,9 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.application;
 
-import at.reparierenstattwegwerfen.backoffice.model.ModelUnifiedMemoryDetailsService;
+import at.reparierenstattwegwerfen.backoffice.model.ModelUnifiedMemoryApi;
 import at.reparierenstattwegwerfen.backoffice.model.internal.application.port.in.ModelUnifiedMemoryUseCase;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelAppleSiliconUnifiedMemoryRepository;
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,14 +16,14 @@ import java.util.List;
  */
 @Service
 @RequiredArgsConstructor
-public class ModelUnifiedMemoryService implements ModelUnifiedMemoryUseCase, ModelUnifiedMemoryDetailsService {
+public class ModelUnifiedMemoryService implements ModelUnifiedMemoryUseCase, ModelUnifiedMemoryApi {
 
 	private final ModelAppleSiliconUnifiedMemoryRepository modelAppleSiliconUnifiedMemoryRepository;
 
 	@Transactional(readOnly = true)
 	@Override
 	public List<NamedIdRef> getUnifiedMemoriesForModelAndAppleSilicon(Integer modelId, Integer appleSiliconId) {
-		return modelAppleSiliconUnifiedMemoryRepository.getUnifiedMemoriesForModelAndAppleSilicon(modelId, appleSiliconId)
+		return modelAppleSiliconUnifiedMemoryRepository.findByModelAndAppleSilicon(modelId, appleSiliconId)
 			.stream()
 			.map(NamedIdRef::from)
 			.toList();
@@ -32,6 +32,6 @@ public class ModelUnifiedMemoryService implements ModelUnifiedMemoryUseCase, Mod
 	@Transactional(readOnly = true)
 	@Override
 	public NamedIdRef getUnifiedMemory(Integer modelUnifiedMemoryId) {
-		return NamedIdRef.from(modelAppleSiliconUnifiedMemoryRepository.getUnifiedMemoryById(modelUnifiedMemoryId));
+		return NamedIdRef.from(modelAppleSiliconUnifiedMemoryRepository.getById(modelUnifiedMemoryId));
 	}
 }

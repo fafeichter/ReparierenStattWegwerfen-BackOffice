@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.llm.mapper;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.extraction.BusinessPartnerAddressFromShippingLabel;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.llm.model.BusinessPartnerAddressLlmResponse;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressFromShippingLabel;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.llm.dto.BusinessPartnerAddressLlmResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 

@@ -1,9 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
-import org.springframework.security.core.userdetails.UserDetails;
 
 /**
  * @author Fabian Feichter
@@ -15,8 +15,8 @@ public class DeviceStorageChanged extends AbstractDeviceActivityEvent {
 	private final Integer modelStorageId;
 
 	@Builder
-	public DeviceStorageChanged(Object source, UserDetails actor, Integer deviceId, Integer modelStorageId) {
-		super(source, deviceId, actor);
+	public DeviceStorageChanged(Actor actor, Integer deviceId, Integer modelStorageId) {
+		super(deviceId, actor);
 		this.modelStorageId = modelStorageId;
 	}
 }

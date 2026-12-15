@@ -11,16 +11,17 @@ import java.util.List;
 
 /**
  * @author Fabian Feichter
- * @since 13.10.2026
+ * @since 15.12.2026
  */
 @Repository
 @RequiredArgsConstructor
 public class BusinessPartnerAddressCountryRepositoryAdapter implements BusinessPartnerAddressCountryRepository {
+
 	private final SpringDataBusinessPartnerAddressCountryRepository jpaRepository;
 	private final BusinessPartnerAddressCountryPersistenceMapper mapper;
 
 	@Override
-	public List<BusinessPartnerAddressCountry> getAllBusinessPartnerAddressCountries() {
+	public List<BusinessPartnerAddressCountry> getAll() {
 		return jpaRepository.findAllBusinessPartnerAddressCountries()
 			.stream()
 			.map(mapper::toDomain)
@@ -28,12 +29,12 @@ public class BusinessPartnerAddressCountryRepositoryAdapter implements BusinessP
 	}
 
 	@Override
-	public BusinessPartnerAddressCountry getBusinessPartnerAddressCountryById(Integer businessPartnerAddressId) {
-		return mapper.toDomain(jpaRepository.getReferenceById(businessPartnerAddressId));
+	public BusinessPartnerAddressCountry getById(Integer countryId) {
+		return mapper.toDomain(jpaRepository.getReferenceById(countryId));
 	}
 
 	@Override
-	public BusinessPartnerAddressCountry getBusinessPartnerAddressCountryByCode(String businessPartnerAddressCode) {
-		return mapper.toDomain(jpaRepository.getByCode(businessPartnerAddressCode));
+	public BusinessPartnerAddressCountry getByCode(String countryCode) {
+		return mapper.toDomain(jpaRepository.getByCode(countryCode));
 	}
 }

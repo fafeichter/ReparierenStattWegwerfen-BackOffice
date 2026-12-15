@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.notes.DeviceNoteUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceNoteResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceItemsRestMapper;
+import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.RequiredArgsConstructor;
@@ -32,7 +33,7 @@ public class DeviceNotesController {
 	@PostMapping("/")
 	public void addDeviceNote(@PathVariable Integer deviceId, @RequestBody String text,
 							  @AuthenticationPrincipal UserDetails currentUser) {
-		deviceNoteUseCase.addNote(deviceId, text, currentUser);
+		deviceNoteUseCase.addNote(deviceId, text, Actors.from(currentUser));
 	}
 
 	@PutMapping("/{deviceNoteId}")
@@ -40,13 +41,13 @@ public class DeviceNotesController {
 							   @PathVariable Integer deviceNoteId,
 							   @RequestBody @Valid @NotEmpty String noteNewText,
 							   @AuthenticationPrincipal UserDetails currentUser) {
-		deviceNoteUseCase.editNote(deviceId, deviceNoteId, noteNewText, currentUser);
+		deviceNoteUseCase.editNote(deviceId, deviceNoteId, noteNewText, Actors.from(currentUser));
 	}
 
 	@DeleteMapping("/{deviceNoteId}")
 	public void deleteDeviceNote(@PathVariable Integer deviceId,
 								 @PathVariable Integer deviceNoteId,
 								 @AuthenticationPrincipal UserDetails currentUser) {
-		deviceNoteUseCase.deleteNote(deviceId, deviceNoteId, currentUser);
+		deviceNoteUseCase.deleteNote(deviceId, deviceNoteId, Actors.from(currentUser));
 	}
 }

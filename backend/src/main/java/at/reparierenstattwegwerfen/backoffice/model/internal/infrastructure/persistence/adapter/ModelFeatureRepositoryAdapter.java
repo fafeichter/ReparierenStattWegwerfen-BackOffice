@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.adapter;
 
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelFeature;
-import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelFeatureRepository;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelFeatureRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.mapper.ModelPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository.SpringDataModelFeatureRepository;
 import lombok.RequiredArgsConstructor;
@@ -21,7 +21,7 @@ public class ModelFeatureRepositoryAdapter implements ModelFeatureRepository {
 	private final ModelPersistenceMapper mapper;
 
 	@Override
-	public List<ModelFeature> getFeaturesForModel(Integer modelId) {
+	public List<ModelFeature> findByModel(Integer modelId) {
 		return jpaRepository.getFeaturesForModel(modelId)
 			.stream()
 			.map(mapper::toDomain)

@@ -21,12 +21,12 @@ public class DeviceStatusRepositoryAdapter implements DeviceStatusRepository {
 	private final DevicePersistenceMapper mapper;
 
 	@Override
-	public DeviceStatus getDeviceStatusById(Integer deviceStatusId) {
+	public DeviceStatus getById(Integer deviceStatusId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(deviceStatusId));
 	}
 
 	@Override
-	public List<DeviceStatus> getAllNonSystemStatus() {
+	public List<DeviceStatus> findAllNonSystem() {
 		return jpaRepository.getAllNonSystemStatus()
 			.stream()
 			.map(mapper::toDomain)

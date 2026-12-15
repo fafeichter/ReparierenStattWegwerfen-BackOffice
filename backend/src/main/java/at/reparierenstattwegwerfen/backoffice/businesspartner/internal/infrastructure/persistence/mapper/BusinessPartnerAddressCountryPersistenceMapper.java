@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.mapper;
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressCountry;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.model.BusinessPartnerAddressCountryEntity;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.entity.BusinessPartnerAddressCountryEntity;
 import org.mapstruct.Mapper;
 
 /**

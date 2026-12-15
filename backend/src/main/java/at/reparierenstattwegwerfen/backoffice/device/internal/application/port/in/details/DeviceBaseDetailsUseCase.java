@@ -8,7 +8,7 @@ import java.util.List;
  */
 public interface DeviceBaseDetailsUseCase {
 
-	DeviceBaseDetails getDeviceBaseDetails(Integer deviceId);
+	DeviceBaseView getDeviceBaseDetails(Integer deviceId);
 
 	List<Integer> getDeviceIdsWithUrl(String deviceUrl);
 }

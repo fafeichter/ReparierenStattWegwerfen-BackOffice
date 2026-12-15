@@ -1,10 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.BusinessPartnerUseCase;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.partner.BusinessPartnerUseCase;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerCompanyDetailResponse;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerDetailResponse;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerPersonDetailResponse;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.mapper.BusinessPartnerRestMapper;
+import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -26,18 +27,18 @@ public class BusinessPartnerController {
 
 	@GetMapping("/{businessPartnerId}")
 	public BusinessPartnerDetailResponse getBusinessPartnerDetails(@PathVariable Integer businessPartnerId) {
-		return mapper.toDetailResponse(businessPartnerUseCase.getBusinessPartnerDetails(businessPartnerId));
+		return mapper.toDetailResponse(businessPartnerUseCase.getDetails(businessPartnerId));
 	}
 
 	@PutMapping("/{businessPartnerId}/scammer-flag")
 	public void markBusinessPartnerAsScammer(@PathVariable Integer businessPartnerId,
 											 @AuthenticationPrincipal UserDetails currentUser) {
-		businessPartnerUseCase.markBusinessPartnerAsScammer(businessPartnerId, currentUser);
+		businessPartnerUseCase.markAsScammer(businessPartnerId, Actors.from(currentUser));
 	}
 
 	@DeleteMapping("/{businessPartnerId}/scammer-flag")
 	public void unmarkBusinessPartnerAsScammer(@PathVariable Integer businessPartnerId,
 											   @AuthenticationPrincipal UserDetails currentUser) {
-		businessPartnerUseCase.unmarkBusinessPartnerAsScammer(businessPartnerId, currentUser);
+		businessPartnerUseCase.unmarkAsScammer(businessPartnerId, Actors.from(currentUser));
 	}
 }

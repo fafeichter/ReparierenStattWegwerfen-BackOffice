@@ -5,6 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.De
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceDefectsRequest;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceDetailsRestMapper;
+import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -32,11 +33,11 @@ public class DeviceDefectsController {
 	@PostMapping("/")
 	public void updateDefects(@PathVariable Integer deviceId, @Valid @RequestBody DeviceDefectsRequest deviceDefects,
 							  @AuthenticationPrincipal UserDetails currentUser) {
-		defectDetailsUseCase.update(deviceId, commandMapper.toCommand(deviceDefects), currentUser);
+		defectDetailsUseCase.update(deviceId, commandMapper.toCommand(deviceDefects), Actors.from(currentUser));
 	}
 
 	@PostMapping("/reported/confirm")
 	public void confirmReportedDefect(@PathVariable Integer deviceId, @AuthenticationPrincipal UserDetails currentUser) {
-		defectDetailsUseCase.confirmReportedDefect(deviceId, currentUser);
+		defectDetailsUseCase.confirmReportedDefect(deviceId, Actors.from(currentUser));
 	}
 }

@@ -1,16 +1,16 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.domain;
 
+import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
 
 /**
  * @author Fabian Feichter
  * @since 25.10.2026
  */
 @Getter
-@Setter
+@Builder(builderMethodName = "reconstitute")
 public class ModelFeatureCategory {
 
-	private Integer id;
-	private String value;
+	private final Integer id;
+	private final String value;
 }

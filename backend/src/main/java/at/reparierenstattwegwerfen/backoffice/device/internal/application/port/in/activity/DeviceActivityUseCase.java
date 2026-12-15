@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.activity;
 
-import org.springframework.data.domain.Pageable;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
 
 import java.util.List;
 
@@ -10,11 +10,11 @@ import java.util.List;
  */
 public interface DeviceActivityUseCase {
 
-	List<DeviceActivityItem> getActivitiesForDevice(Integer deviceId);
+	List<DeviceActivitySummary> getActivitiesForDevice(Integer deviceId);
 
-	List<DeviceLastActivityItem> getLastActivities(Pageable page);
+	List<DeviceLastActivitySummary> getLastActivities(PageQuery page);
 
-	DeviceActivityItem getActivity(Integer deviceActivityId);
+	DeviceActivitySummary getActivity(Integer deviceActivityId);
 
-	DeviceLastActivityItem getLastActivity(Integer deviceActivityId);
+	DeviceLastActivitySummary getLastActivity(Integer deviceActivityId);
 }

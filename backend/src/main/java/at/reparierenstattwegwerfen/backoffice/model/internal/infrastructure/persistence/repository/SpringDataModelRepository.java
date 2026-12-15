@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository;
 
-import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.model.ModelEntity;
-import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.model.ModelSeriesEntity;
+import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity.ModelEntity;
+import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity.ModelSeriesEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;

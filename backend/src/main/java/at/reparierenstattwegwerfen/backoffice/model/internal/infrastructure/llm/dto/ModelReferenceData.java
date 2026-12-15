@@ -1,0 +1,72 @@
+package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.dto;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import java.math.BigDecimal;
+import java.time.YearMonth;
+import java.util.List;
+import java.util.Map;
+import java.util.function.BiFunction;
+
+/**
+ * @author Fabian Feichter
+ * @since 29.11.2026
+ */
+public record ModelReferenceData(
+	List<Silicon> silicons,
+	List<Storage> storages,
+	List<Memory> unifiedMemories,
+	List<Color> colors,
+	List<Model> models
+) {
+
+	@JsonCreator
+	public static ModelReferenceData fromJson(
+		@JsonProperty("silicons") Map<Integer, String> silicons,
+		@JsonProperty("storages") Map<Integer, String> storages,
+		@JsonProperty("unifiedMemories") Map<Integer, String> unifiedMemories,
+		@JsonProperty("color") Map<Integer, String> colors,
+		@JsonProperty("models") List<Model> models
+	) {
+		return new ModelReferenceData(
+			toList(silicons, Silicon::new),
+			toList(storages, Storage::new),
+			toList(unifiedMemories, Memory::new),
+			toList(colors, Color::new),
+			models
+		);
+	}
+
+	private static <T> List<T> toList(Map<Integer, String> map, BiFunction<Integer, String, T> factory) {
+		return map.entrySet()
+			.stream()
+			.map(entry -> factory.apply(entry.getKey(), entry.getValue()))
+			.toList();
+	}
+
+	public record Silicon(Integer id, String name) {
+	}
+
+	public record Storage(Integer id, String name) {
+	}
+
+	public record Memory(Integer id, String name) {
+	}
+
+	public record Color(Integer id, String name) {
+	}
+
+	public record Model(
+		Integer id,
+		String model,
+		String name,
+		YearMonth releaseDate,
+		BigDecimal screenSizeInch,
+		List<Integer> silicon,
+		List<Integer> color,
+		List<Integer> storage,
+		List<Integer> memory
+	) {
+	}
+}

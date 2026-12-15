@@ -1,17 +1,15 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.selling;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerDetailsService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingDetails;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerLookupApi;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingView;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.SetDeviceSellingDetailsCommand;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingDateChanged;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingDetailsChanged;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingPriceChanged;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,49 +24,30 @@ import java.util.Optional;
 public class DeviceSellingService implements DeviceSellingUseCase {
 
 	private final DeviceRepository deviceRepository;
-	private final BusinessPartnerDetailsService businessPartnerDetailsService;
-	private final ApplicationEventPublisher events;
+	private final BusinessPartnerLookupApi businessPartnerLookupApi;
+	private final DomainEventPublisher eventPublisher;
 
 	@Transactional(readOnly = true)
 	@Override
-	public DeviceSellingDetails getDeviceSellingDetails(Integer deviceId) {
-		Device device = deviceRepository.getDeviceById(deviceId);
+	public DeviceSellingView getDeviceSellingDetails(Integer deviceId) {
+		Device device = deviceRepository.getById(deviceId);
 		Optional<Integer> buyerBusinessPartnerId = Optional.ofNullable(device.getBuyerBusinessPartnerId());
 
-		return DeviceSellingDetails.builder()
-			.price(device.getSellingPrice())
-			.buyer(buyerBusinessPartnerId.map(businessPartnerDetailsService::getBusinessPartner).orElse(null))
+		return DeviceSellingView.builder()
+			.price(Money.toDouble(device.getSellingPrice()))
+			.buyer(buyerBusinessPartnerId.map(businessPartnerLookupApi::getBusinessPartner).orElse(null))
 			.date(device.getSellingDate())
 			.build();
 	}
 
 	@Transactional
 	@Override
-	public void setSellingDetails(Integer deviceId, SetDeviceSellingDetailsCommand sellingDto, UserDetails actor) {
-		Device device = deviceRepository.getDeviceById(deviceId);
+	public void setSellingDetails(Integer deviceId, SetDeviceSellingDetailsCommand command, Actor actor) {
+		Device device = deviceRepository.getById(deviceId);
 
-		device.changeSellingDetails(sellingDto.getSellingDate(), sellingDto.getSellingPrice());
-		deviceRepository.saveDevice(device);
+		device.changeSellingDetails(command.getSellingDate(), Money.of(command.getSellingPrice()), actor);
 
-		DeviceSellingDateChanged sellingDateChangedEvent = DeviceSellingDateChanged.builder()
-			.source(this)
-			.actor(actor)
-			.deviceId(deviceId)
-			.sellingDate(sellingDto.getSellingDate())
-			.build();
-		DeviceSellingPriceChanged sellingPriceChangedEvent = DeviceSellingPriceChanged.builder()
-			.source(this)
-			.actor(actor)
-			.deviceId(deviceId)
-			.sellingPrice(sellingDto.getSellingPrice())
-			.build();
-		DeviceSellingDetailsChanged sellingDetailsChangedEvent = DeviceSellingDetailsChanged.builder()
-			.source(this)
-			.actor(actor)
-			.deviceId(deviceId)
-			.build();
-		events.publishEvent(sellingDateChangedEvent);
-		events.publishEvent(sellingPriceChangedEvent);
-		events.publishEvent(sellingDetailsChangedEvent);
+		deviceRepository.save(device);
+		eventPublisher.publishEventsOf(device);
 	}
 }

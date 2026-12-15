@@ -5,7 +5,8 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.De
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.mapper.DeviceActivityPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceActivityRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Pageable;
+import at.reparierenstattwegwerfen.backoffice.springsupport.PageMapper;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
@@ -23,18 +24,18 @@ public class DeviceActivityRepositoryAdapter implements DeviceActivityRepository
 	private final DeviceActivityPersistenceMapper mapper;
 
 	@Override
-	public Integer saveDeviceActivity(DeviceActivity activity) {
+	public Integer save(DeviceActivity activity) {
 		var entity = mapper.toEntity(activity);
 		return jpaRepository.save(entity).getId();
 	}
 
 	@Override
-	public DeviceActivity getDeviceActivityById(Integer deviceActivityId) {
+	public DeviceActivity getById(Integer deviceActivityId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(deviceActivityId));
 	}
 
 	@Override
-	public List<DeviceActivity> getDeviceActivitiesForDevice(Integer deviceId) {
+	public List<DeviceActivity> findByDevice(Integer deviceId) {
 		return jpaRepository.getDeviceById(deviceId)
 			.stream()
 			.map(mapper::toDomain)
@@ -42,13 +43,13 @@ public class DeviceActivityRepositoryAdapter implements DeviceActivityRepository
 	}
 
 	@Override
-	public LocalDateTime getLastActivityDateForDevice(Integer deviceId) {
+	public LocalDateTime findLastActivityDate(Integer deviceId) {
 		return jpaRepository.getLastActivityDateForDevice(deviceId);
 	}
 
 	@Override
-	public List<DeviceActivity> getLastActivities(Pageable page) {
-		return jpaRepository.getLastActivities(page)
+	public List<DeviceActivity> findLatest(PageQuery page) {
+		return jpaRepository.getLastActivities(PageMapper.toPageable(page))
 			.stream()
 			.map(mapper::toDomain)
 			.toList();

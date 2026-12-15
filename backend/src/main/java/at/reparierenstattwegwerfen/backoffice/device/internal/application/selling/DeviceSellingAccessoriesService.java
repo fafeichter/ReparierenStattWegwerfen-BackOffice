@@ -1,14 +1,14 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.selling;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingAccessories;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingAccessoriesUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingAccessoriesView;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.UpdateDeviceSellingAccessoriesCommand;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceAccessoriesChanged;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.SellingAccessories;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,14 +21,14 @@ import org.springframework.transaction.annotation.Transactional;
 public class DeviceSellingAccessoriesService implements DeviceSellingAccessoriesUseCase {
 
 	private final DeviceRepository deviceRepository;
-	private final ApplicationEventPublisher events;
+	private final DomainEventPublisher eventPublisher;
 
 	@Transactional(readOnly = true)
 	@Override
-	public DeviceSellingAccessories getSellingAccessoriesForDevice(Integer deviceId) {
-		Device device = deviceRepository.getDeviceById(deviceId);
+	public DeviceSellingAccessoriesView getSellingAccessoriesForDevice(Integer deviceId) {
+		Device device = deviceRepository.getById(deviceId);
 
-		return DeviceSellingAccessories.builder()
+		return DeviceSellingAccessoriesView.builder()
 			.charger(device.getSellingAccessoryCharger())
 			.chargingCable(device.getSellingAccessoryChargingCable())
 			.originalPackaging(device.getSellingAccessoryOriginalPackaging())
@@ -37,25 +37,15 @@ public class DeviceSellingAccessoriesService implements DeviceSellingAccessories
 
 	@Transactional
 	@Override
-	public void updateSellingAccessories(Integer deviceId, UpdateDeviceSellingAccessoriesCommand accessoriesFormDto,
-										 UserDetails actor) {
-		Device device = deviceRepository.getDeviceById(deviceId);
+	public void updateSellingAccessories(Integer deviceId, UpdateDeviceSellingAccessoriesCommand command, Actor actor) {
+		Device device = deviceRepository.getById(deviceId);
 
-		boolean accessoriesChanged = device.changeSellingAccessories(accessoriesFormDto.getCharger(),
-			accessoriesFormDto.getChargingCable(), accessoriesFormDto.getOriginalPackaging());
+		SellingAccessories newAccessories = new SellingAccessories(command.getCharger(), command.getChargingCable(),
+			command.getOriginalPackaging());
 
-		if (accessoriesChanged) {
-			deviceRepository.saveDevice(device);
-
-			DeviceAccessoriesChanged deviceAccessoriesChangedEvent = DeviceAccessoriesChanged.builder()
-				.source(this)
-				.actor(actor)
-				.deviceId(deviceId)
-				.charger(accessoriesFormDto.getCharger())
-				.chargingCable(accessoriesFormDto.getChargingCable())
-				.originalPackaging(accessoriesFormDto.getOriginalPackaging())
-				.build();
-			events.publishEvent(deviceAccessoriesChangedEvent);
+		if (device.changeSellingAccessories(newAccessories, actor)) {
+			deviceRepository.save(device);
+			eventPublisher.publishEventsOf(device);
 		}
 	}
 }

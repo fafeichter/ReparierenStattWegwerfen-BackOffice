@@ -1,21 +1,20 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.application;
 
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelFeatureRepository;
 import at.reparierenstattwegwerfen.backoffice.databasemetrics.LogDatabaseMetrics;
-import at.reparierenstattwegwerfen.backoffice.model.ModelDetailsService;
-import at.reparierenstattwegwerfen.backoffice.model.internal.application.port.in.ModelDetails;
+import at.reparierenstattwegwerfen.backoffice.model.ModelApi;
+import at.reparierenstattwegwerfen.backoffice.model.internal.application.port.in.ModelView;
 import at.reparierenstattwegwerfen.backoffice.model.internal.application.port.in.ModelSummary;
 import at.reparierenstattwegwerfen.backoffice.model.internal.application.port.in.ModelUseCase;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.Model;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelFeature;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.*;
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.unit.DataUnit;
 
-import java.time.YearMonth;
 import java.util.List;
 
 /**
@@ -24,7 +23,7 @@ import java.util.List;
  */
 @Service
 @RequiredArgsConstructor
-public class ModelService implements ModelUseCase, ModelDetailsService {
+public class ModelService implements ModelUseCase, ModelApi {
 
 	private final ModelRepository modelRepository;
 	private final ModelStorageRepository modelStorageRepository;
@@ -36,25 +35,25 @@ public class ModelService implements ModelUseCase, ModelDetailsService {
 	@Transactional(readOnly = true)
 	@Override
 	public NamedIdRef getModel(Integer modelId) {
-		return NamedIdRef.from(modelRepository.getModelById(modelId));
+		return NamedIdRef.from(modelRepository.getById(modelId));
 	}
 
 	@Transactional(readOnly = true)
 	@Override
 	public String getTechnicalSpecsUrl(Integer modelId) {
-		return modelRepository.getTechnicalSpecsUrlByModelId(modelId);
+		return modelRepository.getTechnicalSpecsUrl(modelId);
 	}
 
 	@Transactional(readOnly = true)
 	@Override
 	public String getModelNumber(Integer modelId) {
-		return modelRepository.getModelNumberByModelId(modelId);
+		return modelRepository.getModelNumber(modelId);
 	}
 
 	@Transactional(readOnly = true)
 	@Override
 	public NamedIdRef getModelSeries(Integer modelId) {
-		return NamedIdRef.from(modelRepository.getModelSeriesByModelId(modelId));
+		return NamedIdRef.from(modelRepository.getSeries(modelId));
 	}
 
 	@Transactional(readOnly = true)
@@ -84,23 +83,23 @@ public class ModelService implements ModelUseCase, ModelDetailsService {
 	@LogDatabaseMetrics
 	@Transactional(readOnly = true)
 	@Override
-	public ModelDetails getModelDetails(Integer modelId) {
-		Model model = modelRepository.getModelById(modelId);
-		List<ModelAppleSilicon> availableAppleSilicons = modelAppleSiliconRepository.getAppleSiliconsForModel(modelId);
-		List<ModelColor> availableColors = modelColorRepository.getColorsForModel(modelId);
-		List<ModelFeature> availableFeatures = modelFeatureRepository.getFeaturesForModel(modelId);
+	public ModelView getModelDetails(Integer modelId) {
+		Model model = modelRepository.getById(modelId);
+		List<ModelAppleSilicon> availableAppleSilicons = modelAppleSiliconRepository.findByModel(modelId);
+		List<ModelColor> availableColors = modelColorRepository.findByModel(modelId);
+		List<ModelFeature> availableFeatures = modelFeatureRepository.findByModel(modelId);
 
-		return ModelDetails.builder()
+		return ModelView.builder()
 			.id(model.getId())
 			.name(model.getName())
 			.series(model.getModelSeries().getName())
 			.modelNumber(model.getModelNumber())
 			.technicalSpecsUrl(model.getTechnicalSpecsUrl())
-			.releaseDate(YearMonth.of(model.getReleaseYear(), model.getReleaseMonth()))
+			.releaseDate(model.getReleaseDate())
 			.displaySize(model.getDisplaySize())
 			.displaySizeExact(model.getDisplaySizeExact())
 			.colors(availableColors.stream()
-				.map(color -> ModelDetails.Color.builder().id(color.getId()).name(color.getName()).build())
+				.map(color -> ModelView.Color.builder().id(color.getId()).name(color.getName()).build())
 				.toList())
 			.features(availableFeatures.stream()
 				.map(this::toFeature)
@@ -111,22 +110,22 @@ public class ModelService implements ModelUseCase, ModelDetailsService {
 			.build();
 	}
 
-	private ModelDetails.Feature toFeature(ModelFeature feature) {
-		return ModelDetails.Feature.builder()
+	private ModelView.Feature toFeature(ModelFeature feature) {
+		return ModelView.Feature.builder()
 			.id(feature.getId())
 			.name(feature.getName())
-			.category(feature.getModelFeatureCategory().getValue())
+			.category(feature.getCategoryName())
 			.build();
 	}
 
-	private ModelDetails.Silicon toSilicon(Integer modelId, Integer appleSiliconId) {
-		ModelAppleSilicon appleSilicon = modelAppleSiliconRepository.getAppleSiliconById(appleSiliconId);
+	private ModelView.Silicon toSilicon(Integer modelId, Integer appleSiliconId) {
+		ModelAppleSilicon appleSilicon = modelAppleSiliconRepository.getById(appleSiliconId);
 		List<ModelStorage> availableStorages = modelStorageRepository
-			.getStoragesForModelAndAppleSilicon(modelId, appleSiliconId);
+			.findByModelAndAppleSilicon(modelId, appleSiliconId);
 		List<ModelAppleSiliconUnifiedMemory> availableUnifiedMemories = modelAppleSiliconUnifiedMemoryRepository
-			.getUnifiedMemoriesForModelAndAppleSilicon(modelId, appleSiliconId);
+			.findByModelAndAppleSilicon(modelId, appleSiliconId);
 
-		return ModelDetails.Silicon.builder()
+		return ModelView.Silicon.builder()
 			.id(appleSiliconId)
 			.name(appleSilicon.getName())
 			.variant(NamedIdRef.from(appleSilicon.getVariant()))
@@ -143,7 +142,7 @@ public class ModelService implements ModelUseCase, ModelDetailsService {
 			.build();
 	}
 
-	private ModelDetails.Size toSize(Integer id, Short size, DataUnit unit) {
-		return ModelDetails.Size.builder().id(id).size(size).unit(DataUnits.toSuffix(unit)).build();
+	private ModelView.Size toSize(Integer id, Short size, DataUnit unit) {
+		return ModelView.Size.builder().id(id).size(size).unit(unit.getSuffix()).build();
 	}
 }

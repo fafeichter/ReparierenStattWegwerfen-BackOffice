@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.battery;
 
-import org.springframework.security.core.userdetails.UserDetails;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+
 
 /**
  * @author Fabian Feichter
@@ -8,5 +9,5 @@ import org.springframework.security.core.userdetails.UserDetails;
  */
 public interface DeviceBatteryHealthUseCase {
 
-	void updateBatteryHealth(Integer deviceId, UpdateBatteryHealthCommand command, UserDetails actor);
+	void updateBatteryHealth(Integer deviceId, UpdateBatteryHealthCommand command, Actor actor);
 }

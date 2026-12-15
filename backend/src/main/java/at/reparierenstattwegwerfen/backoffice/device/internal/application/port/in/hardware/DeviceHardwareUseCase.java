@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.hardware;
 
-import org.springframework.security.core.userdetails.UserDetails;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+
 
 /**
  * @author Fabian Feichter
@@ -8,7 +9,7 @@ import org.springframework.security.core.userdetails.UserDetails;
  */
 public interface DeviceHardwareUseCase {
 
-	void updateSerialNumber(Integer deviceId, String newSerialNumber, UserDetails actor);
+	void updateSerialNumber(Integer deviceId, String newSerialNumber, Actor actor);
 
-	void updateHardwareConfigOfDevice(Integer deviceId, UpdateHardwareConfigCommand command, UserDetails actor);
+	void updateHardwareConfigOfDevice(Integer deviceId, UpdateHardwareConfigCommand command, Actor actor);
 }

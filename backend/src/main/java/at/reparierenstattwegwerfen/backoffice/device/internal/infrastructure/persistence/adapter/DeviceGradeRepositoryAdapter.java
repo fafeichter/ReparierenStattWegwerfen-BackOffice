@@ -21,12 +21,12 @@ public class DeviceGradeRepositoryAdapter implements DeviceGradeRepository {
 	private final DevicePersistenceMapper mapper;
 
 	@Override
-	public DeviceGrade getDeviceGradeById(Integer deviceGradeId) {
+	public DeviceGrade getById(Integer deviceGradeId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(deviceGradeId));
 	}
 
 	@Override
-	public List<DeviceGrade> getAllDeviceGrades() {
+	public List<DeviceGrade> findAll() {
 		return jpaRepository.getAllDeviceGrades()
 			.stream()
 			.map(mapper::toDomain)

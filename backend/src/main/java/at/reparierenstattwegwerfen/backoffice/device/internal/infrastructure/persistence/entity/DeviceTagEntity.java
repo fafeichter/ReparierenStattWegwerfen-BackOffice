@@ -1,0 +1,27 @@
+package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+/**
+ * @author Fabian Feichter
+ * @since 25.05.2026
+ */
+@Entity
+@Table(name = "device_tag")
+@Getter
+@Setter
+public class DeviceTagEntity {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "device_tag_id")
+	private Integer id;
+
+	@Column(name = "name")
+	private String name;
+
+	@Column(name = "sort_order")
+	private Integer sortOrder;
+}

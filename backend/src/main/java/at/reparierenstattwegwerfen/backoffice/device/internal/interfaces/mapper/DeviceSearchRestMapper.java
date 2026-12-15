@@ -1,11 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.search.DeviceOfferedForSaleItem;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.search.DeviceOrderedItem;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.search.DeviceOfferedForSaleSummary;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.search.DeviceOrderedSummary;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.search.DeviceSummary;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.search.DeviceToFinishItem;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.search.DeviceToFinishSummary;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.*;
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import org.mapstruct.Mapper;
 
 import java.util.List;
@@ -21,15 +21,15 @@ public interface DeviceSearchRestMapper {
 
 	DeviceResponse toDeviceResponse(DeviceSummary summary);
 
-	DeviceOrderedResponse toOrderedResponse(DeviceOrderedItem item);
+	DeviceOrderedResponse toOrderedResponse(DeviceOrderedSummary item);
 
-	List<DeviceOrderedResponse> toOrderedResponses(List<DeviceOrderedItem> items);
+	List<DeviceOrderedResponse> toOrderedResponses(List<DeviceOrderedSummary> items);
 
-	DeviceOfferedForSaleResponse toOfferedForSaleResponse(DeviceOfferedForSaleItem item);
+	DeviceOfferedForSaleResponse toOfferedForSaleResponse(DeviceOfferedForSaleSummary item);
 
-	List<DeviceOfferedForSaleResponse> toOfferedForSaleResponses(List<DeviceOfferedForSaleItem> items);
+	List<DeviceOfferedForSaleResponse> toOfferedForSaleResponses(List<DeviceOfferedForSaleSummary> items);
 
-	default DeviceToFinishResponse toToFinishResponse(DeviceToFinishItem item) {
+	default DeviceToFinishResponse toToFinishResponse(DeviceToFinishSummary item) {
 		if (item == null) {
 			return null;
 		}
@@ -45,18 +45,18 @@ public interface DeviceSearchRestMapper {
 			.build();
 	}
 
-	default List<DeviceToFinishResponse> toToFinishResponses(List<DeviceToFinishItem> items) {
+	default List<DeviceToFinishResponse> toToFinishResponses(List<DeviceToFinishSummary> items) {
 		return items.stream()
 			.map(this::toToFinishResponse)
 			.toList();
 	}
 
-	default DeviceToFinishResponse.DeviceStatusResponse toStatusResponse(DeviceToFinishItem.Status status) {
+	default DeviceToFinishResponse.DeviceStatusResponse toStatusResponse(DeviceToFinishSummary.Status status) {
 		if (status == null) {
 			return null;
 		}
 
-		DeviceToFinishItem.StatusClassification classification = status.getClassification();
+		DeviceToFinishSummary.StatusClassification classification = status.getClassification();
 
 		return DeviceToFinishResponse.DeviceStatusResponse.builder()
 			.id(status.getId())

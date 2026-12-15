@@ -21,12 +21,12 @@ public class ModelColorRepositoryAdapter implements ModelColorRepository {
 	private final ModelPersistenceMapper mapper;
 
 	@Override
-	public ModelColor getColorById(Integer modelColorId) {
+	public ModelColor getById(Integer modelColorId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(modelColorId));
 	}
 
 	@Override
-	public List<ModelColor> getColorsForModel(Integer modelId) {
+	public List<ModelColor> findByModel(Integer modelId) {
 		return jpaRepository.getColorsForModel(modelId)
 			.stream()
 			.map(mapper::toDomain)
@@ -34,7 +34,7 @@ public class ModelColorRepositoryAdapter implements ModelColorRepository {
 	}
 
 	@Override
-	public List<ModelColor> getColorsForMacBooks() {
+	public List<ModelColor> findForMacBooks() {
 		return jpaRepository.getColorsForMacBooks()
 			.stream()
 			.map(mapper::toDomain)
@@ -42,7 +42,7 @@ public class ModelColorRepositoryAdapter implements ModelColorRepository {
 	}
 
 	@Override
-	public List<ModelColor> getColorsForIPads() {
+	public List<ModelColor> findForIPads() {
 		return jpaRepository.getColorsForIPads()
 			.stream()
 			.map(mapper::toDomain)

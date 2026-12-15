@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.status.DeviceStatusUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.NamedIdResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.NamedIdRestMapper;
+import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -30,6 +31,6 @@ public class DeviceStatusController {
 	@PostMapping("/{deviceId}/status")
 	public void updateStatus(@PathVariable Integer deviceId, @RequestBody Integer newStatusId,
 							 @AuthenticationPrincipal UserDetails currentUser) {
-		deviceStatusUseCase.updateStatusOfDevice(deviceId, newStatusId, currentUser);
+		deviceStatusUseCase.updateStatusOfDevice(deviceId, newStatusId, Actors.from(currentUser));
 	}
 }

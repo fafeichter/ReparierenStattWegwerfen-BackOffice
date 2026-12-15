@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.hardware.DeviceHardwareUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.UpdateHardwareConfigRequest;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
+import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -26,12 +27,12 @@ public class DeviceHardwareController {
 									 @Valid @RequestBody UpdateHardwareConfigRequest updateHardwareConfigRequest,
 									 @AuthenticationPrincipal UserDetails currentUser) {
 		deviceHardwareUseCase.updateHardwareConfigOfDevice(deviceId, commandMapper.toCommand(updateHardwareConfigRequest),
-			currentUser);
+			Actors.from(currentUser));
 	}
 
 	@PostMapping("/serial-number")
 	public void updateSerialNumber(@PathVariable Integer deviceId, @RequestBody(required = false) String newSerialNumber,
 								   @AuthenticationPrincipal UserDetails currentUser) {
-		deviceHardwareUseCase.updateSerialNumber(deviceId, newSerialNumber, currentUser);
+		deviceHardwareUseCase.updateSerialNumber(deviceId, newSerialNumber, Actors.from(currentUser));
 	}
 }

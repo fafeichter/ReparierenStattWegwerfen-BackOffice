@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.i
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceActivityResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceLastActivityResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceActivityRestMapper;
+import at.reparierenstattwegwerfen.backoffice.springsupport.PageMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -35,6 +36,6 @@ public class DeviceActivityController {
 
 	@GetMapping("/activities")
 	public List<DeviceLastActivityResponse> getLastActivities(@PageableDefault(size = 5, direction = DESC) Pageable page) {
-		return mapper.toLastActivityResponses(deviceActivityUseCase.getLastActivities(page));
+		return mapper.toLastActivityResponses(deviceActivityUseCase.getLastActivities(PageMapper.toQuery(page)));
 	}
 }

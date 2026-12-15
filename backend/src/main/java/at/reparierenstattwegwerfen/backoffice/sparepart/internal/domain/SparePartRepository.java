@@ -9,7 +9,7 @@ import java.util.Set;
  */
 public interface SparePartRepository {
 
-	SparePart getSparePartById(Integer sparePartId);
+	SparePart getById(Integer sparePartId);
 
-	List<SparePart> getSparePartsForModelSeriesExcluding(Integer modelSeriesId, Set<Integer> excludeIds);
+	List<SparePart> findForModelSeriesExcluding(Integer modelSeriesId, Set<Integer> excludeIds);
 }

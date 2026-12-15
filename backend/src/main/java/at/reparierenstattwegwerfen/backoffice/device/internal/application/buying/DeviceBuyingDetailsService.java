@@ -1,10 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.buying;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerDetailsService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.buying.DeviceBuyingDetails;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerLookupApi;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.buying.DeviceBuyingView;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.buying.DeviceBuyingDetailsUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,17 +19,17 @@ import org.springframework.transaction.annotation.Transactional;
 public class DeviceBuyingDetailsService implements DeviceBuyingDetailsUseCase {
 
 	private final DeviceRepository deviceRepository;
-	private final BusinessPartnerDetailsService businessPartnerDetailsService;
+	private final BusinessPartnerLookupApi businessPartnerLookupApi;
 
 	@Transactional(readOnly = true)
 	@Override
-	public DeviceBuyingDetails getDeviceBuyingDetails(Integer deviceId) {
-		Device device = deviceRepository.getDeviceById(deviceId);
+	public DeviceBuyingView getDeviceBuyingDetails(Integer deviceId) {
+		Device device = deviceRepository.getById(deviceId);
 
-		return DeviceBuyingDetails.builder()
+		return DeviceBuyingView.builder()
 			.url(device.getUrl())
-			.price(device.getPurchasePrice())
-			.seller(businessPartnerDetailsService.getBusinessPartner(device.getSellerBusinessPartnerId()))
+			.price(Money.toDouble(device.getPurchasePrice()))
+			.seller(businessPartnerLookupApi.getBusinessPartner(device.getSellerBusinessPartnerId()))
 			.date(device.getBuyingDate())
 			.build();
 	}

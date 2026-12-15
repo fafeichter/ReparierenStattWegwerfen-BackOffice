@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.application.internal.infrastructure.systeminfo;
 
-import at.reparierenstattwegwerfen.backoffice.application.internal.application.port.in.SystemInfo;
+import at.reparierenstattwegwerfen.backoffice.application.internal.application.port.in.SystemInfoView;
 import at.reparierenstattwegwerfen.backoffice.application.internal.application.port.out.SystemInfoPort;
 import com.zaxxer.hikari.HikariDataSource;
 import com.zaxxer.hikari.HikariPoolMXBean;
@@ -39,6 +39,9 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class SystemInfoAdapter implements SystemInfoPort {
 
+	private static final String PROD_PROFILE = "prod";
+	private static final String TEST_DATA_PROFILE = "test-data";
+
 	private final Environment environment;
 	private final DataSource dataSource;
 	private final WebSocketMessageBrokerStats webSocketStats;
@@ -66,8 +69,8 @@ public class SystemInfoAdapter implements SystemInfoPort {
 	}
 
 	@Override
-	public SystemInfo getSystemInfo() {
-		return SystemInfo.builder()
+	public SystemInfoView getSystemInfo() {
+		return SystemInfoView.builder()
 			.spring(getSpringInfo())
 			.javaInfo(getJavaInfo())
 			.os(getOsInfo())
@@ -79,38 +82,38 @@ public class SystemInfoAdapter implements SystemInfoPort {
 
 	@Override
 	public Boolean isRunningOnProdDbAndData() {
-		boolean isRunningInProductionSystem = environment.matchesProfiles("prod");
-		boolean isRunningWithTestData = environment.matchesProfiles("test-data");
+		boolean isRunningInProductionSystem = environment.matchesProfiles(PROD_PROFILE);
+		boolean isRunningWithTestData = environment.matchesProfiles(TEST_DATA_PROFILE);
 		return isRunningInProductionSystem && !isRunningWithTestData;
 	}
 
-	private SystemInfo.SpringInfo getSpringInfo() {
-		return SystemInfo.SpringInfo.builder()
+	private SystemInfoView.SpringInfo getSpringInfo() {
+		return SystemInfoView.SpringInfo.builder()
 			.bootVersion(SpringBootVersion.getVersion())
 			.frameworkVersion(SpringVersion.getVersion())
 			.activeProfiles(environment.getActiveProfiles())
 			.build();
 	}
 
-	private SystemInfo.JavaInfo getJavaInfo() {
-		return SystemInfo.JavaInfo.builder()
+	private SystemInfoView.JavaInfo getJavaInfo() {
+		return SystemInfoView.JavaInfo.builder()
 			.version(System.getProperty("java.version"))
 			.vendor(System.getProperty("java.vendor"))
 			.runtimeName(System.getProperty("java.runtime.name"))
 			.build();
 	}
 
-	private SystemInfo.OsInfo getOsInfo() {
-		return SystemInfo.OsInfo.builder()
+	private SystemInfoView.OsInfo getOsInfo() {
+		return SystemInfoView.OsInfo.builder()
 			.name(System.getProperty("os.name"))
 			.version(System.getProperty("os.version"))
 			.arch(System.getProperty("os.arch"))
 			.build();
 	}
 
-	private SystemInfo.DatabaseInfo getDatabaseInfo() {
-		SystemInfo.ConnectionPoolInfo connectionPoolInfo = getConnectionPoolInfo();
-		return SystemInfo.DatabaseInfo.builder()
+	private SystemInfoView.DatabaseInfo getDatabaseInfo() {
+		SystemInfoView.ConnectionPoolInfo connectionPoolInfo = getConnectionPoolInfo();
+		return SystemInfoView.DatabaseInfo.builder()
 			.name(cachedDatabaseName)
 			.url(cachedDatabaseUrl)
 			.version(cachedDatabaseVersion)
@@ -118,14 +121,14 @@ public class SystemInfoAdapter implements SystemInfoPort {
 			.build();
 	}
 
-	private SystemInfo.WebSocketInfo getWebSocketInfo() {
-		SystemInfo.StompInfo stompInfo = SystemInfo.StompInfo.builder()
+	private SystemInfoView.WebSocketInfo getWebSocketInfo() {
+		SystemInfoView.StompInfo stompInfo = SystemInfoView.StompInfo.builder()
 			.activeSessions(Objects.requireNonNull(webSocketStats.getWebSocketSessionStats()).getWebSocketSessions())
 			.userSessions(getUserSessions())
 			.subscribedTopics(getSubscribedTopics())
 			.build();
 
-		return SystemInfo.WebSocketInfo.builder().stomp(stompInfo).build();
+		return SystemInfoView.WebSocketInfo.builder().stomp(stompInfo).build();
 	}
 
 	private Map<String, Long> getSubscribedTopics() {
@@ -151,17 +154,17 @@ public class SystemInfoAdapter implements SystemInfoPort {
 				TreeMap::new));
 	}
 
-	private SystemInfo.AiModelsInfo getAiModelsInfo() {
-		SystemInfo.OpenAiModelInfo openAiModelInfo = getOpenAiModelInfo();
-		SystemInfo.GeminiModelInfo geminiModelInfo = getGeminiModelInfo();
+	private SystemInfoView.AiModelsInfo getAiModelsInfo() {
+		SystemInfoView.OpenAiModelInfo openAiModelInfo = getOpenAiModelInfo();
+		SystemInfoView.GeminiModelInfo geminiModelInfo = getGeminiModelInfo();
 
-		return SystemInfo.AiModelsInfo.builder().openAiModel(openAiModelInfo).geminiModel(geminiModelInfo).build();
+		return SystemInfoView.AiModelsInfo.builder().openAiModel(openAiModelInfo).geminiModel(geminiModelInfo).build();
 	}
 
-	private SystemInfo.OpenAiModelInfo getOpenAiModelInfo() {
+	private SystemInfoView.OpenAiModelInfo getOpenAiModelInfo() {
 		OpenAiChatOptions openAiModelOptions = openAiChatModel.getOptions();
 
-		return SystemInfo.OpenAiModelInfo.builder()
+		return SystemInfoView.OpenAiModelInfo.builder()
 			.model(openAiModelOptions.getModel())
 			.reasoningEffort(openAiModelOptions.getReasoningEffort())
 			.temperature(openAiModelOptions.getTemperature())
@@ -169,10 +172,10 @@ public class SystemInfoAdapter implements SystemInfoPort {
 			.build();
 	}
 
-	private SystemInfo.GeminiModelInfo getGeminiModelInfo() {
+	private SystemInfoView.GeminiModelInfo getGeminiModelInfo() {
 		GoogleGenAiChatOptions geminiModelOptions = geminiChatModel.getOptions();
 
-		return SystemInfo.GeminiModelInfo.builder()
+		return SystemInfoView.GeminiModelInfo.builder()
 			.model(geminiModelOptions.getModel())
 			.thinkingLevel(geminiModelOptions.getThinkingLevel() != null ? geminiModelOptions.getThinkingLevel().name() : null)
 			.temperature(geminiModelOptions.getTemperature())
@@ -180,14 +183,14 @@ public class SystemInfoAdapter implements SystemInfoPort {
 			.build();
 	}
 
-	private SystemInfo.ConnectionPoolInfo getConnectionPoolInfo() {
+	private SystemInfoView.ConnectionPoolInfo getConnectionPoolInfo() {
 		if (!(dataSource instanceof HikariDataSource hikari)) {
 			return null;
 		}
 
 		HikariPoolMXBean pool = hikari.getHikariPoolMXBean();
 
-		return SystemInfo.ConnectionPoolInfo.builder()
+		return SystemInfoView.ConnectionPoolInfo.builder()
 			.maximumPoolSize(hikari.getMaximumPoolSize())
 			.minimumIdle(hikari.getMinimumIdle())
 			.idleTimeout(hikari.getIdleTimeout())

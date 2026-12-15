@@ -8,13 +8,13 @@ import java.util.List;
  */
 public interface ModelRepository {
 
-	Model getModelById(Integer modelId);
+	Model getById(Integer modelId);
 
-	String getTechnicalSpecsUrlByModelId(Integer modelId);
+	String getTechnicalSpecsUrl(Integer modelId);
 
-	String getModelNumberByModelId(Integer modelId);
+	String getModelNumber(Integer modelId);
 
-	ModelSeries getModelSeriesByModelId(Integer modelId);
+	ModelSeries getSeries(Integer modelId);
 
 	List<Model> findAllMacBooks();
 

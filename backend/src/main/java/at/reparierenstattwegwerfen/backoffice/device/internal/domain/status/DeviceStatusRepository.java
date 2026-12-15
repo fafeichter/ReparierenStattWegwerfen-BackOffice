@@ -8,7 +8,7 @@ import java.util.List;
  */
 public interface DeviceStatusRepository {
 
-	DeviceStatus getDeviceStatusById(Integer deviceStatusId);
+	DeviceStatus getById(Integer deviceStatusId);
 
-	List<DeviceStatus> getAllNonSystemStatus();
+	List<DeviceStatus> findAllNonSystem();
 }

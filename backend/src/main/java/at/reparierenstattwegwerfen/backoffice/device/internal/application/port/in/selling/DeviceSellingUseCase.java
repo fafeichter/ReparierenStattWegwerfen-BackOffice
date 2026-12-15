@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling;
 
-import org.springframework.security.core.userdetails.UserDetails;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+
 
 /**
  * @author Fabian Feichter
@@ -8,7 +9,7 @@ import org.springframework.security.core.userdetails.UserDetails;
  */
 public interface DeviceSellingUseCase {
 
-	DeviceSellingDetails getDeviceSellingDetails(Integer deviceId);
+	DeviceSellingView getDeviceSellingDetails(Integer deviceId);
 
-	void setSellingDetails(Integer deviceId, SetDeviceSellingDetailsCommand command, UserDetails actor);
+	void setSellingDetails(Integer deviceId, SetDeviceSellingDetailsCommand command, Actor actor);
 }

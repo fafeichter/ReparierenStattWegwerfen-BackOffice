@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.businesspartner.DeviceBusinessPartnerPersonUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.CreateBusinessPartnerPersonBuyerRequest;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
+import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -27,6 +28,6 @@ public class DeviceBusinessPartnerPersonController {
 		@Valid @RequestBody CreateBusinessPartnerPersonBuyerRequest buyerBusinessPartnerPersonForDevice,
 		@AuthenticationPrincipal UserDetails currentUser) {
 		businessPartnerPersonUseCase.createBuyerBusinessPartnerPersonForDevice(deviceId,
-			commandMapper.toCommand(buyerBusinessPartnerPersonForDevice), currentUser);
+			commandMapper.toCommand(buyerBusinessPartnerPersonForDevice), Actors.from(currentUser));
 	}
 }

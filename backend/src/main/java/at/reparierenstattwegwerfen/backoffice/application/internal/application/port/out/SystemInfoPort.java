@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.application.internal.application.port.out;
 
-import at.reparierenstattwegwerfen.backoffice.application.internal.application.port.in.SystemInfo;
+import at.reparierenstattwegwerfen.backoffice.application.internal.application.port.in.SystemInfoView;
 
 /**
  * @author Fabian Feichter
@@ -8,7 +8,7 @@ import at.reparierenstattwegwerfen.backoffice.application.internal.application.p
  */
 public interface SystemInfoPort {
 
-	SystemInfo getSystemInfo();
+	SystemInfoView getSystemInfo();
 
 	Boolean isRunningOnProdDbAndData();
 }

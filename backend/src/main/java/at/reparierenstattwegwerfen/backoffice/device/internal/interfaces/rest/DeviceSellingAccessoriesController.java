@@ -5,6 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.De
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingAccessoriesResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceDetailsRestMapper;
+import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -34,6 +35,6 @@ public class DeviceSellingAccessoriesController {
 										 @Valid @RequestBody DeviceSellingAccessoriesRequest accessoriesRequest,
 										 @AuthenticationPrincipal UserDetails currentUser) {
 		sellingAccessoriesUseCase.updateSellingAccessories(deviceId, commandMapper.toCommand(accessoriesRequest),
-			currentUser);
+			Actors.from(currentUser));
 	}
 }

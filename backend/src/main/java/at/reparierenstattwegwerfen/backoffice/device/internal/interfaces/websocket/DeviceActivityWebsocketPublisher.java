@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.websocket;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.activity.DeviceActivityItem;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.activity.DeviceActivitySummary;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.activity.DeviceActivityUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityCreated;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceActivityResponse;
@@ -24,7 +24,7 @@ public class DeviceActivityWebsocketPublisher {
 
 	@ApplicationModuleListener(readOnlyTransaction = true)
 	void on(DeviceActivityCreated event) {
-		DeviceActivityItem activity = deviceActivityUseCase.getActivity(event.getDeviceActivityId());
+		DeviceActivitySummary activity = deviceActivityUseCase.getActivity(event.getDeviceActivityId());
 		DeviceActivityResponse response = mapper.toResponse(activity);
 
 		template.convertAndSend("/topic/devices/" + activity.getDeviceId() + "/activities", response);

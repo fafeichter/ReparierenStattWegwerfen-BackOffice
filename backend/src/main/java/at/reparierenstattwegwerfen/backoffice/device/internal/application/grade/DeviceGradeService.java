@@ -1,19 +1,18 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.grade;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.grade.DeviceGradeItem;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.DomainEventPublisher;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.grade.DeviceGradeSummary;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.grade.DeviceGradeUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.DeviceGradeChanged;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.DeviceGrade;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.DeviceGradeRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Objects;
 
 /**
  * @author Fabian Feichter
@@ -25,33 +24,28 @@ public class DeviceGradeService implements DeviceGradeUseCase {
 
 	private final DeviceGradeRepository deviceGradeRepository;
 	private final DeviceRepository deviceRepository;
-	private final ApplicationEventPublisher events;
+	private final DomainEventPublisher eventPublisher;
 
 	@Transactional(readOnly = true)
 	@Override
-	public List<DeviceGradeItem> getAllGrades() {
-		return deviceGradeRepository.getAllDeviceGrades()
+	public List<DeviceGradeSummary> getAllGrades() {
+		return deviceGradeRepository.findAll()
 			.stream()
-			.map(deviceGrade -> DeviceGradeItem.builder().id(deviceGrade.getId()).name(deviceGrade.getName()).build())
+			.map(deviceGrade -> DeviceGradeSummary.builder().id(deviceGrade.getId()).name(deviceGrade.getName()).build())
 			.toList();
 	}
 
 	@Transactional
 	@Override
-	public void updateGrade(Integer deviceId, Integer newGradeId, UserDetails actor) {
-		Device device = deviceRepository.getDeviceById(deviceId);
+	public void updateGrade(Integer deviceId, Integer newGradeId, Actor actor) {
+		Device device = deviceRepository.getById(deviceId);
 
-		if (!Objects.equals(device.getGradeId(), newGradeId)) {
-			device.setGrade(deviceGradeRepository.getDeviceGradeById(newGradeId));
-			deviceRepository.saveDevice(device);
+		if (!device.hasGrade(newGradeId)) {
+			DeviceGrade newGrade = deviceGradeRepository.getById(newGradeId);
+			device.changeGrade(newGrade, actor);
 
-			DeviceGradeChanged deviceGradeChangedEvent = DeviceGradeChanged.builder()
-				.source(this)
-				.actor(actor)
-				.deviceId(deviceId)
-				.newGradeId(newGradeId)
-				.build();
-			events.publishEvent(deviceGradeChangedEvent);
+			deviceRepository.save(device);
+			eventPublisher.publishEventsOf(device);
 		}
 	}
 }

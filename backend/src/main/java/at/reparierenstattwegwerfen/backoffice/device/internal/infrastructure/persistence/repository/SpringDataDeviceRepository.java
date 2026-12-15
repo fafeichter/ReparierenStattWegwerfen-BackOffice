@@ -1,11 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
-import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.model.DeviceEntity;
+import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
@@ -44,19 +42,11 @@ public interface SpringDataDeviceRepository extends JpaRepository<DeviceEntity, 
 	List<DeviceEntity> getByBuyerBusinessPartnerId(Integer sellerBusinessPartnerId);
 
 	@Query("""
-		update DeviceEntity d
-		set d.status.id = 8
-		where d.id in (:deviceIds)
-		""")
-	@Modifying
-	void archiveSoldDevices(List<Integer> deviceIds);
-
-	@Query("""
 		from DeviceEntity d
 		where d.status.id = 6
 		and d.sellingDate < current_date - 365 day
 		""")
-	List<Device> findDevicesToArchive();
+	List<DeviceEntity> findDevicesToArchive();
 
 	@Query("""
 		from DeviceEntity d

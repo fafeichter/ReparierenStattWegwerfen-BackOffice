@@ -1,19 +1,18 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.battery;
 
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.battery.DeviceBatteryStatusUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusChanged;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatus;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusRepository;
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Objects;
 
 /**
  * @author Fabian Feichter
@@ -25,12 +24,12 @@ public class DeviceBatteryStatusService implements DeviceBatteryStatusUseCase {
 
 	private final DeviceRepository deviceRepository;
 	private final DeviceBatteryStatusRepository deviceBatteryStatusRepository;
-	private final ApplicationEventPublisher events;
+	private final DomainEventPublisher eventPublisher;
 
 	@Transactional(readOnly = true)
 	@Override
 	public List<NamedIdRef> getAllStatus() {
-		return deviceBatteryStatusRepository.getAllBatteryStatus()
+		return deviceBatteryStatusRepository.findAll()
 			.stream()
 			.map(NamedIdRef::from)
 			.toList();
@@ -38,19 +37,15 @@ public class DeviceBatteryStatusService implements DeviceBatteryStatusUseCase {
 
 	@Transactional
 	@Override
-	public void updateBatteryStatus(Integer deviceId, Integer newBatteryStatusId, UserDetails actor) {
-		Device device = deviceRepository.getDeviceById(deviceId);
+	public void updateBatteryStatus(Integer deviceId, Integer newBatteryStatusId, Actor actor) {
+		Device device = deviceRepository.getById(deviceId);
 
-		if (!Objects.equals(device.getBatteryStatusId(), newBatteryStatusId)) {
-			device.setBatteryStatus(deviceBatteryStatusRepository.getBatteryStatusById(newBatteryStatusId));
-			deviceRepository.saveDevice(device);
+		if (!device.hasBatteryStatus(newBatteryStatusId)) {
+			DeviceBatteryStatus newBatteryStatus = deviceBatteryStatusRepository.getById(newBatteryStatusId);
+			device.changeBatteryStatus(newBatteryStatus, actor);
 
-			DeviceBatteryStatusChanged deviceBatteryStatusChangedEvent = DeviceBatteryStatusChanged.builder()
-				.source(this).actor(actor)
-				.deviceId(deviceId)
-				.newBatteryStatusId(newBatteryStatusId)
-				.build();
-			events.publishEvent(deviceBatteryStatusChangedEvent);
+			deviceRepository.save(device);
+			eventPublisher.publishEventsOf(device);
 		}
 	}
 }

@@ -8,7 +8,7 @@ import java.util.List;
  */
 public interface DeviceGradeRepository {
 
-	DeviceGrade getDeviceGradeById(Integer deviceGradeId);
+	DeviceGrade getById(Integer deviceGradeId);
 
-	List<DeviceGrade> getAllDeviceGrades();
+	List<DeviceGrade> findAll();
 }

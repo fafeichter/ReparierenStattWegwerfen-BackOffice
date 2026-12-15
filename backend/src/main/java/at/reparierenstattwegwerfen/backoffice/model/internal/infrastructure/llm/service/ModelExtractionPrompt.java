@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.service;
 
-import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.model.ModelMatchLlmResponse;
+import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.dto.ModelMatchLlmResponse;
 import at.reparierenstattwegwerfen.backoffice.promptengine.AbstractPrompt;
 import at.reparierenstattwegwerfen.backoffice.promptengine.LlmModel;
 import at.reparierenstattwegwerfen.backoffice.promptengine.LlmPrompt;

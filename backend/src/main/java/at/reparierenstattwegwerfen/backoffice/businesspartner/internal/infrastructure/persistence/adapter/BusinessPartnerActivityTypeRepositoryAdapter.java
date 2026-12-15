@@ -9,16 +9,17 @@ import org.springframework.stereotype.Repository;
 
 /**
  * @author Fabian Feichter
- * @since 13.10.2026
+ * @since 15.12.2026
  */
 @Repository
 @RequiredArgsConstructor
 public class BusinessPartnerActivityTypeRepositoryAdapter implements BusinessPartnerActivityTypeRepository {
+
 	private final SpringDataBusinessPartnerActivityTypeRepository jpaRepository;
 	private final BusinessPartnerActivityTypePersistenceMapper mapper;
 
 	@Override
-	public BusinessPartnerActivityType getBusinessPartnerActivityTypeById(Integer businessPartnerActivityTypeId) {
-		return mapper.toDomain(jpaRepository.getReferenceById(businessPartnerActivityTypeId));
+	public BusinessPartnerActivityType getById(Integer activityTypeId) {
+		return mapper.toDomain(jpaRepository.getReferenceById(activityTypeId));
 	}
 }

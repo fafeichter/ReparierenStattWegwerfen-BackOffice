@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.model.DeviceStatusEntity;
+import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceStatusEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;

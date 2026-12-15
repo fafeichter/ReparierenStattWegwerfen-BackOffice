@@ -8,11 +8,11 @@ import java.util.List;
  */
 public interface ModelColorRepository {
 
-	ModelColor getColorById(Integer modelColorId);
+	ModelColor getById(Integer modelColorId);
 
-	List<ModelColor> getColorsForModel(Integer modelId);
+	List<ModelColor> findByModel(Integer modelId);
 
-	List<ModelColor> getColorsForMacBooks();
+	List<ModelColor> findForMacBooks();
 
-	List<ModelColor> getColorsForIPads();
+	List<ModelColor> findForIPads();
 }

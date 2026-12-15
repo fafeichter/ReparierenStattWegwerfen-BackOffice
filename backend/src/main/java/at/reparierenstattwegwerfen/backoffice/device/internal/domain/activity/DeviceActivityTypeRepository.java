@@ -6,5 +6,5 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity;
  */
 public interface DeviceActivityTypeRepository {
 
-	DeviceActivityType getDeviceActivityById(Integer deviceActivityId);
+	DeviceActivityType getById(Integer deviceActivityTypeId);
 }

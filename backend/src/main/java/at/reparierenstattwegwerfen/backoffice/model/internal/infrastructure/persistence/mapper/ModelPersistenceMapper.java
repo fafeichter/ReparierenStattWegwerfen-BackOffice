@@ -5,7 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelFeature
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelFeatureCategory;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeries;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.*;
-import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.model.*;
+import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity.*;
 import org.mapstruct.Mapper;
 
 import java.util.Comparator;

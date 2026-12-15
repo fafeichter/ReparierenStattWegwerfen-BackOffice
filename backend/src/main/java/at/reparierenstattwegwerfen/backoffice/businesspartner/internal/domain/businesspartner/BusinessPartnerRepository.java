@@ -1,0 +1,19 @@
+package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner;
+
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
+
+/**
+ * @author Fabian Feichter
+ * @since 15.12.2026
+ */
+public interface BusinessPartnerRepository {
+
+	BusinessPartner getById(Integer businessPartnerId);
+
+	BusinessPartner getByIdWithAddress(Integer businessPartnerId);
+
+	BusinessPartner save(BusinessPartner businessPartner);
+
+	PageResult<BusinessPartner> search(PageQuery query);
+}

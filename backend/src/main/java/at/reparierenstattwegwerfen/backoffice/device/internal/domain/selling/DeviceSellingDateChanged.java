@@ -1,9 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
-import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDate;
 
@@ -17,8 +17,8 @@ public class DeviceSellingDateChanged extends AbstractDeviceActivityEvent {
 	private final LocalDate sellingDate;
 
 	@Builder
-	public DeviceSellingDateChanged(Object source, UserDetails actor, Integer deviceId, LocalDate sellingDate) {
-		super(source, deviceId, actor);
+	public DeviceSellingDateChanged(Actor actor, Integer deviceId, LocalDate sellingDate) {
+		super(deviceId, actor);
 		this.sellingDate = sellingDate;
 	}
 }

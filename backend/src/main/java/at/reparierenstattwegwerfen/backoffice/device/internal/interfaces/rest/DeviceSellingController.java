@@ -5,6 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.De
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingRequest;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceDetailsRestMapper;
+import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -28,7 +29,7 @@ public class DeviceSellingController {
 	public void setSellingDetails(@PathVariable Integer deviceId,
 								  @Valid @RequestBody DeviceSellingRequest deviceSellingRequest,
 								  @AuthenticationPrincipal UserDetails currentUser) {
-		deviceSellingUseCase.setSellingDetails(deviceId, commandMapper.toCommand(deviceSellingRequest), currentUser);
+		deviceSellingUseCase.setSellingDetails(deviceId, commandMapper.toCommand(deviceSellingRequest), Actors.from(currentUser));
 	}
 
 	@GetMapping("/selling")

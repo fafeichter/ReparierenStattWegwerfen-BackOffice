@@ -8,13 +8,13 @@ import java.util.List;
  */
 public interface ModelAppleSiliconUnifiedMemoryRepository {
 
-	ModelAppleSiliconUnifiedMemory getUnifiedMemoryById(Integer modelUnifiedMemoryId);
+	ModelAppleSiliconUnifiedMemory getById(Integer modelUnifiedMemoryId);
 
-	List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForModelAndAppleSilicon(Integer modelId, Integer modelAppleSiliconId);
+	List<ModelAppleSiliconUnifiedMemory> findByModelAndAppleSilicon(Integer modelId, Integer modelAppleSiliconId);
 
-	List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForMacBooks();
+	List<ModelAppleSiliconUnifiedMemory> findForMacBooks();
 
-	List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForIPads();
+	List<ModelAppleSiliconUnifiedMemory> findForIPads();
 
-	List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForModel(Integer modelId);
+	List<ModelAppleSiliconUnifiedMemory> findByModel(Integer modelId);
 }

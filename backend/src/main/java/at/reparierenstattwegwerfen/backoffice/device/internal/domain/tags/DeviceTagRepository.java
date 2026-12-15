@@ -8,9 +8,9 @@ import java.util.List;
  */
 public interface DeviceTagRepository {
 
-	DeviceTag getTagById(Integer deviceTagId);
+	DeviceTag getById(Integer deviceTagId);
 
-	List<DeviceTag> getAddedTagsForDevice(Integer deviceId);
+	List<DeviceTag> findAllAddedToDevice(Integer deviceId);
 
-	List<DeviceTag> getRemainingTagsForDevice(Integer deviceId, Integer modelSeriesId);
+	List<DeviceTag> findAllRemainingForDevice(Integer deviceId, Integer modelSeriesId);
 }

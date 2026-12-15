@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware;
 
+import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
 
 import java.util.List;
 
@@ -13,11 +13,11 @@ import java.util.List;
  * @since 25.10.2026
  */
 @Getter
-@Setter
+@Builder(builderMethodName = "reconstitute")
 public class ModelAvailableAppleSilicon {
 
-	private Integer id;
-	private ModelAppleSilicon modelAppleSilicon;
-	private List<ModelStorage> availableStorages;
-	private List<ModelAppleSiliconUnifiedMemory> availableUnifiedMemories;
+	private final Integer id;
+	private final ModelAppleSilicon modelAppleSilicon;
+	private final List<ModelStorage> availableStorages;
+	private final List<ModelAppleSiliconUnifiedMemory> availableUnifiedMemories;
 }

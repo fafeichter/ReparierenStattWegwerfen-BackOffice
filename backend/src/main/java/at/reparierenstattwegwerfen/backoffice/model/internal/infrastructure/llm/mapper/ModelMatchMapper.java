@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.mapper;
 
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.extraction.ModelMatch;
-import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.model.ModelMatchLlmResponse;
+import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.dto.ModelMatchLlmResponse;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;

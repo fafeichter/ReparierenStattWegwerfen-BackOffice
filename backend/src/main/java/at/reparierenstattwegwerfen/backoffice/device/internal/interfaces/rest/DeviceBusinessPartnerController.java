@@ -5,6 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.De
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.NamedIdResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceDetailsRestMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.NamedIdRestMapper;
+import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -31,12 +32,12 @@ public class DeviceBusinessPartnerController {
 	@PostMapping("/devices/{deviceId}/businesspartners/buyer/asgoodasnew")
 	public NamedIdResponse setBuyerToAsGoodAsNew(@PathVariable Integer deviceId,
 												 @AuthenticationPrincipal UserDetails currentUser) {
-		return namedIdMapper.toResponse(businessPartnerUseCase.setBuyerToAsGoodAsNew(deviceId, currentUser));
+		return namedIdMapper.toResponse(businessPartnerUseCase.setBuyerToAsGoodAsNew(deviceId, Actors.from(currentUser)));
 	}
 
 	@DeleteMapping("/devices/{deviceId}/businesspartners/buyer")
 	public void unsetBuyer(@PathVariable Integer deviceId,
 						   @AuthenticationPrincipal UserDetails currentUser) {
-		businessPartnerUseCase.unsetBuyer(deviceId, currentUser);
+		businessPartnerUseCase.unsetBuyer(deviceId, Actors.from(currentUser));
 	}
 }

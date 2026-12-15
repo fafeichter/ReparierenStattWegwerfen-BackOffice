@@ -1,16 +1,23 @@
 package at.reparierenstattwegwerfen.backoffice;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainEvent;
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
+import jakarta.persistence.Entity;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
-import org.springframework.context.ApplicationEvent;
+import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RestController;
 
 import static com.tngtech.archunit.base.DescribedPredicate.not;
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.assignableTo;
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPackage;
+import static com.tngtech.archunit.core.domain.JavaCall.Predicates.target;
+import static com.tngtech.archunit.core.domain.properties.HasName.Predicates.name;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noMethods;
 
 /**
  * @author Fabian Feichter
@@ -39,9 +46,23 @@ class ArchitectureTests {
 	}
 
 	@Test
-	void domainAndApplicationAreFreeOfTransportConcerns() {
+	void domainIsFreeOfFrameworks() {
 		noClasses()
-			.that().resideInAnyPackage("..internal.domain..", "..internal.application..")
+			.that().resideInAPackage("..internal.domain..")
+			.should().dependOnClassesThat().resideInAnyPackage(
+				"org.springframework..",
+				"jakarta..",
+				"com.fasterxml.jackson..",
+				"tools.jackson..",
+				"io.swagger..")
+			.because("the domain model only depends on the JDK, Lombok and the shared kernel")
+			.check(classes);
+	}
+
+	@Test
+	void applicationIsFreeOfTransportConcerns() {
+		noClasses()
+			.that().resideInAPackage("..internal.application..")
 			.should().dependOnClassesThat().resideInAnyPackage(
 				"jakarta.validation..",
 				"org.springframework.web..",
@@ -54,11 +75,19 @@ class ArchitectureTests {
 	}
 
 	@Test
+	void applicationDoesNotDependOnInfrastructure() {
+		noClasses()
+			.that().resideInAPackage("..internal.application..")
+			.should().dependOnClassesThat().resideInAPackage("..internal.infrastructure..")
+			.check(classes);
+	}
+
+	@Test
 	void interfacesOnlyUseApplicationLayerAndDomainEvents() {
 		noClasses()
 			.that().resideInAPackage("..internal.interfaces..")
 			.should().dependOnClassesThat(
-				resideInAPackage("..internal.domain..").and(not(assignableTo(ApplicationEvent.class))))
+				resideInAPackage("..internal.domain..").and(not(assignableTo(DomainEvent.class))))
 			.because("adapters talk to use cases; only domain events may be listened to directly")
 			.check(classes);
 	}
@@ -68,6 +97,85 @@ class ArchitectureTests {
 		noClasses()
 			.that().resideInAPackage("..internal.interfaces..")
 			.should().dependOnClassesThat().resideInAPackage("..internal.infrastructure..")
+			.check(classes);
+	}
+
+	@Test
+	void controllersDoNotDependOnServices() {
+		noClasses()
+			.that().areAnnotatedWith(RestController.class)
+			.should().dependOnClassesThat().areAnnotatedWith(Service.class)
+			.because("controllers depend on use case interfaces")
+			.check(classes);
+	}
+
+	@Test
+	void noImplSuffix() {
+		noClasses()
+			.that().haveSimpleNameNotEndingWith("MapperImpl")
+			.should().haveSimpleNameEndingWith("Impl")
+			.because("implementations are named after what they do")
+			.check(classes);
+	}
+
+	@Test
+	void domainClassesHaveNoPublicSetters() {
+		noMethods()
+			.that().areDeclaredInClassesThat().resideInAPackage("..internal.domain..")
+			.and().haveNameMatching("set[A-Z].*")
+			.should().bePublic()
+			.because("aggregates change state through intention-revealing methods")
+			.check(classes);
+	}
+
+	@Test
+	void reconstitutionIsReservedForInfrastructure() {
+		noClasses()
+			.that().resideOutsideOfPackages("..infrastructure..", "..internal.domain..")
+			.should().callMethodWhere(target(name("reconstitute")))
+			.because("only persistence adapters rebuild aggregates from stored state")
+			.check(classes);
+	}
+
+	@Test
+	void restControllersAreNamedController() {
+		classes()
+			.that().areAnnotatedWith(RestController.class)
+			.should().haveSimpleNameEndingWith("Controller")
+			.check(classes);
+	}
+
+	@Test
+	void servicesAreNamedService() {
+		classes()
+			.that().areAnnotatedWith(Service.class)
+			.should().haveSimpleNameEndingWith("Service")
+			.check(classes);
+	}
+
+	@Test
+	void jpaEntitiesLiveInPersistenceEntityPackages() {
+		classes()
+			.that().areAnnotatedWith(Entity.class)
+			.should().resideInAPackage("..persistence.entity..")
+			.andShould().haveSimpleNameEndingWith("Entity")
+			.check(classes);
+	}
+
+	@Test
+	void persistenceAdaptersMappersAndRepositoriesFollowNaming() {
+		classes()
+			.that().resideInAPackage("..persistence.adapter..")
+			.should().haveSimpleNameEndingWith("Adapter")
+			.check(classes);
+		classes()
+			.that().resideInAPackage("..persistence.mapper..")
+			.and().haveSimpleNameNotEndingWith("MapperImpl")
+			.should().haveSimpleNameEndingWith("Mapper")
+			.check(classes);
+		classes()
+			.that().resideInAPackage("..persistence.repository..")
+			.should().haveSimpleNameStartingWith("SpringData")
 			.check(classes);
 	}
 }

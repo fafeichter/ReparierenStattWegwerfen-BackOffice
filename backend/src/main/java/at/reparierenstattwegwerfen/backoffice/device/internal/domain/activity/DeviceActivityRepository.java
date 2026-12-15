@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity;
 
-import org.springframework.data.domain.Pageable;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -11,13 +11,13 @@ import java.util.List;
  */
 public interface DeviceActivityRepository {
 
-	Integer saveDeviceActivity(DeviceActivity activity);
+	Integer save(DeviceActivity activity);
 
-	DeviceActivity getDeviceActivityById(Integer deviceActivityId);
+	DeviceActivity getById(Integer deviceActivityId);
 
-	List<DeviceActivity> getDeviceActivitiesForDevice(Integer deviceId);
+	List<DeviceActivity> findByDevice(Integer deviceId);
 
-	LocalDateTime getLastActivityDateForDevice(Integer deviceId);
+	LocalDateTime findLastActivityDate(Integer deviceId);
 
-	List<DeviceActivity> getLastActivities(Pageable page);
+	List<DeviceActivity> findLatest(PageQuery page);
 }

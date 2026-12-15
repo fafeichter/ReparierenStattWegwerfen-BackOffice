@@ -17,16 +17,16 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DeviceController {
 
-	private final DeviceBaseDetailsUseCase deviceDetailsUseCase;
+	private final DeviceBaseDetailsUseCase deviceBaseDetailsUseCase;
 	private final DeviceDetailsRestMapper mapper;
 
 	@GetMapping("/{deviceId}")
 	public DeviceBaseDetailsResponse getDeviceBaseDetails(@PathVariable Integer deviceId) {
-		return mapper.toResponse(deviceDetailsUseCase.getDeviceBaseDetails(deviceId));
+		return mapper.toResponse(deviceBaseDetailsUseCase.getDeviceBaseDetails(deviceId));
 	}
 
 	@GetMapping("/")
 	public List<Integer> getDeviceIdsWithUrl(@RequestParam String deviceUrl) {
-		return deviceDetailsUseCase.getDeviceIdsWithUrl(deviceUrl);
+		return deviceBaseDetailsUseCase.getDeviceIdsWithUrl(deviceUrl);
 	}
 }

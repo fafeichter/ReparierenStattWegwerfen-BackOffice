@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.websocket;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.search.DeviceSearchUseCase;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.creation.DeviceCreated;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceCreated;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceOrderedResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceSearchRestMapper;
@@ -32,7 +32,7 @@ public class DeviceOrderedWebsocketPublisher {
 
 	@ApplicationModuleListener(readOnlyTransaction = true)
 	void on(DeviceStatusChanged event) {
-		if (event.getOldStatusId() != null && event.getOldStatusId() == 1) {
+		if (deviceSearchUseCase.hasLeftOrdered(event.getOldStatusId())) {
 			template.convertAndSend("/topic/devices/ordered!", event.getDeviceId());
 		}
 	}

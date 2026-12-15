@@ -22,7 +22,7 @@ public class ModelRepositoryAdapter implements ModelRepository {
 	private final ModelPersistenceMapper mapper;
 
 	@Override
-	public Model getModelById(Integer modelId) {
+	public Model getById(Integer modelId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(modelId));
 	}
 
@@ -43,17 +43,17 @@ public class ModelRepositoryAdapter implements ModelRepository {
 	}
 
 	@Override
-	public String getTechnicalSpecsUrlByModelId(Integer modelId) {
+	public String getTechnicalSpecsUrl(Integer modelId) {
 		return jpaRepository.getTechnicalSpecsUrlByModelId(modelId);
 	}
 
 	@Override
-	public String getModelNumberByModelId(Integer modelId) {
+	public String getModelNumber(Integer modelId) {
 		return jpaRepository.getModelNumberByModelId(modelId);
 	}
 
 	@Override
-	public ModelSeries getModelSeriesByModelId(Integer modelId) {
+	public ModelSeries getSeries(Integer modelId) {
 		return mapper.toDomain(jpaRepository.getModelSeriesByModelId(modelId));
 	}
 }

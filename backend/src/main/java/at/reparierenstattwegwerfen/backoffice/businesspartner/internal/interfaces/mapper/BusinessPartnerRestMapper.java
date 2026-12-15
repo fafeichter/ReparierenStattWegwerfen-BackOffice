@@ -1,7 +1,13 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.mapper;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.*;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.activity.BusinessPartnerActivityView;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.address.BusinessPartnerAddressCountryView;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.partner.BusinessPartnerAddressView;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.partner.BusinessPartnerSummary;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.partner.BusinessPartnerView;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.*;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
+import at.reparierenstattwegwerfen.backoffice.springsupport.PageMapper;
 import org.mapstruct.Mapper;
 import org.springframework.data.domain.Page;
 
@@ -14,19 +20,19 @@ import java.util.List;
 @Mapper
 public interface BusinessPartnerRestMapper {
 
-	BusinessPartnerAddressResponse toAddressResponse(BusinessPartnerAddressDetails address);
+	BusinessPartnerAddressResponse toAddressResponse(BusinessPartnerAddressView address);
 
-	BusinessPartnerActivityResponse toActivityResponse(BusinessPartnerActivityDetails activity);
+	BusinessPartnerActivityResponse toActivityResponse(BusinessPartnerActivityView activity);
 
-	List<BusinessPartnerActivityResponse> toActivityResponses(List<BusinessPartnerActivityDetails> activities);
+	List<BusinessPartnerActivityResponse> toActivityResponses(List<BusinessPartnerActivityView> activities);
 
-	BusinessPartnerAddressCountryResponse toCountryResponse(BusinessPartnerAddressCountryDetails country);
+	BusinessPartnerAddressCountryResponse toCountryResponse(BusinessPartnerAddressCountryView country);
 
-	List<BusinessPartnerAddressCountryResponse> toCountryResponses(List<BusinessPartnerAddressCountryDetails> countries);
+	List<BusinessPartnerAddressCountryResponse> toCountryResponses(List<BusinessPartnerAddressCountryView> countries);
 
-	default BusinessPartnerDetailResponse toDetailResponse(BusinessPartnerDetails details) {
+	default BusinessPartnerDetailResponse toDetailResponse(BusinessPartnerView details) {
 		return switch (details) {
-			case BusinessPartnerDetails.Person person -> BusinessPartnerPersonDetailResponse.builder()
+			case BusinessPartnerView.Person person -> BusinessPartnerPersonDetailResponse.builder()
 				.id(person.getId())
 				.firstName(person.getFirstName())
 				.lastName(person.getLastName())
@@ -35,7 +41,7 @@ public interface BusinessPartnerRestMapper {
 				.scammer(person.getScammer())
 				.address(toAddressResponse(person.getAddress()))
 				.build();
-			case BusinessPartnerDetails.Company company -> BusinessPartnerCompanyDetailResponse.builder()
+			case BusinessPartnerView.Company company -> BusinessPartnerCompanyDetailResponse.builder()
 				.id(company.getId())
 				.name(company.getName())
 				.uid(company.getUid())
@@ -70,7 +76,7 @@ public interface BusinessPartnerRestMapper {
 		};
 	}
 
-	default Page<BusinessPartnerResponse> toSummaryResponsePage(Page<BusinessPartnerSummary> page) {
-		return page.map(this::toSummaryResponse);
+	default Page<BusinessPartnerResponse> toSummaryResponsePage(PageResult<BusinessPartnerSummary> page) {
+		return PageMapper.toPage(page.map(this::toSummaryResponse));
 	}
 }

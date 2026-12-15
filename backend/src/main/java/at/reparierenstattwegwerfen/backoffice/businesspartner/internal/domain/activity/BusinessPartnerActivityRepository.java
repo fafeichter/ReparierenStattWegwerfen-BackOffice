@@ -4,12 +4,13 @@ import java.util.List;
 
 /**
  * @author Fabian Feichter
- * @since 13.10.2026
+ * @since 15.12.2026
  */
 public interface BusinessPartnerActivityRepository {
-	BusinessPartnerActivity getBusinessPartnerActivityById(Integer businessPartnerActivityId);
 
-	List<BusinessPartnerActivity> getBusinessPartnerActivitiesForBusinessPartner(Integer businessPartnerId);
+	BusinessPartnerActivity getById(Integer activityId);
 
-	Integer saveBusinessPartnerActivity(BusinessPartnerActivity activity);
+	List<BusinessPartnerActivity> getAllByBusinessPartnerId(Integer businessPartnerId);
+
+	BusinessPartnerActivity save(BusinessPartnerActivity activity);
 }

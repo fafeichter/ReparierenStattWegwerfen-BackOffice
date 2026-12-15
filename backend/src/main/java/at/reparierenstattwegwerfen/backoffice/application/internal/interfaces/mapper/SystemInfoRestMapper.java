@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.application.internal.interfaces.mapper;
 
-import at.reparierenstattwegwerfen.backoffice.application.internal.application.port.in.SystemInfo;
+import at.reparierenstattwegwerfen.backoffice.application.internal.application.port.in.SystemInfoView;
 import at.reparierenstattwegwerfen.backoffice.application.internal.interfaces.dtos.SystemInfoResponse;
 import org.mapstruct.Mapper;
 
@@ -11,28 +11,28 @@ import org.mapstruct.Mapper;
 @Mapper
 public interface SystemInfoRestMapper {
 
-	SystemInfoResponse toResponse(SystemInfo systemInfo);
+	SystemInfoResponse toResponse(SystemInfoView systemInfo);
 
-	SystemInfoResponse.SpringInfoResponse toResponse(SystemInfo.SpringInfo springInfo);
+	SystemInfoResponse.SpringInfoResponse toResponse(SystemInfoView.SpringInfo springInfo);
 
-	SystemInfoResponse.JavaInfoResponse toResponse(SystemInfo.JavaInfo javaInfo);
+	SystemInfoResponse.JavaInfoResponse toResponse(SystemInfoView.JavaInfo javaInfo);
 
-	SystemInfoResponse.OsInfoResponse toResponse(SystemInfo.OsInfo osInfo);
+	SystemInfoResponse.OsInfoResponse toResponse(SystemInfoView.OsInfo osInfo);
 
-	SystemInfoResponse.DatabaseInfoResponse toResponse(SystemInfo.DatabaseInfo databaseInfo);
+	SystemInfoResponse.DatabaseInfoResponse toResponse(SystemInfoView.DatabaseInfo databaseInfo);
 
 	SystemInfoResponse.DatabaseInfoResponse.ConnectionPoolInfoResponse toResponse(
-		SystemInfo.ConnectionPoolInfo connectionPoolInfo);
+		SystemInfoView.ConnectionPoolInfo connectionPoolInfo);
 
-	SystemInfoResponse.WebSocketInfoResponse toResponse(SystemInfo.WebSocketInfo webSocketInfo);
+	SystemInfoResponse.WebSocketInfoResponse toResponse(SystemInfoView.WebSocketInfo webSocketInfo);
 
-	SystemInfoResponse.WebSocketInfoResponse.StompInfoResponse toResponse(SystemInfo.StompInfo stompInfo);
+	SystemInfoResponse.WebSocketInfoResponse.StompInfoResponse toResponse(SystemInfoView.StompInfo stompInfo);
 
-	SystemInfoResponse.AiModelsInfoResponse toResponse(SystemInfo.AiModelsInfo aiModelsInfo);
+	SystemInfoResponse.AiModelsInfoResponse toResponse(SystemInfoView.AiModelsInfo aiModelsInfo);
 
 	SystemInfoResponse.AiModelsInfoResponse.OpenAiModelInfoResponse toResponse(
-		SystemInfo.OpenAiModelInfo openAiModelInfo);
+		SystemInfoView.OpenAiModelInfo openAiModelInfo);
 
 	SystemInfoResponse.AiModelsInfoResponse.GeminiModelInfoResponse toResponse(
-		SystemInfo.GeminiModelInfo geminiModelInfo);
+		SystemInfoView.GeminiModelInfo geminiModelInfo);
 }

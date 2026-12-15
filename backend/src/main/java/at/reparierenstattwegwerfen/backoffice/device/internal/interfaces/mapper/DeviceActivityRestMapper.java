@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.activity.DeviceActivityItem;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.activity.DeviceLastActivityItem;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.activity.DeviceActivitySummary;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.activity.DeviceLastActivitySummary;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceActivityResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceLastActivityResponse;
 import org.mapstruct.Mapper;
@@ -15,11 +15,11 @@ import java.util.List;
 @Mapper
 public interface DeviceActivityRestMapper {
 
-	DeviceActivityResponse toResponse(DeviceActivityItem item);
+	DeviceActivityResponse toResponse(DeviceActivitySummary item);
 
-	List<DeviceActivityResponse> toResponses(List<DeviceActivityItem> items);
+	List<DeviceActivityResponse> toResponses(List<DeviceActivitySummary> items);
 
-	DeviceLastActivityResponse toLastActivityResponse(DeviceLastActivityItem item);
+	DeviceLastActivityResponse toLastActivityResponse(DeviceLastActivitySummary item);
 
-	List<DeviceLastActivityResponse> toLastActivityResponses(List<DeviceLastActivityItem> items);
+	List<DeviceLastActivityResponse> toLastActivityResponses(List<DeviceLastActivitySummary> items);
 }

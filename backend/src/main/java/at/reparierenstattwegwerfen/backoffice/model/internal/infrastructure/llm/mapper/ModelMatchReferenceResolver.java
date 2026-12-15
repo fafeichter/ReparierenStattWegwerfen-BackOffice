@@ -5,7 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.Mod
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelAppleSiliconUnifiedMemoryRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelColorRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelStorageRepository;
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import lombok.RequiredArgsConstructor;
 import org.mapstruct.Named;
 import org.springframework.stereotype.Component;
@@ -30,26 +30,26 @@ public class ModelMatchReferenceResolver {
 
 	@Named("model")
 	public NamedIdRef model(Integer modelId) {
-		return NamedIdRef.from(modelRepository.getModelById(modelId));
+		return NamedIdRef.from(modelRepository.getById(modelId));
 	}
 
 	@Named("color")
 	public NamedIdRef color(Optional<Integer> modelColorId) {
-		return NamedIdRef.from(modelColorId.map(modelColorRepository::getColorById).orElse(null));
+		return NamedIdRef.from(modelColorId.map(modelColorRepository::getById).orElse(null));
 	}
 
 	@Named("storage")
 	public NamedIdRef storage(Optional<Integer> modelStorageId) {
-		return NamedIdRef.from(modelStorageId.map(modelStorageRepository::getStorageById).orElse(null));
+		return NamedIdRef.from(modelStorageId.map(modelStorageRepository::getById).orElse(null));
 	}
 
 	@Named("silicon")
 	public NamedIdRef silicon(Optional<Integer> modelAppleSiliconId) {
-		return NamedIdRef.from(modelAppleSiliconId.map(modelAppleSiliconRepository::getAppleSiliconById).orElse(null));
+		return NamedIdRef.from(modelAppleSiliconId.map(modelAppleSiliconRepository::getById).orElse(null));
 	}
 
 	@Named("memory")
 	public NamedIdRef memory(Optional<Integer> modelMemoryId) {
-		return NamedIdRef.from(modelMemoryId.map(modelMemoryRepository::getUnifiedMemoryById).orElse(null));
+		return NamedIdRef.from(modelMemoryId.map(modelMemoryRepository::getById).orElse(null));
 	}
 }

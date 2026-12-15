@@ -4,7 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.databasemetrics.LogDatabaseMetrics
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.Model;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.*;
-import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.model.ModelReferenceData;
+import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.dto.ModelReferenceData;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
@@ -74,28 +74,28 @@ public class ModelCatalogDataProvider {
 	@Transactional(readOnly = true)
 	public ModelReferenceData getModelReferenceData(ModelType modelType) {
 		List<ModelReferenceData.Storage> storages = toReferences(
-			select(modelType, modelStorageRepository::getStoragesForMacBooks, modelStorageRepository::getStoragesForIPads),
+			select(modelType, modelStorageRepository::findForMacBooks, modelStorageRepository::findForIPads),
 			ModelReferenceData.Storage::new
 		);
 
 		List<ModelReferenceData.Memory> unifiedMemories = toReferences(
 			select(
 				modelType,
-				modelAppleSiliconUnifiedMemoryRepository::getUnifiedMemoriesForMacBooks,
-				modelAppleSiliconUnifiedMemoryRepository::getUnifiedMemoriesForIPads
+				modelAppleSiliconUnifiedMemoryRepository::findForMacBooks,
+				modelAppleSiliconUnifiedMemoryRepository::findForIPads
 			),
 			ModelReferenceData.Memory::new
 		);
 
 		List<ModelReferenceData.Silicon> silicons = toReferences(
 			select(modelType,
-				modelAppleSiliconRepository::getAppleSiliconsForMacBooks,
-				modelAppleSiliconRepository::getAppleSiliconsForIPads),
+				modelAppleSiliconRepository::findForMacBooks,
+				modelAppleSiliconRepository::findForIPads),
 			ModelReferenceData.Silicon::new
 		);
 
 		List<ModelReferenceData.Color> colors = toReferences(
-			select(modelType, modelColorRepository::getColorsForMacBooks, modelColorRepository::getColorsForIPads),
+			select(modelType, modelColorRepository::findForMacBooks, modelColorRepository::findForIPads),
 			ModelReferenceData.Color::new
 		);
 
@@ -109,10 +109,10 @@ public class ModelCatalogDataProvider {
 
 	private ModelReferenceData.Model provide(Model model) {
 		Integer modelId = model.getId();
-		List<ModelAppleSilicon> appleSiliconsForModel = modelAppleSiliconRepository.getAppleSiliconsForModel(modelId);
-		List<ModelStorage> storagesForModel = modelStorageRepository.getStoragesForModel(modelId);
-		List<ModelColor> colorsForModel = modelColorRepository.getColorsForModel(modelId);
-		List<ModelAppleSiliconUnifiedMemory> unifiedMemoriesForModel = modelAppleSiliconUnifiedMemoryRepository.getUnifiedMemoriesForModel(modelId);
+		List<ModelAppleSilicon> appleSiliconsForModel = modelAppleSiliconRepository.findByModel(modelId);
+		List<ModelStorage> storagesForModel = modelStorageRepository.findByModel(modelId);
+		List<ModelColor> colorsForModel = modelColorRepository.findByModel(modelId);
+		List<ModelAppleSiliconUnifiedMemory> unifiedMemoriesForModel = modelAppleSiliconUnifiedMemoryRepository.findByModel(modelId);
 
 		return new ModelReferenceData.Model(
 			modelId,

@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.search;
 
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
 
 import java.util.List;
 
@@ -11,21 +11,25 @@ import java.util.List;
  */
 public interface DeviceSearchUseCase {
 
-	Page<DeviceSummary> search(Pageable page, Boolean includeInactiveDevices);
+	PageResult<DeviceSummary> search(PageQuery page, Boolean includeInactiveDevices);
 
-	List<DeviceOrderedItem> getDevicesOrdered();
+	List<DeviceOrderedSummary> getDevicesOrdered();
 
-	DeviceOrderedItem getDeviceOrdered(Integer deviceId);
+	DeviceOrderedSummary getDeviceOrdered(Integer deviceId);
 
-	List<DeviceToFinishItem> getDevicesToFinish();
+	List<DeviceToFinishSummary> getDevicesToFinish();
 
-	DeviceToFinishItem getDeviceToFinish(Integer deviceId);
+	DeviceToFinishSummary getDeviceToFinish(Integer deviceId);
 
 	boolean hasLeftToFinish(Integer oldStatusId, Integer newStatusId);
 
-	List<DeviceOfferedForSaleItem> getDevicesOfferedForSale();
+	boolean hasLeftOrdered(Integer oldStatusId);
 
-	DeviceOfferedForSaleItem getDeviceOfferedForSale(Integer deviceId);
+	boolean hasLeftOfferedForSale(Integer oldStatusId);
+
+	List<DeviceOfferedForSaleSummary> getDevicesOfferedForSale();
+
+	DeviceOfferedForSaleSummary getDeviceOfferedForSale(Integer deviceId);
 
 	List<Integer> findDeviceIdsBySerialNumber(String serialNumber);
 

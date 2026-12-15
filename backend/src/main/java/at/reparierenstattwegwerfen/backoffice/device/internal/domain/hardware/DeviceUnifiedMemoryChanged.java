@@ -1,9 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
-import org.springframework.security.core.userdetails.UserDetails;
 
 /**
  * @author Fabian Feichter
@@ -15,8 +15,8 @@ public class DeviceUnifiedMemoryChanged extends AbstractDeviceActivityEvent {
 	private final Integer modelUnifiedMemoryId;
 
 	@Builder
-	public DeviceUnifiedMemoryChanged(Object source, UserDetails actor, Integer deviceId, Integer modelUnifiedMemoryId) {
-		super(source, deviceId, actor);
+	public DeviceUnifiedMemoryChanged(Actor actor, Integer deviceId, Integer modelUnifiedMemoryId) {
+		super(deviceId, actor);
 		this.modelUnifiedMemoryId = modelUnifiedMemoryId;
 	}
 }

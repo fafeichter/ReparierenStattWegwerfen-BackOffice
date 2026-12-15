@@ -1,9 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
-import org.springframework.security.core.userdetails.UserDetails;
 
 /**
  * @author Fabian Feichter
@@ -16,8 +16,8 @@ public class DeviceNoteEdited extends AbstractDeviceActivityEvent {
 	private final String noteNewText;
 
 	@Builder
-	public DeviceNoteEdited(Object source, UserDetails actor, Integer deviceId, Integer noteId, String noteNewText) {
-		super(source, deviceId, actor);
+	public DeviceNoteEdited(Actor actor, Integer deviceId, Integer noteId, String noteNewText) {
+		super(deviceId, actor);
 		this.noteId = noteId;
 		this.noteNewText = noteNewText;
 	}

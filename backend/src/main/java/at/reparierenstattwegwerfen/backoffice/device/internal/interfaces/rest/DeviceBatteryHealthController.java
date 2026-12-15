@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.battery.DeviceBatteryHealthUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.BatteryHealthRequest;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
+import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -26,6 +27,6 @@ public class DeviceBatteryHealthController {
 							  @Valid @RequestBody BatteryHealthRequest batteryHealthRequest,
 							  @AuthenticationPrincipal UserDetails currentUser) {
 		deviceBatteryHealthUseCase.updateBatteryHealth(deviceId, commandMapper.toCommand(batteryHealthRequest),
-			currentUser);
+			Actors.from(currentUser));
 	}
 }

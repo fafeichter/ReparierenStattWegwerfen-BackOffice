@@ -1,9 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
-import org.springframework.security.core.userdetails.UserDetails;
 
 /**
  * @author Fabian Feichter
@@ -15,8 +15,8 @@ public class DeviceTagRemoved extends AbstractDeviceActivityEvent {
 	private final Integer oldDeviceTagId;
 
 	@Builder
-	public DeviceTagRemoved(Object source, UserDetails actor, Integer deviceId, Integer oldDeviceTagId) {
-		super(source, deviceId, actor);
+	public DeviceTagRemoved(Actor actor, Integer deviceId, Integer oldDeviceTagId) {
+		super(deviceId, actor);
 		this.oldDeviceTagId = oldDeviceTagId;
 	}
 }

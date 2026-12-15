@@ -21,12 +21,12 @@ public class DeviceTagRepositoryAdapter implements DeviceTagRepository {
 	private final DeviceTagPersistenceMapper mapper;
 
 	@Override
-	public DeviceTag getTagById(Integer deviceTagId) {
+	public DeviceTag getById(Integer deviceTagId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(deviceTagId));
 	}
 
 	@Override
-	public List<DeviceTag> getAddedTagsForDevice(Integer deviceId) {
+	public List<DeviceTag> findAllAddedToDevice(Integer deviceId) {
 		return jpaRepository.getAddedTagsForDevice(deviceId)
 			.stream()
 			.map(mapper::toDomain)
@@ -34,7 +34,7 @@ public class DeviceTagRepositoryAdapter implements DeviceTagRepository {
 	}
 
 	@Override
-	public List<DeviceTag> getRemainingTagsForDevice(Integer deviceId, Integer modelSeriesId) {
+	public List<DeviceTag> findAllRemainingForDevice(Integer deviceId, Integer modelSeriesId) {
 		return jpaRepository.getRemainingTagsForDevice(deviceId, modelSeriesId)
 			.stream()
 			.map(mapper::toDomain)

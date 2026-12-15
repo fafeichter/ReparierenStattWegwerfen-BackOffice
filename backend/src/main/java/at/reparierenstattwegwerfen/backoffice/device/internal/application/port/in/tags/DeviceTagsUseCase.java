@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.tags;
 
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
-import org.springframework.security.core.userdetails.UserDetails;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 
 import java.util.List;
 
@@ -11,9 +11,9 @@ import java.util.List;
  */
 public interface DeviceTagsUseCase {
 
-	void addTagToDevice(Integer deviceId, Integer newDeviceTagId, UserDetails actor);
+	void addTagToDevice(Integer deviceId, Integer newDeviceTagId, Actor actor);
 
-	void removeTagFromDevice(Integer deviceId, Integer oldDeviceTagId, UserDetails actor);
+	void removeTagFromDevice(Integer deviceId, Integer oldDeviceTagId, Actor actor);
 
 	List<NamedIdRef> getRemainingTagsForDevice(Integer deviceId);
 }

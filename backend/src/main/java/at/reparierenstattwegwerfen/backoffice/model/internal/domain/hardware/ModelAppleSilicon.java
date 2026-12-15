@@ -1,22 +1,22 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
+import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
 
 /**
  * @author Fabian Feichter
  * @since 25.10.2026
  */
 @Getter
-@Setter
+@Builder(builderMethodName = "reconstitute")
 public class ModelAppleSilicon implements NamedId {
 
-	private Integer id;
-	private String name;
-	private ModelAppleSiliconVariant variant;
-	private Integer numberCpuEfficiencyCores;
-	private Integer numberCpuPerformanceCores;
-	private Integer numberCpuSuperCores;
-	private Integer numberGpuCores;
+	private final Integer id;
+	private final String name;
+	private final ModelAppleSiliconVariant variant;
+	private final Integer numberCpuEfficiencyCores;
+	private final Integer numberCpuPerformanceCores;
+	private final Integer numberCpuSuperCores;
+	private final Integer numberGpuCores;
 }

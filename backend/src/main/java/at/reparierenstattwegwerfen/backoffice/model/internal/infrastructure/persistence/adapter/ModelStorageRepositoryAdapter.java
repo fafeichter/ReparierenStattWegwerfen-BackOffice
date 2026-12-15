@@ -21,12 +21,12 @@ public class ModelStorageRepositoryAdapter implements ModelStorageRepository {
 	private final ModelPersistenceMapper mapper;
 
 	@Override
-	public ModelStorage getStorageById(Integer modelStorageId) {
+	public ModelStorage getById(Integer modelStorageId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(modelStorageId));
 	}
 
 	@Override
-	public List<ModelStorage> getStoragesForModel(Integer modelId) {
+	public List<ModelStorage> findByModel(Integer modelId) {
 		return jpaRepository.getStoragesForModel(modelId)
 			.stream()
 			.map(mapper::toDomain)
@@ -34,7 +34,7 @@ public class ModelStorageRepositoryAdapter implements ModelStorageRepository {
 	}
 
 	@Override
-	public List<ModelStorage> getStoragesForModelAndAppleSilicon(Integer modelId, Integer modelAppleSiliconId) {
+	public List<ModelStorage> findByModelAndAppleSilicon(Integer modelId, Integer modelAppleSiliconId) {
 		return jpaRepository.getStoragesForModelAndAppleSilicon(modelId, modelAppleSiliconId)
 			.stream()
 			.map(mapper::toDomain)
@@ -42,7 +42,7 @@ public class ModelStorageRepositoryAdapter implements ModelStorageRepository {
 	}
 
 	@Override
-	public List<ModelStorage> getStoragesForMacBooks() {
+	public List<ModelStorage> findForMacBooks() {
 		return jpaRepository.getStoragesForMacBooks()
 			.stream()
 			.map(mapper::toDomain)
@@ -50,7 +50,7 @@ public class ModelStorageRepositoryAdapter implements ModelStorageRepository {
 	}
 
 	@Override
-	public List<ModelStorage> getStoragesForIPads() {
+	public List<ModelStorage> findForIPads() {
 		return jpaRepository.getStoragesForIPads()
 			.stream()
 			.map(mapper::toDomain)

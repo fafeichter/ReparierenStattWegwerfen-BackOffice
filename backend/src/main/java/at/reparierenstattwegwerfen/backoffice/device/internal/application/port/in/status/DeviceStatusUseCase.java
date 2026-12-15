@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.status;
 
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
-import org.springframework.security.core.userdetails.UserDetails;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 
 import java.util.List;
 
@@ -13,5 +13,5 @@ public interface DeviceStatusUseCase {
 
 	List<NamedIdRef> getAllNonSystemStatus();
 
-	void updateStatusOfDevice(Integer deviceId, Integer newStatusId, UserDetails actor);
+	void updateStatusOfDevice(Integer deviceId, Integer newStatusId, Actor actor);
 }

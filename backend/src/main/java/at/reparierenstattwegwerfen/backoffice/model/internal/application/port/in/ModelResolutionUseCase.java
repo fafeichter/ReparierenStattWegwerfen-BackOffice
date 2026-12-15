@@ -6,5 +6,5 @@ package at.reparierenstattwegwerfen.backoffice.model.internal.application.port.i
  */
 public interface ModelResolutionUseCase {
 
-	ModelMatchResult resolveModelFromAd(String adUrl);
+	ModelMatchView resolveModelFromAd(String adUrl);
 }

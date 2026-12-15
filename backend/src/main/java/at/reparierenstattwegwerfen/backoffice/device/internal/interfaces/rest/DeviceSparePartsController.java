@@ -7,6 +7,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.Na
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceItemsRestMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.NamedIdRestMapper;
+import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -43,12 +44,12 @@ public class DeviceSparePartsController {
 	public void addDeviceSparePart(@PathVariable Integer deviceId,
 								   @Valid @RequestBody CreateDeviceSparePartRequest newDeviceSparePart,
 								   @AuthenticationPrincipal UserDetails currentUser) {
-		deviceSparePartsUseCase.addDeviceSparePart(deviceId, commandMapper.toCommand(newDeviceSparePart), currentUser);
+		deviceSparePartsUseCase.addDeviceSparePart(deviceId, commandMapper.toCommand(newDeviceSparePart), Actors.from(currentUser));
 	}
 
 	@DeleteMapping("/{deviceSparePartId}")
 	public void deleteDeviceSparePart(@PathVariable Integer deviceId, @PathVariable Integer deviceSparePartId,
 									  @AuthenticationPrincipal UserDetails currentUser) {
-		deviceSparePartsUseCase.deleteDeviceSparePart(deviceId, deviceSparePartId, currentUser);
+		deviceSparePartsUseCase.deleteDeviceSparePart(deviceId, deviceSparePartId, Actors.from(currentUser));
 	}
 }

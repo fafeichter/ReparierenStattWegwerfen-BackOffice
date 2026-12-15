@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.defects;
 
-import org.springframework.security.core.userdetails.UserDetails;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+
 
 /**
  * @author Fabian Feichter
@@ -8,9 +9,9 @@ import org.springframework.security.core.userdetails.UserDetails;
  */
 public interface DeviceDefectDetailsUseCase {
 
-	DeviceDefectsDetails load(Integer deviceId);
+	DeviceDefectsView load(Integer deviceId);
 
-	void update(Integer deviceId, UpdateDeviceDefectsCommand command, UserDetails actor);
+	void update(Integer deviceId, UpdateDeviceDefectsCommand command, Actor actor);
 
-	void confirmReportedDefect(Integer deviceId, UserDetails actor);
+	void confirmReportedDefect(Integer deviceId, Actor actor);
 }

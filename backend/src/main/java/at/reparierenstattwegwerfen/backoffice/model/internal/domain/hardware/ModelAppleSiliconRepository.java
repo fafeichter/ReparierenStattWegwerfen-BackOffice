@@ -8,11 +8,11 @@ import java.util.List;
  */
 public interface ModelAppleSiliconRepository {
 
-	ModelAppleSilicon getAppleSiliconById(Integer modelAppleSiliconId);
+	ModelAppleSilicon getById(Integer modelAppleSiliconId);
 
-	List<ModelAppleSilicon> getAppleSiliconsForModel(Integer modelId);
+	List<ModelAppleSilicon> findByModel(Integer modelId);
 
-	List<ModelAppleSilicon> getAppleSiliconsForMacBooks();
+	List<ModelAppleSilicon> findForMacBooks();
 
-	List<ModelAppleSilicon> getAppleSiliconsForIPads();
+	List<ModelAppleSilicon> findForIPads();
 }

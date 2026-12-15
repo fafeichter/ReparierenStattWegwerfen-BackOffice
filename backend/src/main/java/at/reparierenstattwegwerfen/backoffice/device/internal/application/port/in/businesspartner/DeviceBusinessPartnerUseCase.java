@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.businesspartner;
 
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
-import org.springframework.security.core.userdetails.UserDetails;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 
 /**
  * @author Fabian Feichter
@@ -9,9 +9,9 @@ import org.springframework.security.core.userdetails.UserDetails;
  */
 public interface DeviceBusinessPartnerUseCase {
 
-	DeviceBusinessPartners getDevicesOfBusinessPartner(Integer businessPartnerId);
+	DeviceBusinessPartnersView getDevicesOfBusinessPartner(Integer businessPartnerId);
 
-	NamedIdRef setBuyerToAsGoodAsNew(Integer deviceId, UserDetails actor);
+	NamedIdRef setBuyerToAsGoodAsNew(Integer deviceId, Actor actor);
 
-	void unsetBuyer(Integer deviceId, UserDetails actor);
+	void unsetBuyer(Integer deviceId, Actor actor);
 }

@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.businesspartner;
 
-import org.springframework.security.core.userdetails.UserDetails;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+
 
 /**
  * @author Fabian Feichter
@@ -9,5 +10,5 @@ import org.springframework.security.core.userdetails.UserDetails;
 public interface DeviceBusinessPartnerCompanyUseCase {
 
 	void createBusinessPartnerCompanyBuyerForDevice(Integer deviceId, CreateBusinessPartnerCompanyBuyerCommand command,
-													UserDetails actor);
+													Actor actor);
 }

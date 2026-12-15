@@ -1,12 +1,12 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.details;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.details.DeviceBaseDetails;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.details.DeviceBaseView;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.details.DeviceBaseDetailsUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagRepository;
 import at.reparierenstattwegwerfen.backoffice.model.*;
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,48 +24,48 @@ public class DeviceBaseDetailsService implements DeviceBaseDetailsUseCase {
 
 	private final DeviceRepository deviceRepository;
 	private final DeviceTagRepository deviceTagRepository;
-	private final ModelDetailsService modelDetailsService;
-	private final ModelAppleSiliconDetailsService modelAppleSiliconDetailsService;
-	private final ModelUnifiedMemoryDetailsService modelUnifiedMemoryDetailsService;
-	private final ModelColorDetailsService modelColorDetailsService;
-	private final ModelStorageDetailsService modelStorageDetailsService;
+	private final ModelApi modelApi;
+	private final ModelAppleSiliconApi modelAppleSiliconApi;
+	private final ModelUnifiedMemoryApi modelUnifiedMemoryApi;
+	private final ModelColorApi modelColorApi;
+	private final ModelStorageApi modelStorageApi;
 
 	@Transactional(readOnly = true)
 	@Override
-	public DeviceBaseDetails getDeviceBaseDetails(Integer deviceId) {
-		Device device = deviceRepository.getDeviceById(deviceId);
+	public DeviceBaseView getDeviceBaseDetails(Integer deviceId) {
+		Device device = deviceRepository.getById(deviceId);
 		Integer deviceModelId = device.getModelId();
 
-		return DeviceBaseDetails.builder()
+		return DeviceBaseView.builder()
 			.deviceId(deviceId)
 			.status(NamedIdRef.from(device.getStatus()))
-			.model(modelDetailsService.getModel(deviceModelId))
-			.modelNumber(modelDetailsService.getModelNumber(deviceModelId))
+			.model(modelApi.getModel(deviceModelId))
+			.modelNumber(modelApi.getModelNumber(deviceModelId))
 			.grade(NamedIdRef.from(device.getGrade()))
-			.technicalSpecsUrl(modelDetailsService.getTechnicalSpecsUrl(deviceModelId))
+			.technicalSpecsUrl(modelApi.getTechnicalSpecsUrl(deviceModelId))
 			.appleSilicon(Optional.ofNullable(device.getModelAppleSiliconId())
-				.map(modelAppleSiliconDetailsService::getAppleSilicon)
+				.map(modelAppleSiliconApi::getAppleSilicon)
 				.orElse(null))
 			.unifiedMemory(Optional.ofNullable(device.getModelAppleSiliconUnifiedMemoryId())
-				.map(modelUnifiedMemoryDetailsService::getUnifiedMemory)
+				.map(modelUnifiedMemoryApi::getUnifiedMemory)
 				.orElse(null))
 			.storage(Optional.ofNullable(device.getModelStorageId())
-				.map(modelStorageDetailsService::getStorage)
+				.map(modelStorageApi::getStorage)
 				.orElse(null))
 			.color(Optional.ofNullable(device.getModelColorId())
-				.map(modelColorDetailsService::getColor)
+				.map(modelColorApi::getColor)
 				.orElse(null))
 			.serialNumber(device.getSerialNumber())
 			.batteryMaximumCapacity(device.getBatteryMaximumCapacity())
 			.batteryCycleCount(device.getBatteryCycleCount())
 			.batteryStatus(NamedIdRef.from(device.getBatteryStatus()))
-			.tags(deviceTagRepository.getAddedTagsForDevice(deviceId).stream().map(NamedIdRef::from).toList())
+			.tags(deviceTagRepository.findAllAddedToDevice(deviceId).stream().map(NamedIdRef::from).toList())
 			.build();
 	}
 
 	@Transactional(readOnly = true)
 	@Override
 	public List<Integer> getDeviceIdsWithUrl(String deviceUrl) {
-		return deviceRepository.findDeviceIdsByUrl(deviceUrl);
+		return deviceRepository.findIdsByUrl(deviceUrl);
 	}
 }

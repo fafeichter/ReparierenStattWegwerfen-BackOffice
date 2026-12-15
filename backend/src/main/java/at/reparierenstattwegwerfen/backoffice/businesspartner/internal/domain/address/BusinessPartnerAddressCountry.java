@@ -2,18 +2,18 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.a
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Sortable;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Builder;
+import lombok.Value;
 
 /**
  * @author Fabian Feichter
- * @since 13.10.2026
+ * @since 15.12.2026
  */
-@Getter
-@Setter
+@Value
+@Builder
 public class BusinessPartnerAddressCountry implements NamedId, Sortable {
-	private Integer id;
-	private String name;
-	private String code;
-	private Integer sortOrder;
+	Integer id;
+	String name;
+	String code;
+	Integer sortOrder;
 }

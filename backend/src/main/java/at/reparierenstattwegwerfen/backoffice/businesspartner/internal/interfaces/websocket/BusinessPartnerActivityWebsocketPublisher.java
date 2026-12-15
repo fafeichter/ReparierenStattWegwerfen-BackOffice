@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.websocket;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.BusinessPartnerActivityDetails;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.BusinessPartnerActivityUseCase;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.activity.BusinessPartnerActivityView;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.activity.BusinessPartnerActivityUseCase;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityCreated;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerActivityResponse;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.mapper.BusinessPartnerRestMapper;
@@ -24,7 +24,7 @@ public class BusinessPartnerActivityWebsocketPublisher {
 
 	@ApplicationModuleListener(readOnlyTransaction = true)
 	void on(BusinessPartnerActivityCreated event) {
-		BusinessPartnerActivityDetails activity = businessPartnerActivityUseCase
+		BusinessPartnerActivityView activity = businessPartnerActivityUseCase
 			.getActivity(event.getBusinessPartnerActivityId());
 		BusinessPartnerActivityResponse response = mapper.toActivityResponse(activity);
 

@@ -19,7 +19,7 @@ public class DeviceActivityTypeRepositoryAdapter implements DeviceActivityTypeRe
 	private final DeviceActivityPersistenceMapper mapper;
 
 	@Override
-	public DeviceActivityType getDeviceActivityById(Integer deviceActivityId) {
-		return mapper.toDomain(jpaRepository.getReferenceById(deviceActivityId));
+	public DeviceActivityType getById(Integer deviceActivityTypeId) {
+		return mapper.toDomain(jpaRepository.getReferenceById(deviceActivityTypeId));
 	}
 }

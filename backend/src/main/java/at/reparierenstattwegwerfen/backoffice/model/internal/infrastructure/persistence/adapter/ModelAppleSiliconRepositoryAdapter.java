@@ -21,12 +21,12 @@ public class ModelAppleSiliconRepositoryAdapter implements ModelAppleSiliconRepo
 	private final ModelPersistenceMapper mapper;
 
 	@Override
-	public ModelAppleSilicon getAppleSiliconById(Integer modelAppleSiliconId) {
+	public ModelAppleSilicon getById(Integer modelAppleSiliconId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(modelAppleSiliconId));
 	}
 
 	@Override
-	public List<ModelAppleSilicon> getAppleSiliconsForModel(Integer modelId) {
+	public List<ModelAppleSilicon> findByModel(Integer modelId) {
 		return jpaRepository.getAppleSiliconsForModel(modelId)
 			.stream()
 			.map(mapper::toDomain)
@@ -34,7 +34,7 @@ public class ModelAppleSiliconRepositoryAdapter implements ModelAppleSiliconRepo
 	}
 
 	@Override
-	public List<ModelAppleSilicon> getAppleSiliconsForMacBooks() {
+	public List<ModelAppleSilicon> findForMacBooks() {
 		return jpaRepository.getAppleSiliconsForMacBooks()
 			.stream()
 			.map(mapper::toDomain)
@@ -42,7 +42,7 @@ public class ModelAppleSiliconRepositoryAdapter implements ModelAppleSiliconRepo
 	}
 
 	@Override
-	public List<ModelAppleSilicon> getAppleSiliconsForIPads() {
+	public List<ModelAppleSilicon> findForIPads() {
 		return jpaRepository.getAppleSiliconsForIPads()
 			.stream()
 			.map(mapper::toDomain)

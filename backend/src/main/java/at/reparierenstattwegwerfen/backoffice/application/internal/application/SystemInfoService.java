@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.application.internal.application;
 
-import at.reparierenstattwegwerfen.backoffice.application.internal.application.port.in.SystemInfo;
+import at.reparierenstattwegwerfen.backoffice.application.internal.application.port.in.SystemInfoView;
 import at.reparierenstattwegwerfen.backoffice.application.internal.application.port.in.SystemInfoUseCase;
 import at.reparierenstattwegwerfen.backoffice.application.internal.application.port.out.SystemInfoPort;
 import lombok.RequiredArgsConstructor;
@@ -17,7 +17,7 @@ public class SystemInfoService implements SystemInfoUseCase {
 	private final SystemInfoPort systemInfoPort;
 
 	@Override
-	public SystemInfo getSystemInfo() {
+	public SystemInfoView getSystemInfo() {
 		return systemInfoPort.getSystemInfo();
 	}
 

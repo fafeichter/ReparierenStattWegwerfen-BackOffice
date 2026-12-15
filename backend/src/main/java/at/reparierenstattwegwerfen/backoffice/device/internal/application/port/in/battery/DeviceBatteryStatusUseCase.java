@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.battery;
 
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
-import org.springframework.security.core.userdetails.UserDetails;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 
 import java.util.List;
 
@@ -13,5 +13,5 @@ public interface DeviceBatteryStatusUseCase {
 
 	List<NamedIdRef> getAllStatus();
 
-	void updateBatteryStatus(Integer deviceId, Integer newBatteryStatusId, UserDetails actor);
+	void updateBatteryStatus(Integer deviceId, Integer newBatteryStatusId, Actor actor);
 }

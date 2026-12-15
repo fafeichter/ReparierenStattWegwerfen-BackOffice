@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository;
 
-import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.model.ModelAppleSiliconUnifiedMemoryEntity;
+import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity.ModelAppleSiliconUnifiedMemoryEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;

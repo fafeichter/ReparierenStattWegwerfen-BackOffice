@@ -1,13 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.status;
 
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusChanged;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.SystemUser;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,25 +20,20 @@ import java.util.List;
 public class DeviceArchivalService {
 
 	private final DeviceRepository deviceRepository;
-	private final ApplicationEventPublisher events;
+	private final DeviceStatusRepository deviceStatusRepository;
+	private final DomainEventPublisher eventPublisher;
 
 	@Transactional
 	public void archiveSoldDevices() {
-		List<Device> devicesToArchive = deviceRepository.findDevicesToArchive();
+		List<Device> devicesToArchive = deviceRepository.findAllToArchive();
 
 		if (!devicesToArchive.isEmpty()) {
-			deviceRepository.archiveSoldDevices(devicesToArchive.stream().map(Device::getId).toList());
+			DeviceStatus archivedStatus = deviceStatusRepository.getById(DeviceStatus.ID_ARCHIVED);
 
-			UserDetails systemUser = SystemUser.get();
 			devicesToArchive.forEach(device -> {
-				DeviceStatusChanged deviceStatusChangedEvent = DeviceStatusChanged.builder()
-					.source(this)
-					.actor(systemUser)
-					.deviceId(device.getId())
-					.oldStatusId(device.getStatusId())
-					.newStatusId(DeviceStatus.ID_ARCHIVED)
-					.build();
-				events.publishEvent(deviceStatusChangedEvent);
+				device.archive(archivedStatus);
+				deviceRepository.save(device);
+				eventPublisher.publishEventsOf(device);
 			});
 		}
 	}

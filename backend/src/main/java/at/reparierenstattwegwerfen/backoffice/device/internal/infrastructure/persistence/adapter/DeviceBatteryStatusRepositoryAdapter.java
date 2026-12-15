@@ -21,12 +21,12 @@ public class DeviceBatteryStatusRepositoryAdapter implements DeviceBatteryStatus
 	private final DevicePersistenceMapper mapper;
 
 	@Override
-	public DeviceBatteryStatus getBatteryStatusById(Integer deviceBatteryStatusId) {
+	public DeviceBatteryStatus getById(Integer deviceBatteryStatusId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(deviceBatteryStatusId));
 	}
 
 	@Override
-	public List<DeviceBatteryStatus> getAllBatteryStatus() {
+	public List<DeviceBatteryStatus> findAll() {
 		return jpaRepository.getAllBatteryStatus()
 			.stream()
 			.map(mapper::toDomain)

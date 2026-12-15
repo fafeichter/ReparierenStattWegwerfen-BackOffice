@@ -13,27 +13,25 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DeviceEarning {
 
-	private static final double VAT_PERCENT = 20;
-	private static final double GROSS_PERCENT = 120;
-
 	private final Device device;
 	private final List<DeviceInstalledSparePart> spareParts;
 
 	public Double getEarning() {
+		double purchasePrice = device.getPurchasePrice().toDouble();
 		if (device.getSellingPrice() == null) {
-			return device.getPurchasePrice() * -1 - getSparePartsNettoCost();
+			return purchasePrice * -1 - getSparePartsNetCost();
 		} else {
-			double rohDifferenz = device.getSellingPrice() - device.getPurchasePrice();
-			double ust = rohDifferenz * VAT_PERCENT / GROSS_PERCENT;
-			double sparePartsNetto = getSparePartsNettoCost();
+			double grossDifference = device.getSellingPrice().toDouble() - purchasePrice;
+			double vat = VatRate.AUSTRIA.vatPortionOfGross(grossDifference);
+			double sparePartsNet = getSparePartsNetCost();
 
-			return rohDifferenz - ust - sparePartsNetto;
+			return grossDifference - vat - sparePartsNet;
 		}
 	}
 
-	private double getSparePartsNettoCost() {
+	private double getSparePartsNetCost() {
 		return spareParts.stream()
-			.mapToDouble(DeviceInstalledSparePart::getPriceNetto)
+			.mapToDouble(sparePart -> sparePart.getPriceNet().toDouble())
 			.sum();
 	}
 }

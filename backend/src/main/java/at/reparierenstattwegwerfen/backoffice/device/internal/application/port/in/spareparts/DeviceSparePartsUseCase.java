@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.spareparts;
 
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
-import org.springframework.security.core.userdetails.UserDetails;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 
 import java.util.List;
 
@@ -11,11 +11,11 @@ import java.util.List;
  */
 public interface DeviceSparePartsUseCase {
 
-	List<DeviceSparePartItem> load(Integer deviceId);
+	List<DeviceSparePartSummary> load(Integer deviceId);
 
 	List<NamedIdRef> getAvailableSparePartsForDevice(Integer deviceId);
 
-	void addDeviceSparePart(Integer deviceId, AddDeviceSparePartCommand command, UserDetails actor);
+	void addDeviceSparePart(Integer deviceId, AddDeviceSparePartCommand command, Actor actor);
 
-	void deleteDeviceSparePart(Integer deviceId, Integer oldDeviceSparePartId, UserDetails actor);
+	void deleteDeviceSparePart(Integer deviceId, Integer oldDeviceSparePartId, Actor actor);
 }

@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.grade;
 
-import org.springframework.security.core.userdetails.UserDetails;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import java.util.List;
 
 /**
@@ -10,7 +10,7 @@ import java.util.List;
  */
 public interface DeviceGradeUseCase {
 
-	List<DeviceGradeItem> getAllGrades();
+	List<DeviceGradeSummary> getAllGrades();
 
-	void updateGrade(Integer deviceId, Integer newGradeId, UserDetails actor);
+	void updateGrade(Integer deviceId, Integer newGradeId, Actor actor);
 }

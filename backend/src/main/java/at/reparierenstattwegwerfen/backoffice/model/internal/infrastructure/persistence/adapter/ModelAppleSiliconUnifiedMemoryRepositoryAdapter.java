@@ -21,12 +21,12 @@ public class ModelAppleSiliconUnifiedMemoryRepositoryAdapter implements ModelApp
 	private final ModelPersistenceMapper mapper;
 
 	@Override
-	public ModelAppleSiliconUnifiedMemory getUnifiedMemoryById(Integer modelUnifiedMemoryId) {
+	public ModelAppleSiliconUnifiedMemory getById(Integer modelUnifiedMemoryId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(modelUnifiedMemoryId));
 	}
 
 	@Override
-	public List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForModelAndAppleSilicon(Integer modelId, Integer modelAppleSiliconId) {
+	public List<ModelAppleSiliconUnifiedMemory> findByModelAndAppleSilicon(Integer modelId, Integer modelAppleSiliconId) {
 		return jpaRepository.getUnifiedMemoriesForModelAndAppleSilicon(modelId, modelAppleSiliconId)
 			.stream()
 			.map(mapper::toDomain)
@@ -34,7 +34,7 @@ public class ModelAppleSiliconUnifiedMemoryRepositoryAdapter implements ModelApp
 	}
 
 	@Override
-	public List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForMacBooks() {
+	public List<ModelAppleSiliconUnifiedMemory> findForMacBooks() {
 		return jpaRepository.getUnifiedMemoriesForMacBooks()
 			.stream()
 			.map(mapper::toDomain)
@@ -42,7 +42,7 @@ public class ModelAppleSiliconUnifiedMemoryRepositoryAdapter implements ModelApp
 	}
 
 	@Override
-	public List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForIPads() {
+	public List<ModelAppleSiliconUnifiedMemory> findForIPads() {
 		return jpaRepository.getUnifiedMemoriesForIPads()
 			.stream()
 			.map(mapper::toDomain)
@@ -50,7 +50,7 @@ public class ModelAppleSiliconUnifiedMemoryRepositoryAdapter implements ModelApp
 	}
 
 	@Override
-	public List<ModelAppleSiliconUnifiedMemory> getUnifiedMemoriesForModel(Integer modelId) {
+	public List<ModelAppleSiliconUnifiedMemory> findByModel(Integer modelId) {
 		return jpaRepository.getUnifiedMemoriesForModel(modelId)
 			.stream()
 			.map(mapper::toDomain)

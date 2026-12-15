@@ -1,14 +1,12 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.selling;
 
-import at.reparierenstattwegwerfen.backoffice.accounting.AccountingInvoiceService;
+import at.reparierenstattwegwerfen.backoffice.accounting.AccountingApi;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingInvoiceUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingInvoiceNumberAssigned;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceSold;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.SystemUser;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.event.TransactionPhase;
@@ -23,34 +21,24 @@ import org.springframework.transaction.event.TransactionalEventListener;
 public class DeviceSellingInvoiceService implements DeviceSellingInvoiceUseCase {
 
 	private final DeviceRepository deviceRepository;
-	private final AccountingInvoiceService accountingInvoiceService;
-	private final ApplicationEventPublisher events;
+	private final AccountingApi accountingApi;
+	private final DomainEventPublisher eventPublisher;
 
 	@Transactional(readOnly = true)
 	@Override
 	public Integer getDeviceSellingInvoiceNumber(Integer deviceId) {
-		return deviceRepository.getDeviceById(deviceId).getInvoiceNumber();
+		return deviceRepository.getById(deviceId).getInvoiceNumber();
 	}
 
 	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
-	public void setDeviceInvoiceNumber(DeviceSold event) {
-		Integer deviceId = event.getDeviceId();
-		Device device = deviceRepository.getDeviceById(deviceId);
+	public void assignInvoiceNumber(DeviceSold event) {
+		Device device = deviceRepository.getById(event.getDeviceId());
 
 		if (!device.hasInvoiceNumber()) {
-			Integer nextInvoiceNumber = accountingInvoiceService.requestNextInvoiceNumber();
-			device.setInvoiceNumber(nextInvoiceNumber);
+			device.assignInvoiceNumber(accountingApi.requestNextInvoiceNumber());
 
-			deviceRepository.saveDevice(device);
-
-			DeviceSellingInvoiceNumberAssigned deviceSellingInvoiceNumberAssignedEvent =
-				DeviceSellingInvoiceNumberAssigned.builder()
-					.source(this)
-					.actor(SystemUser.get())
-					.deviceId(deviceId)
-					.invoiceNumber(nextInvoiceNumber)
-					.build();
-			events.publishEvent(deviceSellingInvoiceNumberAssignedEvent);
+			deviceRepository.save(device);
+			eventPublisher.publishEventsOf(device);
 		}
 	}
 }

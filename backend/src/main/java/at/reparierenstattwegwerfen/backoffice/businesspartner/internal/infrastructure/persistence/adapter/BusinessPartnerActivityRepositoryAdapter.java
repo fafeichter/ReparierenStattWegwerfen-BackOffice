@@ -11,21 +11,22 @@ import java.util.List;
 
 /**
  * @author Fabian Feichter
- * @since 13.10.2026
+ * @since 15.12.2026
  */
 @Repository
 @RequiredArgsConstructor
 public class BusinessPartnerActivityRepositoryAdapter implements BusinessPartnerActivityRepository {
+
 	private final SpringDataBusinessPartnerActivityRepository jpaRepository;
 	private final BusinessPartnerActivityPersistenceMapper mapper;
 
 	@Override
-	public BusinessPartnerActivity getBusinessPartnerActivityById(Integer businessPartnerActivityId) {
-		return mapper.toDomain(jpaRepository.getReferenceById(businessPartnerActivityId));
+	public BusinessPartnerActivity getById(Integer activityId) {
+		return mapper.toDomain(jpaRepository.getReferenceById(activityId));
 	}
 
 	@Override
-	public List<BusinessPartnerActivity> getBusinessPartnerActivitiesForBusinessPartner(Integer businessPartnerId) {
+	public List<BusinessPartnerActivity> getAllByBusinessPartnerId(Integer businessPartnerId) {
 		return jpaRepository.getBusinessPartnerActivitiesForBusinessPartner(businessPartnerId)
 			.stream()
 			.map(mapper::toDomain)
@@ -33,8 +34,7 @@ public class BusinessPartnerActivityRepositoryAdapter implements BusinessPartner
 	}
 
 	@Override
-	public Integer saveBusinessPartnerActivity(BusinessPartnerActivity activity) {
-		var entity = mapper.toEntity(activity);
-		return jpaRepository.save(entity).getId();
+	public BusinessPartnerActivity save(BusinessPartnerActivity activity) {
+		return mapper.toDomain(jpaRepository.save(mapper.toEntity(activity)));
 	}
 }

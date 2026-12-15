@@ -6,6 +6,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.De
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceToFinishResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceSearchRestMapper;
+import at.reparierenstattwegwerfen.backoffice.springsupport.PageMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -34,8 +35,8 @@ public class DeviceSearchController {
 	@GetMapping
 	public Page<DeviceResponse> search(@PageableDefault(direction = DESC) Pageable page,
 									   @RequestParam(defaultValue = "false") Boolean includeInactiveDevices) {
-		return deviceSearchUseCase.search(page, includeInactiveDevices)
-			.map(summary -> mapper.toDeviceResponse(summary));
+		return PageMapper.toPage(deviceSearchUseCase.search(PageMapper.toQuery(page), includeInactiveDevices)
+			.map(summary -> mapper.toDeviceResponse(summary)));
 	}
 
 	@GetMapping("/lookup-serial-number")

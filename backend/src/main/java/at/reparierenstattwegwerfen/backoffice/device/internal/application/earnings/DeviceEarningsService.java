@@ -26,8 +26,8 @@ public class DeviceEarningsService implements DeviceEarningsUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public Double getDeviceEarnings(Integer deviceId) {
-		Device device = deviceRepository.getDeviceById(deviceId);
-		List<DeviceInstalledSparePart> spareParts = deviceInstalledSparePartRepository.getInstalledSparePartsForDevice(deviceId);
+		Device device = deviceRepository.getById(deviceId);
+		List<DeviceInstalledSparePart> spareParts = deviceInstalledSparePartRepository.findAllByDeviceId(deviceId);
 
 		return new DeviceEarning(device, spareParts).getEarning();
 	}

@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.notes;
 
-import org.springframework.security.core.userdetails.UserDetails;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import java.util.List;
 
 /**
@@ -10,11 +10,11 @@ import java.util.List;
  */
 public interface DeviceNoteUseCase {
 
-	List<DeviceNoteItem> getNotesForDevice(Integer deviceId);
+	List<DeviceNoteSummary> getNotesForDevice(Integer deviceId);
 
-	void addNote(Integer deviceId, String text, UserDetails actor);
+	void addNote(Integer deviceId, String text, Actor actor);
 
-	void editNote(Integer deviceId, Integer deviceNoteId, String noteNewText, UserDetails actor);
+	void editNote(Integer deviceId, Integer deviceNoteId, String noteNewText, Actor actor);
 
-	void deleteNote(Integer deviceId, Integer oldDeviceNoteId, UserDetails actor);
+	void deleteNote(Integer deviceId, Integer oldDeviceNoteId, Actor actor);
 }

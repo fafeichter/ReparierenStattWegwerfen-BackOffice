@@ -2,18 +2,24 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Sortable;
+import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
 
 /**
  * @author Fabian Feichter
- * @since 25.05.2026
+ * @since 12.10.2026
  */
 @Getter
-@Setter
 public class DeviceTag implements NamedId, Sortable {
 
-	private Integer id;
-	private String name;
-	private Integer sortOrder;
+	private final Integer id;
+	private final String name;
+	private final Integer sortOrder;
+
+	@Builder(builderMethodName = "reconstitute")
+	private DeviceTag(Integer id, String name, Integer sortOrder) {
+		this.id = id;
+		this.name = name;
+		this.sortOrder = sortOrder;
+	}
 }

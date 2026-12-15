@@ -6,7 +6,7 @@ package at.reparierenstattwegwerfen.backoffice.application.internal.application.
  */
 public interface SystemInfoUseCase {
 
-	SystemInfo getSystemInfo();
+	SystemInfoView getSystemInfo();
 
 	Boolean isRunningOnProdDbAndData();
 }

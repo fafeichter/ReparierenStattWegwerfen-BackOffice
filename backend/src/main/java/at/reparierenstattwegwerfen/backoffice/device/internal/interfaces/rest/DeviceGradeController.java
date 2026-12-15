@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.grade.DeviceGradeUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceGradeResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceItemsRestMapper;
+import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -30,6 +31,6 @@ public class DeviceGradeController {
 	@PostMapping("/{deviceId}/grade")
 	public void updateGrade(@PathVariable Integer deviceId, @RequestBody Integer newGradeId,
 							@AuthenticationPrincipal UserDetails currentUser) {
-		deviceGradeUseCase.updateGrade(deviceId, newGradeId, currentUser);
+		deviceGradeUseCase.updateGrade(deviceId, newGradeId, Actors.from(currentUser));
 	}
 }

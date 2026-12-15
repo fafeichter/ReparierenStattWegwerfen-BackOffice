@@ -1,13 +1,18 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.tags;
 
+import at.reparierenstattwegwerfen.backoffice.model.ModelApi;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.tags.DeviceTagsUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.*;
-import at.reparierenstattwegwerfen.backoffice.model.ModelDetailsService;
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTag;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagAssignment;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagAssignmentRepository;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagRemoved;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.ApplicationEventPublisher;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,48 +28,41 @@ public class DeviceTagsService implements DeviceTagsUseCase {
 
 	private final DeviceRepository deviceRepository;
 	private final DeviceTagRepository deviceTagRepository;
-	private final DeviceAddedTagRepository deviceAddedTagRepository;
-	private final ApplicationEventPublisher events;
-	private final ModelDetailsService modelDetailsService;
+	private final DeviceTagAssignmentRepository deviceTagAssignmentRepository;
+	private final DomainEventPublisher eventPublisher;
+	private final ModelApi modelApi;
 
 	@Transactional
 	@Override
-	public void addTagToDevice(Integer deviceId, Integer newDeviceTagId, UserDetails actor) {
-		DeviceAddedTag deviceAddedTag = new DeviceAddedTag();
-		deviceAddedTag.setDevice(deviceRepository.getDeviceById(deviceId));
-		deviceAddedTag.setDeviceTag(deviceTagRepository.getTagById(newDeviceTagId));
-		deviceAddedTagRepository.saveDeviceTag(deviceAddedTag);
+	public void addTagToDevice(Integer deviceId, Integer newDeviceTagId, Actor actor) {
+		Device device = deviceRepository.getById(deviceId);
+		DeviceTag tag = deviceTagRepository.getById(newDeviceTagId);
 
-		DeviceTagAdded deviceTagAddedEvent = DeviceTagAdded.builder()
-			.source(this)
-			.actor(actor)
-			.deviceId(deviceId)
-			.newDeviceTagId(newDeviceTagId)
-			.build();
-		events.publishEvent(deviceTagAddedEvent);
+		DeviceTagAssignment assignment = DeviceTagAssignment.assign(device.getId(), tag.getId(), actor);
+		deviceTagAssignmentRepository.save(assignment);
+
+		eventPublisher.publishEventsOf(assignment);
 	}
 
 	@Transactional
 	@Override
-	public void removeTagFromDevice(Integer deviceId, Integer oldDeviceTagId, UserDetails actor) {
-		deviceAddedTagRepository.removeTagFromDevice(oldDeviceTagId);
+	public void removeTagFromDevice(Integer deviceId, Integer oldDeviceTagId, Actor actor) {
+		deviceTagAssignmentRepository.deleteAllByTagId(oldDeviceTagId);
 
-		DeviceTagRemoved deviceTagRemovedEvent = DeviceTagRemoved.builder()
-			.source(this)
+		eventPublisher.publish(DeviceTagRemoved.builder()
 			.actor(actor)
 			.deviceId(deviceId)
 			.oldDeviceTagId(oldDeviceTagId)
-			.build();
-		events.publishEvent(deviceTagRemovedEvent);
+			.build());
 	}
 
 	@Transactional(readOnly = true)
 	@Override
 	public List<NamedIdRef> getRemainingTagsForDevice(Integer deviceId) {
-		Integer deviceModelId = deviceRepository.getDeviceById(deviceId).getModelId();
-		Integer deviceModelSeriesId = modelDetailsService.getModelSeries(deviceModelId).getId();
+		Integer deviceModelId = deviceRepository.getById(deviceId).getModelId();
+		Integer deviceModelSeriesId = modelApi.getModelSeries(deviceModelId).getId();
 
-		return deviceTagRepository.getRemainingTagsForDevice(deviceId, deviceModelSeriesId)
+		return deviceTagRepository.findAllRemainingForDevice(deviceId, deviceModelSeriesId)
 			.stream()
 			.map(NamedIdRef::from)
 			.toList();

@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.application.port.in;
 
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 
 import java.util.List;
 

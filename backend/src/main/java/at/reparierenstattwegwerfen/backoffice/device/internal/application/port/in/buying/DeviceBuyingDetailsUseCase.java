@@ -6,5 +6,5 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.port.
  */
 public interface DeviceBuyingDetailsUseCase {
 
-	DeviceBuyingDetails getDeviceBuyingDetails(Integer deviceId);
+	DeviceBuyingView getDeviceBuyingDetails(Integer deviceId);
 }

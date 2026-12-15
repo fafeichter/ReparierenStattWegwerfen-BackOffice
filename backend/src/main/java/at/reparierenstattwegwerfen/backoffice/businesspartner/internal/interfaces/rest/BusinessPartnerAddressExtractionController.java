@@ -1,10 +1,12 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.BusinessPartnerAddressUseCase;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.address.BusinessPartnerAddressUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
 
 /**
  * @author Fabian Feichter
@@ -19,7 +21,7 @@ public class BusinessPartnerAddressExtractionController {
 
 	@PostMapping(value = "/address", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
 	public void extractAddressFromImage(@PathVariable Integer businessPartnerId,
-										@RequestPart("shippingLabelImage") MultipartFile shippingLabelImage) {
-		businessPartnerAddressUseCase.extractAddressFromImage(businessPartnerId, shippingLabelImage.getResource());
+										@RequestPart("shippingLabelImage") MultipartFile shippingLabelImage) throws IOException {
+		businessPartnerAddressUseCase.extractAddressFromImage(businessPartnerId, shippingLabelImage.getBytes());
 	}
 }

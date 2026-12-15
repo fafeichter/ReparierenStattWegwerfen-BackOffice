@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.domain.extraction;
 
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdRef;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import lombok.Builder;
 import lombok.Value;
 

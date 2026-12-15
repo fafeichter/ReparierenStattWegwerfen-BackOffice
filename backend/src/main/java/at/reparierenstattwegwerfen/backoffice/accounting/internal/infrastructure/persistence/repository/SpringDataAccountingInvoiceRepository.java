@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.accounting.internal.infrastructure.persistence.repository;
 
-import at.reparierenstattwegwerfen.backoffice.accounting.internal.infrastructure.persistence.model.AccountingInvoiceEntity;
+import at.reparierenstattwegwerfen.backoffice.accounting.internal.infrastructure.persistence.entity.AccountingInvoiceEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**
