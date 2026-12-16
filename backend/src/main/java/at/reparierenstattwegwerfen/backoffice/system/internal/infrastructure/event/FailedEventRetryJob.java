@@ -20,7 +20,7 @@ public class FailedEventRetryJob {
 
 	private final FailedEventPublications failedPublications;
 
-	// every 5 minutes
+	// 5 minutes after last execution
 	@Scheduled(fixedDelayString = "PT5M")
 	void retryFailed() {
 		var options = ResubmissionOptions.defaults()
