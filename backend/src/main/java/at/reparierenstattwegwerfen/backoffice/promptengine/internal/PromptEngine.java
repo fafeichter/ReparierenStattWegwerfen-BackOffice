@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.promptengine.LlmModel;
 import at.reparierenstattwegwerfen.backoffice.promptengine.LlmPrompt;
 import at.reparierenstattwegwerfen.backoffice.promptengine.PromptData;
 import at.reparierenstattwegwerfen.backoffice.promptengine.PromptDataProvider;
+import at.reparierenstattwegwerfen.backoffice.promptengine.internal.provider.LlmProvider;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.chat.prompt.Prompt;

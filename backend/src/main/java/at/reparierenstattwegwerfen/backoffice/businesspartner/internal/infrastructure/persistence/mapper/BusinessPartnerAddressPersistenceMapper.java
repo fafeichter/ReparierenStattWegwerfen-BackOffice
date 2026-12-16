@@ -10,7 +10,6 @@ import org.mapstruct.Mapper;
  */
 @Mapper
 public interface BusinessPartnerAddressPersistenceMapper {
-
 	BusinessPartnerAddress toDomain(BusinessPartnerAddressEntity entity);
 
 	BusinessPartnerAddressEntity toEntity(BusinessPartnerAddress domain);

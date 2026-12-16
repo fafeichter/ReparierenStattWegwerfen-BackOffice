@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.databasemetrics;
+package at.reparierenstattwegwerfen.backoffice.databasemetrics.internal;
 
 import org.hibernate.resource.jdbc.spi.StatementInspector;
 

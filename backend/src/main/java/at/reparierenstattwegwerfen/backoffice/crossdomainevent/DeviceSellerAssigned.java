@@ -17,8 +17,7 @@ public class DeviceSellerAssigned extends DomainEvent {
 	private final Integer sellerBusinessPartnerId;
 
 	@Builder
-	public DeviceSellerAssigned(Actor actor, Integer deviceId,
-											Integer sellerBusinessPartnerId) {
+	public DeviceSellerAssigned(Actor actor, Integer deviceId, Integer sellerBusinessPartnerId) {
 		this.actor = actor;
 		this.deviceId = deviceId;
 		this.sellerBusinessPartnerId = sellerBusinessPartnerId;

@@ -1,10 +1,10 @@
-package at.reparierenstattwegwerfen.backoffice.promptengine.internal;
+package at.reparierenstattwegwerfen.backoffice.promptengine.internal.provider;
 
 import at.reparierenstattwegwerfen.backoffice.promptengine.LlmModel;
 import lombok.RequiredArgsConstructor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.ChatOptions;
-import org.springframework.ai.openai.OpenAiChatModel;
+import org.springframework.ai.google.genai.GoogleGenAiChatModel;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
@@ -14,15 +14,15 @@ import org.springframework.stereotype.Component;
  */
 @Component
 @RequiredArgsConstructor
-class OpenAiLlmProvider implements LlmProvider {
+class GeminiLlmProvider implements LlmProvider {
 
-	@Qualifier("openAiChatClient")
+	@Qualifier("geminiChatClient")
 	private final ChatClient chatClient;
-	private final OpenAiChatModel chatModel;
+	private final GoogleGenAiChatModel chatModel;
 
 	@Override
 	public LlmModel supports() {
-		return LlmModel.OPENAI;
+		return LlmModel.GEMINI;
 	}
 
 	@Override

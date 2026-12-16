@@ -84,6 +84,7 @@ public class SystemInfoAdapter implements SystemInfoPort {
 	public Boolean isRunningOnProdDbAndData() {
 		boolean isRunningInProductionSystem = environment.matchesProfiles(PROD_PROFILE);
 		boolean isRunningWithTestData = environment.matchesProfiles(TEST_DATA_PROFILE);
+
 		return isRunningInProductionSystem && !isRunningWithTestData;
 	}
 
@@ -113,6 +114,7 @@ public class SystemInfoAdapter implements SystemInfoPort {
 
 	private SystemInfoView.DatabaseInfo getDatabaseInfo() {
 		SystemInfoView.ConnectionPoolInfo connectionPoolInfo = getConnectionPoolInfo();
+
 		return SystemInfoView.DatabaseInfo.builder()
 			.name(cachedDatabaseName)
 			.url(cachedDatabaseUrl)
@@ -147,10 +149,10 @@ public class SystemInfoAdapter implements SystemInfoPort {
 			.stream()
 			.collect(Collectors.toMap(
 				SimpUser::getName,
-				u -> u.getSessions().stream()
+				user -> user.getSessions().stream()
 					.map(SimpSession::getId)
 					.collect(Collectors.toList()),
-				(a, b) -> a,
+				(user1, user2) -> user1,
 				TreeMap::new));
 	}
 
@@ -158,7 +160,10 @@ public class SystemInfoAdapter implements SystemInfoPort {
 		SystemInfoView.OpenAiModelInfo openAiModelInfo = getOpenAiModelInfo();
 		SystemInfoView.GeminiModelInfo geminiModelInfo = getGeminiModelInfo();
 
-		return SystemInfoView.AiModelsInfo.builder().openAiModel(openAiModelInfo).geminiModel(geminiModelInfo).build();
+		return SystemInfoView.AiModelsInfo.builder()
+			.openAiModel(openAiModelInfo)
+			.geminiModel(geminiModelInfo)
+			.build();
 	}
 
 	private SystemInfoView.OpenAiModelInfo getOpenAiModelInfo() {

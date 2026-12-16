@@ -17,8 +17,7 @@ public class DeviceBuyerRemoved extends DomainEvent {
 	private final Integer oldBuyerBusinessPartnerId;
 
 	@Builder
-	public DeviceBuyerRemoved(Actor actor, Integer deviceId,
-											 Integer oldBuyerBusinessPartnerId) {
+	public DeviceBuyerRemoved(Actor actor, Integer deviceId, Integer oldBuyerBusinessPartnerId) {
 		this.actor = actor;
 		this.deviceId = deviceId;
 		this.oldBuyerBusinessPartnerId = oldBuyerBusinessPartnerId;

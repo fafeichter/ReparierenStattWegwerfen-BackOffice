@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.databasemetrics;
+package at.reparierenstattwegwerfen.backoffice.databasemetrics.internal;
 
 import jakarta.persistence.EntityManagerFactory;
 import lombok.extern.slf4j.Slf4j;
@@ -22,10 +22,10 @@ import java.util.Arrays;
 @Profile("dev")
 public class DatabaseMetricsLoggingAspect {
 
-	private final Statistics stats;
+	private final Statistics hibernateStats;
 
 	public DatabaseMetricsLoggingAspect(EntityManagerFactory emf) {
-		this.stats = emf.unwrap(SessionFactory.class).getStatistics();
+		this.hibernateStats = emf.unwrap(SessionFactory.class).getStatistics();
 	}
 
 	@Around("@annotation(at.reparierenstattwegwerfen.backoffice.databasemetrics.LogDatabaseMetrics)")
@@ -33,10 +33,10 @@ public class DatabaseMetricsLoggingAspect {
 		StatementCountingInspector.reset();
 
 		// global Hibernate statistics snapshot
-		boolean statsEnabled = stats.isStatisticsEnabled();
-		long entitiesBefore = statsEnabled ? stats.getEntityLoadCount() : 0;
-		long collectionsBefore = statsEnabled ? stats.getCollectionLoadCount() : 0;
-		long queryRowsBefore = statsEnabled ? totalQueryRows() : 0;
+		boolean hibernateStatsEnabled = hibernateStats.isStatisticsEnabled();
+		long entitiesBefore = hibernateStatsEnabled ? hibernateStats.getEntityLoadCount() : 0;
+		long collectionsBefore = hibernateStatsEnabled ? hibernateStats.getCollectionLoadCount() : 0;
+		long queryRowsBefore = hibernateStatsEnabled ? totalQueryRows() : 0;
 
 		try {
 			return pjp.proceed();
@@ -45,10 +45,10 @@ public class DatabaseMetricsLoggingAspect {
 				.append(pjp.getSignature().toShortString())
 				.append(" -> statements=").append(StatementCountingInspector.get());
 
-			if (statsEnabled) {
+			if (hibernateStatsEnabled) {
 				msg.append(", queryRows=").append(totalQueryRows() - queryRowsBefore)
-					.append(", entitiesLoaded=").append(stats.getEntityLoadCount() - entitiesBefore)
-					.append(", collectionsLoaded=").append(stats.getCollectionLoadCount() - collectionsBefore);
+					.append(", entitiesLoaded=").append(hibernateStats.getEntityLoadCount() - entitiesBefore)
+					.append(", collectionsLoaded=").append(hibernateStats.getCollectionLoadCount() - collectionsBefore);
 			}
 
 			log.info(msg.toString());
@@ -56,8 +56,8 @@ public class DatabaseMetricsLoggingAspect {
 	}
 
 	private long totalQueryRows() {
-		return Arrays.stream(stats.getQueries())
-			.mapToLong(query -> stats.getQueryStatistics(query).getExecutionRowCount())
+		return Arrays.stream(hibernateStats.getQueries())
+			.mapToLong(query -> hibernateStats.getQueryStatistics(query).getExecutionRowCount())
 			.sum();
 	}
 }
