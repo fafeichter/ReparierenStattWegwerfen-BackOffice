@@ -4,7 +4,6 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerCre
 import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPartnerCompanyCommand;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPartnerPersonCommand;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPartnerPlaceholderCommand;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.BusinessPartnerEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressCountryRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartner;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerAddress;
@@ -12,6 +11,7 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.bu
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerPerson;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.stereotype.Service;
@@ -31,7 +31,7 @@ public class BusinessPartnerCreationService implements BusinessPartnerCreationAp
 
 	private final BusinessPartnerRepository businessPartnerRepository;
 	private final BusinessPartnerAddressCountryRepository businessPartnerAddressCountryRepository;
-	private final BusinessPartnerEventPublisher eventPublisher;
+	private final DomainEventPublisher eventPublisher;
 
 	@Transactional
 	@Override
@@ -88,7 +88,7 @@ public class BusinessPartnerCreationService implements BusinessPartnerCreationAp
 	private Integer persist(BusinessPartner newBusinessPartner, Actor actor) {
 		BusinessPartner saved = businessPartnerRepository.save(newBusinessPartner);
 		saved.recordCreation(actor);
-		eventPublisher.publishPendingEvents(saved);
+		eventPublisher.publishEventsOf(saved);
 
 		return saved.getId();
 	}

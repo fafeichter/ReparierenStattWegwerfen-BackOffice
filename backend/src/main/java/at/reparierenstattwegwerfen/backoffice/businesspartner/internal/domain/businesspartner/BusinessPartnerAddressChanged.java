@@ -9,7 +9,7 @@ import lombok.Getter;
  * @since 15.12.2026
  */
 @Getter
-public class BusinessPartnerAddressChanged extends BusinessPartnerEvent {
+public class BusinessPartnerAddressChanged extends AbstractBusinessPartnerEvent {
 
 	private final Integer businessPartnerAddressId;
 

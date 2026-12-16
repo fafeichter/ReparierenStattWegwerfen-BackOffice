@@ -1,15 +1,14 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.selling.DeviceSellingUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingDetailsResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingRequest;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceDetailsRestMapper;
-import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -25,14 +24,15 @@ public class DeviceSellingController {
 	private final DeviceDetailsRestMapper mapper;
 	private final DeviceCommandRestMapper commandMapper;
 
-	@PostMapping("/")
+	@PutMapping
+	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void setSellingDetails(@PathVariable Integer deviceId,
 								  @Valid @RequestBody DeviceSellingRequest deviceSellingRequest,
-								  @AuthenticationPrincipal UserDetails currentUser) {
-		deviceSellingUseCase.setSellingDetails(deviceId, commandMapper.toCommand(deviceSellingRequest), Actors.from(currentUser));
+								  Actor actor) {
+		deviceSellingUseCase.setSellingDetails(deviceId, commandMapper.toCommand(deviceSellingRequest), actor);
 	}
 
-	@GetMapping("/selling")
+	@GetMapping
 	public DeviceSellingDetailsResponse getDeviceSellingDetails(@PathVariable Integer deviceId) {
 		return mapper.toResponse(deviceSellingUseCase.getDeviceSellingDetails(deviceId));
 	}

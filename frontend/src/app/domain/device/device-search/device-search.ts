@@ -91,7 +91,7 @@ export class DeviceSearch {
       const deviceSerialNumber = serialNumberFormControl.value;
       if (deviceSerialNumber !== null) {
         this.deviceSearchApi
-          .findDeviceIdsBySerialNumber(deviceSerialNumber.trim())
+          .findDeviceIds(deviceSerialNumber.trim())
           .subscribe((deviceIds) => {
             if (deviceIds.length === 1) {
               this.router.navigate(['/devices', deviceIds[0]]);
@@ -109,7 +109,7 @@ export class DeviceSearch {
         const urlFormControl = this.deviceSearchForm.controls.deviceUrl;
         const deviceUrl = urlFormControl.value;
         if (deviceUrl !== null) {
-          this.deviceSearchApi.findDeviceIdsByUrl(deviceUrl.trim()).subscribe((deviceIds) => {
+          this.deviceSearchApi.findDeviceIds(undefined, deviceUrl.trim()).subscribe((deviceIds) => {
             if (deviceIds.length === 1) {
               this.router.navigate(['/devices', deviceIds[0]]);
               return;

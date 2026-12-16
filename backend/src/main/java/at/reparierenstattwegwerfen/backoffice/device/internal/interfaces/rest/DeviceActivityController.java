@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.activity.DeviceActivityUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.activity.DeviceActivityUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceActivityResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceLastActivityResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceActivityRestMapper;

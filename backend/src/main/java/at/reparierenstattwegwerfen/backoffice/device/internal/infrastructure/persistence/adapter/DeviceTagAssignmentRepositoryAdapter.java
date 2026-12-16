@@ -31,7 +31,7 @@ public class DeviceTagAssignmentRepositoryAdapter implements DeviceTagAssignment
 	}
 
 	@Override
-	public void deleteAllByTagId(Integer tagId) {
-		jpaRepository.deleteByDeviceTagId(tagId);
+	public void deleteByDeviceIdAndTagId(Integer deviceId, Integer tagId) {
+		jpaRepository.deleteByDeviceIdAndDeviceTagId(deviceId, tagId);
 	}
 }

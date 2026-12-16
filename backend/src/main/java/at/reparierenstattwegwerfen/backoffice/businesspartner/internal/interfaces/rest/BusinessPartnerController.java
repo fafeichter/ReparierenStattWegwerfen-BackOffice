@@ -1,15 +1,14 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.partner.BusinessPartnerUseCase;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.partner.BusinessPartnerUseCase;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerCompanyDetailResponse;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerDetailResponse;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerPersonDetailResponse;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.mapper.BusinessPartnerRestMapper;
-import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -17,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
  * @since 16.06.2026
  */
 @RestController
-@RequestMapping("/api/businesspartners")
+@RequestMapping("/api/business-partners")
 @RequiredArgsConstructor
 @RegisterReflectionForBinding({BusinessPartnerPersonDetailResponse.class, BusinessPartnerCompanyDetailResponse.class})
 public class BusinessPartnerController {
@@ -31,14 +30,16 @@ public class BusinessPartnerController {
 	}
 
 	@PutMapping("/{businessPartnerId}/scammer-flag")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void markBusinessPartnerAsScammer(@PathVariable Integer businessPartnerId,
-											 @AuthenticationPrincipal UserDetails currentUser) {
-		businessPartnerUseCase.markAsScammer(businessPartnerId, Actors.from(currentUser));
+											 Actor actor) {
+		businessPartnerUseCase.markAsScammer(businessPartnerId, actor);
 	}
 
 	@DeleteMapping("/{businessPartnerId}/scammer-flag")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void unmarkBusinessPartnerAsScammer(@PathVariable Integer businessPartnerId,
-											   @AuthenticationPrincipal UserDetails currentUser) {
-		businessPartnerUseCase.unmarkAsScammer(businessPartnerId, Actors.from(currentUser));
+											   Actor actor) {
+		businessPartnerUseCase.unmarkAsScammer(businessPartnerId, actor);
 	}
 }

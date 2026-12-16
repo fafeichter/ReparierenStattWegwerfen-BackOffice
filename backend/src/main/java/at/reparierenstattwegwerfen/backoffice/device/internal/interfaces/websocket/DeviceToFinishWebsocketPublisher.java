@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.websocket;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.search.DeviceSearchUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.search.DeviceSearchUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceArrived;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceInRepair;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceRepaired;
@@ -22,7 +22,7 @@ import org.springframework.transaction.event.TransactionalEventListener;
  */
 @Component
 @RequiredArgsConstructor
-public class DeviceToFinishWebsocketPublisher {
+public class DeviceToFinishWebSocketPublisher {
 
 	private final SimpMessagingTemplate template;
 	private final DeviceSearchUseCase deviceSearchUseCase;

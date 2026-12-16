@@ -1,10 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.selling;
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerLookupApi;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.DomainEventPublisher;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingUseCase;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingView;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.SetDeviceSellingDetailsCommand;
+import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
@@ -29,11 +26,11 @@ public class DeviceSellingService implements DeviceSellingUseCase {
 
 	@Transactional(readOnly = true)
 	@Override
-	public DeviceSellingView getDeviceSellingDetails(Integer deviceId) {
+	public DeviceSellingDetails getDeviceSellingDetails(Integer deviceId) {
 		Device device = deviceRepository.getById(deviceId);
 		Optional<Integer> buyerBusinessPartnerId = Optional.ofNullable(device.getBuyerBusinessPartnerId());
 
-		return DeviceSellingView.builder()
+		return DeviceSellingDetails.builder()
 			.price(Money.toDouble(device.getSellingPrice()))
 			.buyer(buyerBusinessPartnerId.map(businessPartnerLookupApi::getBusinessPartner).orElse(null))
 			.date(device.getSellingDate())

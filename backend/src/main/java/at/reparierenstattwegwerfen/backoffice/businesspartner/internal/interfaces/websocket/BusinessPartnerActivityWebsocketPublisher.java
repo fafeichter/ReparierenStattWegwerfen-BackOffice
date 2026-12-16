@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.websocket;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.activity.BusinessPartnerActivityView;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.activity.BusinessPartnerActivityUseCase;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.activity.BusinessPartnerActivityDetails;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.activity.BusinessPartnerActivityUseCase;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityCreated;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerActivityResponse;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.mapper.BusinessPartnerRestMapper;
@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
  */
 @Component
 @RequiredArgsConstructor
-public class BusinessPartnerActivityWebsocketPublisher {
+public class BusinessPartnerActivityWebSocketPublisher {
 
 	private final SimpMessagingTemplate template;
 	private final BusinessPartnerActivityUseCase businessPartnerActivityUseCase;
@@ -24,7 +24,7 @@ public class BusinessPartnerActivityWebsocketPublisher {
 
 	@ApplicationModuleListener(readOnlyTransaction = true)
 	void on(BusinessPartnerActivityCreated event) {
-		BusinessPartnerActivityView activity = businessPartnerActivityUseCase
+		BusinessPartnerActivityDetails activity = businessPartnerActivityUseCase
 			.getActivity(event.getBusinessPartnerActivityId());
 		BusinessPartnerActivityResponse response = mapper.toActivityResponse(activity);
 

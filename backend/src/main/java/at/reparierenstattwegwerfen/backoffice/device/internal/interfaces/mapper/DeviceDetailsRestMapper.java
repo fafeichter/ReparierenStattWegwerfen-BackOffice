@@ -1,11 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.businesspartner.DeviceBusinessPartnersView;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.buying.DeviceBuyingView;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.defects.DeviceDefectsView;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.details.DeviceBaseView;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingAccessoriesView;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingView;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.businesspartner.DeviceBusinessPartnersDetails;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.buying.DeviceBuyingDetails;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.defects.DeviceDefectsDetails;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.details.DeviceBaseDetails;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.selling.DeviceSellingAccessoriesDetails;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.selling.DeviceSellingDetails;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.*;
 import org.mapstruct.Mapper;
 
@@ -16,15 +16,15 @@ import org.mapstruct.Mapper;
 @Mapper(uses = NamedIdRestMapper.class)
 public interface DeviceDetailsRestMapper {
 
-	DeviceBaseDetailsResponse toResponse(DeviceBaseView details);
+	DeviceBaseDetailsResponse toResponse(DeviceBaseDetails details);
 
-	DeviceBuyingDetailsResponse toResponse(DeviceBuyingView details);
+	DeviceBuyingDetailsResponse toResponse(DeviceBuyingDetails details);
 
-	DeviceSellingDetailsResponse toResponse(DeviceSellingView details);
+	DeviceSellingDetailsResponse toResponse(DeviceSellingDetails details);
 
-	DeviceSellingAccessoriesResponse toResponse(DeviceSellingAccessoriesView accessories);
+	DeviceSellingAccessoriesResponse toResponse(DeviceSellingAccessoriesDetails accessories);
 
-	DeviceDefectsDetailsResponse toResponse(DeviceDefectsView details);
+	DeviceDefectsDetailsResponse toResponse(DeviceDefectsDetails details);
 
-	DeviceBusinessPartnersResponse toResponse(DeviceBusinessPartnersView businessPartners);
+	DeviceBusinessPartnersResponse toResponse(DeviceBusinessPartnersDetails businessPartners);
 }

@@ -16,7 +16,7 @@ import { Configuration as BusinesspartnerConfig } from '@api/businesspartner';
 import { Configuration as DeviceConfig } from '@api/device';
 import { Configuration as AccountingConfig } from '@api/accounting';
 import { Configuration as SparePartConfig } from '@api/sparepart';
-import { Configuration as AppConfig } from '@api/application';
+import { Configuration as AppConfig } from '@api/system';
 import { environment } from '../environments/environment';
 
 import localeAt from '@angular/common/locales/de-AT';

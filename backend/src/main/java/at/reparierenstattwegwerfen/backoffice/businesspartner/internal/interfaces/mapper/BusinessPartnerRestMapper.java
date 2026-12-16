@@ -1,10 +1,10 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.mapper;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.activity.BusinessPartnerActivityView;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.address.BusinessPartnerAddressCountryView;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.partner.BusinessPartnerAddressView;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.partner.BusinessPartnerSummary;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.partner.BusinessPartnerView;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.activity.BusinessPartnerActivityDetails;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.address.BusinessPartnerAddressCountryDetails;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.partner.BusinessPartnerAddressDetails;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.partner.BusinessPartnerSummary;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.partner.BusinessPartnerDetails;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.*;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
 import at.reparierenstattwegwerfen.backoffice.springsupport.PageMapper;
@@ -20,19 +20,17 @@ import java.util.List;
 @Mapper
 public interface BusinessPartnerRestMapper {
 
-	BusinessPartnerAddressResponse toAddressResponse(BusinessPartnerAddressView address);
+	BusinessPartnerAddressResponse toAddressResponse(BusinessPartnerAddressDetails address);
 
-	BusinessPartnerActivityResponse toActivityResponse(BusinessPartnerActivityView activity);
+	BusinessPartnerActivityResponse toActivityResponse(BusinessPartnerActivityDetails activity);
 
-	List<BusinessPartnerActivityResponse> toActivityResponses(List<BusinessPartnerActivityView> activities);
+	List<BusinessPartnerActivityResponse> toActivityResponses(List<BusinessPartnerActivityDetails> activities);
 
-	BusinessPartnerAddressCountryResponse toCountryResponse(BusinessPartnerAddressCountryView country);
+	List<BusinessPartnerAddressCountryResponse> toCountryResponses(List<BusinessPartnerAddressCountryDetails> countries);
 
-	List<BusinessPartnerAddressCountryResponse> toCountryResponses(List<BusinessPartnerAddressCountryView> countries);
-
-	default BusinessPartnerDetailResponse toDetailResponse(BusinessPartnerView details) {
+	default BusinessPartnerDetailResponse toDetailResponse(BusinessPartnerDetails details) {
 		return switch (details) {
-			case BusinessPartnerView.Person person -> BusinessPartnerPersonDetailResponse.builder()
+			case BusinessPartnerDetails.Person person -> BusinessPartnerPersonDetailResponse.builder()
 				.id(person.getId())
 				.firstName(person.getFirstName())
 				.lastName(person.getLastName())
@@ -41,7 +39,7 @@ public interface BusinessPartnerRestMapper {
 				.scammer(person.getScammer())
 				.address(toAddressResponse(person.getAddress()))
 				.build();
-			case BusinessPartnerView.Company company -> BusinessPartnerCompanyDetailResponse.builder()
+			case BusinessPartnerDetails.Company company -> BusinessPartnerCompanyDetailResponse.builder()
 				.id(company.getId())
 				.name(company.getName())
 				.uid(company.getUid())

@@ -2,10 +2,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.spare
 
 import at.reparierenstattwegwerfen.backoffice.model.ModelApi;
 import at.reparierenstattwegwerfen.backoffice.sparepart.SparePartApi;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.DomainEventPublisher;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.spareparts.AddDeviceSparePartCommand;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.spareparts.DeviceSparePartSummary;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.spareparts.DeviceSparePartsUseCase;
+import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceInstalledSparePart;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceInstalledSparePartRepository;

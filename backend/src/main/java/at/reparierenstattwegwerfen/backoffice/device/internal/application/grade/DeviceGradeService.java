@@ -1,8 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.grade;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.DomainEventPublisher;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.grade.DeviceGradeSummary;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.grade.DeviceGradeUseCase;
+import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.DeviceGrade;

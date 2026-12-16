@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.activity.BusinessPartnerActivityUseCase;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.activity.BusinessPartnerActivityUseCase;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerActivityResponse;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.mapper.BusinessPartnerRestMapper;
 import lombok.RequiredArgsConstructor;
@@ -16,14 +16,14 @@ import java.util.List;
  * @since 16.06.2026
  */
 @RestController
-@RequestMapping("/api/businesspartners/{businessPartnerId}/activities")
+@RequestMapping("/api/business-partners/{businessPartnerId}/activities")
 @RequiredArgsConstructor
 public class BusinessPartnerActivityController {
 
 	private final BusinessPartnerActivityUseCase businessPartnerActivityUseCase;
 	private final BusinessPartnerRestMapper mapper;
 
-	@GetMapping("/")
+	@GetMapping
 	public List<BusinessPartnerActivityResponse> getActivities(@PathVariable Integer businessPartnerId) {
 		return mapper.toActivityResponses(
 			businessPartnerActivityUseCase.getActivitiesForBusinessPartner(businessPartnerId));

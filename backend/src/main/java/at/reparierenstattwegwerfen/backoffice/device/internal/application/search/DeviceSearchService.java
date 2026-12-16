@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.search;
 
 import at.reparierenstattwegwerfen.backoffice.databasemetrics.LogDatabaseMetrics;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.search.*;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.search.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityRepository;

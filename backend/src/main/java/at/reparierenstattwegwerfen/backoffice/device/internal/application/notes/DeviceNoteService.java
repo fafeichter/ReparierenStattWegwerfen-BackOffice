@@ -1,8 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.notes;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.DomainEventPublisher;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.notes.DeviceNoteSummary;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.notes.DeviceNoteUseCase;
+import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes.DeviceNote;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes.DeviceNoteRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;

@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.model.internal.application.port.in.ModelStorageUseCase;
+import at.reparierenstattwegwerfen.backoffice.model.internal.application.storage.ModelStorageUseCase;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.dtos.NamedIdResponse;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.mapper.ModelRestMapper;
 import lombok.RequiredArgsConstructor;
@@ -16,14 +16,14 @@ import java.util.List;
  * @since 09.07.2026
  */
 @RestController
-@RequestMapping("/api/models/{modelId}/")
+@RequestMapping("/api/models/{modelId}/apple-silicons/{appleSiliconId}/storages")
 @RequiredArgsConstructor
 public class ModelStorageController {
 
 	private final ModelStorageUseCase modelStorageUseCase;
 	private final ModelRestMapper mapper;
 
-	@GetMapping("/{appleSiliconId}/storage/")
+	@GetMapping
 	public List<NamedIdResponse> getStoragesForModelAndAppleSilicon(@PathVariable Integer modelId,
 																	@PathVariable Integer appleSiliconId) {
 		return mapper.toNamedIdResponses(

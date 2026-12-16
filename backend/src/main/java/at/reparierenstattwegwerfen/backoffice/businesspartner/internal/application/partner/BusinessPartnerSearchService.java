@@ -1,7 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.partner;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.partner.BusinessPartnerSearchUseCase;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.partner.BusinessPartnerSummary;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
@@ -18,12 +16,12 @@ import org.springframework.transaction.annotation.Transactional;
 public class BusinessPartnerSearchService implements BusinessPartnerSearchUseCase {
 
 	private final BusinessPartnerRepository businessPartnerRepository;
-	private final BusinessPartnerViewMapper viewMapper;
+	private final BusinessPartnerDetailsMapper detailsMapper;
 
 	@Transactional(readOnly = true)
 	@Override
 	public PageResult<BusinessPartnerSummary> search(PageQuery query) {
 		return businessPartnerRepository.search(query)
-			.map(viewMapper::toSummary);
+			.map(detailsMapper::toSummary);
 	}
 }

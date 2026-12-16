@@ -11,5 +11,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface SpringDataDeviceTagAssignmentRepository extends JpaRepository<DeviceTagAssignmentEntity, Integer> {
 
-	void deleteByDeviceTagId(Integer deviceTagId);
+	void deleteByDeviceIdAndDeviceTagId(Integer deviceId, Integer deviceTagId);
 }

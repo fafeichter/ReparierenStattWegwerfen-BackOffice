@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.address.BusinessPartnerAddressCountryUseCase;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.address.BusinessPartnerAddressCountryUseCase;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.BusinessPartnerAddressCountryResponse;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.mapper.BusinessPartnerRestMapper;
 import lombok.RequiredArgsConstructor;
@@ -15,14 +15,14 @@ import java.util.List;
  * @since 13.07.2026
  */
 @RestController
-@RequestMapping("/api/businesspartners/countries")
+@RequestMapping("/api/business-partners/countries")
 @RequiredArgsConstructor
 public class BusinessPartnerAddressCountryController {
 
 	private final BusinessPartnerAddressCountryUseCase businessPartnerAddressCountryUseCase;
 	private final BusinessPartnerRestMapper mapper;
 
-	@GetMapping("/")
+	@GetMapping
 	public List<BusinessPartnerAddressCountryResponse> getAllCountries() {
 		return mapper.toCountryResponses(businessPartnerAddressCountryUseCase.getAllCountries());
 	}

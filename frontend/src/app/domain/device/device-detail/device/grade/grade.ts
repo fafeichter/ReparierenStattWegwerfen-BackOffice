@@ -38,7 +38,7 @@ export class Grade {
 
   changeGrade() {
     const newGradeId = Number(this.gradeForm.controls.newGradeId.value!);
-    this.gradeApi.updateGrade(this.deviceId(), newGradeId).subscribe(() => {
+    this.gradeApi.updateGrade(this.deviceId(), { gradeId: newGradeId }).subscribe(() => {
       this.gradeEditModeActive.set(false);
       this.changed.emit();
     });

@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.websocket;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.search.DeviceSearchUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.search.DeviceSearchUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceCreated;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceOrderedResponse;
@@ -16,7 +16,7 @@ import org.springframework.stereotype.Component;
  */
 @Component
 @RequiredArgsConstructor
-public class DeviceOrderedWebsocketPublisher {
+public class DeviceOrderedWebSocketPublisher {
 
 	private final SimpMessagingTemplate template;
 	private final DeviceSearchUseCase deviceSearchUseCase;

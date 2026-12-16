@@ -72,6 +72,27 @@ The following domains have been identified:
 | **Spare Part**       | `sparepart`       | Manages spare parts required for device repair and refurbishment, sourced from business partners or harvested from disassembled devices.                                     |
 | **Accounting**       | `accounting`      | Keeps track of balances, taxes, and invoices.                                                                                                                                |
 
+### Root aggregates
+
+Aggregate roots that change over time (device, device note, installed spare part, tag assignment, business partner) are
+created through factories, change their state through intention-revealing methods and record the domain events that are
+published after they have been saved. The catalogue aggregates are read-only.
+
+| Domain               | Root aggregate            | Contains / notes                                                                                           |
+|:---------------------|:--------------------------|:-----------------------------------------------------------------------------------------------------------|
+| **Device**           | `Device`                  | Status, grade, hardware configuration, battery health, defects, buyer/seller references, selling details.  |
+| **Device**           | `DeviceNote`              | A note of a device; references the device by id.                                                           |
+| **Device**           | `DeviceInstalledSparePart`| A spare part installed in a device; references the device and the spare part by id.                        |
+| **Device**           | `DeviceTagAssignment`     | Assignment of a tag to a device; references the device and the tag by id.                                  |
+| **Business Partner** | `BusinessPartner`         | Sealed hierarchy of person, company and placeholder; owns its `BusinessPartnerAddress`.                    |
+| **Accounting**       | `AccountingInvoiceNumber` | Counter that hands out the next invoice number.                                                            |
+| **Accounting**       | `AccountingInvoice`       | Immutable record of an issued invoice.                                                                     |
+| **Model**            | `Model`                   | Read-only catalogue entry; its series, hardware variants and features are looked up by id.                 |
+| **Spare Part**       | `SparePart`               | Read-only catalogue entry with the model series it fits.                                                   |
+
+Reference data without behaviour (device statuses, grades, battery statuses, tags, countries, colors, storages, ...) and the
+activity projections (`DeviceActivity`, `BusinessPartnerActivity`) are not aggregates.
+
 ![Application Modules](docs/spring-modulith/modules.svg)
 ![CodeFlow](docs/codeflow/codeflow-card.svg)
 

@@ -1,18 +1,24 @@
 package at.reparierenstattwegwerfen.backoffice;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainEvent;
+import com.tngtech.archunit.base.DescribedPredicate;
+import com.tngtech.archunit.core.domain.JavaClass;
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
 import com.tngtech.archunit.core.importer.ImportOption;
 import jakarta.persistence.Entity;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.mapstruct.Mapper;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.data.repository.Repository;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RestController;
 
 import static com.tngtech.archunit.base.DescribedPredicate.not;
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.assignableTo;
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPackage;
+import static com.tngtech.archunit.core.domain.JavaModifier.ABSTRACT;
 import static com.tngtech.archunit.core.domain.JavaCall.Predicates.target;
 import static com.tngtech.archunit.core.domain.properties.HasName.Predicates.name;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
@@ -28,11 +34,17 @@ class ArchitectureTests {
 	private static final String BASE_PACKAGE = "at.reparierenstattwegwerfen.backoffice";
 
 	private static JavaClasses classes;
+	private static JavaClasses testClasses;
 
 	@BeforeAll
 	static void importClasses() {
 		classes = new ClassFileImporter()
 			.withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS)
+			.withImportOption(location -> !location.contains("$$"))
+			.importPackages(BASE_PACKAGE);
+		testClasses = new ClassFileImporter()
+			.withImportOption(ImportOption.Predefined.ONLY_INCLUDE_TESTS)
+			.withImportOption(location -> !location.contains("$$"))
 			.importPackages(BASE_PACKAGE);
 	}
 
@@ -125,6 +137,7 @@ class ArchitectureTests {
 			.and().haveNameMatching("set[A-Z].*")
 			.should().bePublic()
 			.because("aggregates change state through intention-revealing methods")
+			.allowEmptyShould(true)
 			.check(classes);
 	}
 
@@ -177,5 +190,148 @@ class ArchitectureTests {
 			.that().resideInAPackage("..persistence.repository..")
 			.should().haveSimpleNameStartingWith("SpringData")
 			.check(classes);
+	}
+
+	@Test
+	void springDataRepositoriesAreNamedSpringData() {
+		classes()
+			.that().areInterfaces()
+			.and().areAssignableTo(Repository.class)
+			.should().haveSimpleNameStartingWith("SpringData")
+			.andShould().haveSimpleNameEndingWith("Repository")
+			.andShould().resideInAPackage("..persistence.repository..")
+			.check(classes);
+		classes()
+			.that().resideInAPackage("..persistence.repository..")
+			.should().beInterfaces()
+			.check(classes);
+	}
+
+	@Test
+	void domainPortsAreInterfacesNamedRepositoryOrPort() {
+		classes()
+			.that().resideInAPackage("..internal.domain..")
+			.and().haveSimpleNameEndingWith("Repository")
+			.should().beInterfaces()
+			.check(classes);
+		classes()
+			.that().resideInAPackage("..internal.domain..")
+			.and().areInterfaces()
+			.should().haveSimpleNameEndingWith("Repository")
+			.orShould().haveSimpleNameEndingWith("Port")
+			.check(classes);
+	}
+
+	@Test
+	void persistenceAdaptersImplementDomainPorts() {
+		classes()
+			.that().resideInAPackage("..persistence.adapter..")
+			.should().implement(resideInAPackage("..internal.domain.."))
+			.check(classes);
+	}
+
+	@Test
+	void applicationInterfacesAreNamedAfterTheirRole() {
+		classes()
+			.that().resideInAPackage("..internal.application..")
+			.and().areInterfaces()
+			.should().haveSimpleNameEndingWith("UseCase")
+			.orShould().haveSimpleNameEndingWith("Port")
+			.orShould().haveSimpleNameEndingWith("Details")
+			.orShould().haveSimpleNameEndingWith("Summary")
+			.orShould().haveSimpleNameEndingWith("Mapper")
+			.check(classes);
+		classes()
+			.that().haveSimpleNameEndingWith("UseCase")
+			.should().beInterfaces()
+			.check(classes);
+	}
+
+	@Test
+	void noPortPackages() {
+		classes()
+			.should().resideOutsideOfPackage("..port..")
+			.because("use cases live next to their services in application feature packages")
+			.check(classes);
+	}
+
+	@Test
+	void restPayloadsAreNamedRequestOrResponse() {
+		classes()
+			.that().resideInAPackage("..internal.interfaces.dtos..")
+			.should().haveSimpleNameEndingWith("Request")
+			.orShould().haveSimpleNameEndingWith("Response")
+			.check(classes);
+	}
+
+	@Test
+	void interfaceAdaptersFollowNaming() {
+		classes()
+			.that().resideInAPackage("..internal.interfaces.mapper..")
+			.and().haveSimpleNameNotEndingWith("MapperImpl")
+			.should().haveSimpleNameEndingWith("Mapper")
+			.check(classes);
+		classes()
+			.that().resideInAPackage("..internal.interfaces.websocket..")
+			.should().haveSimpleNameEndingWith("Publisher")
+			.check(classes);
+		classes()
+			.that().resideInAPackage("..internal.interfaces.rest..")
+			.should().haveSimpleNameEndingWith("Controller")
+			.check(classes);
+	}
+
+	@Test
+	void mapStructMappersAreNamedMapper() {
+		classes()
+			.that().areAnnotatedWith(Mapper.class)
+			.should().haveSimpleNameEndingWith("Mapper")
+			.check(classes);
+	}
+
+	@Test
+	void configurationClassesAreNamedConfig() {
+		classes()
+			.that().areAnnotatedWith(Configuration.class)
+			.should().haveSimpleNameEndingWith("Config")
+			.check(classes);
+	}
+
+	@Test
+	void domainEventsFollowNaming() {
+		classes()
+			.that().areAssignableTo(DomainEvent.class)
+			.and().doNotHaveModifier(ABSTRACT)
+			.should().haveSimpleNameNotEndingWith("Event")
+			.because("concrete events are named after the fact in past tense")
+			.check(classes);
+		classes()
+			.that().areAssignableTo(DomainEvent.class)
+			.and().haveModifier(ABSTRACT)
+			.and().doNotHaveSimpleName("DomainEvent")
+			.should().haveSimpleNameStartingWith("Abstract")
+			.andShould().haveSimpleNameEndingWith("Event")
+			.check(classes);
+	}
+
+	@Test
+	void webSocketIsSpelledWithCapitalS() {
+		noClasses()
+			.should().haveSimpleNameContaining("Websocket")
+			.check(classes);
+	}
+
+	@Test
+	void testClassesEndWithTests() {
+		classes()
+			.that(containTestMethods())
+			.should().haveSimpleNameEndingWith("Tests")
+			.check(testClasses);
+	}
+
+	private static DescribedPredicate<JavaClass> containTestMethods() {
+		return DescribedPredicate.describe("contain test methods", javaClass -> javaClass.getAllMethods()
+			.stream()
+			.anyMatch(method -> method.isAnnotatedWith(Test.class)));
 	}
 }

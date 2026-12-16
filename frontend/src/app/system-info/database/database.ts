@@ -1,7 +1,7 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { ClrCardModule, ClrIcon } from '@clr/angular';
 import { NavItem } from '../../clarity-addons/scrollspy/scrollspy';
-import { SystemInfoControllerService } from '@api/application';
+import { SystemInfoControllerService } from '@api/system';
 
 @Component({
   imports: [ClrCardModule, ClrIcon],

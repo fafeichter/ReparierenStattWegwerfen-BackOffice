@@ -4,7 +4,7 @@ import { NavItem } from '../../clarity-addons/scrollspy/scrollspy';
 import { stompConfig } from '../../websocket/stomp.config';
 import { ReconnectionTimeMode } from '@stomp/stompjs';
 import { StompService } from '../../websocket/stomp-service';
-import { SystemInfoControllerService } from '@api/application';
+import { SystemInfoControllerService } from '@api/system';
 import { KeyValuePipe } from '@angular/common';
 
 @Component({

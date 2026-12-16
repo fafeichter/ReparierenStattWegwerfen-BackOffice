@@ -1,14 +1,13 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.notes.DeviceNoteUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.notes.DeviceNoteUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceNoteRequest;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceNoteResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceItemsRestMapper;
-import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.NotEmpty;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,29 +24,31 @@ public class DeviceNotesController {
 	private final DeviceNoteUseCase deviceNoteUseCase;
 	private final DeviceItemsRestMapper mapper;
 
-	@GetMapping("/")
+	@GetMapping
 	public List<DeviceNoteResponse> getDeviceNotes(@PathVariable Integer deviceId) {
 		return mapper.toNoteResponses(deviceNoteUseCase.getNotesForDevice(deviceId));
 	}
 
-	@PostMapping("/")
-	public void addDeviceNote(@PathVariable Integer deviceId, @RequestBody String text,
-							  @AuthenticationPrincipal UserDetails currentUser) {
-		deviceNoteUseCase.addNote(deviceId, text, Actors.from(currentUser));
+	@PostMapping
+	public void addDeviceNote(@PathVariable Integer deviceId, @Valid @RequestBody DeviceNoteRequest request,
+							  Actor actor) {
+		deviceNoteUseCase.addNote(deviceId, request.getText(), actor);
 	}
 
 	@PutMapping("/{deviceNoteId}")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void editDeviceNote(@PathVariable Integer deviceId,
 							   @PathVariable Integer deviceNoteId,
-							   @RequestBody @Valid @NotEmpty String noteNewText,
-							   @AuthenticationPrincipal UserDetails currentUser) {
-		deviceNoteUseCase.editNote(deviceId, deviceNoteId, noteNewText, Actors.from(currentUser));
+							   @Valid @RequestBody DeviceNoteRequest request,
+							   Actor actor) {
+		deviceNoteUseCase.editNote(deviceId, deviceNoteId, request.getText(), actor);
 	}
 
 	@DeleteMapping("/{deviceNoteId}")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void deleteDeviceNote(@PathVariable Integer deviceId,
 								 @PathVariable Integer deviceNoteId,
-								 @AuthenticationPrincipal UserDetails currentUser) {
-		deviceNoteUseCase.deleteNote(deviceId, deviceNoteId, Actors.from(currentUser));
+								 Actor actor) {
+		deviceNoteUseCase.deleteNote(deviceId, deviceNoteId, actor);
 	}
 }

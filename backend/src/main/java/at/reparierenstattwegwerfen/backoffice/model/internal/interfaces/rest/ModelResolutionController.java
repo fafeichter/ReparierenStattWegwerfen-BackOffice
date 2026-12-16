@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.model.internal.application.port.in.ModelResolutionUseCase;
+import at.reparierenstattwegwerfen.backoffice.model.internal.application.resolution.ModelResolutionUseCase;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.dtos.ModelMatchResponse;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.mapper.ModelRestMapper;
 import lombok.RequiredArgsConstructor;
@@ -21,7 +21,7 @@ public class ModelResolutionController {
 	private final ModelResolutionUseCase modelResolutionUseCase;
 	private final ModelRestMapper mapper;
 
-	@GetMapping("/")
+	@GetMapping
 	public ModelMatchResponse resolveModelDetailsFromAd(@RequestParam("adUrl") String adUrl) {
 		return mapper.toResponse(modelResolutionUseCase.resolveModelFromAd(adUrl));
 	}

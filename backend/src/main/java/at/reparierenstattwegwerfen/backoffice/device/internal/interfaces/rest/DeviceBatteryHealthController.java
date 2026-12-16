@@ -1,13 +1,12 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.battery.DeviceBatteryHealthUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.battery.DeviceBatteryHealthUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.BatteryHealthRequest;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
-import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -22,11 +21,12 @@ public class DeviceBatteryHealthController {
 	private final DeviceBatteryHealthUseCase deviceBatteryHealthUseCase;
 	private final DeviceCommandRestMapper commandMapper;
 
-	@PostMapping("/")
+	@PutMapping
+	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void updateBattery(@PathVariable Integer deviceId,
 							  @Valid @RequestBody BatteryHealthRequest batteryHealthRequest,
-							  @AuthenticationPrincipal UserDetails currentUser) {
+							  Actor actor) {
 		deviceBatteryHealthUseCase.updateBatteryHealth(deviceId, commandMapper.toCommand(batteryHealthRequest),
-			Actors.from(currentUser));
+			actor);
 	}
 }

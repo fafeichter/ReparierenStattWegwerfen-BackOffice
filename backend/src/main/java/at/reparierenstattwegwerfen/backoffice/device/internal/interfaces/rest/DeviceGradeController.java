@@ -1,12 +1,13 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.grade.DeviceGradeUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.grade.DeviceGradeUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceGradeResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.UpdateDeviceGradeRequest;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceItemsRestMapper;
-import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -28,9 +29,10 @@ public class DeviceGradeController {
 		return mapper.toGradeResponses(deviceGradeUseCase.getAllGrades());
 	}
 
-	@PostMapping("/{deviceId}/grade")
-	public void updateGrade(@PathVariable Integer deviceId, @RequestBody Integer newGradeId,
-							@AuthenticationPrincipal UserDetails currentUser) {
-		deviceGradeUseCase.updateGrade(deviceId, newGradeId, Actors.from(currentUser));
+	@PutMapping("/{deviceId}/grade")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void updateGrade(@PathVariable Integer deviceId, @Valid @RequestBody UpdateDeviceGradeRequest request,
+							Actor actor) {
+		deviceGradeUseCase.updateGrade(deviceId, request.getGradeId(), actor);
 	}
 }

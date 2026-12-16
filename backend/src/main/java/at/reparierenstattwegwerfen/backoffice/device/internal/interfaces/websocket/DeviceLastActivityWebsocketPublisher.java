@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.websocket;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.activity.DeviceActivityUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.activity.DeviceActivityUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityCreated;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceLastActivityResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceActivityRestMapper;
@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
  */
 @Component
 @RequiredArgsConstructor
-public class DeviceLastActivityWebsocketPublisher {
+public class DeviceLastActivityWebSocketPublisher {
 
 	private final SimpMessagingTemplate template;
 	private final DeviceActivityUseCase deviceActivityUseCase;

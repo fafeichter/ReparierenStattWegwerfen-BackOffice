@@ -1,7 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.address;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.address.BusinessPartnerAddressCountryUseCase;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.address.BusinessPartnerAddressCountryView;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressCountryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -21,10 +19,10 @@ public class BusinessPartnerAddressCountryService implements BusinessPartnerAddr
 
 	@Transactional(readOnly = true)
 	@Override
-	public List<BusinessPartnerAddressCountryView> getAllCountries() {
+	public List<BusinessPartnerAddressCountryDetails> getAllCountries() {
 		return addressCountryRepository.getAll()
 			.stream()
-			.map(country -> BusinessPartnerAddressCountryView.builder()
+			.map(country -> BusinessPartnerAddressCountryDetails.builder()
 				.id(country.getId())
 				.name(country.getName())
 				.code(country.getCode())

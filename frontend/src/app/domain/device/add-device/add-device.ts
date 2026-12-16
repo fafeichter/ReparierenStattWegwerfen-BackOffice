@@ -26,7 +26,7 @@ import { ModelMatchResponse, ModelResolutionControllerService } from '@api/model
 import {
   BusinessPartnerPlaceholderRequest,
   CreateNewDeviceRequest,
-  DeviceControllerService,
+  DeviceSearchControllerService,
   DeviceCreationControllerService,
 } from '@api/device';
 import { OrElsePipe } from '../../../pipes/or-else-pipe';
@@ -83,7 +83,7 @@ export class AddDevice {
     }),
   });
 
-  private deviceApi = inject(DeviceControllerService);
+  private deviceSearchApi = inject(DeviceSearchControllerService);
   private deviceCreationApi = inject(DeviceCreationControllerService);
   private modelResolutionApi = inject(ModelResolutionControllerService);
   private router = inject(Router);
@@ -146,7 +146,7 @@ export class AddDevice {
       const adUrl = this.form.controls.url.value;
 
       this.isLoadingDevicesWithSameUrl.set(true);
-      this.deviceApi.getDeviceIdsWithUrl(adUrl).subscribe((devicesWithSameAdUrl) => {
+      this.deviceSearchApi.findDeviceIds(undefined, adUrl).subscribe((devicesWithSameAdUrl) => {
         this.isLoadingDevicesWithSameUrl.set(false);
         this.devicesWithSameAdUrl.set(devicesWithSameAdUrl);
       });

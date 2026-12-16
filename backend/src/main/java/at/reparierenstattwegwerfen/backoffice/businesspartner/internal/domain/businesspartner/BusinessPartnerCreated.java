@@ -9,7 +9,7 @@ import lombok.Getter;
  * @since 15.12.2026
  */
 @Getter
-public class BusinessPartnerCreated extends BusinessPartnerEvent {
+public class BusinessPartnerCreated extends AbstractBusinessPartnerEvent {
 
 	@Builder
 	public BusinessPartnerCreated(Actor actor, Integer businessPartnerId) {

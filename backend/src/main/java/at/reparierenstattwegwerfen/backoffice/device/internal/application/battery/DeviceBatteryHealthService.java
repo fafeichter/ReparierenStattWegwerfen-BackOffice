@@ -1,8 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.battery;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.DomainEventPublisher;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.battery.DeviceBatteryHealthUseCase;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.battery.UpdateBatteryHealthCommand;
+import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.BatteryHealth;

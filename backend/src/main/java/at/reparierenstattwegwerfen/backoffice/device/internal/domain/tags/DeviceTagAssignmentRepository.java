@@ -8,5 +8,5 @@ public interface DeviceTagAssignmentRepository {
 
 	void save(DeviceTagAssignment assignment);
 
-	void deleteAllByTagId(Integer tagId);
+	void deleteByDeviceIdAndTagId(Integer deviceId, Integer tagId);
 }

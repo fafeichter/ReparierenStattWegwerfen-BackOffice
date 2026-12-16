@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.AggregateRoot;
 import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBuyerAssigned;
 import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBuyerRemoved;
 import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceSellerAssigned;

@@ -1,8 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.activity;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.activity.DeviceActivitySummary;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.activity.DeviceActivityUseCase;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.activity.DeviceLastActivitySummary;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivity;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;

@@ -2,7 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { ClrCardModule, ClrIcon } from '@clr/angular';
 import { NavItem } from '../../clarity-addons/scrollspy/scrollspy';
 import { OrElsePipe } from '../../pipes/or-else-pipe';
-import { SystemInfoControllerService } from '@api/application';
+import { SystemInfoControllerService } from '@api/system';
 
 @Component({
   imports: [ClrCardModule, ClrIcon, OrElsePipe],

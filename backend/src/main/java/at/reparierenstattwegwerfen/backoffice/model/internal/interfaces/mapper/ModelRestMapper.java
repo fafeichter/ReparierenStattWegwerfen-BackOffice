@@ -1,8 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.mapper;
 
-import at.reparierenstattwegwerfen.backoffice.model.internal.application.port.in.ModelView;
-import at.reparierenstattwegwerfen.backoffice.model.internal.application.port.in.ModelMatchView;
-import at.reparierenstattwegwerfen.backoffice.model.internal.application.port.in.ModelSummary;
+import at.reparierenstattwegwerfen.backoffice.model.internal.application.model.ModelDetails;
+import at.reparierenstattwegwerfen.backoffice.model.internal.application.resolution.ModelMatchDetails;
+import at.reparierenstattwegwerfen.backoffice.model.internal.application.model.ModelSummary;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.dtos.ModelDetailResponse;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.dtos.ModelMatchResponse;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.dtos.ModelResponse;
@@ -27,15 +27,15 @@ public interface ModelRestMapper {
 
 	List<ModelResponse> toModelResponses(List<ModelSummary> summaries);
 
-	ModelDetailResponse toResponse(ModelView view);
+	ModelDetailResponse toResponse(ModelDetails view);
 
-	ModelDetailResponse.ColorResponse toResponse(ModelView.Color color);
+	ModelDetailResponse.ColorResponse toResponse(ModelDetails.Color color);
 
-	ModelDetailResponse.FeatureResponse toResponse(ModelView.Feature feature);
+	ModelDetailResponse.FeatureResponse toResponse(ModelDetails.Feature feature);
 
-	ModelDetailResponse.SiliconResponse toResponse(ModelView.Silicon silicon);
+	ModelDetailResponse.SiliconResponse toResponse(ModelDetails.Silicon silicon);
 
-	ModelDetailResponse.SizeResponse toResponse(ModelView.Size size);
+	ModelDetailResponse.SizeResponse toResponse(ModelDetails.Size size);
 
-	ModelMatchResponse toResponse(ModelMatchView view);
+	ModelMatchResponse toResponse(ModelMatchDetails view);
 }

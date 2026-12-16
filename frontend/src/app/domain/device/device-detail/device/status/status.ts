@@ -40,7 +40,7 @@ export class Status {
 
   changeStatus() {
     const newStatusId = Number(this.statusForm.controls.newStatusId.value!);
-    this.statusApi.updateStatus(this.deviceId(), newStatusId).subscribe(() => {
+    this.statusApi.updateStatus(this.deviceId(), { statusId: newStatusId }).subscribe(() => {
       this.statusEditModeActive.set(false);
       this.changed.emit();
     });

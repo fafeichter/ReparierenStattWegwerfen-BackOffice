@@ -34,7 +34,7 @@ export class Tags {
 
   addTag() {
     const selectedTagId = this.tagForm.controls.newTagId.value!;
-    this.tagsApi.addTag(this.deviceId(), selectedTagId).subscribe(() => {
+    this.tagsApi.addTag(this.deviceId(), { tagId: selectedTagId }).subscribe(() => {
       this.tagEditModeActive.set(false);
       this.changed.emit();
     });

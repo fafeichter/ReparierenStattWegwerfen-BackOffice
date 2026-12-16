@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.websocket;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingInvoiceUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.selling.DeviceSellingInvoiceUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingInvoiceNumberAssigned;
 import lombok.RequiredArgsConstructor;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
  */
 @Component
 @RequiredArgsConstructor
-public class DeviceSellingInvoiceNumberWebsocketPublisher {
+public class DeviceSellingInvoiceNumberWebSocketPublisher {
 
 	private final SimpMessagingTemplate template;
 	private final DeviceSellingInvoiceUseCase deviceSellingInvoiceUseCase;

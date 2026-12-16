@@ -1,0 +1,14 @@
+package at.reparierenstattwegwerfen.backoffice.device.internal.application.businesspartner;
+
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+
+
+/**
+ * @author Fabian Feichter
+ * @since 15.12.2026
+ */
+public interface DeviceBusinessPartnerPersonUseCase {
+
+	void createBuyerBusinessPartnerPersonForDevice(Integer deviceId, CreateBusinessPartnerPersonBuyerCommand command,
+												   Actor actor);
+}

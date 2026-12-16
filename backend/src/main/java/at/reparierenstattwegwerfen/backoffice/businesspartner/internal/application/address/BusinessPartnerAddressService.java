@@ -1,12 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.address;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.BusinessPartnerEventPublisher;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.address.BusinessPartnerAddressUseCase;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressExtractionPort;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressFromShippingLabel;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartner;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -22,7 +21,7 @@ public class BusinessPartnerAddressService implements BusinessPartnerAddressUseC
 	private final BusinessPartnerRepository businessPartnerRepository;
 	private final BusinessPartnerAddressExtractionPort addressExtractionPort;
 	private final TransactionTemplate transactionTemplate;
-	private final BusinessPartnerEventPublisher eventPublisher;
+	private final DomainEventPublisher eventPublisher;
 
 	@Override
 	public void extractAddressFromImage(Integer businessPartnerId, byte[] shippingLabelImage) {
@@ -34,7 +33,7 @@ public class BusinessPartnerAddressService implements BusinessPartnerAddressUseC
 
 			BusinessPartner saved = businessPartnerRepository.save(businessPartner);
 			saved.recordShippingLabelApplied(Actor.system());
-			eventPublisher.publishPendingEvents(saved);
+			eventPublisher.publishEventsOf(saved);
 		});
 	}
 }

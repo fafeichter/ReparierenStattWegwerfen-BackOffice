@@ -1,7 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.details;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.details.DeviceBaseView;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.details.DeviceBaseDetailsUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagRepository;
@@ -11,7 +9,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import java.util.Optional;
 
 /**
@@ -32,11 +29,11 @@ public class DeviceBaseDetailsService implements DeviceBaseDetailsUseCase {
 
 	@Transactional(readOnly = true)
 	@Override
-	public DeviceBaseView getDeviceBaseDetails(Integer deviceId) {
+	public DeviceBaseDetails getDeviceBaseDetails(Integer deviceId) {
 		Device device = deviceRepository.getById(deviceId);
 		Integer deviceModelId = device.getModelId();
 
-		return DeviceBaseView.builder()
+		return DeviceBaseDetails.builder()
 			.deviceId(deviceId)
 			.status(NamedIdRef.from(device.getStatus()))
 			.model(modelApi.getModel(deviceModelId))
@@ -61,11 +58,5 @@ public class DeviceBaseDetailsService implements DeviceBaseDetailsUseCase {
 			.batteryStatus(NamedIdRef.from(device.getBatteryStatus()))
 			.tags(deviceTagRepository.findAllAddedToDevice(deviceId).stream().map(NamedIdRef::from).toList())
 			.build();
-	}
-
-	@Transactional(readOnly = true)
-	@Override
-	public List<Integer> getDeviceIdsWithUrl(String deviceUrl) {
-		return deviceRepository.findIdsByUrl(deviceUrl);
 	}
 }

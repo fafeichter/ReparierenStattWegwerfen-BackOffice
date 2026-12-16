@@ -3,6 +3,7 @@ import org.springframework.boot.gradle.tasks.bundling.BootBuildImage
 
 plugins {
     java
+    checkstyle
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.dependency.management)
     alias(libs.plugins.hibernate.orm)
@@ -103,13 +104,19 @@ tasks.named<BootBuildImage>("bootBuildImage") {
     }
 }
 
+checkstyle {
+    toolVersion = "11.1.0"
+    configFile = file("config/checkstyle/checkstyle.xml")
+    maxWarnings = 0
+}
+
 tasks.named<Test>("test") {
     useJUnitPlatform {
         excludeTags("openapi")
     }
 }
 
-val apiModules = listOf("model", "businesspartner", "device", "accounting", "sparepart", "application")
+val apiModules = listOf("model", "businesspartner", "device", "accounting", "sparepart", "system")
 
 val generateOpenApiSpecs = tasks.register<Test>("generateOpenApiSpecs") {
     group = "openapi"

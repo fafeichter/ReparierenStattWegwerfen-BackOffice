@@ -1,8 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.buying;
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerLookupApi;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.buying.DeviceBuyingView;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.buying.DeviceBuyingDetailsUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
@@ -23,10 +21,10 @@ public class DeviceBuyingDetailsService implements DeviceBuyingDetailsUseCase {
 
 	@Transactional(readOnly = true)
 	@Override
-	public DeviceBuyingView getDeviceBuyingDetails(Integer deviceId) {
+	public DeviceBuyingDetails getDeviceBuyingDetails(Integer deviceId) {
 		Device device = deviceRepository.getById(deviceId);
 
-		return DeviceBuyingView.builder()
+		return DeviceBuyingDetails.builder()
 			.url(device.getUrl())
 			.price(Money.toDouble(device.getPurchasePrice()))
 			.seller(businessPartnerLookupApi.getBusinessPartner(device.getSellerBusinessPartnerId()))

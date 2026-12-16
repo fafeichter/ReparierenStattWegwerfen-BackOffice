@@ -1,6 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.earnings;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.earnings.DeviceEarningsUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.earnings.DeviceEarning;

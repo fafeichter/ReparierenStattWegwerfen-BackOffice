@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.status;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.DomainEventPublisher;
+import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;

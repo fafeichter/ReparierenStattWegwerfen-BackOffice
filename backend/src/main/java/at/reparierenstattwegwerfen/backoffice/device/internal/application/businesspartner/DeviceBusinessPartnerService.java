@@ -2,9 +2,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.busin
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerCreationApi;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerLookupApi;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.DomainEventPublisher;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.businesspartner.DeviceBusinessPartnerUseCase;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.businesspartner.DeviceBusinessPartnersView;
+import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
@@ -30,7 +28,7 @@ public class DeviceBusinessPartnerService implements DeviceBusinessPartnerUseCas
 
 	@Transactional(readOnly = true)
 	@Override
-	public DeviceBusinessPartnersView getDevicesOfBusinessPartner(Integer businessPartnerId) {
+	public DeviceBusinessPartnersDetails getDevicesOfBusinessPartner(Integer businessPartnerId) {
 		List<NamedIdRef> soldDevices = deviceRepository.findAllBySeller(businessPartnerId)
 			.stream()
 			.map(NamedIdRef::from)
@@ -40,7 +38,7 @@ public class DeviceBusinessPartnerService implements DeviceBusinessPartnerUseCas
 			.map(NamedIdRef::from)
 			.toList();
 
-		return DeviceBusinessPartnersView.builder().soldDevices(soldDevices).boughtDevices(boughtDevices).build();
+		return DeviceBusinessPartnersDetails.builder().soldDevices(soldDevices).boughtDevices(boughtDevices).build();
 	}
 
 	@Transactional

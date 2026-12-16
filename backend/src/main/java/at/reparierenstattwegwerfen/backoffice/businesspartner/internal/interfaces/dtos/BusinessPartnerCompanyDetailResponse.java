@@ -49,7 +49,7 @@ public class BusinessPartnerCompanyDetailResponse implements BusinessPartnerDeta
 
 	@Override
 	@Schema(allowableValues = "COMPANY")
-	public BusinessPartnerType getType() {
-		return BusinessPartnerType.COMPANY;
+	public BusinessPartnerTypeResponse getType() {
+		return BusinessPartnerTypeResponse.COMPANY;
 	}
 }

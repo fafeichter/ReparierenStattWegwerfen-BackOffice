@@ -35,7 +35,7 @@ public class BusinessPartnerPersonResponse implements BusinessPartnerResponse {
 
 	@Override
 	@Schema(allowableValues = "PERSON")
-	public BusinessPartnerType getType() {
-		return BusinessPartnerType.PERSON;
+	public BusinessPartnerTypeResponse getType() {
+		return BusinessPartnerTypeResponse.PERSON;
 	}
 }

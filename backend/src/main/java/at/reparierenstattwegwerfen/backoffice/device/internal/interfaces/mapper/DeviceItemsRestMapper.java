@@ -1,8 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.grade.DeviceGradeSummary;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.notes.DeviceNoteSummary;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.spareparts.DeviceSparePartSummary;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.grade.DeviceGradeSummary;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.notes.DeviceNoteSummary;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.spareparts.DeviceSparePartSummary;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceGradeResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceNoteResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSparePartResponse;
@@ -17,15 +17,9 @@ import java.util.List;
 @Mapper
 public interface DeviceItemsRestMapper {
 
-	DeviceGradeResponse toGradeResponse(DeviceGradeSummary item);
-
 	List<DeviceGradeResponse> toGradeResponses(List<DeviceGradeSummary> items);
 
-	DeviceNoteResponse toNoteResponse(DeviceNoteSummary item);
-
 	List<DeviceNoteResponse> toNoteResponses(List<DeviceNoteSummary> items);
-
-	DeviceSparePartResponse toSparePartResponse(DeviceSparePartSummary item);
 
 	List<DeviceSparePartResponse> toSparePartResponses(List<DeviceSparePartSummary> items);
 }

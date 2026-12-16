@@ -1,13 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.businesspartner.DeviceBusinessPartnerCompanyUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.businesspartner.DeviceBusinessPartnerCompanyUseCase;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.CreateBusinessPartnerCompanyBuyerRequest;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
-import at.reparierenstattwegwerfen.backoffice.springsupport.Actors;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -22,12 +20,12 @@ public class DeviceBusinessPartnerCompanyController {
 	private final DeviceBusinessPartnerCompanyUseCase deviceBusinessPartnerCompanyUseCase;
 	private final DeviceCommandRestMapper commandMapper;
 
-	@PostMapping("/devices/{deviceId}/businesspartners/company/buyer")
+	@PostMapping("/devices/{deviceId}/business-partners/company/buyer")
 	public void createBuyerBusinessPartnerCompanyForDevice(
 		@PathVariable Integer deviceId,
 		@Valid @RequestBody CreateBusinessPartnerCompanyBuyerRequest businessPartnerCompany,
-		@AuthenticationPrincipal UserDetails currentUser) {
+		Actor actor) {
 		deviceBusinessPartnerCompanyUseCase.createBusinessPartnerCompanyBuyerForDevice(deviceId,
-			commandMapper.toCommand(businessPartnerCompany), Actors.from(currentUser));
+			commandMapper.toCommand(businessPartnerCompany), actor);
 	}
 }

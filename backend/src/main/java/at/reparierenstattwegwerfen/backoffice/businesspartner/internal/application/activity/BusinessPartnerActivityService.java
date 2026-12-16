@@ -3,8 +3,6 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.applicat
 import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBuyerAssigned;
 import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBuyerRemoved;
 import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceSellerAssigned;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.activity.BusinessPartnerActivityUseCase;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.activity.BusinessPartnerActivityView;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivity;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityCreated;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityRepository;
@@ -12,7 +10,7 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.ac
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityTypeRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerAddressChanged;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerCreated;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerEvent;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.AbstractBusinessPartnerEvent;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerMarkedAsScammer;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerNameChanged;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerRepository;
@@ -91,20 +89,20 @@ public class BusinessPartnerActivityService implements BusinessPartnerActivityUs
 
 	@Transactional(readOnly = true)
 	@Override
-	public List<BusinessPartnerActivityView> getActivitiesForBusinessPartner(Integer businessPartnerId) {
+	public List<BusinessPartnerActivityDetails> getActivitiesForBusinessPartner(Integer businessPartnerId) {
 		return businessPartnerActivityRepository.getAllByBusinessPartnerId(businessPartnerId)
 			.stream()
-			.map(this::toView)
+			.map(this::toDetails)
 			.toList();
 	}
 
 	@Transactional(readOnly = true)
 	@Override
-	public BusinessPartnerActivityView getActivity(Integer businessPartnerActivityId) {
-		return toView(businessPartnerActivityRepository.getById(businessPartnerActivityId));
+	public BusinessPartnerActivityDetails getActivity(Integer businessPartnerActivityId) {
+		return toDetails(businessPartnerActivityRepository.getById(businessPartnerActivityId));
 	}
 
-	private void record(BusinessPartnerEvent event, int activityTypeId, String name) {
+	private void record(AbstractBusinessPartnerEvent event, int activityTypeId, String name) {
 		saveActivity(BusinessPartnerActivity.record(
 			event.getOccurredAt(), event.getActor(), event.getBusinessPartnerId(), activityType(activityTypeId), name));
 	}
@@ -122,8 +120,8 @@ public class BusinessPartnerActivityService implements BusinessPartnerActivityUs
 		events.publishEvent(businessPartnerActivityCreatedEvent);
 	}
 
-	private BusinessPartnerActivityView toView(BusinessPartnerActivity activity) {
-		return BusinessPartnerActivityView.builder()
+	private BusinessPartnerActivityDetails toDetails(BusinessPartnerActivity activity) {
+		return BusinessPartnerActivityDetails.builder()
 			.businessPartnerActivityId(activity.getId())
 			.businessPartnerId(activity.getBusinessPartnerId())
 			.action(activity.getActivityType().getName())

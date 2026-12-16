@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.model.internal.application.port.in.ModelColorUseCase;
+import at.reparierenstattwegwerfen.backoffice.model.internal.application.color.ModelColorUseCase;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.dtos.NamedIdResponse;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.mapper.ModelRestMapper;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +23,7 @@ public class ModelColorController {
 	private final ModelColorUseCase modelColorUseCase;
 	private final ModelRestMapper mapper;
 
-	@GetMapping("/")
+	@GetMapping
 	public List<NamedIdResponse> getColorsForModel(@PathVariable Integer modelId) {
 		return mapper.toNamedIdResponses(modelColorUseCase.getColorsForModel(modelId));
 	}

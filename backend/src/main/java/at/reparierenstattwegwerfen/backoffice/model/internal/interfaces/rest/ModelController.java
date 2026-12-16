@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.model.internal.application.port.in.ModelUseCase;
+import at.reparierenstattwegwerfen.backoffice.model.internal.application.model.ModelUseCase;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.dtos.ModelDetailResponse;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.dtos.ModelResponse;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.mapper.ModelRestMapper;

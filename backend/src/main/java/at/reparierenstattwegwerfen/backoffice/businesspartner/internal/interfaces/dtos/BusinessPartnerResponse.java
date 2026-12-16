@@ -28,7 +28,7 @@ import jakarta.validation.constraints.NotNull;
 public sealed interface BusinessPartnerResponse permits BusinessPartnerPersonResponse, BusinessPartnerCompanyResponse {
 
 	@NotNull
-	BusinessPartnerType getType();
+	BusinessPartnerTypeResponse getType();
 
 	Integer getId();
 

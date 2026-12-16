@@ -3,6 +3,8 @@ package at.reparierenstattwegwerfen.backoffice.springsupport;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.SortOrder;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
@@ -15,10 +17,8 @@ import java.util.List;
  * @author Fabian Feichter
  * @since 15.12.2026
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class PageMapper {
-
-	private PageMapper() {
-	}
 
 	public static PageQuery toQuery(Pageable pageable) {
 		List<SortOrder> sort = pageable.getSort()

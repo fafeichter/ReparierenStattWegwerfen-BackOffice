@@ -1,9 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.selling;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.DomainEventPublisher;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingAccessoriesUseCase;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.DeviceSellingAccessoriesView;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.selling.UpdateDeviceSellingAccessoriesCommand;
+import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.SellingAccessories;
@@ -25,10 +22,10 @@ public class DeviceSellingAccessoriesService implements DeviceSellingAccessories
 
 	@Transactional(readOnly = true)
 	@Override
-	public DeviceSellingAccessoriesView getSellingAccessoriesForDevice(Integer deviceId) {
+	public DeviceSellingAccessoriesDetails getSellingAccessoriesForDevice(Integer deviceId) {
 		Device device = deviceRepository.getById(deviceId);
 
-		return DeviceSellingAccessoriesView.builder()
+		return DeviceSellingAccessoriesDetails.builder()
 			.charger(device.getSellingAccessoryCharger())
 			.chargingCable(device.getSellingAccessoryChargingCable())
 			.originalPackaging(device.getSellingAccessoryOriginalPackaging())

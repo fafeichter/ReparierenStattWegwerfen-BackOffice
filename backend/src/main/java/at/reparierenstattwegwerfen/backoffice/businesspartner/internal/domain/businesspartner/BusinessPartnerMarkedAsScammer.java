@@ -9,7 +9,7 @@ import lombok.Getter;
  * @since 15.12.2026
  */
 @Getter
-public class BusinessPartnerMarkedAsScammer extends BusinessPartnerEvent {
+public class BusinessPartnerMarkedAsScammer extends AbstractBusinessPartnerEvent {
 
 	@Builder
 	public BusinessPartnerMarkedAsScammer(Actor actor, Integer businessPartnerId) {

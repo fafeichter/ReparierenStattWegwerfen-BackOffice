@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.activity.DeviceActivitySummary;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.activity.DeviceLastActivitySummary;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.activity.DeviceActivitySummary;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.activity.DeviceLastActivitySummary;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceActivityResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceLastActivityResponse;
 import org.mapstruct.Mapper;

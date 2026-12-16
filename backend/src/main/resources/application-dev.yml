@@ -25,7 +25,7 @@ spring:
     properties:
       hibernate:
         generate_statistics: true
-        session_factory.statement_inspector: at.reparierenstattwegwerfen.backoffice.databasemetrics.StatementCountingInspector
+        session_factory.statement_inspector: at.reparierenstattwegwerfen.backoffice.databasemetrics.internal.StatementCountingInspector
 
 logging:
   level:

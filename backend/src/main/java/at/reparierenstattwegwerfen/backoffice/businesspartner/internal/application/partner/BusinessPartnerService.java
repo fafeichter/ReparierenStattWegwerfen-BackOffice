@@ -1,13 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.partner;
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerLookupApi;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.BusinessPartnerEventPublisher;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.partner.BusinessPartnerUseCase;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.port.in.partner.BusinessPartnerView;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartner;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
+import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,8 +19,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class BusinessPartnerService implements BusinessPartnerUseCase, BusinessPartnerLookupApi {
 
 	private final BusinessPartnerRepository businessPartnerRepository;
-	private final BusinessPartnerViewMapper viewMapper;
-	private final BusinessPartnerEventPublisher eventPublisher;
+	private final BusinessPartnerDetailsMapper detailsMapper;
+	private final DomainEventPublisher eventPublisher;
 
 	@Transactional(readOnly = true)
 	@Override
@@ -32,8 +30,8 @@ public class BusinessPartnerService implements BusinessPartnerUseCase, BusinessP
 
 	@Transactional(readOnly = true)
 	@Override
-	public BusinessPartnerView getDetails(Integer businessPartnerId) {
-		return viewMapper.toView(businessPartnerRepository.getByIdWithAddress(businessPartnerId));
+	public BusinessPartnerDetails getDetails(Integer businessPartnerId) {
+		return detailsMapper.toDetails(businessPartnerRepository.getByIdWithAddress(businessPartnerId));
 	}
 
 	@Transactional
@@ -42,7 +40,7 @@ public class BusinessPartnerService implements BusinessPartnerUseCase, BusinessP
 		BusinessPartner businessPartner = businessPartnerRepository.getById(businessPartnerId);
 		businessPartner.markAsScammer(actor);
 		businessPartnerRepository.save(businessPartner);
-		eventPublisher.publishPendingEvents(businessPartner);
+		eventPublisher.publishEventsOf(businessPartner);
 	}
 
 	@Transactional
@@ -51,6 +49,6 @@ public class BusinessPartnerService implements BusinessPartnerUseCase, BusinessP
 		BusinessPartner businessPartner = businessPartnerRepository.getById(businessPartnerId);
 		businessPartner.unmarkAsScammer(actor);
 		businessPartnerRepository.save(businessPartner);
-		eventPublisher.publishPendingEvents(businessPartner);
+		eventPublisher.publishEventsOf(businessPartner);
 	}
 }

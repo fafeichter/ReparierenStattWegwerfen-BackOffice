@@ -1,8 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.tags;
 
 import at.reparierenstattwegwerfen.backoffice.model.ModelApi;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.DomainEventPublisher;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.port.in.tags.DeviceTagsUseCase;
+import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTag;
@@ -47,7 +46,7 @@ public class DeviceTagsService implements DeviceTagsUseCase {
 	@Transactional
 	@Override
 	public void removeTagFromDevice(Integer deviceId, Integer oldDeviceTagId, Actor actor) {
-		deviceTagAssignmentRepository.deleteAllByTagId(oldDeviceTagId);
+		deviceTagAssignmentRepository.deleteByDeviceIdAndTagId(deviceId, oldDeviceTagId);
 
 		eventPublisher.publish(DeviceTagRemoved.builder()
 			.actor(actor)
