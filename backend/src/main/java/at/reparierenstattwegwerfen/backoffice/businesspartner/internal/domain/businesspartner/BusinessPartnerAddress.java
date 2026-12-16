@@ -3,6 +3,8 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.b
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressCountry;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressFromShippingLabel;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -11,6 +13,8 @@ import lombok.Getter;
  * @since 15.12.2026
  */
 @Getter
+@Builder(builderMethodName = "reconstitute")
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
 public class BusinessPartnerAddress implements NamedId {
 
 	private final Integer id;
@@ -19,17 +23,6 @@ public class BusinessPartnerAddress implements NamedId {
 	private String zipCode;
 	private String city;
 	private BusinessPartnerAddressCountry country;
-
-	@Builder(builderMethodName = "reconstitute")
-	private BusinessPartnerAddress(Integer id, String street, String houseNumber, String zipCode, String city,
-								   BusinessPartnerAddressCountry country) {
-		this.id = id;
-		this.street = street;
-		this.houseNumber = houseNumber;
-		this.zipCode = zipCode;
-		this.city = city;
-		this.country = country;
-	}
 
 	public static BusinessPartnerAddress create(String street, String houseNumber, String zipCode, String city,
 												BusinessPartnerAddressCountry country) {

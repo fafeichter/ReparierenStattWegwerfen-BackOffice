@@ -2,6 +2,8 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.b
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainEvent;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 /**
@@ -9,13 +11,9 @@ import lombok.Getter;
  * @since 15.12.2026
  */
 @Getter
+@AllArgsConstructor(access = AccessLevel.PROTECTED)
 public abstract class AbstractBusinessPartnerEvent extends DomainEvent {
 
 	private final Actor actor;
 	private final Integer businessPartnerId;
-
-	protected AbstractBusinessPartnerEvent(Actor actor, Integer businessPartnerId) {
-		this.actor = actor;
-		this.businessPartnerId = businessPartnerId;
-	}
 }

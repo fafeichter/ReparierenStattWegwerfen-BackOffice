@@ -18,9 +18,4 @@ public class BatteryHealthRequest {
 
 	@Positive
 	Integer cycleCount;
-
-	public BatteryHealthRequest(Integer maximumCapacity, Integer cycleCount) {
-		this.maximumCapacity = maximumCapacity;
-		this.cycleCount = cycleCount;
-	}
 }

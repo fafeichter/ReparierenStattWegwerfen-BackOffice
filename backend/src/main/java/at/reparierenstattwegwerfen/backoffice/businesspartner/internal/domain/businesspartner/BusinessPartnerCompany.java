@@ -25,9 +25,4 @@ public final class BusinessPartnerCompany extends BusinessPartner {
 												String contactLastName, BusinessPartnerAddress address) {
 		return new BusinessPartnerCompany(null, name, uid, contactFirstName, contactLastName, null, null, null, address);
 	}
-
-	@Override
-	public String getName() {
-		return name;
-	}
 }
