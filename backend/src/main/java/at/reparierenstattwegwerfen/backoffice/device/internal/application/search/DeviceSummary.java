@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import lombok.Builder;
 import lombok.Value;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -19,6 +20,6 @@ public class DeviceSummary {
 	NamedIdRef appleSilicon;
 	NamedIdRef unifiedMemory;
 	NamedIdRef storage;
-	Double earning;
+	BigDecimal earning;
 	LocalDateTime lastActivity;
 }

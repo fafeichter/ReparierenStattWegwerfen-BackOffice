@@ -13,6 +13,8 @@ import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.event.TransactionalEventListener;
 
+import java.math.BigDecimal;
+
 /**
  * @author Fabian Feichter
  * @since 09.12.2026
@@ -33,7 +35,7 @@ public class DeviceEarningsWebSocketPublisher {
 	})
 	void on(AbstractDeviceActivityEvent event) {
 		Integer deviceId = event.getDeviceId();
-		Double deviceEarnings = deviceEarningsUseCase.getDeviceEarnings(deviceId);
+		BigDecimal deviceEarnings = deviceEarningsUseCase.getDeviceEarnings(deviceId);
 
 		template.convertAndSend("/topic/devices/" + deviceId + "/earnings", deviceEarnings);
 	}

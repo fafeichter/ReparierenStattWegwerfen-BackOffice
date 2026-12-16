@@ -4,6 +4,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -21,7 +22,7 @@ public class DeviceSparePartResponse {
 	private final String name;
 
 	@NotNull
-	private final Double priceNetto;
+	private final BigDecimal priceNetto;
 
 	@NotNull
 	private final LocalDateTime date;

@@ -196,4 +196,45 @@ class BusinessPartnerTests {
 	void asGoodAsNewIdIsOne() {
 		assertThat(BusinessPartner.AS_GOOD_AS_NEW_ID).isEqualTo(1);
 	}
+
+	@Test
+	void restorePersistedAddressLetsLazyEventsSeeTheGeneratedAddressId() {
+		BusinessPartnerAddress unsaved = BusinessPartnerAddress.reconstitute().build();
+		BusinessPartnerPerson person = BusinessPartnerPerson.create("Erika", "Musterfrau", unsaved, ACTOR);
+
+		person.restorePersistedAddress(BusinessPartnerAddress.reconstitute().id(77).build());
+
+		assertThat(person.getAddress().getId()).isEqualTo(77);
+		List<DomainEvent> events = person.pullDomainEvents(42);
+		assertThat(events).hasSize(2);
+		assertThat(((BusinessPartnerAddressChanged) events.get(1)).getBusinessPartnerAddressId()).isEqualTo(77);
+	}
+
+	@Test
+	void companyCreationKeepsContactDataAndRecordsAddressChangeWhenAddressGiven() {
+		BusinessPartnerAddress address = BusinessPartnerAddress.reconstitute().id(5).build();
+
+		BusinessPartnerCompany company = BusinessPartnerCompany.create("ACME", "ATU123", "Max", "Mustermann", address, ACTOR);
+
+		assertThat(company.getUid()).isEqualTo("ATU123");
+		assertThat(company.getTelephone()).isNull();
+		assertThat(company.getEmail()).isNull();
+		assertThat(company.getAddress()).isSameAs(address);
+		assertThat(company.pullDomainEvents(3))
+			.extracting(DomainEvent::getClass)
+			.containsExactly(BusinessPartnerCreated.class, BusinessPartnerAddressChanged.class);
+	}
+
+	@Test
+	void scammerFlagCanBeToggledRepeatedly() {
+		BusinessPartnerPerson person = personWithId(7, null);
+
+		person.markAsScammer(ACTOR);
+		person.markAsScammer(ACTOR);
+		assertThat(person.isScammer()).isTrue();
+
+		person.unmarkAsScammer(ACTOR);
+		assertThat(person.isScammer()).isFalse();
+		assertThat(person.pullDomainEvents()).hasSize(3);
+	}
 }

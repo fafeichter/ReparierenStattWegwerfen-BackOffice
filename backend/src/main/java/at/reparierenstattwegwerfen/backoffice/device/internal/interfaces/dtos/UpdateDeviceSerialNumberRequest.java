@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos;
 
+import jakarta.validation.constraints.Size;
 import lombok.Value;
 
 /**
@@ -9,5 +10,6 @@ import lombok.Value;
 @Value
 public class UpdateDeviceSerialNumberRequest {
 
+	@Size(max = 12)
 	String serialNumber;
 }

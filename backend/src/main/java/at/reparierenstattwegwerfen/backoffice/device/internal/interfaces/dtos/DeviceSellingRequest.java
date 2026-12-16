@@ -5,6 +5,7 @@ import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Positive;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
@@ -16,7 +17,7 @@ public class DeviceSellingRequest {
 
 	@NotNull
 	@Positive
-	private Double sellingPrice;
+	private BigDecimal sellingPrice;
 
 	@NotNull
 	@PastOrPresent

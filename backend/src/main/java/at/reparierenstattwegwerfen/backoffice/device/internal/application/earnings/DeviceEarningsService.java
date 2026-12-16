@@ -10,6 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -25,10 +26,10 @@ public class DeviceEarningsService implements DeviceEarningsUseCase {
 
 	@Transactional(readOnly = true)
 	@Override
-	public Double getDeviceEarnings(Integer deviceId) {
+	public BigDecimal getDeviceEarnings(Integer deviceId) {
 		Device device = deviceRepository.getById(deviceId);
 		List<DeviceInstalledSparePart> spareParts = deviceInstalledSparePartRepository.findAllByDeviceId(deviceId);
 
-		return Money.toDouble(new DeviceEarning(device, spareParts).getEarning());
+		return Money.toBigDecimal(new DeviceEarning(device, spareParts).getEarning());
 	}
 }

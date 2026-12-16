@@ -13,37 +13,38 @@ import static org.assertj.core.api.Assertions.assertThat;
 class MoneyTests {
 
 	@Test
-	void roundTripsDoubleExactly() {
-		assertThat(Money.of(19.99).toDouble()).isEqualTo(19.99);
-		assertThat(Money.toDouble(Money.of(0.1))).isEqualTo(0.1);
+	void keepsDecimalAmountsExactly() {
+		assertThat(Money.of("19.99").getAmount()).isEqualTo(new BigDecimal("19.99"));
+		assertThat(Money.of("0.1")).isEqualTo(Money.of(new BigDecimal("0.10")));
+		assertThat(Money.of("0.10").add(Money.of("0.20"))).isEqualTo(Money.of("0.30"));
 	}
 
 	@Test
 	void nullSafeConversions() {
-		assertThat(Money.of((Double) null)).isNull();
-		assertThat(Money.toDouble(null)).isNull();
+		assertThat(Money.of((String) null)).isNull();
+		assertThat(Money.of((BigDecimal) null)).isNull();
 	}
 
 	@Test
 	void equalityIsValueBased() {
-		assertThat(Money.of(5.0)).isEqualTo(Money.of(5.0));
+		assertThat(Money.of("5.0")).isEqualTo(Money.of("5.0"));
 	}
 
 	@Test
 	void zeroIsNeutralForAddAndSubtract() {
-		assertThat(Money.ZERO.add(Money.of(2.5))).isEqualTo(Money.of(2.5));
-		assertThat(Money.ZERO.subtract(Money.of(2.5))).isEqualTo(Money.of(-2.5));
+		assertThat(Money.ZERO.add(Money.of("2.5"))).isEqualTo(Money.of("2.5"));
+		assertThat(Money.ZERO.subtract(Money.of("2.5"))).isEqualTo(Money.of("-2.5"));
 		assertThat(Money.ZERO.isNegative()).isFalse();
 	}
 
 	@Test
 	void toBigDecimalIsNullSafeAndKeepsScaleTwo() {
 		assertThat(Money.toBigDecimal(null)).isNull();
-		assertThat(Money.toBigDecimal(Money.of(5.0)).toPlainString()).isEqualTo("5.00");
+		assertThat(Money.toBigDecimal(Money.of("5.0")).toPlainString()).isEqualTo("5.00");
 	}
 
 	@Test
 	void roundsHalfUpToCents() {
-		assertThat(Money.of(new BigDecimal("0.005"))).isEqualTo(Money.of(0.01));
+		assertThat(Money.of(new BigDecimal("0.005"))).isEqualTo(Money.of("0.01"));
 	}
 }

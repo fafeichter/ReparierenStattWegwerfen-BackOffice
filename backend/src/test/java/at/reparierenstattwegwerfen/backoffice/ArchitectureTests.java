@@ -363,6 +363,7 @@ class ArchitectureTests {
 			.that().resideInAnyPackage(MODULE_ROOT_PACKAGES)
 			.and().areInterfaces()
 			.and().areNotAnnotations()
+			.and().haveSimpleNameNotEndingWith("package-info")
 			.should().haveSimpleNameEndingWith("Api")
 			.because("the interfaces a module exposes to other modules are called <Something>Api")
 			.allowEmptyShould(true)

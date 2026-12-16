@@ -33,8 +33,8 @@ public class DeviceHardwareController {
 
 	@PutMapping("/serial-number")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
-	public void updateSerialNumber(@PathVariable Integer deviceId, @RequestBody UpdateDeviceSerialNumberRequest request,
-								   Actor actor) {
+	public void updateSerialNumber(@PathVariable Integer deviceId,
+								   @Valid @RequestBody UpdateDeviceSerialNumberRequest request, Actor actor) {
 		deviceHardwareUseCase.updateSerialNumber(deviceId, request.getSerialNumber(), actor);
 	}
 }

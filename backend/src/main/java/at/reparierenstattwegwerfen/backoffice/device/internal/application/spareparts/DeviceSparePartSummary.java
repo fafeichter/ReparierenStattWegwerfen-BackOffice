@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.spare
 import lombok.Builder;
 import lombok.Value;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -14,6 +15,6 @@ import java.time.LocalDateTime;
 public class DeviceSparePartSummary {
 	Integer deviceSparePartId;
 	String name;
-	Double priceNetto;
+	BigDecimal priceNetto;
 	LocalDateTime date;
 }

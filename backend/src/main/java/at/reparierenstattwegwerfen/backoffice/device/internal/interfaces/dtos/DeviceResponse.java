@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos;
 import lombok.Builder;
 import lombok.Data;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -19,6 +20,6 @@ public class DeviceResponse {
 	private NamedIdResponse appleSilicon;
 	private NamedIdResponse unifiedMemory;
 	private NamedIdResponse storage;
-	private Double earning;
+	private BigDecimal earning;
 	private LocalDateTime lastActivity;
 }

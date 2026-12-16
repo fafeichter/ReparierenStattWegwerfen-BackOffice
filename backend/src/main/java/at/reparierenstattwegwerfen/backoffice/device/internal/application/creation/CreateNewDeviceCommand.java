@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.creat
 import lombok.Builder;
 import lombok.Value;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
@@ -20,7 +21,7 @@ public class CreateNewDeviceCommand {
 	Integer modelAppleSiliconUnifiedMemoryId;
 	Integer modelStorageId;
 	String serialNumber;
-	Double purchasePrice;
+	BigDecimal purchasePrice;
 	LocalDate buyingDate;
 	String defect;
 	Integer batteryMaximumCapacity;

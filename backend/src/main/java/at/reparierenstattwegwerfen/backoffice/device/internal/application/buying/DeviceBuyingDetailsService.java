@@ -26,7 +26,7 @@ public class DeviceBuyingDetailsService implements DeviceBuyingDetailsUseCase {
 
 		return DeviceBuyingDetails.builder()
 			.url(device.getUrl())
-			.price(Money.toDouble(device.getPurchasePrice()))
+			.price(Money.toBigDecimal(device.getPurchasePrice()))
 			.seller(businessPartnerLookupApi.getBusinessPartner(device.getSellerBusinessPartnerId()))
 			.date(device.getBuyingDate())
 			.build();

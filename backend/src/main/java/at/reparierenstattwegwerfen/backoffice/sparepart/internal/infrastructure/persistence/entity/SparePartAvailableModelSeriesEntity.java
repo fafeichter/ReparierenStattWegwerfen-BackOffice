@@ -16,7 +16,7 @@ public class SparePartAvailableModelSeriesEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "spare_part_available_model_series")
+	@Column(name = "spare_part_available_model_series_id")
 	private Integer id;
 
 	@ManyToOne(fetch = FetchType.LAZY)

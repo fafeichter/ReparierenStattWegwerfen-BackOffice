@@ -31,7 +31,11 @@ export class SpareParts {
 
   sparePartEditModeActive = signal<boolean>(false);
   readonly totalSparePartsCost = computed(() => {
-    return this.deviceSpareParts().reduce((sum, part) => sum + part.priceNetto, 0);
+    const totalCents = this.deviceSpareParts().reduce(
+      (sum, part) => sum + Math.round(part.priceNetto * 100),
+      0,
+    );
+    return totalCents / 100;
   });
   private deviceSparePartsApi = inject(DeviceSparePartsControllerService);
   private readonly deviceSparePartsResource = this.deviceSparePartsApi.getDeviceSparePartsResource(

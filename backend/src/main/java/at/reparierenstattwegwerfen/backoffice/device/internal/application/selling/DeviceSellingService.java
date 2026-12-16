@@ -31,7 +31,7 @@ public class DeviceSellingService implements DeviceSellingUseCase {
 		Optional<Integer> buyerBusinessPartnerId = Optional.ofNullable(device.getBuyerBusinessPartnerId());
 
 		return DeviceSellingDetails.builder()
-			.price(Money.toDouble(device.getSellingPrice()))
+			.price(Money.toBigDecimal(device.getSellingPrice()))
 			.buyer(buyerBusinessPartnerId.map(businessPartnerLookupApi::getBusinessPartner).orElse(null))
 			.date(device.getSellingDate())
 			.build();

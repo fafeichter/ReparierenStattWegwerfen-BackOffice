@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.math.BigDecimal;
+
 /**
  * @author Fabian Feichter
  * @since 31.10.2026
@@ -19,7 +21,7 @@ public class DeviceEarningsController {
 	private final DeviceEarningsUseCase deviceEarningsUseCase;
 
 	@GetMapping
-	public Double getDeviceEarnings(@PathVariable Integer deviceId) {
+	public BigDecimal getDeviceEarnings(@PathVariable Integer deviceId) {
 		return deviceEarningsUseCase.getDeviceEarnings(deviceId);
 	}
 }

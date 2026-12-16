@@ -22,8 +22,8 @@ public final class Money {
 		this.amount = amount.setScale(SCALE, RoundingMode.HALF_UP);
 	}
 
-	public static Money of(Double amount) {
-		return amount == null ? null : new Money(BigDecimal.valueOf(amount));
+	public static Money of(String amount) {
+		return amount == null ? null : new Money(new BigDecimal(amount));
 	}
 
 	public static Money of(BigDecimal amount) {
@@ -32,14 +32,6 @@ public final class Money {
 
 	public static BigDecimal toBigDecimal(Money money) {
 		return money == null ? null : money.amount;
-	}
-
-	public static Double toDouble(Money money) {
-		return money == null ? null : money.toDouble();
-	}
-
-	public Double toDouble() {
-		return amount.doubleValue();
 	}
 
 	public Money add(Money other) {

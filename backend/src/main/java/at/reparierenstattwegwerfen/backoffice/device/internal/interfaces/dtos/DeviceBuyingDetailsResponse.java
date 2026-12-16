@@ -5,6 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import org.hibernate.validator.constraints.URL;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
@@ -20,7 +21,7 @@ public class DeviceBuyingDetailsResponse {
 	private final String url;
 
 	@NotNull
-	private final Double price;
+	private final BigDecimal price;
 
 	@NotNull
 	private final NamedIdResponse seller;

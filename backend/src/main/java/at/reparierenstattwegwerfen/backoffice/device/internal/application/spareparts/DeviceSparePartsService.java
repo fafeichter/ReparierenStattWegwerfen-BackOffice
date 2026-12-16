@@ -43,7 +43,7 @@ public class DeviceSparePartsService implements DeviceSparePartsUseCase {
 				return DeviceSparePartSummary.builder()
 					.deviceSparePartId(deviceSparePart.getId())
 					.name(sparePart.getName())
-					.priceNetto(Money.toDouble(deviceSparePart.getPriceNet()))
+					.priceNetto(Money.toBigDecimal(deviceSparePart.getPriceNet()))
 					.date(deviceSparePart.getDate())
 					.build();
 			}).toList();

@@ -16,7 +16,7 @@ public class DeviceTagAvailableModelSeriesEntity {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name = "device_tag_available_model_series")
+	@Column(name = "device_tag_available_model_series_id")
 	private Integer id;
 
 	@ManyToOne(fetch = FetchType.LAZY)

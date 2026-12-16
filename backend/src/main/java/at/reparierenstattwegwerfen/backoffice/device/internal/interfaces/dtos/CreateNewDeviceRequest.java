@@ -5,6 +5,7 @@ import jakarta.validation.constraints.*;
 import lombok.Data;
 import org.hibernate.validator.constraints.URL;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
@@ -28,11 +29,12 @@ public class CreateNewDeviceRequest {
 	private final Integer modelAppleSiliconId;
 	private final Integer modelAppleSiliconUnifiedMemoryId;
 	private final Integer modelStorageId;
+	@Size(max = 12)
 	private final String serialNumber;
 
 	@NotNull
 	@Positive
-	private final Double purchasePrice;
+	private final BigDecimal purchasePrice;
 
 	@PastOrPresent
 	private final LocalDate buyingDate;

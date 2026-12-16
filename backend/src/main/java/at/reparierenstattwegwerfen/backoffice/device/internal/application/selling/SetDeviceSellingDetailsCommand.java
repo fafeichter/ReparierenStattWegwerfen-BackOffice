@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.selli
 import lombok.Builder;
 import lombok.Value;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
@@ -12,6 +13,6 @@ import java.time.LocalDate;
 @Value
 @Builder
 public class SetDeviceSellingDetailsCommand {
-	Double sellingPrice;
+	BigDecimal sellingPrice;
 	LocalDate sellingDate;
 }

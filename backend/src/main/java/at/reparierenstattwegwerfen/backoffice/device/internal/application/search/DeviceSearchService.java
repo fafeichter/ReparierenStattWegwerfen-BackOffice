@@ -63,7 +63,7 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 					.appleSilicon(modelLookup.appleSilicon(device))
 					.unifiedMemory(modelLookup.unifiedMemory(device))
 					.storage(modelLookup.storage(device))
-					.earning(Money.toDouble(deviceEarning.getEarning()))
+					.earning(Money.toBigDecimal(deviceEarning.getEarning()))
 					.lastActivity(lastActivityByDevice.get(device.getId()))
 					.build();
 			});

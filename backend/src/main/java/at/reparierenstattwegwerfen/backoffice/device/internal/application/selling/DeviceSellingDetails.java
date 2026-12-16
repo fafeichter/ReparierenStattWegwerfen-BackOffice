@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import lombok.Builder;
 import lombok.Value;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
@@ -13,7 +14,7 @@ import java.time.LocalDate;
 @Value
 @Builder
 public class DeviceSellingDetails {
-	Double price;
+	BigDecimal price;
 	NamedIdRef buyer;
 	LocalDate date;
 }
