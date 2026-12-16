@@ -14,10 +14,8 @@ import java.math.RoundingMode;
 @EqualsAndHashCode
 public final class Money {
 
-	private static final int SCALE = 2;
-
 	public static final Money ZERO = new Money(BigDecimal.ZERO);
-
+	private static final int SCALE = 2;
 	private final BigDecimal amount;
 
 	private Money(BigDecimal amount) {

@@ -175,6 +175,19 @@ public class Device extends AggregateRoot implements NamedId {
 		return device;
 	}
 
+	private static void validate(DeviceRegistration registration) {
+		Objects.requireNonNull(registration.getModelId(), "modelId must not be null");
+		Objects.requireNonNull(registration.getCreatedStatus(), "createdStatus must not be null");
+		Objects.requireNonNull(registration.getHardwareConfig(), "hardwareConfig must not be null");
+		Objects.requireNonNull(registration.getBatteryHealth(), "batteryHealth must not be null");
+		Objects.requireNonNull(registration.getReportedDefect(), "reportedDefect must not be null");
+		Objects.requireNonNull(registration.getSellerBusinessPartnerId(), "sellerBusinessPartnerId must not be null");
+		Objects.requireNonNull(registration.getPurchasePrice(), "purchasePrice must not be null");
+		if (registration.getPurchasePrice().isNegative()) {
+			throw new IllegalArgumentException("Purchase price must not be negative");
+		}
+	}
+
 	@Override
 	public String getName() {
 		return "#" + getId();
@@ -419,19 +432,6 @@ public class Device extends AggregateRoot implements NamedId {
 
 		recordAll(deferred);
 		return true;
-	}
-
-	private static void validate(DeviceRegistration registration) {
-		Objects.requireNonNull(registration.getModelId(), "modelId must not be null");
-		Objects.requireNonNull(registration.getCreatedStatus(), "createdStatus must not be null");
-		Objects.requireNonNull(registration.getHardwareConfig(), "hardwareConfig must not be null");
-		Objects.requireNonNull(registration.getBatteryHealth(), "batteryHealth must not be null");
-		Objects.requireNonNull(registration.getReportedDefect(), "reportedDefect must not be null");
-		Objects.requireNonNull(registration.getSellerBusinessPartnerId(), "sellerBusinessPartnerId must not be null");
-		Objects.requireNonNull(registration.getPurchasePrice(), "purchasePrice must not be null");
-		if (registration.getPurchasePrice().isNegative()) {
-			throw new IllegalArgumentException("Purchase price must not be negative");
-		}
 	}
 
 	public void confirmReportedDefect(Actor actor) {
