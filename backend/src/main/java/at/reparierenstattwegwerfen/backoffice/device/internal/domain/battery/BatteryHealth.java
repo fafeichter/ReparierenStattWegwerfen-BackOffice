@@ -2,6 +2,10 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery;
 
 import lombok.Value;
 
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode.NOT_REPLACED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode.REPLACED_SERVICE_RECOMMENDED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode.REPLACED_VOLUNTARILY;
+
 /**
  * @author Fabian Feichter
  * @since 07.07.2026
@@ -18,18 +22,18 @@ public class BatteryHealth {
 
 		if (maximumCapacity != null && maximumCapacity < 80 || cycleCount != null && cycleCount > 1000) {
 			// "Service empfohlen"
-			return DeviceBatteryStatusCode.REPLACED_SERVICE_RECOMMENDED;
+			return REPLACED_SERVICE_RECOMMENDED;
 		}
 
 		if (maximumCapacity != null && maximumCapacity >= 85 && cycleCount != null) {
 			// Nicht getauscht
-			return DeviceBatteryStatusCode.NOT_REPLACED;
+			return NOT_REPLACED;
 		}
 
 		if (maximumCapacity != null) {
 			if (maximumCapacity < 85) {
 				// Freiwillig getauscht
-				return DeviceBatteryStatusCode.REPLACED_VOLUNTARILY;
+				return REPLACED_VOLUNTARILY;
 			}
 		}
 

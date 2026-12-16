@@ -9,6 +9,9 @@ import org.springframework.stereotype.Repository;
 import java.util.Collection;
 import java.util.List;
 
+import static at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode.IPADS;
+import static at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode.MACBOOKS;
+
 /**
  * @author Fabian Feichter
  * @since 20.06.2026
@@ -39,10 +42,10 @@ public interface SpringDataModelAppleSiliconRepository extends JpaRepository<Mod
 	List<ModelAppleSiliconEntity> getAppleSiliconsForSeries(Collection<ModelSeriesCode> seriesCodes);
 
 	default List<ModelAppleSiliconEntity> getAppleSiliconsForMacBooks() {
-		return getAppleSiliconsForSeries(ModelSeriesCode.MACBOOKS);
+		return getAppleSiliconsForSeries(MACBOOKS);
 	}
 
 	default List<ModelAppleSiliconEntity> getAppleSiliconsForIPads() {
-		return getAppleSiliconsForSeries(ModelSeriesCode.IPADS);
+		return getAppleSiliconsForSeries(IPADS);
 	}
 }

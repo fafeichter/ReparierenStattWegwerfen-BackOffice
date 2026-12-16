@@ -9,6 +9,9 @@ import org.springframework.stereotype.Repository;
 import java.util.Collection;
 import java.util.List;
 
+import static at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode.IPADS;
+import static at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode.MACBOOKS;
+
 /**
  * @author Fabian Feichter
  * @since 20.06.2026
@@ -48,10 +51,10 @@ public interface SpringDataModelStorageRepository extends JpaRepository<ModelSto
 	List<ModelStorageEntity> getStoragesForSeries(Collection<ModelSeriesCode> seriesCodes);
 
 	default List<ModelStorageEntity> getStoragesForMacBooks() {
-		return getStoragesForSeries(ModelSeriesCode.MACBOOKS);
+		return getStoragesForSeries(MACBOOKS);
 	}
 
 	default List<ModelStorageEntity> getStoragesForIPads() {
-		return getStoragesForSeries(ModelSeriesCode.IPADS);
+		return getStoragesForSeries(IPADS);
 	}
 }

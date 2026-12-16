@@ -11,6 +11,9 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusClassificationCode.COMMON;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusClassificationCode.RARE;
+
 /**
  * @author Fabian Feichter
  * @since 20.06.2026
@@ -26,7 +29,7 @@ public interface SpringDataDeviceStatusRepository extends JpaRepository<DeviceSt
 	List<DeviceStatusEntity> findAllByClassificationIn(Collection<DeviceStatusClassificationCode> classifications);
 
 	default List<DeviceStatusEntity> getAllNonSystemStatus() {
-		return findAllByClassificationIn(List.of(DeviceStatusClassificationCode.COMMON, DeviceStatusClassificationCode.RARE));
+		return findAllByClassificationIn(List.of(COMMON, RARE));
 	}
 
 	Optional<DeviceStatusEntity> findByCode(DeviceStatusCode code);

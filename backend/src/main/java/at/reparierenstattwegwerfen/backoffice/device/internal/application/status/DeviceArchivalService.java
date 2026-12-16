@@ -4,13 +4,14 @@ import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.ARCHIVED;
 
 /**
  * @author Fabian Feichter
@@ -29,7 +30,7 @@ public class DeviceArchivalService {
 		List<Device> devicesToArchive = deviceRepository.findAllToArchive();
 
 		if (!devicesToArchive.isEmpty()) {
-			DeviceStatus archivedStatus = deviceStatusRepository.getByCode(DeviceStatusCode.ARCHIVED);
+			DeviceStatus archivedStatus = deviceStatusRepository.getByCode(ARCHIVED);
 
 			devicesToArchive.forEach(device -> {
 				device.archive(archivedStatus);

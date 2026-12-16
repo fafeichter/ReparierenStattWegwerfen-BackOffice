@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
 
+import static at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityTypeCode.MARKED_AS_SCAMMER;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
@@ -16,7 +17,7 @@ class BusinessPartnerActivityTests {
 	@Test
 	void recordCopiesAllValuesAndUsesUsernameAsActor() {
 		LocalDateTime date = LocalDateTime.of(2026, 12, 15, 10, 0);
-		BusinessPartnerActivityType type = BusinessPartnerActivityType.builder().id(6).code(BusinessPartnerActivityTypeCode.MARKED_AS_SCAMMER).name("Scammer").build();
+		BusinessPartnerActivityType type = BusinessPartnerActivityType.builder().id(6).code(MARKED_AS_SCAMMER).name("Scammer").build();
 
 		BusinessPartnerActivity activity = BusinessPartnerActivity.record(date, Actor.of("tester"), 3, type, "Max");
 

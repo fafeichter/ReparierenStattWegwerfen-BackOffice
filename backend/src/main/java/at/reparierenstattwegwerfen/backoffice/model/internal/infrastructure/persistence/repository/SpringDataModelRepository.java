@@ -10,6 +10,9 @@ import org.springframework.stereotype.Repository;
 import java.util.Collection;
 import java.util.List;
 
+import static at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode.IPADS;
+import static at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode.MACBOOKS;
+
 /**
  * @author Fabian Feichter
  * @since 09.06.2026
@@ -46,10 +49,10 @@ public interface SpringDataModelRepository extends JpaRepository<ModelEntity, In
 	List<ModelEntity> findAllBySeries(Collection<ModelSeriesCode> seriesCodes);
 
 	default List<ModelEntity> findAllMacBooks() {
-		return findAllBySeries(ModelSeriesCode.MACBOOKS);
+		return findAllBySeries(MACBOOKS);
 	}
 
 	default List<ModelEntity> findAllIPads() {
-		return findAllBySeries(ModelSeriesCode.IPADS);
+		return findAllBySeries(IPADS);
 	}
 }

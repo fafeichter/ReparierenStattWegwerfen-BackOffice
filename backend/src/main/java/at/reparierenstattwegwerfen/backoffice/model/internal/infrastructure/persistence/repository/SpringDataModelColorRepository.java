@@ -9,6 +9,9 @@ import org.springframework.stereotype.Repository;
 import java.util.Collection;
 import java.util.List;
 
+import static at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode.IPADS;
+import static at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode.MACBOOKS;
+
 /**
  * @author Fabian Feichter
  * @since 20.06.2026
@@ -39,10 +42,10 @@ public interface SpringDataModelColorRepository extends JpaRepository<ModelColor
 	List<ModelColorEntity> getColorsForSeries(Collection<ModelSeriesCode> seriesCodes);
 
 	default List<ModelColorEntity> getColorsForMacBooks() {
-		return getColorsForSeries(ModelSeriesCode.MACBOOKS);
+		return getColorsForSeries(MACBOOKS);
 	}
 
 	default List<ModelColorEntity> getColorsForIPads() {
-		return getColorsForSeries(ModelSeriesCode.IPADS);
+		return getColorsForSeries(IPADS);
 	}
 }

@@ -244,6 +244,7 @@ class ArchitectureTests {
 		classes()
 			.that().resideInAPackage("..internal.application..")
 			.and().areInterfaces()
+			.and().areNotAnnotations()
 			.should().haveSimpleNameEndingWith("UseCase")
 			.orShould().haveSimpleNameEndingWith("Port")
 			.orShould().haveSimpleNameEndingWith("Details")
@@ -268,6 +269,7 @@ class ArchitectureTests {
 	void restPayloadsAreNamedRequestOrResponse() {
 		classes()
 			.that().resideInAPackage("..internal.interfaces.dtos..")
+			.and().haveSimpleNameNotEndingWith("Builder")
 			.should().haveSimpleNameEndingWith("Request")
 			.orShould().haveSimpleNameEndingWith("Response")
 			.check(classes);

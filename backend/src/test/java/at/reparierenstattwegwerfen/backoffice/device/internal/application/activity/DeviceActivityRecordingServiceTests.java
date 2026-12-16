@@ -4,7 +4,6 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.De
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityCreated;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityType;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.DeviceSerialNumberChanged;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
@@ -12,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.context.ApplicationEventPublisher;
 
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.SERIAL_NUMBER_CHANGED;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
@@ -36,8 +36,8 @@ class DeviceActivityRecordingServiceTests {
 	@Test
 	void savesActivityAndPublishesCreatedEvent() {
 		DeviceActivityType type = DeviceActivityType.reconstitute()
-			.id(11).code(DeviceActivityTypeCode.SERIAL_NUMBER_CHANGED).name("Seriennummer").build();
-		when(activityTypeRepository.getByCode(DeviceActivityTypeCode.SERIAL_NUMBER_CHANGED)).thenReturn(type);
+			.id(11).code(SERIAL_NUMBER_CHANGED).name("Seriennummer").build();
+		when(activityTypeRepository.getByCode(SERIAL_NUMBER_CHANGED)).thenReturn(type);
 		when(activityRepository.save(any(DeviceActivity.class))).thenReturn(99);
 		DeviceSerialNumberChanged event = DeviceSerialNumberChanged.builder()
 			.actor(Actor.of("tester")).deviceId(5).serialNumber("ABC123").build();

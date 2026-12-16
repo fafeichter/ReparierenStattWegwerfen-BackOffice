@@ -11,6 +11,13 @@ import org.springframework.stereotype.Repository;
 import java.util.Collection;
 import java.util.List;
 
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.ARRIVED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.CREATED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.IN_REPAIR;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.OFFERED_FOR_SALE;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.REPAIRED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.SOLD;
+
 /**
  * @author Fabian Feichter
  * @since 20.06.2026
@@ -33,15 +40,15 @@ public interface SpringDataDeviceRepository extends JpaRepository<DeviceEntity, 
 	List<DeviceEntity> findAllWithStatusIn(Collection<DeviceStatusCode> statusCodes);
 
 	default List<DeviceEntity> getDevicesOrdered() {
-		return findAllWithStatusIn(List.of(DeviceStatusCode.CREATED));
+		return findAllWithStatusIn(List.of(CREATED));
 	}
 
 	default List<DeviceEntity> getDevicesToFinish() {
-		return findAllWithStatusIn(List.of(DeviceStatusCode.ARRIVED, DeviceStatusCode.IN_REPAIR, DeviceStatusCode.REPAIRED));
+		return findAllWithStatusIn(List.of(ARRIVED, IN_REPAIR, REPAIRED));
 	}
 
 	default List<DeviceEntity> getDevicesOfferedForSale() {
-		return findAllWithStatusIn(List.of(DeviceStatusCode.OFFERED_FOR_SALE));
+		return findAllWithStatusIn(List.of(OFFERED_FOR_SALE));
 	}
 
 	List<DeviceEntity> getByBuyerBusinessPartnerId(Integer sellerBusinessPartnerId);
@@ -54,7 +61,7 @@ public interface SpringDataDeviceRepository extends JpaRepository<DeviceEntity, 
 	List<DeviceEntity> findDevicesSoldBeforeOneYear(DeviceStatusCode soldStatus);
 
 	default List<DeviceEntity> findDevicesToArchive() {
-		return findDevicesSoldBeforeOneYear(DeviceStatusCode.SOLD);
+		return findDevicesSoldBeforeOneYear(SOLD);
 	}
 
 	@Query("""

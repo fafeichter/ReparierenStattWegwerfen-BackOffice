@@ -46,6 +46,36 @@ import org.springframework.transaction.event.TransactionalEventListener;
 
 import java.time.LocalDateTime;
 
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.ACCESSORIES_CHANGED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.APPLE_SILICON_CHANGED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.BATTERY_HEALTH_CHANGED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.BATTERY_STATUS_CHANGED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.BUYER_ASSIGNED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.BUYER_REMOVED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.BUYING_DATE_CHANGED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.COLOR_CHANGED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.CORRECTED_DEFECT_CHANGED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.DEVICE_CREATED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.GRADE_CHANGED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.INVOICE_NUMBER_ASSIGNED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.NOTE_ADDED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.NOTE_DELETED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.NOTE_EDITED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.REPORTED_DEFECT_CHANGED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.REPORTED_DEFECT_CONFIRMED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.REPORTED_DEFECT_NOT_CONFIRMED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.SELLER_ASSIGNED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.SELLING_DATE_CHANGED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.SELLING_PRICE_CHANGED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.SERIAL_NUMBER_CHANGED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.SPARE_PART_ADDED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.SPARE_PART_DELETED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.STATUS_CHANGED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.STORAGE_CHANGED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.TAG_ADDED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.TAG_REMOVED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.UNIFIED_MEMORY_CHANGED;
+
 /**
  * @author Fabian Feichter
  * @since 02.07.2026
@@ -61,151 +91,151 @@ public class DeviceActivityRecordingService {
 
 	@DeviceActivityListener
 	public void on(DeviceCreated event) {
-		record(event, DeviceActivityTypeCode.DEVICE_CREATED, describer.describeCreation(event.getDeviceId()));
+		record(event, DEVICE_CREATED, describer.describeCreation(event.getDeviceId()));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceStatusChanged event) {
-		record(event, DeviceActivityTypeCode.STATUS_CHANGED, describer.describe(event));
+		record(event, STATUS_CHANGED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceBatteryStatusChanged event) {
-		record(event, DeviceActivityTypeCode.BATTERY_STATUS_CHANGED, describer.describe(event));
+		record(event, BATTERY_STATUS_CHANGED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceGradeChanged event) {
-		record(event, DeviceActivityTypeCode.GRADE_CHANGED, describer.describe(event));
+		record(event, GRADE_CHANGED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceTagAdded event) {
-		record(event, DeviceActivityTypeCode.TAG_ADDED, describer.describe(event));
+		record(event, TAG_ADDED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceTagRemoved event) {
-		record(event, DeviceActivityTypeCode.TAG_REMOVED, describer.describe(event));
+		record(event, TAG_REMOVED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceAppleSiliconChanged event) {
-		record(event, DeviceActivityTypeCode.APPLE_SILICON_CHANGED, describer.describe(event));
+		record(event, APPLE_SILICON_CHANGED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceUnifiedMemoryChanged event) {
-		record(event, DeviceActivityTypeCode.UNIFIED_MEMORY_CHANGED, describer.describe(event));
+		record(event, UNIFIED_MEMORY_CHANGED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceStorageChanged event) {
-		record(event, DeviceActivityTypeCode.STORAGE_CHANGED, describer.describe(event));
+		record(event, STORAGE_CHANGED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceColorChanged event) {
-		record(event, DeviceActivityTypeCode.COLOR_CHANGED, describer.describe(event));
+		record(event, COLOR_CHANGED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceSerialNumberChanged event) {
-		record(event, DeviceActivityTypeCode.SERIAL_NUMBER_CHANGED, describer.describe(event));
+		record(event, SERIAL_NUMBER_CHANGED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceBatteryHealthChanged event) {
-		record(event, DeviceActivityTypeCode.BATTERY_HEALTH_CHANGED, describer.describe(event));
+		record(event, BATTERY_HEALTH_CHANGED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceReportedDefectChanged event) {
-		record(event, DeviceActivityTypeCode.REPORTED_DEFECT_CHANGED, describer.describe(event));
+		record(event, REPORTED_DEFECT_CHANGED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceCorrectedDefectChanged event) {
-		record(event, DeviceActivityTypeCode.CORRECTED_DEFECT_CHANGED, describer.describe(event));
+		record(event, CORRECTED_DEFECT_CHANGED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceBuyingDateChanged event) {
-		record(event, DeviceActivityTypeCode.BUYING_DATE_CHANGED, describer.describe(event));
+		record(event, BUYING_DATE_CHANGED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceSellingDateChanged event) {
-		record(event, DeviceActivityTypeCode.SELLING_DATE_CHANGED, describer.describe(event));
+		record(event, SELLING_DATE_CHANGED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceSellingPriceChanged event) {
-		record(event, DeviceActivityTypeCode.SELLING_PRICE_CHANGED, describer.describe(event));
+		record(event, SELLING_PRICE_CHANGED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceNoteAdded event) {
-		record(event, DeviceActivityTypeCode.NOTE_ADDED, describer.describe(event));
+		record(event, NOTE_ADDED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceNoteEdited event) {
-		record(event, DeviceActivityTypeCode.NOTE_EDITED, describer.describe(event));
+		record(event, NOTE_EDITED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceNoteDeleted event) {
-		record(event, DeviceActivityTypeCode.NOTE_DELETED, describer.describe(event));
+		record(event, NOTE_DELETED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceSparePartAdded event) {
-		record(event, DeviceActivityTypeCode.SPARE_PART_ADDED, describer.describe(event));
+		record(event, SPARE_PART_ADDED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceSparePartDeleted event) {
-		record(event, DeviceActivityTypeCode.SPARE_PART_DELETED, describer.describe(event));
+		record(event, SPARE_PART_DELETED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceSellerAssigned event) {
-		record(event.getDeviceId(), event.getActor(), event.getOccurredAt(), DeviceActivityTypeCode.SELLER_ASSIGNED,
+		record(event.getDeviceId(), event.getActor(), event.getOccurredAt(), SELLER_ASSIGNED,
 			describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceBuyerAssigned event) {
-		record(event.getDeviceId(), event.getActor(), event.getOccurredAt(), DeviceActivityTypeCode.BUYER_ASSIGNED,
+		record(event.getDeviceId(), event.getActor(), event.getOccurredAt(), BUYER_ASSIGNED,
 			describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceBuyerRemoved event) {
-		record(event.getDeviceId(), event.getActor(), event.getOccurredAt(), DeviceActivityTypeCode.BUYER_REMOVED,
+		record(event.getDeviceId(), event.getActor(), event.getOccurredAt(), BUYER_REMOVED,
 			describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceAccessoriesChanged event) {
-		record(event, DeviceActivityTypeCode.ACCESSORIES_CHANGED, describer.describe(event));
+		record(event, ACCESSORIES_CHANGED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceReportedDefectConfirmed event) {
-		record(event, DeviceActivityTypeCode.REPORTED_DEFECT_CONFIRMED, describer.describe(event));
+		record(event, REPORTED_DEFECT_CONFIRMED, describer.describe(event));
 	}
 
 	@DeviceActivityListener
 	public void on(DeviceReportedDefectNotConfirmed event) {
-		record(event, DeviceActivityTypeCode.REPORTED_DEFECT_NOT_CONFIRMED, describer.describe(event));
+		record(event, REPORTED_DEFECT_NOT_CONFIRMED, describer.describe(event));
 	}
 
 	@TransactionalEventListener
 	@Transactional(propagation = Propagation.REQUIRES_NEW)
 	public void on(DeviceSellingInvoiceNumberAssigned event) {
-		record(event, DeviceActivityTypeCode.INVOICE_NUMBER_ASSIGNED, describer.describe(event));
+		record(event, INVOICE_NUMBER_ASSIGNED, describer.describe(event));
 	}
 
 	private void record(AbstractDeviceActivityEvent event, DeviceActivityTypeCode activityTypeCode, String description) {

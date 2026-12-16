@@ -11,13 +11,14 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.Dev
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.CREATED;
 
 /**
  * @author Fabian Feichter
@@ -43,7 +44,7 @@ public class DeviceCreationService implements DeviceCreationUseCase {
 			.modelId(command.getModelId())
 			.buyingDate(command.getBuyingDate())
 			.url(command.getUrl())
-			.createdStatus(deviceStatusRepository.getByCode(DeviceStatusCode.CREATED))
+			.createdStatus(deviceStatusRepository.getByCode(CREATED))
 			.hardwareConfig(new HardwareConfig(command.getModelAppleSiliconId(),
 				command.getModelAppleSiliconUnifiedMemoryId(), command.getModelStorageId(), command.getModelColorId()))
 			.batteryHealth(batteryHealth)

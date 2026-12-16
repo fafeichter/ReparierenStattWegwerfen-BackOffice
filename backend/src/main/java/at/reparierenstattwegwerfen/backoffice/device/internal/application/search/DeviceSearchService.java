@@ -23,6 +23,9 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.CREATED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.OFFERED_FOR_SALE;
+
 /**
  * @author Fabian Feichter
  * @since 22.09.2026
@@ -119,13 +122,13 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public boolean hasLeftOrdered(Integer oldStatusId) {
-		return hasStatusCode(oldStatusId, DeviceStatusCode.CREATED);
+		return hasStatusCode(oldStatusId, CREATED);
 	}
 
 	@Transactional(readOnly = true)
 	@Override
 	public boolean hasLeftOfferedForSale(Integer oldStatusId) {
-		return hasStatusCode(oldStatusId, DeviceStatusCode.OFFERED_FOR_SALE);
+		return hasStatusCode(oldStatusId, OFFERED_FOR_SALE);
 	}
 
 	private boolean isToFinish(Integer statusId) {
