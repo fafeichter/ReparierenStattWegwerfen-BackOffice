@@ -6,10 +6,9 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepos
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceSold;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
+import org.springframework.modulith.events.ApplicationModuleListener;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.event.TransactionPhase;
-import org.springframework.transaction.event.TransactionalEventListener;
 
 /**
  * @author Fabian Feichter
@@ -29,7 +28,7 @@ public class DeviceSellingInvoiceService implements DeviceSellingInvoiceUseCase 
 		return deviceRepository.getById(deviceId).getInvoiceNumber();
 	}
 
-	@TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+	@ApplicationModuleListener
 	public void assignInvoiceNumber(DeviceSold event) {
 		Device device = deviceRepository.getById(event.getDeviceId());
 

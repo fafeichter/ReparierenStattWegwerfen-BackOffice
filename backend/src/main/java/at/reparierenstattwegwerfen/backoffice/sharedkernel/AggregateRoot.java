@@ -1,5 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.sharedkernel;
 
+import lombok.Getter;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -12,13 +14,10 @@ public abstract class AggregateRoot {
 
 	private final List<Function<Integer, DomainEvent>> pendingEvents = new ArrayList<>();
 
+	@Getter
 	private Integer version;
 
 	public abstract Integer getId();
-
-	public Integer getVersion() {
-		return version;
-	}
 
 	public void restoreVersion(Integer persistedVersion) {
 		this.version = persistedVersion;

@@ -24,9 +24,6 @@ spring:
     multipart:
       max-file-size: 15MB
       max-request-size: 15MB
-  datasource:
-    hikari:
-      transaction-isolation: TRANSACTION_READ_COMMITTED
   jpa:
     open-in-view: false
     properties:

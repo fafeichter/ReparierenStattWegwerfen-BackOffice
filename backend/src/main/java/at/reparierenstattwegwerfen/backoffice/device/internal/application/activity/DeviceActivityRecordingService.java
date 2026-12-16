@@ -31,9 +31,6 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Propagation;
-import org.springframework.transaction.annotation.Transactional;
-import org.springframework.transaction.event.TransactionalEventListener;
 
 import java.time.LocalDateTime;
 
@@ -195,8 +192,7 @@ public class DeviceActivityRecordingService {
 		record(event, REPORTED_DEFECT_NOT_CONFIRMED, describer.describe(event));
 	}
 
-	@TransactionalEventListener
-	@Transactional(propagation = Propagation.REQUIRES_NEW)
+	@DeviceActivityListener
 	public void on(DeviceSellingInvoiceNumberAssigned event) {
 		record(event, INVOICE_NUMBER_ASSIGNED, describer.describe(event));
 	}
