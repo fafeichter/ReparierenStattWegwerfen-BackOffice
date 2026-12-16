@@ -15,12 +15,14 @@ public interface DeviceNotePersistenceMapper {
 		if (entity == null) {
 			return null;
 		}
-		return DeviceNote.reconstitute()
+		DeviceNote note = DeviceNote.reconstitute()
 			.id(entity.getId())
 			.deviceId(entity.getDeviceId())
 			.text(entity.getText())
 			.date(entity.getDate())
 			.build();
+		note.restoreVersion(entity.getVersion());
+		return note;
 	}
 
 	DeviceNoteEntity toEntity(DeviceNote domain);

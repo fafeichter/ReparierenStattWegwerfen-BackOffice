@@ -10,5 +10,7 @@ public interface DeviceBatteryStatusRepository {
 
 	DeviceBatteryStatus getById(Integer deviceBatteryStatusId);
 
+	DeviceBatteryStatus getByCode(DeviceBatteryStatusCode code);
+
 	List<DeviceBatteryStatus> findAll();
 }

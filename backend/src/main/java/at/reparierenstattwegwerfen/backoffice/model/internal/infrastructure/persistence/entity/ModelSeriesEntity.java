@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity;
 
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -18,6 +19,10 @@ public class ModelSeriesEntity {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "model_series_id")
 	private Integer id;
+
+	@Enumerated(EnumType.STRING)
+	@Column(name = "code")
+	private ModelSeriesCode code;
 
 	@Column(name = "name")
 	private String name;

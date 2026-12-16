@@ -10,5 +10,7 @@ public interface DeviceStatusRepository {
 
 	DeviceStatus getById(Integer deviceStatusId);
 
+	DeviceStatus getByCode(DeviceStatusCode code);
+
 	List<DeviceStatus> findAllNonSystem();
 }

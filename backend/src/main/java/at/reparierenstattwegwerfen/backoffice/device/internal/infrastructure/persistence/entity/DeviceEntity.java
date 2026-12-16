@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -21,6 +22,10 @@ public class DeviceEntity {
 	@DeviceMaxPlusOneId
 	@Column(name = "device_id")
 	private Integer id;
+
+	@Version
+	@Column(name = "version")
+	private Integer version;
 
 	@Column(name = "model_id")
 	private Integer modelId;
@@ -59,8 +64,8 @@ public class DeviceEntity {
 	@Column(name = "buyer_business_partner_id")
 	private Integer buyerBusinessPartnerId;
 
-	@Column(name = "purchase_price")
-	private Double purchasePrice;
+	@Column(name = "purchase_price", precision = 10, scale = 2)
+	private BigDecimal purchasePrice;
 
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "device_grade_id")
@@ -97,8 +102,8 @@ public class DeviceEntity {
 	@JoinColumn(name = "device_battery_status_id")
 	private DeviceBatteryStatusEntity batteryStatus;
 
-	@Column(name = "selling_price")
-	private Double sellingPrice;
+	@Column(name = "selling_price", precision = 10, scale = 2)
+	private BigDecimal sellingPrice;
 
 	@Column(name = "invoice_number")
 	private Integer invoiceNumber;

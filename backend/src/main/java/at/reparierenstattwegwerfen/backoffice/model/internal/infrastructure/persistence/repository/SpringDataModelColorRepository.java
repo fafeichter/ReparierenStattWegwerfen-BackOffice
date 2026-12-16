@@ -1,10 +1,12 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository;
 
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity.ModelColorEntity;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -31,16 +33,16 @@ public interface SpringDataModelColorRepository extends JpaRepository<ModelColor
 	@Query("""
 		select available_color.color
 		from ModelAvailableColorEntity available_color
-		where available_color.model.modelSeries.id in (1, 2, 3)
+		where available_color.model.modelSeries.code in :seriesCodes
 		order by available_color.color.sortOrder
 		""")
-	List<ModelColorEntity> getColorsForMacBooks();
+	List<ModelColorEntity> getColorsForSeries(Collection<ModelSeriesCode> seriesCodes);
 
-	@Query("""
-		select available_color.color
-		from ModelAvailableColorEntity available_color
-		where available_color.model.modelSeries.id in (4, 5)
-		order by available_color.color.sortOrder
-		""")
-	List<ModelColorEntity> getColorsForIPads();
+	default List<ModelColorEntity> getColorsForMacBooks() {
+		return getColorsForSeries(ModelSeriesCode.MACBOOKS);
+	}
+
+	default List<ModelColorEntity> getColorsForIPads() {
+		return getColorsForSeries(ModelSeriesCode.IPADS);
+	}
 }

@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.adapter;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatus;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.mapper.DevicePersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceBatteryStatusRepository;
@@ -28,6 +29,12 @@ public class DeviceBatteryStatusRepositoryAdapter implements DeviceBatteryStatus
 	@Cacheable
 	public DeviceBatteryStatus getById(Integer deviceBatteryStatusId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(deviceBatteryStatusId));
+	}
+
+	@Override
+	@Cacheable
+	public DeviceBatteryStatus getByCode(DeviceBatteryStatusCode code) {
+		return mapper.toDomain(jpaRepository.findByCode(code).orElseThrow());
 	}
 
 	@Override

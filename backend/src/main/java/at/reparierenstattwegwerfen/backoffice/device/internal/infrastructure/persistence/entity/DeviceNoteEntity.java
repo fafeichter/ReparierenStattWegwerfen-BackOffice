@@ -21,6 +21,10 @@ public class DeviceNoteEntity {
 	@Column(name = "device_note_id")
 	private Integer id;
 
+	@Version
+	@Column(name = "version")
+	private Integer version;
+
 	@Column(name = "device_id")
 	private Integer deviceId;
 

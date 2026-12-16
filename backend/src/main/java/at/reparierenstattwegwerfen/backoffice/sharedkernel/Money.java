@@ -4,6 +4,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 /**
  * @author Fabian Feichter
@@ -13,10 +14,12 @@ import java.math.BigDecimal;
 @EqualsAndHashCode
 public final class Money {
 
+	private static final int SCALE = 2;
+
 	private final BigDecimal amount;
 
 	private Money(BigDecimal amount) {
-		this.amount = amount;
+		this.amount = amount.setScale(SCALE, RoundingMode.HALF_UP);
 	}
 
 	public static Money of(Double amount) {

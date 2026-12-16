@@ -1,10 +1,12 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository;
 
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity.ModelStorageEntity;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -40,16 +42,16 @@ public interface SpringDataModelStorageRepository extends JpaRepository<ModelSto
 	@Query("""
 		select available_storage.storage
 		from ModelSiliconAvailableStorageEntity available_storage
-		where available_storage.availableAppleSilicon.model.modelSeries.id in (1, 2, 3)
+		where available_storage.availableAppleSilicon.model.modelSeries.code in :seriesCodes
 		order by available_storage.storage.sortOrder
 		""")
-	List<ModelStorageEntity> getStoragesForMacBooks();
+	List<ModelStorageEntity> getStoragesForSeries(Collection<ModelSeriesCode> seriesCodes);
 
-	@Query("""
-		select available_storage.storage
-		from ModelSiliconAvailableStorageEntity available_storage
-		where available_storage.availableAppleSilicon.model.modelSeries.id in (1, 2, 3)
-		order by available_storage.storage.sortOrder
-		""")
-	List<ModelStorageEntity> getStoragesForIPads();
+	default List<ModelStorageEntity> getStoragesForMacBooks() {
+		return getStoragesForSeries(ModelSeriesCode.MACBOOKS);
+	}
+
+	default List<ModelStorageEntity> getStoragesForIPads() {
+		return getStoragesForSeries(ModelSeriesCode.IPADS);
+	}
 }

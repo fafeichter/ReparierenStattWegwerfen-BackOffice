@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceEntity;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -27,34 +27,34 @@ public interface SpringDataDeviceRepository extends JpaRepository<DeviceEntity, 
 		left join fetch s.deviceStatusClassification
 		left join fetch d.grade
 		left join fetch d.batteryStatus
-		where s.id in :statusIds
+		where s.code in :statusCodes
 		order by s.sortOrder, d.statusDate, d.id
 		""")
-	List<DeviceEntity> findAllWithStatusIn(Collection<Integer> statusIds);
+	List<DeviceEntity> findAllWithStatusIn(Collection<DeviceStatusCode> statusCodes);
 
 	default List<DeviceEntity> getDevicesOrdered() {
-		return findAllWithStatusIn(List.of(DeviceStatus.ID_CREATED));
+		return findAllWithStatusIn(List.of(DeviceStatusCode.CREATED));
 	}
 
 	default List<DeviceEntity> getDevicesToFinish() {
-		return findAllWithStatusIn(List.of(DeviceStatus.ID_ARRIVED, DeviceStatus.ID_IN_REPAIR, DeviceStatus.ID_REPAIRED));
+		return findAllWithStatusIn(List.of(DeviceStatusCode.ARRIVED, DeviceStatusCode.IN_REPAIR, DeviceStatusCode.REPAIRED));
 	}
 
 	default List<DeviceEntity> getDevicesOfferedForSale() {
-		return findAllWithStatusIn(List.of(DeviceStatus.ID_OFFERED_FOR_SALE));
+		return findAllWithStatusIn(List.of(DeviceStatusCode.OFFERED_FOR_SALE));
 	}
 
 	List<DeviceEntity> getByBuyerBusinessPartnerId(Integer sellerBusinessPartnerId);
 
 	@Query("""
 		from DeviceEntity d
-		where d.status.id = :soldStatusId
+		where d.status.code = :soldStatus
 		and d.sellingDate < current_date - 365 day
 		""")
-	List<DeviceEntity> findDevicesSoldBeforeOneYear(Integer soldStatusId);
+	List<DeviceEntity> findDevicesSoldBeforeOneYear(DeviceStatusCode soldStatus);
 
 	default List<DeviceEntity> findDevicesToArchive() {
-		return findDevicesSoldBeforeOneYear(DeviceStatus.ID_SOLD);
+		return findDevicesSoldBeforeOneYear(DeviceStatusCode.SOLD);
 	}
 
 	@Query("""
@@ -72,7 +72,7 @@ public interface SpringDataDeviceRepository extends JpaRepository<DeviceEntity, 
 	@Query("""
 		select d.id
 		from DeviceEntity d
-		where lower(d.serialNumber) like lower(concat('%', :serialNumber, '%'))
+		where d.serialNumber like concat('%', :serialNumber, '%')
 		""")
 	List<Integer> findDeviceIdsBySerialNumber(String serialNumber);
 

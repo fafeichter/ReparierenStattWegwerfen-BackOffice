@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.adapter;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityType;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.mapper.DeviceActivityPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceActivityTypeRepository;
@@ -26,5 +27,11 @@ public class DeviceActivityTypeRepositoryAdapter implements DeviceActivityTypeRe
 	@Cacheable
 	public DeviceActivityType getById(Integer deviceActivityTypeId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(deviceActivityTypeId));
+	}
+
+	@Override
+	@Cacheable
+	public DeviceActivityType getByCode(DeviceActivityTypeCode code) {
+		return mapper.toDomain(jpaRepository.findByCode(code).orElseThrow());
 	}
 }

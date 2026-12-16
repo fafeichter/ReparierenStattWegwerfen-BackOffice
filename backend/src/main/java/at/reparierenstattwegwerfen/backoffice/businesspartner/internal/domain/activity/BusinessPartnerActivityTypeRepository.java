@@ -7,4 +7,6 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.a
 public interface BusinessPartnerActivityTypeRepository {
 
 	BusinessPartnerActivityType getById(Integer activityTypeId);
+
+	BusinessPartnerActivityType getByCode(BusinessPartnerActivityTypeCode code);
 }

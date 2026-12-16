@@ -6,6 +6,8 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+import java.math.BigDecimal;
+
 /**
  * @author Fabian Feichter
  * @since 29.06.2026
@@ -29,7 +31,7 @@ public interface DeviceInstalledSparePartPersistenceMapper {
 	@Mapping(target = "priceNetto", source = "priceNet")
 	DeviceInstalledSparePartEntity toEntity(DeviceInstalledSparePart domain);
 
-	default Double toDouble(Money money) {
-		return Money.toDouble(money);
+	default BigDecimal toBigDecimal(Money money) {
+		return money == null ? null : money.getAmount();
 	}
 }

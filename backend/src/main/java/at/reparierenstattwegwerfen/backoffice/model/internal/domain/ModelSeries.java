@@ -13,5 +13,6 @@ import lombok.Getter;
 public class ModelSeries implements NamedId {
 
 	private final Integer id;
+	private final ModelSeriesCode code;
 	private final String name;
 }

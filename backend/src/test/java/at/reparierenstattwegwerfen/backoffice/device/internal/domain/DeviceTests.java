@@ -2,6 +2,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.BatteryHealth;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatus;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.buying.DeviceBuyingDateChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DefectConfirmation;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceCorrectedDefectChanged;
@@ -13,6 +14,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.Dev
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceCreated;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceSold;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusChanged;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainEvent;
@@ -32,14 +34,14 @@ class DeviceTests {
 
 	private static final Actor ACTOR = Actor.of("tester");
 
-	private static DeviceStatus status(int id) {
-		return DeviceStatus.reconstitute().id(id).build();
+	private static DeviceStatus status(DeviceStatusCode code) {
+		return DeviceStatus.reconstitute().id(code.ordinal() + 1).code(code).build();
 	}
 
 	private static Device device() {
 		return Device.reconstitute()
 			.id(7)
-			.status(status(DeviceStatus.ID_CREATED))
+			.status(status(DeviceStatusCode.CREATED))
 			.reportedDefect("display")
 			.build();
 	}
@@ -50,7 +52,7 @@ class DeviceTests {
 			.modelId(3)
 			.buyingDate(LocalDate.of(2026, 1, 2))
 			.url("http://example.org")
-			.createdStatus(status(DeviceStatus.ID_CREATED))
+			.createdStatus(status(DeviceStatusCode.CREATED))
 			.hardwareConfig(HardwareConfig.none())
 			.batteryHealth(new BatteryHealth(null, null))
 			.purchasePrice(Money.of(100.0))
@@ -74,7 +76,7 @@ class DeviceTests {
 
 	@Test
 	void registerWithBatteryHealthRecordsBatteryEvents() {
-		DeviceBatteryStatus batteryStatus = DeviceBatteryStatus.reconstitute().id(1).build();
+		DeviceBatteryStatus batteryStatus = DeviceBatteryStatus.reconstitute().id(1).code(DeviceBatteryStatusCode.NOT_REPLACED).build();
 
 		Device device = Device.register(registration()
 			.batteryHealth(new BatteryHealth(90, 100))
@@ -90,15 +92,15 @@ class DeviceTests {
 	void changeStatusOnlyWhenDifferentAndPicksSpecificEvent() {
 		Device device = device();
 
-		assertThat(device.changeStatus(status(DeviceStatus.ID_CREATED), ACTOR)).isFalse();
+		assertThat(device.changeStatus(status(DeviceStatusCode.CREATED), ACTOR)).isFalse();
 		assertThat(device.pullDomainEvents()).isEmpty();
 
-		assertThat(device.changeStatus(status(DeviceStatus.ID_SOLD), ACTOR)).isTrue();
+		assertThat(device.changeStatus(status(DeviceStatusCode.SOLD), ACTOR)).isTrue();
 		List<DomainEvent> events = device.pullDomainEvents();
 		assertThat(events).singleElement().isInstanceOf(DeviceSold.class);
 		DeviceStatusChanged changed = (DeviceStatusChanged) events.get(0);
-		assertThat(changed.getOldStatusId()).isEqualTo(DeviceStatus.ID_CREATED);
-		assertThat(changed.getNewStatusId()).isEqualTo(DeviceStatus.ID_SOLD);
+		assertThat(changed.getOldStatusId()).isEqualTo(DeviceStatusCode.CREATED.ordinal() + 1);
+		assertThat(changed.getNewStatusId()).isEqualTo(DeviceStatusCode.SOLD.ordinal() + 1);
 		assertThat(device.getStatusDate()).isEqualTo(changed.getOccurredAt());
 	}
 
@@ -106,7 +108,7 @@ class DeviceTests {
 	void unknownStatusIdProducesGenericStatusChangedEvent() {
 		Device device = device();
 
-		device.changeStatus(status(DeviceStatus.ID_ARCHIVED), ACTOR);
+		device.changeStatus(status(DeviceStatusCode.ARCHIVED), ACTOR);
 
 		assertThat(device.pullDomainEvents().get(0).getClass()).isEqualTo(DeviceStatusChanged.class);
 	}
@@ -115,11 +117,11 @@ class DeviceTests {
 	void archiveUsesSystemActor() {
 		Device device = device();
 
-		device.archive(status(DeviceStatus.ID_ARCHIVED));
+		device.archive(status(DeviceStatusCode.ARCHIVED));
 
 		DeviceStatusChanged event = (DeviceStatusChanged) device.pullDomainEvents().get(0);
 		assertThat(event.getActor().isSystem()).isTrue();
-		assertThat(device.hasStatus(DeviceStatus.ID_ARCHIVED)).isTrue();
+		assertThat(device.hasStatus(DeviceStatusCode.ARCHIVED.ordinal() + 1)).isTrue();
 	}
 
 	@Test
@@ -185,7 +187,7 @@ class DeviceTests {
 
 	@Test
 	void updateBatteryHealthRecordsStatusChangeOnlyWhenOutdated() {
-		DeviceBatteryStatus derived = DeviceBatteryStatus.reconstitute().id(1).build();
+		DeviceBatteryStatus derived = DeviceBatteryStatus.reconstitute().id(1).code(DeviceBatteryStatusCode.NOT_REPLACED).build();
 		Device device = device();
 		BatteryHealth health = new BatteryHealth(90, 100);
 

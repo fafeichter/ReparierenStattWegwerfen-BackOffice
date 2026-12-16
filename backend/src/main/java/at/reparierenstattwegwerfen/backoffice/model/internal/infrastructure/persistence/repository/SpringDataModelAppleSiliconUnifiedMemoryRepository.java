@@ -1,10 +1,12 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository;
 
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity.ModelAppleSiliconUnifiedMemoryEntity;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -32,18 +34,18 @@ public interface SpringDataModelAppleSiliconUnifiedMemoryRepository extends JpaR
 	@Query("""
 		select mem.unifiedMemory
 		from ModelSiliconAvailableUnifiedMemoryEntity mem
-		where mem.availableAppleSilicon.model.modelSeries.id in (1, 2, 3)
+		where mem.availableAppleSilicon.model.modelSeries.code in :seriesCodes
 		order by mem.unifiedMemory.sortOrder
 		""")
-	List<ModelAppleSiliconUnifiedMemoryEntity> getUnifiedMemoriesForMacBooks();
+	List<ModelAppleSiliconUnifiedMemoryEntity> getUnifiedMemoriesForSeries(Collection<ModelSeriesCode> seriesCodes);
 
-	@Query("""
-		select mem.unifiedMemory
-		from ModelSiliconAvailableUnifiedMemoryEntity mem
-		where mem.availableAppleSilicon.model.modelSeries.id in (4, 5)
-		order by mem.unifiedMemory.sortOrder
-		""")
-	List<ModelAppleSiliconUnifiedMemoryEntity> getUnifiedMemoriesForIPads();
+	default List<ModelAppleSiliconUnifiedMemoryEntity> getUnifiedMemoriesForMacBooks() {
+		return getUnifiedMemoriesForSeries(ModelSeriesCode.MACBOOKS);
+	}
+
+	default List<ModelAppleSiliconUnifiedMemoryEntity> getUnifiedMemoriesForIPads() {
+		return getUnifiedMemoriesForSeries(ModelSeriesCode.IPADS);
+	}
 
 	@Query("""
 		select available_memory.unifiedMemory

@@ -151,6 +151,15 @@ class ArchitectureTests {
 	}
 
 	@Test
+	void versionRestorationIsReservedForInfrastructure() {
+		noClasses()
+			.that().resideOutsideOfPackages("..infrastructure..", "..internal.domain..")
+			.should().callMethodWhere(target(name("restoreVersion")))
+			.because("only persistence adapters hand the stored version back to aggregates")
+			.check(classes);
+	}
+
+	@Test
 	void restControllersAreNamedController() {
 		classes()
 			.that().areAnnotatedWith(RestController.class)

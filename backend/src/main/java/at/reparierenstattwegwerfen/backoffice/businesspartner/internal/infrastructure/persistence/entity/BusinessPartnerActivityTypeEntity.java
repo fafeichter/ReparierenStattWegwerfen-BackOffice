@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.entity;
 
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityTypeCode;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -21,4 +22,8 @@ public class BusinessPartnerActivityTypeEntity {
 
 	@Column(name = "name")
 	private String name;
+
+	@Enumerated(EnumType.STRING)
+	@Column(name = "code")
+	private BusinessPartnerActivityTypeCode code;
 }

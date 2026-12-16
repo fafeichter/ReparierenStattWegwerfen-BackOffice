@@ -2,10 +2,12 @@ package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.per
 
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity.ModelEntity;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity.ModelSeriesEntity;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -38,15 +40,16 @@ public interface SpringDataModelRepository extends JpaRepository<ModelEntity, In
 
 	@Query("""
 		from ModelEntity m
-		where m.modelSeries.id in (1, 2, 3)
+		where m.modelSeries.code in :seriesCodes
 		order by m.releaseYear asc, m.releaseMonth asc, m.displaySizeExact asc, m.modelSeries.sortOrder
 		""")
-	List<ModelEntity> findAllMacBooks();
+	List<ModelEntity> findAllBySeries(Collection<ModelSeriesCode> seriesCodes);
 
-	@Query("""
-		from ModelEntity m
-		where m.modelSeries.id in (4, 5)
-		order by m.releaseYear asc, m.releaseMonth asc, m.displaySizeExact asc, m.modelSeries.sortOrder
-		""")
-	List<ModelEntity> findAllIPads();
+	default List<ModelEntity> findAllMacBooks() {
+		return findAllBySeries(ModelSeriesCode.MACBOOKS);
+	}
+
+	default List<ModelEntity> findAllIPads() {
+		return findAllBySeries(ModelSeriesCode.IPADS);
+	}
 }

@@ -21,6 +21,10 @@ public abstract class BusinessPartnerEntity {
 	@Column(name = "business_partner_id")
 	private Integer id;
 
+	@Version
+	@Column(name = "version")
+	private Integer version;
+
 	@Column(name = "first_name")
 	private String firstName;
 

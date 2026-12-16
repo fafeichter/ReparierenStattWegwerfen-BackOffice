@@ -20,7 +20,7 @@ public class BusinessPartnerPersistenceMapper {
 	private final BusinessPartnerAddressPersistenceMapper addressMapper;
 
 	public BusinessPartner toDomain(BusinessPartnerEntity entity) {
-		return switch (entity) {
+		BusinessPartner businessPartner = switch (entity) {
 			case BusinessPartnerPersonEntity person -> BusinessPartnerPerson.reconstitute()
 				.id(person.getId())
 				.firstName(person.getFirstName())
@@ -43,6 +43,8 @@ public class BusinessPartnerPersistenceMapper {
 				.build();
 			default -> throw new IllegalArgumentException("Unsupported business partner entity " + entity.getClass());
 		};
+		businessPartner.restoreVersion(entity.getVersion());
+		return businessPartner;
 	}
 
 	public BusinessPartnerEntity toEntity(BusinessPartner domain) {
@@ -56,6 +58,7 @@ public class BusinessPartnerPersistenceMapper {
 			}
 		};
 		entity.setId(domain.getId());
+		entity.setVersion(domain.getVersion());
 		entity.setFirstName(domain.getFirstName());
 		entity.setLastName(domain.getLastName());
 		entity.setTelephone(domain.getTelephone());

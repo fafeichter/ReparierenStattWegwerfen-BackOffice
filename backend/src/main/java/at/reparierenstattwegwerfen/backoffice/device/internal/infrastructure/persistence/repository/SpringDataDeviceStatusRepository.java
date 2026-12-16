@@ -1,11 +1,15 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository;
 
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusClassificationCode;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceStatusEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * @author Fabian Feichter
@@ -16,8 +20,14 @@ public interface SpringDataDeviceStatusRepository extends JpaRepository<DeviceSt
 
 	@Query("""
 		from DeviceStatusEntity n
-		where n.deviceStatusClassification.id in (1, 2)
+		where n.deviceStatusClassification.code in :classifications
 		order by n.sortOrder
 		""")
-	List<DeviceStatusEntity> getAllNonSystemStatus();
+	List<DeviceStatusEntity> findAllByClassificationIn(Collection<DeviceStatusClassificationCode> classifications);
+
+	default List<DeviceStatusEntity> getAllNonSystemStatus() {
+		return findAllByClassificationIn(List.of(DeviceStatusClassificationCode.COMMON, DeviceStatusClassificationCode.RARE));
+	}
+
+	Optional<DeviceStatusEntity> findByCode(DeviceStatusCode code);
 }

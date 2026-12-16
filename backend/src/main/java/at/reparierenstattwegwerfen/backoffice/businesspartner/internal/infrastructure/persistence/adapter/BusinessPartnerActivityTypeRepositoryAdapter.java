@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.adapter;
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityType;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityTypeCode;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityTypeRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.mapper.BusinessPartnerActivityTypePersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.repository.SpringDataBusinessPartnerActivityTypeRepository;
@@ -26,5 +27,11 @@ public class BusinessPartnerActivityTypeRepositoryAdapter implements BusinessPar
 	@Cacheable
 	public BusinessPartnerActivityType getById(Integer activityTypeId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(activityTypeId));
+	}
+
+	@Override
+	@Cacheable
+	public BusinessPartnerActivityType getByCode(BusinessPartnerActivityTypeCode code) {
+		return mapper.toDomain(jpaRepository.findByCode(code).orElseThrow());
 	}
 }

@@ -9,6 +9,8 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.earnings.De
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceInstalledSparePart;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceInstalledSparePartRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusClassification;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
@@ -33,6 +35,7 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 	private final DeviceModelLookup modelLookup;
 	private final DeviceActivityRepository deviceActivityRepository;
 	private final DeviceInstalledSparePartRepository deviceInstalledSparePartRepository;
+	private final DeviceStatusRepository deviceStatusRepository;
 
 	@Transactional(readOnly = true)
 	@Override
@@ -107,19 +110,30 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 		return toToFinishSummary(deviceRepository.getById(deviceId));
 	}
 
+	@Transactional(readOnly = true)
 	@Override
 	public boolean hasLeftToFinish(Integer oldStatusId, Integer newStatusId) {
-		return DeviceStatus.isToFinish(oldStatusId) && !DeviceStatus.isToFinish(newStatusId);
+		return isToFinish(oldStatusId) && !isToFinish(newStatusId);
 	}
 
+	@Transactional(readOnly = true)
 	@Override
 	public boolean hasLeftOrdered(Integer oldStatusId) {
-		return oldStatusId != null && oldStatusId == DeviceStatus.ID_CREATED;
+		return hasStatusCode(oldStatusId, DeviceStatusCode.CREATED);
 	}
 
+	@Transactional(readOnly = true)
 	@Override
 	public boolean hasLeftOfferedForSale(Integer oldStatusId) {
-		return oldStatusId != null && oldStatusId == DeviceStatus.ID_OFFERED_FOR_SALE;
+		return hasStatusCode(oldStatusId, DeviceStatusCode.OFFERED_FOR_SALE);
+	}
+
+	private boolean isToFinish(Integer statusId) {
+		return statusId != null && deviceStatusRepository.getById(statusId).isToFinish();
+	}
+
+	private boolean hasStatusCode(Integer statusId, DeviceStatusCode code) {
+		return statusId != null && deviceStatusRepository.getById(statusId).getCode() == code;
 	}
 
 	private DeviceToFinishSummary toToFinishSummary(Device device) {

@@ -50,6 +50,7 @@ public class SystemInfoDetails {
 		String name;
 		String url;
 		String version;
+		String isolationLevel;
 		ConnectionPoolInfo connectionPool;
 	}
 

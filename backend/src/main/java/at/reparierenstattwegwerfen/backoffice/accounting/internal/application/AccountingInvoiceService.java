@@ -19,7 +19,7 @@ public class AccountingInvoiceService implements AccountingApi {
 
 	@Transactional
 	@Override
-	public synchronized Integer requestNextInvoiceNumber() {
+	public Integer requestNextInvoiceNumber() {
 		AccountingInvoiceNumber currentNumberInvoiceNumber = accountingInvoiceNumberRepository
 			.getCurrent();
 		AccountingInvoiceNumber nextInvoiceNumber = currentNumberInvoiceNumber.nextInvoiceNumber();

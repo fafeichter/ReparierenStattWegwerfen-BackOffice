@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity;
 
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -21,6 +22,10 @@ public class DeviceStatusEntity {
 
 	@Column(name = "name")
 	private String name;
+
+	@Enumerated(EnumType.STRING)
+	@Column(name = "code")
+	private DeviceStatusCode code;
 
 	@Column(name = "is_endstatus")
 	private Boolean isEndstatus;

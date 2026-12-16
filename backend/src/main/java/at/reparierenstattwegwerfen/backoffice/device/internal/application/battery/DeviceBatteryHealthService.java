@@ -5,6 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.BatteryHealth;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatus;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.RequiredArgsConstructor;
@@ -39,9 +40,9 @@ public class DeviceBatteryHealthService implements DeviceBatteryHealthUseCase {
 	}
 
 	private DeviceBatteryStatus resolveDerivedStatus(Device device, BatteryHealth health) {
-		Integer derivedStatusId = health.determineStatusId();
-		if (device.isBatteryStatusOutdated(health) && derivedStatusId != null) {
-			return deviceBatteryStatusRepository.getById(derivedStatusId);
+		DeviceBatteryStatusCode derivedStatusCode = health.determineStatusCode();
+		if (device.isBatteryStatusOutdated(health) && derivedStatusCode != null) {
+			return deviceBatteryStatusRepository.getByCode(derivedStatusCode);
 		}
 		return null;
 	}

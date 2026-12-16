@@ -21,6 +21,7 @@ public interface DeviceActivityPersistenceMapper {
 		return DeviceActivityType.reconstitute()
 			.id(entity.getId())
 			.name(entity.getName())
+			.code(entity.getCode())
 			.build();
 	}
 

@@ -12,15 +12,7 @@ import lombok.Value;
 @Builder
 public class BusinessPartnerActivityType implements NamedId {
 
-	public static final int ID_CREATED = 1;
-	public static final int ID_NAME_CHANGED = 2;
-	public static final int ID_ADDRESS_CHANGED = 3;
-	public static final int ID_ASSIGNED_AS_SELLER = 4;
-	public static final int ID_ASSIGNED_AS_BUYER = 5;
-	public static final int ID_MARKED_AS_SCAMMER = 6;
-	public static final int ID_UNMARKED_AS_SCAMMER = 7;
-	public static final int ID_REMOVED_AS_BUYER = 8;
-
 	Integer id;
 	String name;
+	BusinessPartnerActivityTypeCode code;
 }

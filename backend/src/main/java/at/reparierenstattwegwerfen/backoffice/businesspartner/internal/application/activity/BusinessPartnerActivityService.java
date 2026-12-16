@@ -7,6 +7,7 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.ac
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityCreated;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityType;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityTypeCode;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityTypeRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerAddressChanged;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerCreated;
@@ -40,51 +41,51 @@ public class BusinessPartnerActivityService implements BusinessPartnerActivityUs
 	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerCreated event) {
 		String name = businessPartnerRepository.getById(event.getBusinessPartnerId()).getName();
-		record(event, BusinessPartnerActivityType.ID_CREATED, name);
+		record(event, BusinessPartnerActivityTypeCode.CREATED, name);
 	}
 
 	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerAddressChanged event) {
 		String name = businessPartnerRepository.getById(event.getBusinessPartnerId()).getAddress().getName();
-		record(event, BusinessPartnerActivityType.ID_ADDRESS_CHANGED, name);
+		record(event, BusinessPartnerActivityTypeCode.ADDRESS_CHANGED, name);
 	}
 
 	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerNameChanged event) {
-		record(event, BusinessPartnerActivityType.ID_NAME_CHANGED, event.getNameFormatted());
+		record(event, BusinessPartnerActivityTypeCode.NAME_CHANGED, event.getNameFormatted());
 	}
 
 	@BusinessPartnerActivityListener
 	public void on(DeviceSellerAssigned event) {
 		saveActivity(BusinessPartnerActivity.record(
 			event.getOccurredAt(), event.getActor(), event.getSellerBusinessPartnerId(),
-			activityType(BusinessPartnerActivityType.ID_ASSIGNED_AS_SELLER), "#" + event.getDeviceId()));
+			activityType(BusinessPartnerActivityTypeCode.ASSIGNED_AS_SELLER), "#" + event.getDeviceId()));
 	}
 
 	@BusinessPartnerActivityListener
 	public void on(DeviceBuyerAssigned event) {
 		saveActivity(BusinessPartnerActivity.record(
 			event.getOccurredAt(), event.getActor(), event.getBuyerBusinessPartnerId(),
-			activityType(BusinessPartnerActivityType.ID_ASSIGNED_AS_BUYER), "#" + event.getDeviceId()));
+			activityType(BusinessPartnerActivityTypeCode.ASSIGNED_AS_BUYER), "#" + event.getDeviceId()));
 	}
 
 	@BusinessPartnerActivityListener
 	public void on(DeviceBuyerRemoved event) {
 		saveActivity(BusinessPartnerActivity.record(
 			event.getOccurredAt(), event.getActor(), event.getOldBuyerBusinessPartnerId(),
-			activityType(BusinessPartnerActivityType.ID_REMOVED_AS_BUYER), "#" + event.getDeviceId()));
+			activityType(BusinessPartnerActivityTypeCode.REMOVED_AS_BUYER), "#" + event.getDeviceId()));
 	}
 
 	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerMarkedAsScammer event) {
 		String name = businessPartnerRepository.getById(event.getBusinessPartnerId()).getName();
-		record(event, BusinessPartnerActivityType.ID_MARKED_AS_SCAMMER, name);
+		record(event, BusinessPartnerActivityTypeCode.MARKED_AS_SCAMMER, name);
 	}
 
 	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerUnmarkedAsScammer event) {
 		String name = businessPartnerRepository.getById(event.getBusinessPartnerId()).getName();
-		record(event, BusinessPartnerActivityType.ID_UNMARKED_AS_SCAMMER, name);
+		record(event, BusinessPartnerActivityTypeCode.UNMARKED_AS_SCAMMER, name);
 	}
 
 	@Transactional(readOnly = true)
@@ -102,13 +103,13 @@ public class BusinessPartnerActivityService implements BusinessPartnerActivityUs
 		return toDetails(businessPartnerActivityRepository.getById(businessPartnerActivityId));
 	}
 
-	private void record(AbstractBusinessPartnerEvent event, int activityTypeId, String name) {
+	private void record(AbstractBusinessPartnerEvent event, BusinessPartnerActivityTypeCode activityTypeCode, String name) {
 		saveActivity(BusinessPartnerActivity.record(
-			event.getOccurredAt(), event.getActor(), event.getBusinessPartnerId(), activityType(activityTypeId), name));
+			event.getOccurredAt(), event.getActor(), event.getBusinessPartnerId(), activityType(activityTypeCode), name));
 	}
 
-	private BusinessPartnerActivityType activityType(int activityTypeId) {
-		return businessPartnerActivityTypeRepository.getById(activityTypeId);
+	private BusinessPartnerActivityType activityType(BusinessPartnerActivityTypeCode activityTypeCode) {
+		return businessPartnerActivityTypeRepository.getByCode(activityTypeCode);
 	}
 
 	private void saveActivity(BusinessPartnerActivity activity) {

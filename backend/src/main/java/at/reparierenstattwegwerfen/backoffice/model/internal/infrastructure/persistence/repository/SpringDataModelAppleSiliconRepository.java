@@ -1,10 +1,12 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository;
 
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity.ModelAppleSiliconEntity;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -31,16 +33,16 @@ public interface SpringDataModelAppleSiliconRepository extends JpaRepository<Mod
 	@Query("""
 		select available_silicon.modelAppleSilicon
 		from ModelAvailableAppleSiliconEntity available_silicon
-		where available_silicon.model.id in (1, 2, 3)
+		where available_silicon.model.modelSeries.code in :seriesCodes
 		order by available_silicon.modelAppleSilicon.sortOrder
 		""")
-	List<ModelAppleSiliconEntity> getAppleSiliconsForMacBooks();
+	List<ModelAppleSiliconEntity> getAppleSiliconsForSeries(Collection<ModelSeriesCode> seriesCodes);
 
-	@Query("""
-		select available_silicon.modelAppleSilicon
-		from ModelAvailableAppleSiliconEntity available_silicon
-		where available_silicon.model.id in (4, 5)
-		order by available_silicon.modelAppleSilicon.sortOrder
-		""")
-	List<ModelAppleSiliconEntity> getAppleSiliconsForIPads();
+	default List<ModelAppleSiliconEntity> getAppleSiliconsForMacBooks() {
+		return getAppleSiliconsForSeries(ModelSeriesCode.MACBOOKS);
+	}
+
+	default List<ModelAppleSiliconEntity> getAppleSiliconsForIPads() {
+		return getAppleSiliconsForSeries(ModelSeriesCode.IPADS);
+	}
 }

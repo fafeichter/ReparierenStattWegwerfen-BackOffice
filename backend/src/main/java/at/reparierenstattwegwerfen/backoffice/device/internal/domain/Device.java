@@ -122,14 +122,14 @@ public class Device extends AggregateRoot implements NamedId {
 			.statusDate(now)
 			.hardwareConfig(hardware)
 			.batteryHealth(health)
-			.batteryStatus(health.determineStatusId() != null ? registration.getBatteryStatus() : null)
+			.batteryStatus(health.determineStatusCode() != null ? registration.getBatteryStatus() : null)
 			.serialNumber(registration.getSerialNumber())
 			.purchasePrice(registration.getPurchasePrice())
 			.reportedDefect(registration.getReportedDefect())
 			.sellerBusinessPartnerId(registration.getSellerBusinessPartnerId())
 			.build();
 
-		device.recordLazily(id -> new DeviceCreated(actor, id));
+		device.recordLazily(id -> new DeviceCreated(actor, id, null, registration.getCreatedStatus().getId()));
 		device.recordLazily(id -> DeviceBuyingDateChanged.builder()
 			.actor(actor)
 			.deviceId(id)
@@ -172,11 +172,11 @@ public class Device extends AggregateRoot implements NamedId {
 				.cycleCount(health.getCycleCount())
 				.build());
 		}
-		if (health.determineStatusId() != null) {
+		if (health.determineStatusCode() != null) {
 			device.recordLazily(id -> DeviceBatteryStatusChanged.builder()
 				.actor(system)
 				.deviceId(id)
-				.newBatteryStatusId(health.determineStatusId())
+				.newBatteryStatusId(registration.getBatteryStatus() != null ? registration.getBatteryStatus().getId() : null)
 				.build());
 		}
 		if (registration.getSerialNumber() != null) {
@@ -282,7 +282,7 @@ public class Device extends AggregateRoot implements NamedId {
 	}
 
 	public boolean isBatteryStatusOutdated(BatteryHealth health) {
-		return !hasBatteryStatus(health.determineStatusId());
+		return batteryStatus == null ? health.determineStatusCode() != null : batteryStatus.getCode() != health.determineStatusCode();
 	}
 
 	public boolean changeSerialNumber(String newSerialNumber, Actor actor) {
@@ -386,7 +386,7 @@ public class Device extends AggregateRoot implements NamedId {
 			record(DeviceBatteryStatusChanged.builder()
 				.actor(Actor.system())
 				.deviceId(id)
-				.newBatteryStatusId(newHealth.determineStatusId())
+				.newBatteryStatusId(derivedStatus != null ? derivedStatus.getId() : null)
 				.build());
 		}
 		return true;
@@ -534,20 +534,21 @@ public class Device extends AggregateRoot implements NamedId {
 
 	private void transitionTo(DeviceStatus newStatus, Actor actor) {
 		Integer oldStatusId = getStatusId();
-		DeviceStatusChanged event = statusChangedEvent(actor, oldStatusId, newStatus.getId());
+		DeviceStatusChanged event = statusChangedEvent(actor, oldStatusId, newStatus);
 		status = newStatus;
 		statusDate = event.getOccurredAt();
 		record(event);
 	}
 
-	private DeviceStatusChanged statusChangedEvent(Actor actor, Integer oldStatusId, Integer newStatusId) {
-		return switch (newStatusId) {
-			case DeviceStatus.ID_CREATED -> new DeviceCreated(actor, id, oldStatusId);
-			case DeviceStatus.ID_ARRIVED -> new DeviceArrived(actor, id, oldStatusId);
-			case DeviceStatus.ID_IN_REPAIR -> new DeviceInRepair(actor, id, oldStatusId);
-			case DeviceStatus.ID_REPAIRED -> new DeviceRepaired(actor, id, oldStatusId);
-			case DeviceStatus.ID_OFFERED_FOR_SALE -> new DeviceOfferedForSale(actor, id, oldStatusId);
-			case DeviceStatus.ID_SOLD -> new DeviceSold(actor, id, oldStatusId);
+	private DeviceStatusChanged statusChangedEvent(Actor actor, Integer oldStatusId, DeviceStatus newStatus) {
+		Integer newStatusId = newStatus.getId();
+		return switch (newStatus.getCode()) {
+			case CREATED -> new DeviceCreated(actor, id, oldStatusId, newStatusId);
+			case ARRIVED -> new DeviceArrived(actor, id, oldStatusId, newStatusId);
+			case IN_REPAIR -> new DeviceInRepair(actor, id, oldStatusId, newStatusId);
+			case REPAIRED -> new DeviceRepaired(actor, id, oldStatusId, newStatusId);
+			case OFFERED_FOR_SALE -> new DeviceOfferedForSale(actor, id, oldStatusId, newStatusId);
+			case SOLD -> new DeviceSold(actor, id, oldStatusId, newStatusId);
 			default -> new DeviceStatusChanged(actor, id, oldStatusId, newStatusId);
 		};
 	}

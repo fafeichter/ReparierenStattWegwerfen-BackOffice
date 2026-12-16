@@ -20,7 +20,7 @@ public class AccountingInvoiceNumberRepositoryAdapter implements AccountingInvoi
 
 	@Override
 	public AccountingInvoiceNumber getCurrent() {
-		return jpaRepository.findAll()
+		return jpaRepository.findAllForUpdate()
 			.stream()
 			.findFirst()
 			.map(mapper::toDomain)

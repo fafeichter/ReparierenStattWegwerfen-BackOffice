@@ -12,7 +12,17 @@ public abstract class AggregateRoot {
 
 	private final List<Function<Integer, DomainEvent>> pendingEvents = new ArrayList<>();
 
+	private Integer version;
+
 	public abstract Integer getId();
+
+	public Integer getVersion() {
+		return version;
+	}
+
+	public void restoreVersion(Integer persistedVersion) {
+		this.version = persistedVersion;
+	}
 
 	public List<DomainEvent> pullDomainEvents() {
 		return pullDomainEvents(getId());

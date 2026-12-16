@@ -14,12 +14,14 @@ public class DeviceBatteryStatus implements NamedId, Sortable {
 
 	private final Integer id;
 	private final String name;
+	private final DeviceBatteryStatusCode code;
 	private final Integer sortOrder;
 
 	@Builder(builderMethodName = "reconstitute")
-	private DeviceBatteryStatus(Integer id, String name, Integer sortOrder) {
+	private DeviceBatteryStatus(Integer id, String name, DeviceBatteryStatusCode code, Integer sortOrder) {
 		this.id = id;
 		this.name = name;
+		this.code = code;
 		this.sortOrder = sortOrder;
 	}
 }

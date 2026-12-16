@@ -8,9 +8,10 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRegis
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.BatteryHealth;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatus;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
@@ -42,7 +43,7 @@ public class DeviceCreationService implements DeviceCreationUseCase {
 			.modelId(command.getModelId())
 			.buyingDate(command.getBuyingDate())
 			.url(command.getUrl())
-			.createdStatus(deviceStatusRepository.getById(DeviceStatus.ID_CREATED))
+			.createdStatus(deviceStatusRepository.getByCode(DeviceStatusCode.CREATED))
 			.hardwareConfig(new HardwareConfig(command.getModelAppleSiliconId(),
 				command.getModelAppleSiliconUnifiedMemoryId(), command.getModelStorageId(), command.getModelColorId()))
 			.batteryHealth(batteryHealth)
@@ -62,8 +63,8 @@ public class DeviceCreationService implements DeviceCreationUseCase {
 	}
 
 	private DeviceBatteryStatus resolveBatteryStatus(BatteryHealth batteryHealth) {
-		Integer batteryStatusId = batteryHealth.determineStatusId();
-		return batteryStatusId != null ? deviceBatteryStatusRepository.getById(batteryStatusId) : null;
+		DeviceBatteryStatusCode batteryStatusCode = batteryHealth.determineStatusCode();
+		return batteryStatusCode != null ? deviceBatteryStatusRepository.getByCode(batteryStatusCode) : null;
 	}
 
 	private Integer createSeller(CreateNewDeviceCommand command) {

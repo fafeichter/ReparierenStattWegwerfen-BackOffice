@@ -15,6 +15,8 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
+import java.math.BigDecimal;
+
 /**
  * @author Fabian Feichter
  * @since 12.10.2026
@@ -26,7 +28,7 @@ public interface DevicePersistenceMapper {
 		if (entity == null) {
 			return null;
 		}
-		return Device.reconstitute()
+		Device device = Device.reconstitute()
 			.id(entity.getId())
 			.modelId(entity.getModelId())
 			.buyingDate(entity.getBuyingDate())
@@ -50,6 +52,8 @@ public interface DevicePersistenceMapper {
 			.batteryStatus(toDomain(entity.getBatteryStatus()))
 			.invoiceNumber(entity.getInvoiceNumber())
 			.build();
+		device.restoreVersion(entity.getVersion());
+		return device;
 	}
 
 	@Mapping(target = "reportedDefectConfirmed", source = "defectConfirmation")
@@ -62,6 +66,7 @@ public interface DevicePersistenceMapper {
 
 		return DeviceStatus.reconstitute()
 			.id(entity.getId())
+			.code(entity.getCode())
 			.name(entity.getName())
 			.isEndstatus(entity.getIsEndstatus())
 			.sortOrder(entity.getSortOrder())
@@ -78,6 +83,7 @@ public interface DevicePersistenceMapper {
 
 		return DeviceStatusClassification.reconstitute()
 			.id(entity.getId())
+			.code(entity.getCode())
 			.name(entity.getName())
 			.build();
 	}
@@ -106,6 +112,7 @@ public interface DevicePersistenceMapper {
 
 		return DeviceBatteryStatus.reconstitute()
 			.id(entity.getId())
+			.code(entity.getCode())
 			.name(entity.getName())
 			.sortOrder(entity.getSortOrder())
 			.build();
@@ -113,12 +120,12 @@ public interface DevicePersistenceMapper {
 
 	DeviceBatteryStatusEntity toEntity(DeviceBatteryStatus domain);
 
-	default Money toMoney(Double amount) {
+	default Money toMoney(BigDecimal amount) {
 		return Money.of(amount);
 	}
 
-	default Double toDouble(Money money) {
-		return Money.toDouble(money);
+	default BigDecimal toBigDecimal(Money money) {
+		return money == null ? null : money.getAmount();
 	}
 
 	default Boolean toBoolean(DefectConfirmation confirmation) {

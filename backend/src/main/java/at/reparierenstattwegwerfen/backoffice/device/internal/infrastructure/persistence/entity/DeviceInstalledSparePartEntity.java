@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
@@ -27,8 +28,8 @@ public class DeviceInstalledSparePartEntity {
 	@Column(name = "spare_part_id")
 	private Integer sparePartId;
 
-	@Column(name = "price_netto")
-	private Double priceNetto;
+	@Column(name = "price_netto", precision = 10, scale = 2)
+	private BigDecimal priceNetto;
 
 	@Column(name = "date")
 	private LocalDateTime date;

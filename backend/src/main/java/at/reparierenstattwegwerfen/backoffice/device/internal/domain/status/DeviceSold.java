@@ -10,7 +10,7 @@ import lombok.Getter;
 @Getter
 public class DeviceSold extends DeviceStatusChanged {
 
-	public DeviceSold(Actor actor, Integer deviceId, Integer oldStatusId) {
-		super(actor, deviceId, oldStatusId, DeviceStatus.ID_SOLD);
+	public DeviceSold(Actor actor, Integer deviceId, Integer oldStatusId, Integer newStatusId) {
+		super(actor, deviceId, oldStatusId, newStatusId);
 	}
 }
