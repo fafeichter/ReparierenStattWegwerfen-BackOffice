@@ -4,9 +4,9 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.De
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.mapper.DeviceActivityPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceActivityRepository;
-import lombok.RequiredArgsConstructor;
-import at.reparierenstattwegwerfen.backoffice.springsupport.PageMapper;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
+import at.reparierenstattwegwerfen.backoffice.springsupport.PageMapper;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;

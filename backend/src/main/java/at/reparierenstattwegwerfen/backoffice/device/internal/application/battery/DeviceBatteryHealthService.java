@@ -1,6 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.battery;
 
-import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.BatteryHealth;
@@ -8,6 +7,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.Dev
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

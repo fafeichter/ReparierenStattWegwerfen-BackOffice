@@ -36,9 +36,11 @@ export class SerialNumber {
 
   changeSerialNumber() {
     const newSerialNumber = this.serialNumberForm.controls.newSerialNumber.value!.trim();
-    this.hardwareApi.updateSerialNumber(this.deviceId(), { serialNumber: newSerialNumber }).subscribe(() => {
-      this.serialNumberEditModeActive.set(false);
-      this.changed.emit();
-    });
+    this.hardwareApi
+      .updateSerialNumber(this.deviceId(), { serialNumber: newSerialNumber })
+      .subscribe(() => {
+        this.serialNumberEditModeActive.set(false);
+        this.changed.emit();
+      });
   }
 }

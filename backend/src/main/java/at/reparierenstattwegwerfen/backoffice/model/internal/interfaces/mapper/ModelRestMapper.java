@@ -1,8 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.mapper;
 
 import at.reparierenstattwegwerfen.backoffice.model.internal.application.model.ModelDetails;
-import at.reparierenstattwegwerfen.backoffice.model.internal.application.resolution.ModelMatchDetails;
 import at.reparierenstattwegwerfen.backoffice.model.internal.application.model.ModelSummary;
+import at.reparierenstattwegwerfen.backoffice.model.internal.application.resolution.ModelMatchDetails;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.dtos.ModelDetailResponse;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.dtos.ModelMatchResponse;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.dtos.ModelResponse;

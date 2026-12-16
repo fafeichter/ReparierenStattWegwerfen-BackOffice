@@ -1,8 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainEvent;
 import lombok.Builder;
 import lombok.Getter;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainEvent;
 
 /**
  * @author Fabian Feichter

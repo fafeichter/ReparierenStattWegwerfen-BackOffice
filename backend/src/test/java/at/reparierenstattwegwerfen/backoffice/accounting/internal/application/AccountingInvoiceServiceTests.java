@@ -12,6 +12,16 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class AccountingInvoiceServiceTests {
 
+	@Test
+	void requestNextInvoiceNumberPersistsAndReturnsIncrementedNumber() {
+		InMemoryNumbers numbers = new InMemoryNumbers();
+		AccountingInvoiceService service = new AccountingInvoiceService(numbers);
+
+		assertThat(service.requestNextInvoiceNumber()).isEqualTo(11);
+		assertThat(service.requestNextInvoiceNumber()).isEqualTo(12);
+		assertThat(numbers.getCurrent().getCurrentInvoiceNumber()).isEqualTo(12);
+	}
+
 	private static class InMemoryNumbers implements AccountingInvoiceNumberRepository {
 
 		private AccountingInvoiceNumber stored = AccountingInvoiceNumber.reconstitute().id(1).currentInvoiceNumber(10).build();
@@ -25,15 +35,5 @@ class AccountingInvoiceServiceTests {
 		public void save(AccountingInvoiceNumber number) {
 			stored = number;
 		}
-	}
-
-	@Test
-	void requestNextInvoiceNumberPersistsAndReturnsIncrementedNumber() {
-		InMemoryNumbers numbers = new InMemoryNumbers();
-		AccountingInvoiceService service = new AccountingInvoiceService(numbers);
-
-		assertThat(service.requestNextInvoiceNumber()).isEqualTo(11);
-		assertThat(service.requestNextInvoiceNumber()).isEqualTo(12);
-		assertThat(numbers.getCurrent().getCurrentInvoiceNumber()).isEqualTo(12);
 	}
 }

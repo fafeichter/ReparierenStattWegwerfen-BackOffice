@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags;
 
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.AggregateRoot;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.AggregateRoot;
 import lombok.Builder;
 import lombok.Getter;
 

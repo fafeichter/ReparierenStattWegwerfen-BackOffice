@@ -1,8 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity;
 
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.DataUnit;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
-import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.DataUnit;
 
 /**
  * @author Fabian Feichter

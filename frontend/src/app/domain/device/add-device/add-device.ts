@@ -26,8 +26,8 @@ import { ModelMatchResponse, ModelResolutionControllerService } from '@api/model
 import {
   BusinessPartnerPlaceholderRequest,
   CreateNewDeviceRequest,
-  DeviceSearchControllerService,
   DeviceCreationControllerService,
+  DeviceSearchControllerService,
 } from '@api/device';
 import { OrElsePipe } from '../../../pipes/or-else-pipe';
 import { Autofocus } from '../../../clarity-addons/input/autofocus';

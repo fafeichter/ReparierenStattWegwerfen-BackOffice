@@ -1,10 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.partner;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartner;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerMarkedAsScammer;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerPerson;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerRepository;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerUnmarkedAsScammer;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.*;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import org.junit.jupiter.api.BeforeEach;
@@ -14,9 +10,7 @@ import org.mockito.InOrder;
 import org.springframework.context.ApplicationEventPublisher;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.inOrder;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 /**
  * @author Fabian Feichter

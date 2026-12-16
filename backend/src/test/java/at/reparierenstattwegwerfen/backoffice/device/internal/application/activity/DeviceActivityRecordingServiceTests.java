@@ -1,10 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.activity;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivity;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityCreated;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityRepository;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityType;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeRepository;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.DeviceSerialNumberChanged;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import org.junit.jupiter.api.Test;
@@ -14,9 +10,7 @@ import org.springframework.context.ApplicationEventPublisher;
 import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.SERIAL_NUMBER_CHANGED;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 /**
  * @author Fabian Feichter

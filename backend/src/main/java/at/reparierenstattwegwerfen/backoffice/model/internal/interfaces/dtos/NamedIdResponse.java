@@ -11,6 +11,8 @@ import lombok.Value;
 @Value
 @Builder
 public class NamedIdResponse {
-	@NotNull Integer id;
-	@NotNull String name;
+	@NotNull
+	Integer id;
+	@NotNull
+	String name;
 }

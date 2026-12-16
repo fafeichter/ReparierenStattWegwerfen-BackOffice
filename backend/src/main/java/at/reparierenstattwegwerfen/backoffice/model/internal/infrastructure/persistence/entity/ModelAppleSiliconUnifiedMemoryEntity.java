@@ -1,9 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity;
 
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.DataUnit;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.DataUnit;
 
 /**
  * @author Fabian Feichter

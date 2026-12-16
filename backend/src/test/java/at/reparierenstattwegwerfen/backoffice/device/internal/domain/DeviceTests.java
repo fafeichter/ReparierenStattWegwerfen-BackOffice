@@ -3,18 +3,10 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.BatteryHealth;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatus;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.buying.DeviceBuyingDateChanged;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DefectConfirmation;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceCorrectedDefectChanged;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceReportedDefectChanged;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceReportedDefectConfirmed;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceReportedDefectNotConfirmed;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingInvoiceNumberAssigned;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceCreated;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceSold;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusChanged;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.*;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainEvent;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
@@ -24,9 +16,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode.NOT_REPLACED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.ARCHIVED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.CREATED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.SOLD;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**

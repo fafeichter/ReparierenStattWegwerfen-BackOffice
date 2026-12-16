@@ -2,6 +2,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.grade
 
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+
 import java.util.List;
 
 /**

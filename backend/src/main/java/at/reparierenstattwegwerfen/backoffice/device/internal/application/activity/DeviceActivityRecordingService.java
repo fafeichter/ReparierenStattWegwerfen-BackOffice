@@ -4,12 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBuyerAssign
 import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBuyerRemoved;
 import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceSellerAssigned;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivity;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityCreated;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityRepository;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityType;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeRepository;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryHealthChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.buying.DeviceBuyingDateChanged;
@@ -18,11 +13,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.Dev
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceReportedDefectConfirmed;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceReportedDefectNotConfirmed;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.DeviceGradeChanged;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.DeviceAppleSiliconChanged;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.DeviceColorChanged;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.DeviceSerialNumberChanged;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.DeviceStorageChanged;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.DeviceUnifiedMemoryChanged;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes.DeviceNoteAdded;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes.DeviceNoteDeleted;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes.DeviceNoteEdited;
@@ -46,35 +37,7 @@ import org.springframework.transaction.event.TransactionalEventListener;
 
 import java.time.LocalDateTime;
 
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.ACCESSORIES_CHANGED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.APPLE_SILICON_CHANGED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.BATTERY_HEALTH_CHANGED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.BATTERY_STATUS_CHANGED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.BUYER_ASSIGNED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.BUYER_REMOVED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.BUYING_DATE_CHANGED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.COLOR_CHANGED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.CORRECTED_DEFECT_CHANGED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.DEVICE_CREATED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.GRADE_CHANGED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.INVOICE_NUMBER_ASSIGNED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.NOTE_ADDED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.NOTE_DELETED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.NOTE_EDITED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.REPORTED_DEFECT_CHANGED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.REPORTED_DEFECT_CONFIRMED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.REPORTED_DEFECT_NOT_CONFIRMED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.SELLER_ASSIGNED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.SELLING_DATE_CHANGED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.SELLING_PRICE_CHANGED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.SERIAL_NUMBER_CHANGED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.SPARE_PART_ADDED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.SPARE_PART_DELETED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.STATUS_CHANGED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.STORAGE_CHANGED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.TAG_ADDED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.TAG_REMOVED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.UNIFIED_MEMORY_CHANGED;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeCode.*;
 
 /**
  * @author Fabian Feichter

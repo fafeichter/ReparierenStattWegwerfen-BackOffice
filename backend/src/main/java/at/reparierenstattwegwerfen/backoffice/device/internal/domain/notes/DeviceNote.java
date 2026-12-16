@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes;
 
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.AggregateRoot;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.AggregateRoot;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
 import lombok.Builder;
 import lombok.Getter;
@@ -17,8 +17,8 @@ public class DeviceNote extends AggregateRoot implements NamedId {
 
 	private final Integer id;
 	private final Integer deviceId;
-	private String text;
 	private final LocalDateTime date;
+	private String text;
 
 	@Builder(builderMethodName = "reconstitute")
 	private DeviceNote(Integer id, Integer deviceId, String text, LocalDateTime date) {

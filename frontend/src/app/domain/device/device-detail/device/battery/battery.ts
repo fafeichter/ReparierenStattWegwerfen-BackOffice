@@ -70,11 +70,13 @@ export class Battery {
 
   changeBatteryStatus() {
     const newBatteryStatusId = Number(this.batteryStatusForm.controls.newBatteryStatusId.value!);
-    this.batteryStatusApi.updateBatteryStatus(this.deviceId(), {
-      batteryStatusId: newBatteryStatusId,
-    }).subscribe(() => {
-      this.batteryStatusEditModeActive.set(false);
-      this.changed.emit();
-    });
+    this.batteryStatusApi
+      .updateBatteryStatus(this.deviceId(), {
+        batteryStatusId: newBatteryStatusId,
+      })
+      .subscribe(() => {
+        this.batteryStatusEditModeActive.set(false);
+        this.changed.emit();
+      });
   }
 }

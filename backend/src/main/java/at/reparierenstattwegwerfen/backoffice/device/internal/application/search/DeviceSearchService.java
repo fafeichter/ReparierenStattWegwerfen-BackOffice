@@ -1,7 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.search;
 
 import at.reparierenstattwegwerfen.backoffice.databasemetrics.LogDatabaseMetrics;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.search.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityRepository;
@@ -9,9 +8,9 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.earnings.De
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceInstalledSparePart;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceInstalledSparePartRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusClassification;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusRepository;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusClassification;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
@@ -165,9 +164,9 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 			.sortOrder(status.getSortOrder())
 			.classification(classification != null
 				? DeviceToFinishSummary.StatusClassification.builder()
-					.id(classification.getId())
-					.name(classification.getName())
-					.build()
+				.id(classification.getId())
+				.name(classification.getName())
+				.build()
 				: null)
 			.build();
 	}

@@ -5,11 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.SortOrder;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
-import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.*;
 
 import java.util.List;
 

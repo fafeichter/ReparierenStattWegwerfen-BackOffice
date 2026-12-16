@@ -16,14 +16,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RestController;
 
 import static com.tngtech.archunit.base.DescribedPredicate.not;
+import static com.tngtech.archunit.core.domain.JavaCall.Predicates.target;
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.assignableTo;
 import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPackage;
 import static com.tngtech.archunit.core.domain.JavaModifier.ABSTRACT;
-import static com.tngtech.archunit.core.domain.JavaCall.Predicates.target;
 import static com.tngtech.archunit.core.domain.properties.HasName.Predicates.name;
-import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes;
-import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
-import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noMethods;
+import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.*;
 
 /**
  * @author Fabian Feichter
@@ -46,6 +44,12 @@ class ArchitectureTests {
 			.withImportOption(ImportOption.Predefined.ONLY_INCLUDE_TESTS)
 			.withImportOption(location -> !location.contains("$$"))
 			.importPackages(BASE_PACKAGE);
+	}
+
+	private static DescribedPredicate<JavaClass> containTestMethods() {
+		return DescribedPredicate.describe("contain test methods", javaClass -> javaClass.getAllMethods()
+			.stream()
+			.anyMatch(method -> method.isAnnotatedWith(Test.class)));
 	}
 
 	@Test
@@ -338,11 +342,5 @@ class ArchitectureTests {
 			.that(containTestMethods())
 			.should().haveSimpleNameEndingWith("Tests")
 			.check(testClasses);
-	}
-
-	private static DescribedPredicate<JavaClass> containTestMethods() {
-		return DescribedPredicate.describe("contain test methods", javaClass -> javaClass.getAllMethods()
-			.stream()
-			.anyMatch(method -> method.isAnnotatedWith(Test.class)));
 	}
 }

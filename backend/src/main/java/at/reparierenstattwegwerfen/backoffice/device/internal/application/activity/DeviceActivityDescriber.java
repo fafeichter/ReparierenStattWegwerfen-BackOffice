@@ -15,11 +15,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.Dev
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceReportedDefectNotConfirmed;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.DeviceGradeChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.DeviceGradeRepository;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.DeviceAppleSiliconChanged;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.DeviceColorChanged;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.DeviceSerialNumberChanged;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.DeviceStorageChanged;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.DeviceUnifiedMemoryChanged;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes.DeviceNoteAdded;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes.DeviceNoteDeleted;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes.DeviceNoteEdited;

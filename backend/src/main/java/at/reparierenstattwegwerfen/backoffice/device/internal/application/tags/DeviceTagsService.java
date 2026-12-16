@@ -1,16 +1,12 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.tags;
 
-import at.reparierenstattwegwerfen.backoffice.model.ModelApi;
-import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTag;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagAssignment;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagAssignmentRepository;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagRemoved;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagRepository;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.*;
+import at.reparierenstattwegwerfen.backoffice.model.ModelApi;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
+import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

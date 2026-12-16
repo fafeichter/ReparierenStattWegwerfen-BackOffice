@@ -58,6 +58,16 @@ public class SystemInfoAdapter implements SystemInfoPort {
 	private String cachedDatabaseUrl;
 	private String cachedIsolationLevel;
 
+	private static String toIsolationLevelName(int isolationLevel) {
+		return switch (isolationLevel) {
+			case Connection.TRANSACTION_READ_UNCOMMITTED -> "READ_UNCOMMITTED";
+			case Connection.TRANSACTION_READ_COMMITTED -> "READ_COMMITTED";
+			case Connection.TRANSACTION_REPEATABLE_READ -> "REPEATABLE_READ";
+			case Connection.TRANSACTION_SERIALIZABLE -> "SERIALIZABLE";
+			default -> "NONE";
+		};
+	}
+
 	@PostConstruct
 	void init() throws SQLException {
 		try (Connection connection = dataSource.getConnection()) {
@@ -68,16 +78,6 @@ public class SystemInfoAdapter implements SystemInfoPort {
 			this.cachedDatabaseVersion = metaData.getDatabaseProductVersion();
 			this.cachedIsolationLevel = toIsolationLevelName(connection.getTransactionIsolation());
 		}
-	}
-
-	private static String toIsolationLevelName(int isolationLevel) {
-		return switch (isolationLevel) {
-			case Connection.TRANSACTION_READ_UNCOMMITTED -> "READ_UNCOMMITTED";
-			case Connection.TRANSACTION_READ_COMMITTED -> "READ_COMMITTED";
-			case Connection.TRANSACTION_REPEATABLE_READ -> "REPEATABLE_READ";
-			case Connection.TRANSACTION_SERIALIZABLE -> "SERIALIZABLE";
-			default -> "NONE";
-		};
 	}
 
 	@Override

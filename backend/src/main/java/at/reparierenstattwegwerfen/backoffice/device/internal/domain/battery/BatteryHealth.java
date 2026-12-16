@@ -2,9 +2,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery;
 
 import lombok.Value;
 
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode.NOT_REPLACED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode.REPLACED_SERVICE_RECOMMENDED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode.REPLACED_VOLUNTARILY;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode.*;
 
 /**
  * @author Fabian Feichter

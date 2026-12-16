@@ -16,10 +16,10 @@ public abstract sealed class BusinessPartner extends AggregateRoot implements Na
 	public static final Integer AS_GOOD_AS_NEW_ID = 1;
 
 	private final Integer id;
-	private String firstName;
-	private String lastName;
 	private final String telephone;
 	private final String email;
+	private String firstName;
+	private String lastName;
 	private Boolean scammer;
 	private BusinessPartnerAddress address;
 

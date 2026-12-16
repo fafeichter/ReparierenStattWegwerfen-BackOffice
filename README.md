@@ -64,36 +64,36 @@ scalability, and clean boundaries:
 
 The following domains have been identified:
 
-| Domain               | Module Name       | Description                                                                                                                                                                  | Root aggregates |
-|:---------------------|:------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-----|
+| Domain               | Module Name       | Description                                                                                                                                                                  | Root aggregates                                                           |
+|:---------------------|:------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:--------------------------------------------------------------------------|
 | **Device**           | `device`          | Tracks the entire lifecycle of a specific MacBook or iPad within the company — from initial acquisition through repair stages to resale, or its disassembly for spare parts. | `Device`, `DeviceNote`, `DeviceInstalledSparePart`, `DeviceTagAssignment` |
-| **Business Partner** | `businesspartner` | A person or a company I buy from or sell devices and/or spare parts to..                                                                                                     | `BusinessPartner` (owns `BusinessPartnerAddress`) |
-| **Model**            | `model`           | Defines all models I repair or refurbish: MacBooks and iPads with Apple Silicon.                                                                                             | `Model`, `ModelFeature` (read-only) |
-| **Spare Part**       | `sparepart`       | Manages spare parts required for device repair and refurbishment, sourced from business partners or harvested from disassembled devices.                                     | `SparePart` (read-only) |
-| **Accounting**       | `accounting`      | Keeps track of balances, taxes, and invoices.                                                                                                                                | `AccountingInvoiceNumber`, `AccountingInvoice` |
+| **Business Partner** | `businesspartner` | A person or a company I buy from or sell devices and/or spare parts to..                                                                                                     | `BusinessPartner` (owns `BusinessPartnerAddress`)                         |
+| **Model**            | `model`           | Defines all models I repair or refurbish: MacBooks and iPads with Apple Silicon.                                                                                             | `Model`, `ModelFeature` (read-only)                                       |
+| **Spare Part**       | `sparepart`       | Manages spare parts required for device repair and refurbishment, sourced from business partners or harvested from disassembled devices.                                     | `SparePart` (read-only)                                                   |
+| **Accounting**       | `accounting`      | Keeps track of balances, taxes, and invoices.                                                                                                                                | `AccountingInvoiceNumber`, `AccountingInvoice`                            |
 
 Aggregate roots that change over time (device, device note, installed spare part, tag assignment, business partner) are created through factories, change their state through intention-revealing methods and record the domain events that are published after they have been saved. The catalogue aggregates are read-only. Reference data without behaviour (device statuses, grades, battery statuses, tags, countries, colors, storages, ...) and the activity projections (`DeviceActivity`, `BusinessPartnerActivity`) are not aggregates.
 
 ### Patterns used
 
-| Pattern | Where |
-|:--------|:------|
-| Modular Monolith (Spring Modulith) | Modules with `allowedDependencies`, verified by tests and documented in `docs/spring-modulith` |
-| Hexagonal architecture (ports and adapters) | `internal/{domain,application,infrastructure,interfaces}` in each module, enforced by ArchUnit (`ArchitectureTests`) |
-| Aggregate root, entity, value object | Domain classes with private state and intention-revealing methods (`Device`, `BusinessPartner`, `Money`, `Actor`, ...) |
-| Repository (domain port) | `…Repository` interfaces in the domain, implemented by `…RepositoryAdapter` on top of `SpringData…Repository` |
-| Domain events | Aggregates record events (`AggregateRoot`); services save and then publish them via `DomainEventPublisher` |
-| Transactional outbox | Spring Modulith event publication registry (`event_publication`) for reliable, asynchronous listeners |
-| Application service / use case | `…UseCase` interface plus `…Service` per feature in `application/<feature>/` |
-| Read model / projection | `…Details` and `…Summary` classes returned by use cases, activity projections |
-| Factory method | Static factories on aggregates and value objects (`Device.register`, `Actor.of`, ...) |
-| Builder | Lombok `@Builder` for commands, read models and reconstitution of aggregates |
-| DTO / mapper (anti-corruption) | `…Request` and `…Response` in `interfaces/dtos`, MapStruct mappers between layers |
-| Published language | Module APIs `…Api` and shared types (`NamedIdRef`, `PageQuery`, `PageResult`) in the shared kernel |
-| Observer / publish-subscribe | `@ApplicationModuleListener` and WebSocket publishers that push events to the Angular app |
-| Argument resolver | `ActorArgumentResolver` hands the authenticated `Actor` to controllers |
-| Cache-aside (reference data) | `@Cacheable` on read-only reference data that never changes at runtime |
-| Template method | `AbstractDeviceActivityEvent` and `AbstractBusinessPartnerEvent` as event base classes |
+| Pattern                                     | Where                                                                                                                  |
+|:--------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------|
+| Modular Monolith (Spring Modulith)          | Modules with `allowedDependencies`, verified by tests and documented in `docs/spring-modulith`                         |
+| Hexagonal architecture (ports and adapters) | `internal/{domain,application,infrastructure,interfaces}` in each module, enforced by ArchUnit (`ArchitectureTests`)   |
+| Aggregate root, entity, value object        | Domain classes with private state and intention-revealing methods (`Device`, `BusinessPartner`, `Money`, `Actor`, ...) |
+| Repository (domain port)                    | `…Repository` interfaces in the domain, implemented by `…RepositoryAdapter` on top of `SpringData…Repository`          |
+| Domain events                               | Aggregates record events (`AggregateRoot`); services save and then publish them via `DomainEventPublisher`             |
+| Transactional outbox                        | Spring Modulith event publication registry (`event_publication`) for reliable, asynchronous listeners                  |
+| Application service / use case              | `…UseCase` interface plus `…Service` per feature in `application/<feature>/`                                           |
+| Read model / projection                     | `…Details` and `…Summary` classes returned by use cases, activity projections                                          |
+| Factory method                              | Static factories on aggregates and value objects (`Device.register`, `Actor.of`, ...)                                  |
+| Builder                                     | Lombok `@Builder` for commands, read models and reconstitution of aggregates                                           |
+| DTO / mapper (anti-corruption)              | `…Request` and `…Response` in `interfaces/dtos`, MapStruct mappers between layers                                      |
+| Published language                          | Module APIs `…Api` and shared types (`NamedIdRef`, `PageQuery`, `PageResult`) in the shared kernel                     |
+| Observer / publish-subscribe                | `@ApplicationModuleListener` and WebSocket publishers that push events to the Angular app                              |
+| Argument resolver                           | `ActorArgumentResolver` hands the authenticated `Actor` to controllers                                                 |
+| Cache-aside (reference data)                | `@Cacheable` on read-only reference data that never changes at runtime                                                 |
+| Template method                             | `AbstractDeviceActivityEvent` and `AbstractBusinessPartnerEvent` as event base classes                                 |
 
 ![Application Modules](docs/spring-modulith/modules.svg)
 ![CodeFlow](docs/codeflow/codeflow-card.svg)

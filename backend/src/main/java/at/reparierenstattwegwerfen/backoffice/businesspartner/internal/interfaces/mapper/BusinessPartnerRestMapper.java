@@ -3,8 +3,8 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfac
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.activity.BusinessPartnerActivityDetails;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.address.BusinessPartnerAddressCountryDetails;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.partner.BusinessPartnerAddressDetails;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.partner.BusinessPartnerSummary;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.partner.BusinessPartnerDetails;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.partner.BusinessPartnerSummary;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.interfaces.dtos.*;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
 import at.reparierenstattwegwerfen.backoffice.springsupport.PageMapper;

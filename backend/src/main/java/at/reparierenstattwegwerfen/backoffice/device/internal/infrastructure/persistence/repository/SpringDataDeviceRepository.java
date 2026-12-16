@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceEntity;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode;
+import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -11,12 +11,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Collection;
 import java.util.List;
 
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.ARRIVED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.CREATED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.IN_REPAIR;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.OFFERED_FOR_SALE;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.REPAIRED;
-import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.SOLD;
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.*;
 
 /**
  * @author Fabian Feichter
