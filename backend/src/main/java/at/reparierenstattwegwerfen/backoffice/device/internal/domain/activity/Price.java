@@ -2,6 +2,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity;
 
 import lombok.Value;
 
+import java.math.BigDecimal;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
@@ -13,7 +14,7 @@ import java.util.Locale;
 @Value
 public class Price {
 
-	Double amount;
+	BigDecimal amount;
 
 	public String formatAsEuro() {
 		DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.GERMAN);

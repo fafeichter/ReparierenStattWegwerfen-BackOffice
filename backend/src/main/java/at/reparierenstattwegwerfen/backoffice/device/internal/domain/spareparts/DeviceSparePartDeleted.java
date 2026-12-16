@@ -5,6 +5,8 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
 
+import java.math.BigDecimal;
+
 /**
  * @author Fabian Feichter
  * @since 25.09.2026
@@ -14,11 +16,11 @@ public class DeviceSparePartDeleted extends AbstractDeviceActivityEvent {
 
 	private final Integer oldDeviceSparePartId;
 	private final String oldDeviceSparePartName;
-	private final Double oldDeviceSparePartPriceNetto;
+	private final BigDecimal oldDeviceSparePartPriceNetto;
 
 	@Builder
 	public DeviceSparePartDeleted(Actor actor, Integer deviceId, Integer oldDeviceSparePartId,
-								  String oldDeviceSparePartName, Double oldDeviceSparePartPriceNetto) {
+								  String oldDeviceSparePartName, BigDecimal oldDeviceSparePartPriceNetto) {
 		super(deviceId, actor);
 		this.oldDeviceSparePartId = oldDeviceSparePartId;
 		this.oldDeviceSparePartName = oldDeviceSparePartName;

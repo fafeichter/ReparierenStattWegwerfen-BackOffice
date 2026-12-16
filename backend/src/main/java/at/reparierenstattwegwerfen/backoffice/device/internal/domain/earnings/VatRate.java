@@ -1,6 +1,10 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.earnings;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import lombok.Value;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 /**
  * @author Fabian Feichter
@@ -9,11 +13,15 @@ import lombok.Value;
 @Value
 public class VatRate {
 
-	public static final VatRate AUSTRIA = new VatRate(20);
+	public static final VatRate AUSTRIA = new VatRate(BigDecimal.valueOf(20));
+	private static final BigDecimal HUNDRED = BigDecimal.valueOf(100);
+	private static final int INTERMEDIATE_SCALE = 10;
+	BigDecimal percent;
 
-	double percent;
-
-	public double vatPortionOfGross(double gross) {
-		return gross * percent / (100 + percent);
+	public Money vatPortionOfGross(Money gross) {
+		BigDecimal portion = gross.getAmount()
+			.multiply(percent)
+			.divide(percent.add(HUNDRED), INTERMEDIATE_SCALE, RoundingMode.HALF_UP);
+		return Money.of(portion);
 	}
 }

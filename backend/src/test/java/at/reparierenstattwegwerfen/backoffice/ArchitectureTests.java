@@ -17,8 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import static com.tngtech.archunit.base.DescribedPredicate.not;
 import static com.tngtech.archunit.core.domain.JavaCall.Predicates.target;
-import static com.tngtech.archunit.core.domain.JavaClass.Predicates.assignableTo;
-import static com.tngtech.archunit.core.domain.JavaClass.Predicates.resideInAPackage;
+import static com.tngtech.archunit.core.domain.JavaClass.Predicates.*;
 import static com.tngtech.archunit.core.domain.JavaModifier.ABSTRACT;
 import static com.tngtech.archunit.core.domain.properties.HasName.Predicates.name;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.*;
@@ -30,6 +29,15 @@ import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.*;
 class ArchitectureTests {
 
 	private static final String BASE_PACKAGE = "at.reparierenstattwegwerfen.backoffice";
+
+	private static final String[] MODULE_ROOT_PACKAGES = {
+		BASE_PACKAGE + ".accounting",
+		BASE_PACKAGE + ".businesspartner",
+		BASE_PACKAGE + ".device",
+		BASE_PACKAGE + ".model",
+		BASE_PACKAGE + ".sparepart",
+		BASE_PACKAGE + ".system"
+	};
 
 	private static JavaClasses classes;
 	private static JavaClasses testClasses;
@@ -160,6 +168,11 @@ class ArchitectureTests {
 			.that().resideOutsideOfPackages("..infrastructure..", "..internal.domain..")
 			.should().callMethodWhere(target(name("restoreVersion")))
 			.because("only persistence adapters hand the stored version back to aggregates")
+			.check(classes);
+		noClasses()
+			.that().resideOutsideOfPackages("..infrastructure..", "..internal.domain..")
+			.should().callMethodWhere(target(name("restorePersistedAddress")))
+			.because("only persistence adapters hand generated address ids back to aggregates")
 			.check(classes);
 	}
 
@@ -342,5 +355,36 @@ class ArchitectureTests {
 			.that(containTestMethods())
 			.should().haveSimpleNameEndingWith("Tests")
 			.check(testClasses);
+	}
+
+	@Test
+	void moduleApiInterfacesAreNamedApi() {
+		classes()
+			.that().resideInAnyPackage(MODULE_ROOT_PACKAGES)
+			.and().areInterfaces()
+			.and().areNotAnnotations()
+			.should().haveSimpleNameEndingWith("Api")
+			.because("the interfaces a module exposes to other modules are called <Something>Api")
+			.allowEmptyShould(true)
+			.check(classes);
+	}
+
+	@Test
+	void apiTypesAreInterfacesInTheModuleRootPackage() {
+		classes()
+			.that().haveSimpleNameEndingWith("Api")
+			.should().beInterfaces()
+			.andShould().resideInAnyPackage(MODULE_ROOT_PACKAGES)
+			.because("an Api is the public contract of a module and must not be hidden in internal packages")
+			.check(classes);
+	}
+
+	@Test
+	void apiImplementationsAreApplicationServices() {
+		classes()
+			.that().implement(simpleNameEndingWith("Api"))
+			.should().resideInAPackage("..internal.application..")
+			.andShould().haveSimpleNameEndingWith("Service")
+			.check(classes);
 	}
 }

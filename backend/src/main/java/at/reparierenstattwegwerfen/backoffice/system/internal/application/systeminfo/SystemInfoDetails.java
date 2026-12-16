@@ -51,6 +51,7 @@ public class SystemInfoDetails {
 		String url;
 		String version;
 		String isolationLevel;
+		Integer batchFetchSize;
 		ConnectionPoolInfo connectionPool;
 	}
 

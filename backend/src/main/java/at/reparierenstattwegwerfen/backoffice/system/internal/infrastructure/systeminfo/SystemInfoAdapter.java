@@ -5,7 +5,9 @@ import at.reparierenstattwegwerfen.backoffice.system.internal.application.system
 import com.zaxxer.hikari.HikariDataSource;
 import com.zaxxer.hikari.HikariPoolMXBean;
 import jakarta.annotation.PostConstruct;
+import jakarta.persistence.EntityManagerFactory;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.engine.spi.SessionFactoryImplementor;
 import org.springframework.ai.google.genai.GoogleGenAiChatModel;
 import org.springframework.ai.google.genai.GoogleGenAiChatOptions;
 import org.springframework.ai.openai.OpenAiChatModel;
@@ -44,6 +46,7 @@ public class SystemInfoAdapter implements SystemInfoPort {
 
 	private final Environment environment;
 	private final DataSource dataSource;
+	private final EntityManagerFactory entityManagerFactory;
 	private final WebSocketMessageBrokerStats webSocketStats;
 	private final SimpUserRegistry webSocketRegistry;
 
@@ -57,6 +60,7 @@ public class SystemInfoAdapter implements SystemInfoPort {
 	private String cachedDatabaseVersion;
 	private String cachedDatabaseUrl;
 	private String cachedIsolationLevel;
+	private Integer cachedBatchFetchSize;
 
 	private static String toIsolationLevelName(int isolationLevel) {
 		return switch (isolationLevel) {
@@ -78,6 +82,8 @@ public class SystemInfoAdapter implements SystemInfoPort {
 			this.cachedDatabaseVersion = metaData.getDatabaseProductVersion();
 			this.cachedIsolationLevel = toIsolationLevelName(connection.getTransactionIsolation());
 		}
+		this.cachedBatchFetchSize = entityManagerFactory.unwrap(SessionFactoryImplementor.class)
+			.getSessionFactoryOptions().getDefaultBatchFetchSize();
 	}
 
 	@Override
@@ -132,6 +138,7 @@ public class SystemInfoAdapter implements SystemInfoPort {
 			.url(cachedDatabaseUrl)
 			.version(cachedDatabaseVersion)
 			.isolationLevel(cachedIsolationLevel)
+			.batchFetchSize(cachedBatchFetchSize)
 			.connectionPool(connectionPoolInfo)
 			.build();
 	}

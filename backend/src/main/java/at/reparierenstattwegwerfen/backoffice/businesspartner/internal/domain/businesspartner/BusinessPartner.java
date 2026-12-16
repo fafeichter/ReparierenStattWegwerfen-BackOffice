@@ -20,11 +20,11 @@ public abstract sealed class BusinessPartner extends AggregateRoot implements Na
 	private final String email;
 	private String firstName;
 	private String lastName;
-	private Boolean scammer;
+	private boolean scammer;
 	private BusinessPartnerAddress address;
 
 	protected BusinessPartner(Integer id, String firstName, String lastName, String telephone, String email,
-							  Boolean scammer, BusinessPartnerAddress address) {
+							  boolean scammer, BusinessPartnerAddress address) {
 		this.id = id;
 		this.firstName = firstName;
 		this.lastName = lastName;
@@ -38,7 +38,7 @@ public abstract sealed class BusinessPartner extends AggregateRoot implements Na
 	public abstract String getName();
 
 	public void markAsScammer(Actor actor) {
-		this.scammer = Boolean.TRUE;
+		this.scammer = true;
 		record(BusinessPartnerMarkedAsScammer.builder()
 			.actor(actor)
 			.businessPartnerId(id)
@@ -46,14 +46,14 @@ public abstract sealed class BusinessPartner extends AggregateRoot implements Na
 	}
 
 	public void unmarkAsScammer(Actor actor) {
-		this.scammer = Boolean.FALSE;
+		this.scammer = false;
 		record(BusinessPartnerUnmarkedAsScammer.builder()
 			.actor(actor)
 			.businessPartnerId(id)
 			.build());
 	}
 
-	public void applyShippingLabel(BusinessPartnerAddressFromShippingLabel label) {
+	public void applyShippingLabel(BusinessPartnerAddressFromShippingLabel label, Actor actor) {
 		this.firstName = label.getFirstName();
 		this.lastName = label.getLastName();
 		if (address == null) {
@@ -61,33 +61,34 @@ public abstract sealed class BusinessPartner extends AggregateRoot implements Na
 		} else {
 			address.applyShippingLabel(label);
 		}
-	}
-
-	public void recordCreation(Actor actor) {
-		record(BusinessPartnerCreated.builder()
+		recordLazily(persistedId -> BusinessPartnerNameChanged.builder()
 			.actor(actor)
-			.businessPartnerId(id)
-			.build());
-		if (address != null) {
-			recordAddressChange(actor);
-		}
-	}
-
-	public void recordShippingLabelApplied(Actor actor) {
-		record(BusinessPartnerNameChanged.builder()
-			.actor(actor)
-			.businessPartnerId(id)
+			.businessPartnerId(persistedId)
 			.firstName(firstName)
 			.lastName(lastName)
 			.build());
 		recordAddressChange(actor);
 	}
 
-	private void recordAddressChange(Actor actor) {
-		record(BusinessPartnerAddressChanged.builder()
+	void recordCreation(Actor actor) {
+		recordLazily(persistedId -> BusinessPartnerCreated.builder()
 			.actor(actor)
-			.businessPartnerId(id)
+			.businessPartnerId(persistedId)
+			.build());
+		if (address != null) {
+			recordAddressChange(actor);
+		}
+	}
+
+	private void recordAddressChange(Actor actor) {
+		recordLazily(persistedId -> BusinessPartnerAddressChanged.builder()
+			.actor(actor)
+			.businessPartnerId(persistedId)
 			.businessPartnerAddressId(address.getId())
 			.build());
+	}
+
+	public void restorePersistedAddress(BusinessPartnerAddress persistedAddress) {
+		this.address = persistedAddress;
 	}
 }

@@ -39,7 +39,7 @@ class BusinessPartnerServiceTests {
 		order.verify(repository).save(person);
 		ArgumentCaptor<Object> event = ArgumentCaptor.forClass(Object.class);
 		order.verify(events).publishEvent(event.capture());
-		assertThat(person.getScammer()).isTrue();
+		assertThat(person.isScammer()).isTrue();
 		assertThat(event.getValue()).isInstanceOf(BusinessPartnerMarkedAsScammer.class);
 	}
 
@@ -51,7 +51,7 @@ class BusinessPartnerServiceTests {
 		order.verify(repository).save(person);
 		ArgumentCaptor<Object> event = ArgumentCaptor.forClass(Object.class);
 		order.verify(events).publishEvent(event.capture());
-		assertThat(person.getScammer()).isFalse();
+		assertThat(person.isScammer()).isFalse();
 		assertThat(event.getValue()).isInstanceOf(BusinessPartnerUnmarkedAsScammer.class);
 	}
 

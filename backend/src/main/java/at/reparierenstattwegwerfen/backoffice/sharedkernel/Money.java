@@ -16,6 +16,8 @@ public final class Money {
 
 	private static final int SCALE = 2;
 
+	public static final Money ZERO = new Money(BigDecimal.ZERO);
+
 	private final BigDecimal amount;
 
 	private Money(BigDecimal amount) {
@@ -28,6 +30,10 @@ public final class Money {
 
 	public static Money of(BigDecimal amount) {
 		return amount == null ? null : new Money(amount);
+	}
+
+	public static BigDecimal toBigDecimal(Money money) {
+		return money == null ? null : money.amount;
 	}
 
 	public static Double toDouble(Money money) {

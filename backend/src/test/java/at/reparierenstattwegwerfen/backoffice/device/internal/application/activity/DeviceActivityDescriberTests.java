@@ -13,6 +13,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -81,18 +82,18 @@ class DeviceActivityDescriberTests {
 	@Test
 	void describesSellingPriceAsEuro() {
 		DeviceSellingPriceChanged event = DeviceSellingPriceChanged.builder()
-			.actor(ACTOR).deviceId(1).sellingPrice(1234.5).build();
+			.actor(ACTOR).deviceId(1).sellingPrice(BigDecimal.valueOf(1234.5)).build();
 
-		assertThat(describer.describe(event)).isEqualTo(new Price(1234.5).formatAsEuro());
+		assertThat(describer.describe(event)).isEqualTo(new Price(BigDecimal.valueOf(1234.5)).formatAsEuro());
 	}
 
 	@Test
 	void describesDeletedSparePartWithNameAndPrice() {
 		DeviceSparePartDeleted event = DeviceSparePartDeleted.builder()
 			.actor(ACTOR).deviceId(1).oldDeviceSparePartId(3)
-			.oldDeviceSparePartName("Display").oldDeviceSparePartPriceNetto(50.0).build();
+			.oldDeviceSparePartName("Display").oldDeviceSparePartPriceNetto(BigDecimal.valueOf(50.0)).build();
 
-		assertThat(describer.describe(event)).isEqualTo("Display / " + new Price(50.0).formatAsEuro());
+		assertThat(describer.describe(event)).isEqualTo("Display / " + new Price(BigDecimal.valueOf(50.0)).formatAsEuro());
 	}
 
 	@Test

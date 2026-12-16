@@ -56,7 +56,10 @@ public class BusinessPartnerRepositoryAdapter implements BusinessPartnerReposito
 			entity.setAddress(addressJpaRepository.save(entity.getAddress()));
 		}
 
-		return toDomain(jpaRepository.save(entity));
+		BusinessPartner saved = toDomain(jpaRepository.save(entity));
+		businessPartner.restorePersistedAddress(saved.getAddress());
+
+		return saved;
 	}
 
 	private BusinessPartner toDomain(BusinessPartnerEntity entity) {

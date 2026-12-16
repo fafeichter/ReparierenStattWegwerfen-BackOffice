@@ -5,6 +5,8 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
 
+import java.math.BigDecimal;
+
 /**
  * @author Fabian Feichter
  * @since 30.10.2026
@@ -12,10 +14,10 @@ import lombok.Getter;
 @Getter
 public class DeviceSellingPriceChanged extends AbstractDeviceActivityEvent {
 
-	private final Double sellingPrice;
+	private final BigDecimal sellingPrice;
 
 	@Builder
-	public DeviceSellingPriceChanged(Actor actor, Integer deviceId, Double sellingPrice) {
+	public DeviceSellingPriceChanged(Actor actor, Integer deviceId, BigDecimal sellingPrice) {
 		super(deviceId, actor);
 		this.sellingPrice = sellingPrice;
 	}

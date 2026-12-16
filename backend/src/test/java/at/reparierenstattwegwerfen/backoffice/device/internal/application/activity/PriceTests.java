@@ -3,6 +3,8 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.activ
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.Price;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
@@ -13,7 +15,7 @@ class PriceTests {
 
 	@Test
 	void formatsGermanEuroWithGroupingAndTwoDecimals() {
-		String formatted = new Price(1234.5).formatAsEuro();
+		String formatted = new Price(BigDecimal.valueOf(1234.5)).formatAsEuro();
 
 		assertThat(formatted).startsWith("€").contains("1.234,50");
 	}

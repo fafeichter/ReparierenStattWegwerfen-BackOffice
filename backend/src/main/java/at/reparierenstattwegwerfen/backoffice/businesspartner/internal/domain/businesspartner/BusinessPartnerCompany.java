@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -15,14 +16,17 @@ public final class BusinessPartnerCompany extends BusinessPartner {
 
 	@Builder(builderMethodName = "reconstitute")
 	private BusinessPartnerCompany(Integer id, String name, String uid, String firstName, String lastName,
-								   String telephone, String email, Boolean scammer, BusinessPartnerAddress address) {
+								   String telephone, String email, boolean scammer, BusinessPartnerAddress address) {
 		super(id, firstName, lastName, telephone, email, scammer, address);
 		this.name = name;
 		this.uid = uid;
 	}
 
 	public static BusinessPartnerCompany create(String name, String uid, String contactFirstName,
-												String contactLastName, BusinessPartnerAddress address) {
-		return new BusinessPartnerCompany(null, name, uid, contactFirstName, contactLastName, null, null, null, address);
+												String contactLastName, BusinessPartnerAddress address, Actor actor) {
+		BusinessPartnerCompany company = new BusinessPartnerCompany(null, name, uid, contactFirstName, contactLastName,
+			null, null, false, address);
+		company.recordCreation(actor);
+		return company;
 	}
 }

@@ -42,9 +42,9 @@ public class DeviceSellingService implements DeviceSellingUseCase {
 	public void setSellingDetails(Integer deviceId, SetDeviceSellingDetailsCommand command, Actor actor) {
 		Device device = deviceRepository.getById(deviceId);
 
-		device.changeSellingDetails(command.getSellingDate(), Money.of(command.getSellingPrice()), actor);
-
-		deviceRepository.save(device);
-		eventPublisher.publishEventsOf(device);
+		if (device.changeSellingDetails(command.getSellingDate(), Money.of(command.getSellingPrice()), actor)) {
+			deviceRepository.save(device);
+			eventPublisher.publishEventsOf(device);
+		}
 	}
 }

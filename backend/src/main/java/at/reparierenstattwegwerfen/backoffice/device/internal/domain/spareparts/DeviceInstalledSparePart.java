@@ -7,6 +7,7 @@ import lombok.Builder;
 import lombok.Getter;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 /**
  * @author Fabian Feichter
@@ -32,6 +33,10 @@ public class DeviceInstalledSparePart extends AggregateRoot {
 	}
 
 	public static DeviceInstalledSparePart install(Integer deviceId, Integer sparePartId, Money priceNet, Actor actor) {
+		Objects.requireNonNull(priceNet, "priceNet must not be null");
+		if (priceNet.isNegative()) {
+			throw new IllegalArgumentException("Spare part price must not be negative");
+		}
 		DeviceInstalledSparePart sparePart = new DeviceInstalledSparePart(null, deviceId, sparePartId, priceNet,
 			LocalDateTime.now());
 		sparePart.recordLazily(installedId -> DeviceSparePartAdded.builder()
@@ -48,7 +53,7 @@ public class DeviceInstalledSparePart extends AggregateRoot {
 			.deviceId(deviceId)
 			.oldDeviceSparePartId(id)
 			.oldDeviceSparePartName(sparePartName)
-			.oldDeviceSparePartPriceNetto(Money.toDouble(priceNet))
+			.oldDeviceSparePartPriceNetto(Money.toBigDecimal(priceNet))
 			.build());
 	}
 }

@@ -7,6 +7,7 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.Collections;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -25,9 +26,9 @@ class DeviceEarningTests {
 	void unsoldDeviceEarningIsNegativePurchasePriceMinusSpareParts() {
 		Device device = Device.reconstitute().purchasePrice(Money.of(100.0)).build();
 
-		Double earning = new DeviceEarning(device, List.of(sparePart(10.5), sparePart(4.25))).getEarning();
+		Money earning = new DeviceEarning(device, List.of(sparePart(10.5), sparePart(4.25))).getEarning();
 
-		assertThat(earning).isEqualTo(100.0 * -1 - (10.5 + 4.25));
+		assertThat(earning).isEqualTo(Money.of(-114.75));
 	}
 
 	@Test
@@ -37,10 +38,28 @@ class DeviceEarningTests {
 			.sellingDetails(new SellingDetails(LocalDate.of(2026, 1, 1), Money.of(250.0)))
 			.build();
 
-		Double earning = new DeviceEarning(device, List.of(sparePart(20.0))).getEarning();
+		Money earning = new DeviceEarning(device, List.of(sparePart(20.0))).getEarning();
 
-		double gross = 250.0 - 100.0;
-		double vat = gross * 20 / 120;
-		assertThat(earning).isEqualTo(gross - vat - 20.0);
+		assertThat(earning).isEqualTo(Money.of(105.0));
+	}
+
+	@Test
+	void vatIsRoundedToCentsAndEarningStaysExact() {
+		Device device = Device.reconstitute()
+			.purchasePrice(Money.of(0.0))
+			.sellingDetails(new SellingDetails(LocalDate.of(2026, 1, 1), Money.of(100.0)))
+			.build();
+
+		Money earning = new DeviceEarning(device, List.of()).getEarning();
+
+		assertThat(earning).isEqualTo(Money.of(83.33));
+	}
+
+	@Test
+	void sumOfManyCentAmountsHasNoFloatingPointDrift() {
+		Device device = Device.reconstitute().purchasePrice(Money.of(0.0)).build();
+		List<DeviceInstalledSparePart> spareParts = Collections.nCopies(10, sparePart(0.1));
+
+		assertThat(new DeviceEarning(device, spareParts).getEarning()).isEqualTo(Money.of(-1.0));
 	}
 }

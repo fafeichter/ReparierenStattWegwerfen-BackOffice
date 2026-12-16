@@ -21,7 +21,7 @@ class BusinessPartnerDetailsMapper {
 				.lastName(person.getLastName())
 				.telephone(person.getTelephone())
 				.email(person.getEmail())
-				.scammer(person.getScammer())
+				.scammer(person.isScammer())
 				.address(toAddressDetails(person.getAddress()))
 				.build();
 			case BusinessPartnerCompany company -> BusinessPartnerDetails.Company.builder()
@@ -32,7 +32,7 @@ class BusinessPartnerDetailsMapper {
 				.lastName(company.getLastName())
 				.telephone(company.getTelephone())
 				.email(company.getEmail())
-				.scammer(company.getScammer())
+				.scammer(company.isScammer())
 				.address(toAddressDetails(company.getAddress()))
 				.build();
 		};
@@ -44,7 +44,7 @@ class BusinessPartnerDetailsMapper {
 				.id(person.getId())
 				.firstName(person.getFirstName())
 				.lastName(person.getLastName())
-				.scammer(person.getScammer())
+				.scammer(person.isScammer())
 				.address(toAddressDetails(person.getAddress()))
 				.build();
 			case BusinessPartnerCompany company -> BusinessPartnerSummary.Company.builder()
@@ -53,7 +53,7 @@ class BusinessPartnerDetailsMapper {
 				.uid(company.getUid())
 				.firstName(company.getFirstName())
 				.lastName(company.getLastName())
-				.scammer(company.getScammer())
+				.scammer(company.isScammer())
 				.address(toAddressDetails(company.getAddress()))
 				.build();
 		};

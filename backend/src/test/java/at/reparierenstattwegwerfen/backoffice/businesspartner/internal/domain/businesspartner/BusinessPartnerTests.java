@@ -52,19 +52,19 @@ class BusinessPartnerTests {
 
 	@Test
 	void companyNameIsCompanyName() {
-		BusinessPartnerCompany company = BusinessPartnerCompany.create("ACME", "ATU123", "Max", "Mustermann", null);
+		BusinessPartnerCompany company = BusinessPartnerCompany.create("ACME", "ATU123", "Max", "Mustermann", null, ACTOR);
 
 		assertThat(company.getName()).isEqualTo("ACME");
 		assertThat(company.getUid()).isEqualTo("ATU123");
 		assertThat(company.getFirstName()).isEqualTo("Max");
 		assertThat(company.getLastName()).isEqualTo("Mustermann");
 		assertThat(company.getId()).isNull();
-		assertThat(company.getScammer()).isNull();
+		assertThat(company.isScammer()).isFalse();
 	}
 
 	@Test
 	void placeholderHasNoAddress() {
-		BusinessPartnerPerson placeholder = BusinessPartnerPerson.createPlaceholder("Erika", "Musterfrau");
+		BusinessPartnerPerson placeholder = BusinessPartnerPerson.createPlaceholder("Erika", "Musterfrau", ACTOR);
 
 		assertThat(placeholder.getAddress()).isNull();
 		assertThat(placeholder.getId()).isNull();
@@ -76,7 +76,7 @@ class BusinessPartnerTests {
 
 		person.markAsScammer(ACTOR);
 
-		assertThat(person.getScammer()).isTrue();
+		assertThat(person.isScammer()).isTrue();
 		List<DomainEvent> events = person.pullDomainEvents();
 		assertThat(events).hasSize(1);
 		BusinessPartnerMarkedAsScammer event = (BusinessPartnerMarkedAsScammer) events.getFirst();
@@ -92,7 +92,7 @@ class BusinessPartnerTests {
 
 		person.unmarkAsScammer(ACTOR);
 
-		assertThat(person.getScammer()).isFalse();
+		assertThat(person.isScammer()).isFalse();
 		assertThat(person.pullDomainEvents()).singleElement().isInstanceOf(BusinessPartnerUnmarkedAsScammer.class);
 	}
 
@@ -109,7 +109,7 @@ class BusinessPartnerTests {
 	void applyShippingLabelCreatesAddressWhenMissing() {
 		BusinessPartnerPerson person = personWithId(5, null);
 
-		person.applyShippingLabel(label());
+		person.applyShippingLabel(label(), ACTOR);
 
 		assertThat(person.getFirstName()).isEqualTo("Max");
 		assertThat(person.getLastName()).isEqualTo("Mustermann");
@@ -132,7 +132,7 @@ class BusinessPartnerTests {
 			.build();
 		BusinessPartnerPerson person = personWithId(5, existing);
 
-		person.applyShippingLabel(label());
+		person.applyShippingLabel(label(), ACTOR);
 
 		assertThat(person.getAddress()).isSameAs(existing);
 		assertThat(existing.getId()).isEqualTo(9);
@@ -141,44 +141,55 @@ class BusinessPartnerTests {
 	}
 
 	@Test
-	void recordCreationWithoutAddressRecordsOnlyCreated() {
-		BusinessPartnerPerson saved = personWithId(7, null);
+	void placeholderRecordsOnlyCreatedWithPersistedId() {
+		BusinessPartnerPerson placeholder = BusinessPartnerPerson.createPlaceholder("Erika", "Musterfrau", ACTOR);
 
-		saved.recordCreation(ACTOR);
+		List<DomainEvent> events = placeholder.pullDomainEvents(7);
 
-		assertThat(saved.pullDomainEvents()).singleElement().isInstanceOf(BusinessPartnerCreated.class);
+		BusinessPartnerCreated created = (BusinessPartnerCreated) events.getFirst();
+		assertThat(events).hasSize(1);
+		assertThat(created.getBusinessPartnerId()).isEqualTo(7);
+		assertThat(created.getActor()).isEqualTo(ACTOR);
 	}
 
 	@Test
-	void recordCreationWithAddressRecordsCreatedThenAddressChanged() {
-		BusinessPartnerAddress address = BusinessPartnerAddress.reconstitute().id(11).build();
-		BusinessPartnerPerson saved = personWithId(7, address);
+	void createWithAddressRecordsCreatedThenAddressChanged() {
+		BusinessPartnerAddress address = BusinessPartnerAddress.create("Hauptstrasse", "1", "1010", "Wien", austria);
 
-		saved.recordCreation(ACTOR);
+		BusinessPartnerPerson person = BusinessPartnerPerson.create("Max", "Mustermann", address, ACTOR);
+		person.restorePersistedAddress(BusinessPartnerAddress.reconstitute().id(11).build());
 
-		List<DomainEvent> events = saved.pullDomainEvents();
+		List<DomainEvent> events = person.pullDomainEvents(7);
+
 		assertThat(events).hasSize(2);
 		assertThat(events.get(0)).isInstanceOf(BusinessPartnerCreated.class);
 		BusinessPartnerAddressChanged addressChanged = (BusinessPartnerAddressChanged) events.get(1);
-		assertThat(addressChanged.getBusinessPartnerAddressId()).isEqualTo(11);
 		assertThat(addressChanged.getBusinessPartnerId()).isEqualTo(7);
+		assertThat(addressChanged.getBusinessPartnerAddressId()).isEqualTo(11);
 	}
 
 	@Test
-	void recordShippingLabelAppliedRecordsNameThenAddressChanged() {
+	void companyCreationRecordsCreatedEvent() {
+		BusinessPartnerCompany company = BusinessPartnerCompany.create("ACME", "ATU123", "Max", "Mustermann", null, ACTOR);
+
+		assertThat(company.pullDomainEvents(3)).singleElement().isInstanceOf(BusinessPartnerCreated.class);
+	}
+
+	@Test
+	void applyShippingLabelRecordsNameThenAddressChanged() {
 		BusinessPartnerAddress address = BusinessPartnerAddress.reconstitute().id(11).build();
 		BusinessPartnerPerson saved = personWithId(7, address);
-		saved.applyShippingLabel(label());
 
-		saved.recordShippingLabelApplied(Actor.system());
+		saved.applyShippingLabel(label(), Actor.system());
 
 		List<DomainEvent> events = saved.pullDomainEvents();
 		assertThat(events).hasSize(2);
 		BusinessPartnerNameChanged nameChanged = (BusinessPartnerNameChanged) events.get(0);
+		assertThat(nameChanged.getBusinessPartnerId()).isEqualTo(7);
 		assertThat(nameChanged.getFirstName()).isEqualTo("Max");
 		assertThat(nameChanged.getLastName()).isEqualTo("Mustermann");
 		assertThat(nameChanged.getActor().isSystem()).isTrue();
-		assertThat(events.get(1)).isInstanceOf(BusinessPartnerAddressChanged.class);
+		assertThat(((BusinessPartnerAddressChanged) events.get(1)).getBusinessPartnerAddressId()).isEqualTo(11);
 	}
 
 	@Test

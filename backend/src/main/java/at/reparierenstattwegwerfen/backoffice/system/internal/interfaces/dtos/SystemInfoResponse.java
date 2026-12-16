@@ -53,6 +53,7 @@ public class SystemInfoResponse {
 		private String url;
 		private String version;
 		private String isolationLevel;
+		private Integer batchFetchSize;
 		private ConnectionPoolInfoResponse connectionPool;
 
 		@Data

@@ -10,8 +10,23 @@ import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.batt
  */
 @Value
 public class BatteryHealth {
+
+	private static final int MIN_CAPACITY = 0;
+	private static final int MAX_CAPACITY = 100;
+
 	Integer maximumCapacity;
 	Integer cycleCount;
+
+	public BatteryHealth(Integer maximumCapacity, Integer cycleCount) {
+		if (maximumCapacity != null && (maximumCapacity < MIN_CAPACITY || maximumCapacity > MAX_CAPACITY)) {
+			throw new IllegalArgumentException("Battery maximum capacity must be between 0 and 100 but was " + maximumCapacity);
+		}
+		if (cycleCount != null && cycleCount < 0) {
+			throw new IllegalArgumentException("Battery cycle count must not be negative but was " + cycleCount);
+		}
+		this.maximumCapacity = maximumCapacity;
+		this.cycleCount = cycleCount;
+	}
 
 	public DeviceBatteryStatusCode determineStatusCode() {
 		if (maximumCapacity == null && cycleCount == null) {

@@ -6,6 +6,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.socket.CloseStatus;
 import org.springframework.web.socket.WebSocketSession;
 
+import java.io.IOException;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.Map;
@@ -58,7 +59,7 @@ public class WebSocketSessionRegistry {
 	private void close(WebSocketSession session, CloseStatus closeStatus) {
 		try {
 			session.close(closeStatus);
-		} catch (Exception exception) {
+		} catch (IOException exception) {
 			log.error("Error on closing session {}", session.getId(), exception);
 		} finally {
 			sessions.remove(session.getId());

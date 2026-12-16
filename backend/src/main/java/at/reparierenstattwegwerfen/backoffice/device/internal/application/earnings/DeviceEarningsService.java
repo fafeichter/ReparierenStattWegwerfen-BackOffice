@@ -5,6 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepos
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.earnings.DeviceEarning;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceInstalledSparePart;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceInstalledSparePartRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,6 +29,6 @@ public class DeviceEarningsService implements DeviceEarningsUseCase {
 		Device device = deviceRepository.getById(deviceId);
 		List<DeviceInstalledSparePart> spareParts = deviceInstalledSparePartRepository.findAllByDeviceId(deviceId);
 
-		return new DeviceEarning(device, spareParts).getEarning();
+		return Money.toDouble(new DeviceEarning(device, spareParts).getEarning());
 	}
 }

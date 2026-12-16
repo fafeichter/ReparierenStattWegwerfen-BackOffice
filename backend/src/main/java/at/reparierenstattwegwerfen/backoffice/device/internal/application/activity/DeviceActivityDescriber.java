@@ -169,7 +169,7 @@ public class DeviceActivityDescriber {
 
 	public String describe(DeviceSparePartAdded event) {
 		DeviceInstalledSparePart installedSparePart = deviceInstalledSparePartRepository.getById(event.getDeviceSparePartId());
-		Price sparePartPriceNetto = new Price(Money.toDouble(installedSparePart.getPriceNet()));
+		Price sparePartPriceNetto = new Price(Money.toBigDecimal(installedSparePart.getPriceNet()));
 
 		return sparePartApi.getSparePartById(installedSparePart.getSparePartId()).getName() + ": " +
 			sparePartPriceNetto.formatAsEuro();

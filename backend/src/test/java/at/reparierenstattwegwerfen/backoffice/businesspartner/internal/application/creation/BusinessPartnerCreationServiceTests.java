@@ -41,6 +41,13 @@ class BusinessPartnerCreationServiceTests {
 	}
 
 	private BusinessPartner persisted(BusinessPartner partner) {
+		BusinessPartner saved = persistedCopy(partner);
+		partner.restorePersistedAddress(saved.getAddress());
+
+		return saved;
+	}
+
+	private BusinessPartner persistedCopy(BusinessPartner partner) {
 		BusinessPartnerAddress address = partner.getAddress() == null ? null : BusinessPartnerAddress.reconstitute()
 			.id(77)
 			.street(partner.getAddress().getStreet())
@@ -89,7 +96,9 @@ class BusinessPartnerCreationServiceTests {
 		List<Object> published = publishedEvents();
 		assertThat(published).hasSize(2);
 		assertThat(published.get(0)).isInstanceOf(BusinessPartnerCreated.class);
+		assertThat(((BusinessPartnerAddressChanged) published.get(1)).getBusinessPartnerId()).isEqualTo(42);
 		assertThat(((BusinessPartnerAddressChanged) published.get(1)).getBusinessPartnerAddressId()).isEqualTo(77);
+		assertThat(((BusinessPartnerCreated) published.get(0)).getBusinessPartnerId()).isEqualTo(42);
 	}
 
 	@Test

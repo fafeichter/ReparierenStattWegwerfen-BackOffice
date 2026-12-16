@@ -29,11 +29,10 @@ public class BusinessPartnerAddressService implements BusinessPartnerAddressUseC
 
 		transactionTemplate.executeWithoutResult(_ -> {
 			BusinessPartner businessPartner = businessPartnerRepository.getById(businessPartnerId);
-			businessPartner.applyShippingLabel(label);
+			businessPartner.applyShippingLabel(label, Actor.system());
 
-			BusinessPartner saved = businessPartnerRepository.save(businessPartner);
-			saved.recordShippingLabelApplied(Actor.system());
-			eventPublisher.publishEventsOf(saved);
+			businessPartnerRepository.save(businessPartner);
+			eventPublisher.publishEventsOf(businessPartner);
 		});
 	}
 }

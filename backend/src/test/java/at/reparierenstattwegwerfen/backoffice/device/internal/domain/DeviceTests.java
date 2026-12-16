@@ -5,7 +5,10 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.Dev
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.buying.DeviceBuyingDateChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingDateChanged;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingDetailsChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingInvoiceNumberAssigned;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingPriceChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.*;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainEvent;
@@ -18,6 +21,7 @@ import java.util.List;
 import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode.NOT_REPLACED;
 import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.*;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * @author Fabian Feichter
@@ -190,14 +194,46 @@ class DeviceTests {
 	}
 
 	@Test
-	void changeSellingDetailsAlwaysRecordsThreeEvents() {
+	void changeSellingDetailsFromEmptyRecordsDateAndPriceAndDetailsEvents() {
 		Device device = device();
 
-		device.changeSellingDetails(LocalDate.of(2026, 5, 5), Money.of(150.0), ACTOR);
+		boolean changed = device.changeSellingDetails(LocalDate.of(2026, 5, 5), Money.of(150.0), ACTOR);
 
+		assertThat(changed).isTrue();
 		assertThat(device.getSellingDate()).isEqualTo(LocalDate.of(2026, 5, 5));
 		assertThat(device.getSellingPrice()).isEqualTo(Money.of(150.0));
-		assertThat(device.pullDomainEvents()).hasSize(3);
+		assertThat(device.pullDomainEvents()).extracting(DomainEvent::getClass).containsExactly(
+			DeviceSellingDateChanged.class, DeviceSellingPriceChanged.class, DeviceSellingDetailsChanged.class);
+	}
+
+	@Test
+	void changeSellingDetailsOnlyRecordsWhatChanged() {
+		Device device = device();
+		device.changeSellingDetails(LocalDate.of(2026, 5, 5), Money.of(150.0), ACTOR);
+		device.pullDomainEvents();
+
+		boolean changed = device.changeSellingDetails(LocalDate.of(2026, 5, 5), Money.of(160.0), ACTOR);
+
+		assertThat(changed).isTrue();
+		assertThat(device.pullDomainEvents()).extracting(DomainEvent::getClass)
+			.containsExactly(DeviceSellingPriceChanged.class, DeviceSellingDetailsChanged.class);
+
+		device.changeSellingDetails(LocalDate.of(2026, 6, 1), Money.of(160.0), ACTOR);
+
+		assertThat(device.pullDomainEvents()).extracting(DomainEvent::getClass)
+			.containsExactly(DeviceSellingDateChanged.class, DeviceSellingDetailsChanged.class);
+	}
+
+	@Test
+	void changeSellingDetailsWithSameValuesRecordsNothing() {
+		Device device = device();
+		device.changeSellingDetails(LocalDate.of(2026, 5, 5), Money.of(150.0), ACTOR);
+		device.pullDomainEvents();
+
+		boolean changed = device.changeSellingDetails(LocalDate.of(2026, 5, 5), Money.of(150.0), ACTOR);
+
+		assertThat(changed).isFalse();
+		assertThat(device.pullDomainEvents()).isEmpty();
 	}
 
 	@Test
@@ -227,5 +263,37 @@ class DeviceTests {
 		assertThat(device.changeHardware(new HardwareConfig(1, 2, 3, 4), ACTOR)).isTrue();
 		assertThat(device.pullDomainEvents()).hasSize(4);
 		assertThat(device.changeHardware(new HardwareConfig(1, 2, 3, 4), ACTOR)).isFalse();
+	}
+
+	@Test
+	void registerRejectsMissingRequiredData() {
+		assertThatThrownBy(() -> Device.register(registration().modelId(null).build()))
+			.isInstanceOf(NullPointerException.class);
+		assertThatThrownBy(() -> Device.register(registration().reportedDefect(null).build()))
+			.isInstanceOf(NullPointerException.class);
+		assertThatThrownBy(() -> Device.register(registration().purchasePrice(null).build()))
+			.isInstanceOf(NullPointerException.class);
+		assertThatThrownBy(() -> Device.register(registration().createdStatus(null).build()))
+			.isInstanceOf(NullPointerException.class);
+	}
+
+	@Test
+	void registerRejectsNegativePurchasePrice() {
+		assertThatThrownBy(() -> Device.register(registration().purchasePrice(Money.of(-1.0)).build()))
+			.isInstanceOf(IllegalArgumentException.class);
+	}
+
+	@Test
+	void changeSellingDetailsRejectsNegativePrice() {
+		Device device = device();
+
+		assertThatThrownBy(() -> device.changeSellingDetails(LocalDate.of(2026, 5, 5), Money.of(-5.0), ACTOR))
+			.isInstanceOf(IllegalArgumentException.class);
+		assertThat(device.pullDomainEvents()).isEmpty();
+	}
+
+	@Test
+	void updateDefectsRejectsMissingReportedDefect() {
+		assertThatThrownBy(() -> device().updateDefects(null, null, ACTOR)).isInstanceOf(NullPointerException.class);
 	}
 }

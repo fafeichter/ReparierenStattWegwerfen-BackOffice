@@ -32,7 +32,7 @@ public class BusinessPartnerCreationService implements BusinessPartnerCreationAp
 	@Transactional
 	@Override
 	public Integer createBusinessPartnerPlaceholder(CreateBusinessPartnerPlaceholderCommand command, Actor actor) {
-		return persist(BusinessPartnerPerson.createPlaceholder(command.getFirstName(), command.getLastName()), actor);
+		return persist(BusinessPartnerPerson.createPlaceholder(command.getFirstName(), command.getLastName(), actor));
 	}
 
 	@Transactional
@@ -45,10 +45,9 @@ public class BusinessPartnerCreationService implements BusinessPartnerCreationAp
 			person.getFirstName(),
 			person.getLastName(),
 			createAddress(address.getStreet(), address.getHouseNumber(), address.getZipCode(), address.getCity(),
-				address.getCountryId())
-		);
+				address.getCountryId()), actor);
 
-		return persist(businessPartner, actor);
+		return persist(businessPartner);
 	}
 
 	@Transactional
@@ -64,10 +63,9 @@ public class BusinessPartnerCreationService implements BusinessPartnerCreationAp
 			contactPerson.getFirstName(),
 			contactPerson.getLastName(),
 			createAddress(address.getStreet(), address.getHouseNumber(), address.getZipCode(), address.getCity(),
-				address.getCountryId())
-		);
+				address.getCountryId()), actor);
 
-		return persist(businessPartner, actor);
+		return persist(businessPartner);
 	}
 
 	@Override
@@ -81,10 +79,9 @@ public class BusinessPartnerCreationService implements BusinessPartnerCreationAp
 			businessPartnerAddressCountryRepository.getById(countryId));
 	}
 
-	private Integer persist(BusinessPartner newBusinessPartner, Actor actor) {
+	private Integer persist(BusinessPartner newBusinessPartner) {
 		BusinessPartner saved = businessPartnerRepository.save(newBusinessPartner);
-		saved.recordCreation(actor);
-		eventPublisher.publishEventsOf(saved);
+		eventPublisher.publishEventsOf(newBusinessPartner, saved.getId());
 
 		return saved.getId();
 	}
