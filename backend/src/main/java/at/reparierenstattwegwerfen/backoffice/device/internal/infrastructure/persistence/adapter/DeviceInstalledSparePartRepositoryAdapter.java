@@ -7,7 +7,11 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.per
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author Fabian Feichter
@@ -43,5 +47,20 @@ public class DeviceInstalledSparePartRepositoryAdapter implements DeviceInstalle
 			.stream()
 			.map(mapper::toDomain)
 			.toList();
+	}
+
+	@Override
+	public Map<Integer, List<DeviceInstalledSparePart>> findAllByDeviceIds(Collection<Integer> deviceIds) {
+		Map<Integer, List<DeviceInstalledSparePart>> sparePartsByDevice = new HashMap<>();
+		if (deviceIds.isEmpty()) {
+			return sparePartsByDevice;
+		}
+		jpaRepository.getSparePartsForDevices(deviceIds)
+			.stream()
+			.map(mapper::toDomain)
+			.forEach(sparePart -> sparePartsByDevice
+				.computeIfAbsent(sparePart.getDeviceId(), key -> new ArrayList<>())
+				.add(sparePart));
+		return sparePartsByDevice;
 	}
 }

@@ -4,7 +4,10 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.Mod
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelStorageRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.mapper.ModelPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository.SpringDataModelStorageRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.ReferenceDataCache;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheConfig;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -14,6 +17,7 @@ import java.util.List;
  * @since 25.10.2026
  */
 @Repository
+@CacheConfig(cacheNames = "modelStorageRepository", keyGenerator = ReferenceDataCache.KEY_GENERATOR)
 @RequiredArgsConstructor
 public class ModelStorageRepositoryAdapter implements ModelStorageRepository {
 
@@ -21,11 +25,13 @@ public class ModelStorageRepositoryAdapter implements ModelStorageRepository {
 	private final ModelPersistenceMapper mapper;
 
 	@Override
+	@Cacheable
 	public ModelStorage getById(Integer modelStorageId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(modelStorageId));
 	}
 
 	@Override
+	@Cacheable
 	public List<ModelStorage> findByModel(Integer modelId) {
 		return jpaRepository.getStoragesForModel(modelId)
 			.stream()
@@ -34,6 +40,7 @@ public class ModelStorageRepositoryAdapter implements ModelStorageRepository {
 	}
 
 	@Override
+	@Cacheable
 	public List<ModelStorage> findByModelAndAppleSilicon(Integer modelId, Integer modelAppleSiliconId) {
 		return jpaRepository.getStoragesForModelAndAppleSilicon(modelId, modelAppleSiliconId)
 			.stream()
@@ -42,6 +49,7 @@ public class ModelStorageRepositoryAdapter implements ModelStorageRepository {
 	}
 
 	@Override
+	@Cacheable
 	public List<ModelStorage> findForMacBooks() {
 		return jpaRepository.getStoragesForMacBooks()
 			.stream()
@@ -50,6 +58,7 @@ public class ModelStorageRepositoryAdapter implements ModelStorageRepository {
 	}
 
 	@Override
+	@Cacheable
 	public List<ModelStorage> findForIPads() {
 		return jpaRepository.getStoragesForIPads()
 			.stream()

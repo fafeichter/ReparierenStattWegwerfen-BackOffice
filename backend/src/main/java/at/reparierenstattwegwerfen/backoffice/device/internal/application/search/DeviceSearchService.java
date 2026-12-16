@@ -17,7 +17,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author Fabian Feichter
@@ -35,10 +37,17 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public PageResult<DeviceSummary> search(PageQuery page, Boolean includeInactiveDevices) {
-		return deviceRepository.search(page, includeInactiveDevices)
+		PageResult<Device> devices = deviceRepository.search(page, includeInactiveDevices);
+		List<Integer> deviceIds = devices.getContent().stream().map(Device::getId).toList();
+		Map<Integer, List<DeviceInstalledSparePart>> sparePartsByDevice = deviceInstalledSparePartRepository
+			.findAllByDeviceIds(deviceIds);
+		Map<Integer, LocalDateTime> lastActivityByDevice = deviceActivityRepository
+			.findLastActivityDates(deviceIds);
+
+		return devices
 			.map(device -> {
-				List<DeviceInstalledSparePart> spareParts = deviceInstalledSparePartRepository
-					.findAllByDeviceId(device.getId());
+				List<DeviceInstalledSparePart> spareParts = sparePartsByDevice
+					.getOrDefault(device.getId(), List.of());
 				DeviceEarning deviceEarning = new DeviceEarning(device, spareParts);
 
 				return DeviceSummary.builder()
@@ -49,7 +58,7 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 					.unifiedMemory(modelLookup.unifiedMemory(device))
 					.storage(modelLookup.storage(device))
 					.earning(deviceEarning.getEarning())
-					.lastActivity(deviceActivityRepository.findLastActivityDate(device.getId()))
+					.lastActivity(lastActivityByDevice.get(device.getId()))
 					.build();
 			});
 	}

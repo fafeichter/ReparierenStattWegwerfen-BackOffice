@@ -10,7 +10,10 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author Fabian Feichter
@@ -45,6 +48,18 @@ public class DeviceActivityRepositoryAdapter implements DeviceActivityRepository
 	@Override
 	public LocalDateTime findLastActivityDate(Integer deviceId) {
 		return jpaRepository.getLastActivityDateForDevice(deviceId);
+	}
+
+	@Override
+	public Map<Integer, LocalDateTime> findLastActivityDates(Collection<Integer> deviceIds) {
+		Map<Integer, LocalDateTime> lastActivityDates = new HashMap<>();
+		if (deviceIds.isEmpty()) {
+			return lastActivityDates;
+		}
+		for (Object[] row : jpaRepository.getLastActivityDatesForDevices(deviceIds)) {
+			lastActivityDates.put((Integer) row[0], (LocalDateTime) row[1]);
+		}
+		return lastActivityDates;
 	}
 
 	@Override

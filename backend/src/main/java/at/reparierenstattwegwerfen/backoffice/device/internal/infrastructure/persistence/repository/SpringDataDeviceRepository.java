@@ -1,12 +1,14 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceEntity;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -19,34 +21,41 @@ public interface SpringDataDeviceRepository extends JpaRepository<DeviceEntity, 
 	List<DeviceEntity> getDeviceBySellerBusinessPartnerId(Integer sellerBusinessPartnerId);
 
 	@Query("""
+		select d
 		from DeviceEntity d
-		where d.status.id = 1
-		order by d.statusDate, d.id
+		join fetch d.status s
+		left join fetch s.deviceStatusClassification
+		left join fetch d.grade
+		left join fetch d.batteryStatus
+		where s.id in :statusIds
+		order by s.sortOrder, d.statusDate, d.id
 		""")
-	List<DeviceEntity> getDevicesOrdered();
+	List<DeviceEntity> findAllWithStatusIn(Collection<Integer> statusIds);
 
-	@Query("""
-		from DeviceEntity d
-		where d.status.id in (2, 3, 4)
-		order by d.status.sortOrder, d.statusDate
-		""")
-	List<DeviceEntity> getDevicesToFinish();
+	default List<DeviceEntity> getDevicesOrdered() {
+		return findAllWithStatusIn(List.of(DeviceStatus.ID_CREATED));
+	}
 
-	@Query("""
-		from DeviceEntity d
-		where d.status.id = 5
-		order by d.statusDate, d.id
-		""")
-	List<DeviceEntity> getDevicesOfferedForSale();
+	default List<DeviceEntity> getDevicesToFinish() {
+		return findAllWithStatusIn(List.of(DeviceStatus.ID_ARRIVED, DeviceStatus.ID_IN_REPAIR, DeviceStatus.ID_REPAIRED));
+	}
+
+	default List<DeviceEntity> getDevicesOfferedForSale() {
+		return findAllWithStatusIn(List.of(DeviceStatus.ID_OFFERED_FOR_SALE));
+	}
 
 	List<DeviceEntity> getByBuyerBusinessPartnerId(Integer sellerBusinessPartnerId);
 
 	@Query("""
 		from DeviceEntity d
-		where d.status.id = 6
+		where d.status.id = :soldStatusId
 		and d.sellingDate < current_date - 365 day
 		""")
-	List<DeviceEntity> findDevicesToArchive();
+	List<DeviceEntity> findDevicesSoldBeforeOneYear(Integer soldStatusId);
+
+	default List<DeviceEntity> findDevicesToArchive() {
+		return findDevicesSoldBeforeOneYear(DeviceStatus.ID_SOLD);
+	}
 
 	@Query("""
 		from DeviceEntity d

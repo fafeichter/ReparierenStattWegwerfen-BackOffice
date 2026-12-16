@@ -4,7 +4,10 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.Mod
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelAppleSiliconUnifiedMemoryRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.mapper.ModelPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository.SpringDataModelAppleSiliconUnifiedMemoryRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.ReferenceDataCache;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheConfig;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -14,6 +17,7 @@ import java.util.List;
  * @since 25.10.2026
  */
 @Repository
+@CacheConfig(cacheNames = "modelAppleSiliconUnifiedMemoryRepository", keyGenerator = ReferenceDataCache.KEY_GENERATOR)
 @RequiredArgsConstructor
 public class ModelAppleSiliconUnifiedMemoryRepositoryAdapter implements ModelAppleSiliconUnifiedMemoryRepository {
 
@@ -21,11 +25,13 @@ public class ModelAppleSiliconUnifiedMemoryRepositoryAdapter implements ModelApp
 	private final ModelPersistenceMapper mapper;
 
 	@Override
+	@Cacheable
 	public ModelAppleSiliconUnifiedMemory getById(Integer modelUnifiedMemoryId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(modelUnifiedMemoryId));
 	}
 
 	@Override
+	@Cacheable
 	public List<ModelAppleSiliconUnifiedMemory> findByModelAndAppleSilicon(Integer modelId, Integer modelAppleSiliconId) {
 		return jpaRepository.getUnifiedMemoriesForModelAndAppleSilicon(modelId, modelAppleSiliconId)
 			.stream()
@@ -34,6 +40,7 @@ public class ModelAppleSiliconUnifiedMemoryRepositoryAdapter implements ModelApp
 	}
 
 	@Override
+	@Cacheable
 	public List<ModelAppleSiliconUnifiedMemory> findForMacBooks() {
 		return jpaRepository.getUnifiedMemoriesForMacBooks()
 			.stream()
@@ -42,6 +49,7 @@ public class ModelAppleSiliconUnifiedMemoryRepositoryAdapter implements ModelApp
 	}
 
 	@Override
+	@Cacheable
 	public List<ModelAppleSiliconUnifiedMemory> findForIPads() {
 		return jpaRepository.getUnifiedMemoriesForIPads()
 			.stream()
@@ -50,6 +58,7 @@ public class ModelAppleSiliconUnifiedMemoryRepositoryAdapter implements ModelApp
 	}
 
 	@Override
+	@Cacheable
 	public List<ModelAppleSiliconUnifiedMemory> findByModel(Integer modelId) {
 		return jpaRepository.getUnifiedMemoriesForModel(modelId)
 			.stream()

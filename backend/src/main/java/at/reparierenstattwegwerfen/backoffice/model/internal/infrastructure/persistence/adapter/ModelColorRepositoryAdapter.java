@@ -4,7 +4,10 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.Mod
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelColorRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.mapper.ModelPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository.SpringDataModelColorRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.ReferenceDataCache;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheConfig;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -14,6 +17,7 @@ import java.util.List;
  * @since 25.10.2026
  */
 @Repository
+@CacheConfig(cacheNames = "modelColorRepository", keyGenerator = ReferenceDataCache.KEY_GENERATOR)
 @RequiredArgsConstructor
 public class ModelColorRepositoryAdapter implements ModelColorRepository {
 
@@ -21,11 +25,13 @@ public class ModelColorRepositoryAdapter implements ModelColorRepository {
 	private final ModelPersistenceMapper mapper;
 
 	@Override
+	@Cacheable
 	public ModelColor getById(Integer modelColorId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(modelColorId));
 	}
 
 	@Override
+	@Cacheable
 	public List<ModelColor> findByModel(Integer modelId) {
 		return jpaRepository.getColorsForModel(modelId)
 			.stream()
@@ -34,6 +40,7 @@ public class ModelColorRepositoryAdapter implements ModelColorRepository {
 	}
 
 	@Override
+	@Cacheable
 	public List<ModelColor> findForMacBooks() {
 		return jpaRepository.getColorsForMacBooks()
 			.stream()
@@ -42,6 +49,7 @@ public class ModelColorRepositoryAdapter implements ModelColorRepository {
 	}
 
 	@Override
+	@Cacheable
 	public List<ModelColor> findForIPads() {
 		return jpaRepository.getColorsForIPads()
 			.stream()

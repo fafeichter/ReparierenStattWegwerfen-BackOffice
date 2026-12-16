@@ -1,6 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author Fabian Feichter
@@ -15,4 +17,6 @@ public interface DeviceInstalledSparePartRepository {
 	void deleteById(Integer installedSparePartId);
 
 	List<DeviceInstalledSparePart> findAllByDeviceId(Integer deviceId);
+
+	Map<Integer, List<DeviceInstalledSparePart>> findAllByDeviceIds(Collection<Integer> deviceIds);
 }

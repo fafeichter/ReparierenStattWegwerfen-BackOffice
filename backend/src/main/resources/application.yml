@@ -24,8 +24,14 @@ spring:
     multipart:
       max-file-size: 15MB
       max-request-size: 15MB
+  datasource:
+    hikari:
+      transaction-isolation: TRANSACTION_READ_COMMITTED
   jpa:
     open-in-view: false
+    properties:
+      hibernate:
+        default_batch_fetch_size: 50
 
 springdoc:
   default-produces-media-type: application/json

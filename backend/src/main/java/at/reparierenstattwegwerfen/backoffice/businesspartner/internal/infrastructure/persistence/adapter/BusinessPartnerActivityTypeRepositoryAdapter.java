@@ -4,7 +4,10 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.ac
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityTypeRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.mapper.BusinessPartnerActivityTypePersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.repository.SpringDataBusinessPartnerActivityTypeRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.ReferenceDataCache;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheConfig;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Repository;
 
 /**
@@ -12,6 +15,7 @@ import org.springframework.stereotype.Repository;
  * @since 15.12.2026
  */
 @Repository
+@CacheConfig(cacheNames = "businessPartnerActivityTypeRepository", keyGenerator = ReferenceDataCache.KEY_GENERATOR)
 @RequiredArgsConstructor
 public class BusinessPartnerActivityTypeRepositoryAdapter implements BusinessPartnerActivityTypeRepository {
 
@@ -19,6 +23,7 @@ public class BusinessPartnerActivityTypeRepositoryAdapter implements BusinessPar
 	private final BusinessPartnerActivityTypePersistenceMapper mapper;
 
 	@Override
+	@Cacheable
 	public BusinessPartnerActivityType getById(Integer activityTypeId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(activityTypeId));
 	}

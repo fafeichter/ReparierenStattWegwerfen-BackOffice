@@ -14,6 +14,7 @@ plugins {
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-actuator")
+    implementation("org.springframework.boot:spring-boot-starter-cache")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-liquibase")
     implementation("org.springframework.boot:spring-boot-starter-restclient")
@@ -33,6 +34,7 @@ dependencies {
     annotationProcessor("org.hibernate.orm:hibernate-processor")
     developmentOnly("org.springframework.boot:spring-boot-devtools")
     developmentOnly("org.springframework.boot:spring-boot-docker-compose")
+    developmentOnly("io.netty:netty-resolver-dns-native-macos::osx-aarch_64")
     runtimeOnly("com.mysql:mysql-connector-j")
     developmentOnly("org.springframework.ai:spring-ai-spring-boot-docker-compose")
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
@@ -108,6 +110,10 @@ checkstyle {
     toolVersion = "11.1.0"
     configFile = file("config/checkstyle/checkstyle.xml")
     maxWarnings = 0
+}
+
+tasks.named<org.springframework.boot.gradle.tasks.run.BootRun>("bootRun") {
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
 }
 
 tasks.named<Test>("test") {

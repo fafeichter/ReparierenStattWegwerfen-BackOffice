@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -30,6 +31,14 @@ public interface SpringDataDeviceActivityRepository extends JpaRepository<Device
 		where a.deviceId = :deviceId
 		""")
 	LocalDateTime getLastActivityDateForDevice(Integer deviceId);
+
+	@Query("""
+		select a.deviceId, max(a.date)
+		from DeviceActivityEntity a
+		where a.deviceId in :deviceIds
+		group by a.deviceId
+		""")
+	List<Object[]> getLastActivityDatesForDevices(Collection<Integer> deviceIds);
 
 	@Query("""
 		from DeviceActivityEntity a

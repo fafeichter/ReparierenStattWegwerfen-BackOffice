@@ -3,7 +3,9 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
 
 import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author Fabian Feichter
@@ -18,6 +20,8 @@ public interface DeviceActivityRepository {
 	List<DeviceActivity> findByDevice(Integer deviceId);
 
 	LocalDateTime findLastActivityDate(Integer deviceId);
+
+	Map<Integer, LocalDateTime> findLastActivityDates(Collection<Integer> deviceIds);
 
 	List<DeviceActivity> findLatest(PageQuery page);
 }

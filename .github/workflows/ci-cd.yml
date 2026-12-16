@@ -31,13 +31,37 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - name: Build with Gradle
-        run: ./gradlew build testClasses -x test
+        run: ./gradlew build testClasses -x test -x checkstyleMain -x checkstyleTest
       - name: Upload Angular build output
         uses: actions/upload-artifact@v7
         with:
           name: frontend-static-resources
           path: frontend/dist/browser/
           retention-days: 1
+
+  checkstyle:
+    name: Run Checkstyle
+    needs: [ build ]
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Setup GraalVM
+        uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'graalvm'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Run Checkstyle
+        run: ./gradlew :backend:checkstyleMain :backend:checkstyleTest
+      - name: Upload Checkstyle reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: checkstyle-reports
+          path: backend/build/reports/checkstyle/
+          retention-days: 7
 
   test-backend:
     name: Run backend tests
@@ -93,7 +117,7 @@ jobs:
 
   artifact:
     name: Build and publish artifact
-    needs: [ test-backend, test-frontend ]
+    needs: [ checkstyle, test-backend, test-frontend ]
     runs-on: ubuntu-26.04
     environment: Production
     steps:
