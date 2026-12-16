@@ -7,7 +7,7 @@ spring:
   modulith:
     events:
       republish-outstanding-events-on-restart: true
-      completion-mode: archive
+      completion-mode: update
   ai:
     openai:
       chat:
