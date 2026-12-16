@@ -8,6 +8,7 @@
 [![Last Commit](https://img.shields.io/github/last-commit/fafeichter/ReparierenStattWegwerfen-BackOffice?style=flat)](https://github.com/fafeichter/ReparierenStattWegwerfen-BackOffice/commits)
 [![Issues](https://img.shields.io/github/issues/fafeichter/ReparierenStattWegwerfen-BackOffice?style=flat)](https://github.com/fafeichter/ReparierenStattWegwerfen-BackOffice/issues)
 [![PRs](https://img.shields.io/github/issues-pr/fafeichter/ReparierenStattWegwerfen-BackOffice?style=flat)](https://github.com/fafeichter/ReparierenStattWegwerfen-BackOffice/pulls)
+![GitHub repo size](https://img.shields.io/github/repo-size/fafeichter/ReparierenStattWegwerfen-BackOffice)
 [![License](https://img.shields.io/badge/license-Non--Commercial-orange?style=flat)](LICENSE.md)
 
 ![Java](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Ffafeichter%2FReparierenStattWegwerfen-BackOffice%2Fmain%2Fgradle%2Flibs.versions.toml&query=%24.versions.java&style=flat&logo=openjdk&logoColor=white&label=Java&color=ED8B00)
