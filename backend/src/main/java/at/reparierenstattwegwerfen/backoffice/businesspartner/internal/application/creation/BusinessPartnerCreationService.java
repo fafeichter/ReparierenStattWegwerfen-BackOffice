@@ -45,7 +45,9 @@ public class BusinessPartnerCreationService implements BusinessPartnerCreationAp
 			person.getFirstName(),
 			person.getLastName(),
 			createAddress(address.getStreet(), address.getHouseNumber(), address.getZipCode(), address.getCity(),
-				address.getCountryId()), actor);
+				address.getCountryId()),
+			actor
+		);
 
 		return persist(businessPartner);
 	}
@@ -63,7 +65,9 @@ public class BusinessPartnerCreationService implements BusinessPartnerCreationAp
 			contactPerson.getFirstName(),
 			contactPerson.getLastName(),
 			createAddress(address.getStreet(), address.getHouseNumber(), address.getZipCode(), address.getCity(),
-				address.getCountryId()), actor);
+				address.getCountryId()),
+			actor
+		);
 
 		return persist(businessPartner);
 	}

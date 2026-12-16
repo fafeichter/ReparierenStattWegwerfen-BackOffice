@@ -1,11 +1,11 @@
-import {Component, computed, inject, input, numberAttribute} from '@angular/core';
-import {ModelControllerService, SiliconResponse, SizeResponse} from '@api/model';
-import {ClrCardModule, ClrIcon, ClrLabel} from '@clr/angular';
-import {DatePipe} from '@angular/common';
-import {TitleFn} from '../../../layout/route-title.service';
-import {map} from 'rxjs';
-import {NavItem, Scrollspy} from '../../../clarity-addons/scrollspy/scrollspy';
-import {PageSidebar} from '../../../clarity-addons/page-sidebar/page-sidebar';
+import { Component, computed, inject, input, numberAttribute } from '@angular/core';
+import { ModelControllerService, SiliconResponse, SizeResponse } from '@api/model';
+import { ClrCardModule, ClrIcon, ClrLabel } from '@clr/angular';
+import { DatePipe } from '@angular/common';
+import { TitleFn } from '../../../layout/route-title.service';
+import { map } from 'rxjs';
+import { NavItem, Scrollspy } from '../../../clarity-addons/scrollspy/scrollspy';
+import { PageSidebar } from '../../../clarity-addons/page-sidebar/page-sidebar';
 
 export const modelTitle: TitleFn = (route) =>
   inject(ModelControllerService)

@@ -367,29 +367,6 @@ public class Device extends AggregateRoot implements NamedId {
 		return true;
 	}
 
-	private static void validate(DeviceRegistration registration) {
-		Objects.requireNonNull(registration.getModelId(), "modelId must not be null");
-		Objects.requireNonNull(registration.getCreatedStatus(), "createdStatus must not be null");
-		Objects.requireNonNull(registration.getHardwareConfig(), "hardwareConfig must not be null");
-		Objects.requireNonNull(registration.getBatteryHealth(), "batteryHealth must not be null");
-		Objects.requireNonNull(registration.getReportedDefect(), "reportedDefect must not be null");
-		Objects.requireNonNull(registration.getSellerBusinessPartnerId(), "sellerBusinessPartnerId must not be null");
-		Objects.requireNonNull(registration.getPurchasePrice(), "purchasePrice must not be null");
-		if (registration.getPurchasePrice().isNegative()) {
-			throw new IllegalArgumentException("Purchase price must not be negative");
-		}
-	}
-
-	public void confirmReportedDefect(Actor actor) {
-		defectConfirmation = DefectConfirmation.CONFIRMED;
-		correctedDefect = null;
-		record(DeviceReportedDefectConfirmed.builder()
-			.actor(actor)
-			.deviceId(id)
-			.reportedDefect(reportedDefect)
-			.build());
-	}
-
 	public boolean updateDefects(String newReportedDefect, String newCorrectedDefect, Actor actor) {
 		Objects.requireNonNull(newReportedDefect, "reportedDefect must not be null");
 		boolean reportedDefectChanged = !newReportedDefect.equals(reportedDefect);
@@ -444,6 +421,29 @@ public class Device extends AggregateRoot implements NamedId {
 		return true;
 	}
 
+	private static void validate(DeviceRegistration registration) {
+		Objects.requireNonNull(registration.getModelId(), "modelId must not be null");
+		Objects.requireNonNull(registration.getCreatedStatus(), "createdStatus must not be null");
+		Objects.requireNonNull(registration.getHardwareConfig(), "hardwareConfig must not be null");
+		Objects.requireNonNull(registration.getBatteryHealth(), "batteryHealth must not be null");
+		Objects.requireNonNull(registration.getReportedDefect(), "reportedDefect must not be null");
+		Objects.requireNonNull(registration.getSellerBusinessPartnerId(), "sellerBusinessPartnerId must not be null");
+		Objects.requireNonNull(registration.getPurchasePrice(), "purchasePrice must not be null");
+		if (registration.getPurchasePrice().isNegative()) {
+			throw new IllegalArgumentException("Purchase price must not be negative");
+		}
+	}
+
+	public void confirmReportedDefect(Actor actor) {
+		defectConfirmation = DefectConfirmation.CONFIRMED;
+		correctedDefect = null;
+		record(DeviceReportedDefectConfirmed.builder()
+			.actor(actor)
+			.deviceId(id)
+			.reportedDefect(reportedDefect)
+			.build());
+	}
+
 	public boolean changeSellingAccessories(SellingAccessories newAccessories, Actor actor) {
 		if (sellingAccessories.equals(newAccessories)) {
 			return false;
@@ -490,6 +490,19 @@ public class Device extends AggregateRoot implements NamedId {
 		transitionTo(archivedStatus, Actor.system());
 	}
 
+	public boolean assignInvoiceNumber(Integer newInvoiceNumber) {
+		if (hasInvoiceNumber()) {
+			return false;
+		}
+		invoiceNumber = newInvoiceNumber;
+		record(DeviceSellingInvoiceNumberAssigned.builder()
+			.actor(Actor.system())
+			.deviceId(id)
+			.invoiceNumber(newInvoiceNumber)
+			.build());
+		return true;
+	}
+
 	public boolean changeSellingDetails(LocalDate newSellingDate, Money newSellingPrice, Actor actor) {
 		if (newSellingPrice != null && newSellingPrice.isNegative()) {
 			throw new IllegalArgumentException("Selling price must not be negative");
@@ -519,19 +532,6 @@ public class Device extends AggregateRoot implements NamedId {
 		record(DeviceSellingDetailsChanged.builder()
 			.actor(actor)
 			.deviceId(id)
-			.build());
-		return true;
-	}
-
-	public boolean assignInvoiceNumber(Integer newInvoiceNumber) {
-		if (hasInvoiceNumber()) {
-			return false;
-		}
-		invoiceNumber = newInvoiceNumber;
-		record(DeviceSellingInvoiceNumberAssigned.builder()
-			.actor(Actor.system())
-			.deviceId(id)
-			.invoiceNumber(newInvoiceNumber)
 			.build());
 		return true;
 	}

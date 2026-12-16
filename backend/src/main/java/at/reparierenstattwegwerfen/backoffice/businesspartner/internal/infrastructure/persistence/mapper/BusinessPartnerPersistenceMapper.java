@@ -27,7 +27,7 @@ public class BusinessPartnerPersistenceMapper {
 				.lastName(person.getLastName())
 				.telephone(person.getTelephone())
 				.email(person.getEmail())
-                    .scammer(Boolean.TRUE.equals(person.getScammer()))
+				.scammer(Boolean.TRUE.equals(person.getScammer()))
 				.address(addressMapper.toDomain(person.getAddress()))
 				.build();
 			case BusinessPartnerCompanyEntity company -> BusinessPartnerCompany.reconstitute()
@@ -38,7 +38,7 @@ public class BusinessPartnerPersistenceMapper {
 				.lastName(company.getLastName())
 				.telephone(company.getTelephone())
 				.email(company.getEmail())
-                    .scammer(Boolean.TRUE.equals(company.getScammer()))
+				.scammer(Boolean.TRUE.equals(company.getScammer()))
 				.address(addressMapper.toDomain(company.getAddress()))
 				.build();
 			default -> throw new IllegalArgumentException("Unsupported business partner entity " + entity.getClass());
@@ -63,7 +63,7 @@ public class BusinessPartnerPersistenceMapper {
 		entity.setLastName(domain.getLastName());
 		entity.setTelephone(domain.getTelephone());
 		entity.setEmail(domain.getEmail());
-        entity.setScammer(domain.isScammer());
+		entity.setScammer(domain.isScammer());
 		entity.setAddress(addressMapper.toEntity(domain.getAddress()));
 
 		return entity;
