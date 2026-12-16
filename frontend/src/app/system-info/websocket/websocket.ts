@@ -15,18 +15,18 @@ import { KeyValuePipe } from '@angular/common';
 })
 export class Websocket {
   navItem = input.required<NavItem>();
+  protected readonly stompConfig = stompConfig;
+  protected readonly ReconnectionTimeMode = ReconnectionTimeMode;
+  private readonly systemInfoResource = inject(SystemInfoControllerService).getSystemInfoResource();
+  readonly backendSystemInfo = computed(() =>
+    this.systemInfoResource.hasValue() ? this.systemInfoResource.value() : undefined,
+  );
   hasUserSessions = computed(
     () => Object.keys(this.backendSystemInfo()?.webSocket?.stomp?.userSessions ?? {}).length > 0,
   );
   hasSubscribedTopics = computed(
     () =>
       Object.keys(this.backendSystemInfo()?.webSocket?.stomp?.subscribedTopics ?? {}).length > 0,
-  );
-  protected readonly stompConfig = stompConfig;
-  protected readonly ReconnectionTimeMode = ReconnectionTimeMode;
-  private readonly systemInfoResource = inject(SystemInfoControllerService).getSystemInfoResource();
-  readonly backendSystemInfo = computed(() =>
-    this.systemInfoResource.hasValue() ? this.systemInfoResource.value() : undefined,
   );
   private readonly webSocket = inject(StompService);
 }

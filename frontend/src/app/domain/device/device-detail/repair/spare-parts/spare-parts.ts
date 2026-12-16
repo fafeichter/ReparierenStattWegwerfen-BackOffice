@@ -30,13 +30,6 @@ export class SpareParts {
   isSubmitting = signal<boolean>(false);
 
   sparePartEditModeActive = signal<boolean>(false);
-  readonly totalSparePartsCost = computed(() => {
-    const totalCents = this.deviceSpareParts().reduce(
-      (sum, part) => sum + Math.round(part.priceNetto * 100),
-      0,
-    );
-    return totalCents / 100;
-  });
   private deviceSparePartsApi = inject(DeviceSparePartsControllerService);
   private readonly deviceSparePartsResource = this.deviceSparePartsApi.getDeviceSparePartsResource(
     () => ({ deviceId: this.deviceId() }),
@@ -44,6 +37,13 @@ export class SpareParts {
   readonly deviceSpareParts = computed(() =>
     this.deviceSparePartsResource.hasValue() ? this.deviceSparePartsResource.value() : [],
   );
+  readonly totalSparePartsCost = computed(() => {
+    const totalCents = this.deviceSpareParts().reduce(
+      (sum, part) => sum + Math.round(part.priceNetto * 100),
+      0,
+    );
+    return totalCents / 100;
+  });
   // only loaded (and re-loaded) while the spare part form is open
   private readonly availableSparePartsResource =
     this.deviceSparePartsApi.getAvailableSparePartsForDeviceResource(() =>

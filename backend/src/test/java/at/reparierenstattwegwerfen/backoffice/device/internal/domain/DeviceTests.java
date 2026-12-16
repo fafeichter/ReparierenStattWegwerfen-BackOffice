@@ -61,6 +61,22 @@ class DeviceTests {
 			.sellerBusinessPartnerId(9);
 	}
 
+	private static DeviceGrade grade(int id) {
+		return DeviceGrade.reconstitute().id(id).tier("A").description("Good").sortOrder(id).build();
+	}
+
+	private static DeviceBatteryStatus batteryStatus(int id, DeviceBatteryStatusCode code) {
+		return DeviceBatteryStatus.reconstitute().id(id).code(code).build();
+	}
+
+	private static Class<?> eventClassAfterChangingTo(DeviceStatusCode code) {
+		Device device = Device.reconstitute().id(7).status(status(SELLER_CHANGED_MIND)).build();
+
+		device.changeStatus(status(code), ACTOR);
+
+		return device.pullDomainEvents().get(0).getClass();
+	}
+
 	@Test
 	void registerRecordsEventsInOriginalOrderWithPersistedId() {
 		Device device = Device.register(registration().build());
@@ -195,22 +211,6 @@ class DeviceTests {
 		assertThat(device.updateBatteryHealth(health, derived, ACTOR)).isTrue();
 		assertThat(device.pullDomainEvents()).hasSize(2);
 		assertThat(device.getBatteryStatusId()).isEqualTo(1);
-	}
-
-	private static DeviceGrade grade(int id) {
-		return DeviceGrade.reconstitute().id(id).tier("A").description("Good").sortOrder(id).build();
-	}
-
-	private static DeviceBatteryStatus batteryStatus(int id, DeviceBatteryStatusCode code) {
-		return DeviceBatteryStatus.reconstitute().id(id).code(code).build();
-	}
-
-	private static Class<?> eventClassAfterChangingTo(DeviceStatusCode code) {
-		Device device = Device.reconstitute().id(7).status(status(SELLER_CHANGED_MIND)).build();
-
-		device.changeStatus(status(code), ACTOR);
-
-		return device.pullDomainEvents().get(0).getClass();
 	}
 
 	@Test

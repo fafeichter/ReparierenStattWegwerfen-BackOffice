@@ -13,7 +13,8 @@ import java.math.RoundingMode;
 @Value
 public class VatRate {
 
-    public static final VatRate AUSTRIA = new VatRate(BigDecimal.valueOf(20));
+	public static final VatRate AUSTRIA = new VatRate(BigDecimal.valueOf(20));
+
 	private static final BigDecimal HUNDRED = BigDecimal.valueOf(100);
 	private static final int INTERMEDIATE_SCALE = 10;
 	BigDecimal percent;
