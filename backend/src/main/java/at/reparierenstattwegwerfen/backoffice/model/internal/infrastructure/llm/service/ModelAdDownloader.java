@@ -122,7 +122,8 @@ public class ModelAdDownloader {
 	private static void closeQuietly(InputStream body) {
 		try {
 			body.close();
-		} catch (IOException ignored) {
+		} catch (IOException exception) {
+			throw new UncheckedIOException("Could not close the ad response", exception);
 		}
 	}
 

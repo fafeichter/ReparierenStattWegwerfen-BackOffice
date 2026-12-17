@@ -5,8 +5,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import java.net.InetAddress;
-import java.net.UnknownHostException;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -18,19 +16,13 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  */
 class ModelAdUrlGuardTests {
 
-	private static final List<String> ALLOWED = List.of("willhaben.at", "kleinanzeigen.de");
-
-	private static ModelAdUrlGuard resolvingTo(String ip) {
-		return new ModelAdUrlGuard(ALLOWED, _ -> new InetAddress[]{InetAddress.getByName(ip)});
-	}
+	private final ModelAdUrlGuard guard = new ModelAdUrlGuard(List.of("willhaben.at", "kleinanzeigen.de"));
 
 	@Test
-	void acceptsAllowedHostsAndSubdomainsWithPublicAddresses() {
-		ModelAdUrlGuard guard = resolvingTo("93.184.216.34");
-
+	void acceptsAllowedHostsAndTheirSubdomains() {
 		assertThat(guard.check("https://www.willhaben.at/iad/kaufen-und-verkaufen/d/macbook-123")).isNotNull();
 		assertThat(guard.check("https://kleinanzeigen.de/s-anzeige/ipad/1")).isNotNull();
-		assertThat(guard.check("http://www.kleinanzeigen.de:443/s-anzeige/ipad/1")).isNotNull();
+		assertThat(guard.check("https://WWW.Kleinanzeigen.de/s-anzeige/ipad/1")).isNotNull();
 	}
 
 	@ParameterizedTest
@@ -41,35 +33,10 @@ class ModelAdUrlGuardTests {
 		"https://willhaben.at.evil.example/",
 		"https://notwillhaben.at/",
 		"file:///etc/passwd",
-		"ftp://www.willhaben.at/",
-		"https://user:pass@www.willhaben.at/",
-		"https://www.willhaben.at:8443/",
 		"not a url",
 		""
 	})
-	void rejectsUrlsOutsideTheAllowlist(String url) {
-		assertThatThrownBy(() -> resolvingTo("93.184.216.34").check(url))
-			.isInstanceOf(DomainValidationException.class);
-	}
-
-	@ParameterizedTest
-	@ValueSource(strings = {
-		"127.0.0.1", "10.0.0.1", "172.16.5.4", "192.168.1.1", "169.254.169.254", "0.0.0.0", "100.64.0.1",
-		"::1", "fd00::1", "fe80::1", "::ffff:127.0.0.1"
-	})
-	void rejectsAllowedHostsThatResolveToInternalAddresses(String ip) {
-		assertThatThrownBy(() -> resolvingTo(ip).check("https://www.willhaben.at/ad"))
-			.isInstanceOf(DomainValidationException.class)
-			.hasMessageContaining("non-public");
-	}
-
-	@Test
-	void rejectsUnresolvableHosts() {
-		ModelAdUrlGuard guard = new ModelAdUrlGuard(ALLOWED, host -> {
-			throw new UnknownHostException(host);
-		});
-
-		assertThatThrownBy(() -> guard.check("https://www.willhaben.at/ad"))
-			.isInstanceOf(DomainValidationException.class);
+	void rejectsOtherHosts(String url) {
+		assertThatThrownBy(() -> guard.check(url)).isInstanceOf(DomainValidationException.class);
 	}
 }

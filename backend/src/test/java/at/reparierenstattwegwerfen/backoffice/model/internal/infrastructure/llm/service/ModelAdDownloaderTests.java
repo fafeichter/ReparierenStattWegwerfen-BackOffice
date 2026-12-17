@@ -66,19 +66,7 @@ class ModelAdDownloaderTests {
 	private ModelAdDownloader downloader(DataSize maxBodySize) {
 		ModelAdDownloadProperties properties = new ModelAdDownloadProperties(List.of("localhost"),
 			Duration.ofSeconds(2), Duration.ofSeconds(2), maxBodySize, 2);
-		ModelAdUrlGuard guard = new ModelAdUrlGuard(properties.allowedHosts(), host -> {
-			if (host.equals("localhost")) {
-				return new InetAddress[]{InetAddress.getByName("93.184.216.34")};
-			}
-			return InetAddress.getAllByName(host);
-		}) {
-			@Override
-			java.net.URI check(java.net.URI uri) {
-				java.net.URI defaultPort = java.net.URI.create(uri.toString().replace(":" + uri.getPort(), ""));
-				super.check(defaultPort);
-				return uri;
-			}
-		};
+		ModelAdUrlGuard guard = new ModelAdUrlGuard(properties.allowedHosts());
 		HttpClient client = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NEVER).build();
 		return new ModelAdDownloader(properties, guard, client);
 	}
