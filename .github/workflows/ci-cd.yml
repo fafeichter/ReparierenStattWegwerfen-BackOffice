@@ -39,8 +39,8 @@ jobs:
           path: frontend/dist/browser/
           retention-days: 1
 
-  checkstyle:
-    name: Run Checkstyle
+  code-style:
+    name: Validate code style
     needs: [ build ]
     runs-on: ubuntu-26.04
     steps:
@@ -61,7 +61,7 @@ jobs:
         with:
           name: checkstyle-reports
           path: backend/build/reports/checkstyle/
-          retention-days: 7
+          retention-days: 1
 
   test-backend:
     name: Run backend tests

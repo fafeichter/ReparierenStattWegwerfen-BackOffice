@@ -112,6 +112,10 @@ checkstyle {
     maxWarnings = 0
 }
 
+tasks.withType<Checkstyle>().configureEach {
+    exclude { it.file.path.contains("/build/generated/") }
+}
+
 tasks.named<org.springframework.boot.gradle.tasks.run.BootRun>("bootRun") {
     jvmArgs("--enable-native-access=ALL-UNNAMED")
 }

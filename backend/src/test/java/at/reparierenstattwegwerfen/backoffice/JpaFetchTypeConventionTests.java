@@ -25,26 +25,27 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class JpaFetchTypeConventionTests {
 	private static final String BASE_PACKAGE = "at.reparierenstattwegwerfen.backoffice";
 
-	private static FetchType fetchTypeOf(AnnotatedElement e) {
-		if (e.isAnnotationPresent(ManyToOne.class)) return e.getAnnotation(ManyToOne.class).fetch();
-		if (e.isAnnotationPresent(OneToOne.class)) return e.getAnnotation(OneToOne.class).fetch();
-		if (e.isAnnotationPresent(OneToMany.class)) return e.getAnnotation(OneToMany.class).fetch();
-		if (e.isAnnotationPresent(ManyToMany.class)) return e.getAnnotation(ManyToMany.class).fetch();
-		if (e.isAnnotationPresent(ElementCollection.class)) return e.getAnnotation(ElementCollection.class).fetch();
+	private static FetchType fetchTypeOf(AnnotatedElement element) {
+		if (element.isAnnotationPresent(ManyToOne.class)) return element.getAnnotation(ManyToOne.class).fetch();
+		if (element.isAnnotationPresent(OneToOne.class)) return element.getAnnotation(OneToOne.class).fetch();
+		if (element.isAnnotationPresent(OneToMany.class)) return element.getAnnotation(OneToMany.class).fetch();
+		if (element.isAnnotationPresent(ManyToMany.class)) return element.getAnnotation(ManyToMany.class).fetch();
+		if (element.isAnnotationPresent(ElementCollection.class))
+			return element.getAnnotation(ElementCollection.class).fetch();
 		return null;
 	}
 
-	private static String nameOf(AnnotatedElement e) {
-		return e instanceof Field f ? f.getName() : ((Method) e).getName();
+	private static String nameOf(AnnotatedElement element) {
+		return element instanceof Field field ? field.getName() : ((Method) element).getName();
 	}
 
 	@Test
 	void noAssociationUsesEagerFetching() throws ClassNotFoundException {
 		var scanner = new ClassPathScanningCandidateComponentProvider(false) {
 			@Override
-			protected boolean isCandidateComponent(AnnotatedBeanDefinition bd) {
+			protected boolean isCandidateComponent(AnnotatedBeanDefinition beanDefinition) {
 				// default skips abstract classes, but @MappedSuperclass is often abstract
-				return bd.getMetadata().isIndependent();
+				return beanDefinition.getMetadata().isIndependent();
 			}
 		};
 		scanner.addIncludeFilter(new AnnotationTypeFilter(Entity.class));
