@@ -30,16 +30,5 @@ spring:
       hibernate:
         default_batch_fetch_size: 50
 
-backoffice:
-  model:
-    ad-download:
-      allowed-hosts:
-        - willhaben.at
-        - kleinanzeigen.de
-      connect-timeout: 5s
-      read-timeout: 15s
-      max-body-size: 5MB
-      max-redirects: 3
-
 springdoc:
   default-produces-media-type: application/json
