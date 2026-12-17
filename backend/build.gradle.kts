@@ -95,14 +95,15 @@ val copyFrontendAssets = tasks.register<Copy>("copyFrontendAssets") {
     description = "Copies compiled frontend assets into the backend static resources"
 
     from(project(":frontend").projectDir.resolve("dist/browser"))
-    into(layout.buildDirectory.dir("resources/main/static"))
+    into(layout.buildDirectory.dir("frontend-assets/static"))
 
     mustRunAfter(":frontend:npmBuild")
 }
 
-// Hooks the asset copy directly into Gradle's native compilation flow
-tasks.processResources {
-    dependsOn(copyFrontendAssets)
+tasks.bootJar {
+    from(copyFrontendAssets) {
+        into("BOOT-INF/classes/static")
+    }
 }
 
 tasks.named<BootBuildImage>("bootBuildImage") {
