@@ -1,7 +1,7 @@
 :host {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: .6rem;
 }
 
 :host clr-label {

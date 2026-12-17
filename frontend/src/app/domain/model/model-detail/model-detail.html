@@ -1,33 +1,35 @@
 @if (model(); as model) {
   <app-page-sidebar>
-    <app-scrollspy [items]="navItems" />
+    <app-scrollspy [items]="navItems"/>
   </app-page-sidebar>
   <div class="clr-row">
     <div class="clr-col-lg-5 clr-col-md-8 clr-col-12">
       <clr-card [id]="navItems[0].id">
         <clr-card-header>
-          <cds-icon [shape]="navItems[0].icon" size="lg" />
+          <cds-icon [shape]="navItems[0].icon" size="lg"/>
           {{ navItems[0].label }}
         </clr-card-header>
         <div class="card-block">
           <p class="mt-0!">
-            {{ model.releaseDate + '-01' | date: 'MMM yyyy' }}
+            {{ model.releaseDate + '-01' | date:'MMM yyyy' }}
           </p>
           <p class="mt-1!">
             <a [href]="model.technicalSpecsUrl" target="_blank">
               {{ model.technicalSpecsUrl }}
-              <cds-icon shape="pop-out" />
+              <cds-icon shape="pop-out"/>
             </a>
           </p>
         </div>
       </clr-card>
       <clr-card [id]="navItems[1].id">
         <clr-card-header>
-          <cds-icon [shape]="navItems[1].icon" size="lg" />
+          <cds-icon [shape]="navItems[1].icon" size="lg"/>
           {{ navItems[1].label }}
         </clr-card-header>
         <div class="card-block">
-          <clr-card-body-title> Colors </clr-card-body-title>
+          <clr-card-body-title>
+            Colors
+          </clr-card-body-title>
           <clr-card-body-text>
             <ul class="list">
               @for (color of model.colors; track color.id) {
@@ -39,7 +41,9 @@
           </clr-card-body-text>
         </div>
         <div class="card-block">
-          <clr-card-body-title> Chip </clr-card-body-title>
+          <clr-card-body-title>
+            Chip
+          </clr-card-body-title>
           <clr-card-body-text>
             @for (group of siliconGroups(); track group.variant.id; let last = $last) {
               <ul class="list">
@@ -56,7 +60,9 @@
           </clr-card-body-text>
         </div>
         <div class="card-block">
-          <clr-card-body-title> Memory </clr-card-body-title>
+          <clr-card-body-title>
+            Memory
+          </clr-card-body-title>
           <clr-card-body-text>
             <ul class="list">
               @for (memory of memoryOptions(); track memory.id) {
@@ -75,7 +81,9 @@
           </clr-card-body-text>
         </div>
         <div class="card-block">
-          <clr-card-body-title> Storage </clr-card-body-title>
+          <clr-card-body-title>
+            Storage
+          </clr-card-body-title>
           <clr-card-body-text>
             <ul class="list">
               @for (storage of storageOptions(); track storage.id) {
@@ -96,7 +104,7 @@
       </clr-card>
       <clr-card [id]="navItems[2].id">
         <clr-card-header>
-          <cds-icon [shape]="navItems[2].icon" size="lg" />
+          <cds-icon [shape]="navItems[2].icon" size="lg"/>
           {{ navItems[2].label }}
         </clr-card-header>
         <div class="card-block">

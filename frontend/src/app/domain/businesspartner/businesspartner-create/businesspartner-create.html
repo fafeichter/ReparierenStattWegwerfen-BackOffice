@@ -1,15 +1,11 @@
 <div class="btn-group mt-5">
   @for (businessPartnerType of businessPartnerTypes; track businessPartnerType) {
     <div class="radio btn">
-      <input
-        (change)="selectType(businessPartnerType)"
-        [checked]="selectedBusinessPartnerType() === businessPartnerType"
-        [id]="'btn-radio-' + businessPartnerType"
-        [value]="businessPartnerType"
-        type="radio"
-      />
+      <input (change)="selectType(businessPartnerType)"
+             [checked]="selectedBusinessPartnerType() === businessPartnerType" [id]="'btn-radio-' + businessPartnerType"
+             [value]="businessPartnerType" type="radio"/>
       <label [for]="'btn-radio-' + businessPartnerType">
-        <cds-icon [shape]="businessPartnerTypeIcons[businessPartnerType]" />
+        <cds-icon [shape]="businessPartnerTypeIcons[businessPartnerType]"/>
         {{ businessPartnerType }}
       </label>
     </div>
@@ -18,9 +14,9 @@
 
 @switch (selectedBusinessPartnerType()) {
   @case (BusinessPartnerType.Person) {
-    <app-person [deviceId]="deviceId()" />
+    <app-person [deviceId]="deviceId()"/>
   }
   @case (BusinessPartnerType.Company) {
-    <app-company [deviceId]="deviceId()" />
+    <app-company [deviceId]="deviceId()"/>
   }
 }

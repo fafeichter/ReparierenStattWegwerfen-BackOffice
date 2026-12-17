@@ -12,11 +12,11 @@
   <clr-label>
     @switch (businessPartner.type) {
       @case (BusinessPartnerPersonDetailResponse.TypeEnum.Person) {
-        <cds-icon [shape]="BUSINESS_PARTNER_ICONS.BUSINESS_PARTNER_PERSON" />
+        <cds-icon [shape]="BUSINESS_PARTNER_ICONS.BUSINESS_PARTNER_PERSON"/>
         Person
       }
       @case (BusinessPartnerCompanyDetailResponse.TypeEnum.Company) {
-        <cds-icon [shape]="BUSINESS_PARTNER_ICONS.BUSINESS_PARTNER_COMPANY" />
+        <cds-icon [shape]="BUSINESS_PARTNER_ICONS.BUSINESS_PARTNER_COMPANY"/>
         Company
       }
     }

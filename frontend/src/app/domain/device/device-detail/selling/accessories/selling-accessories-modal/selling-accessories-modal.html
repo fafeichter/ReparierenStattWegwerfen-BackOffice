@@ -1,35 +1,39 @@
 <clr-modal [(clrModalOpen)]="modalOpen" [clrModalStaticBackdrop]="false" clrModalSize="s">
-  <div class="modal-title">Set Selling Accessories</div>
+  <div class="modal-title">
+    Set Selling Accessories
+  </div>
   <div class="modal-body">
     <form (ngSubmit)="updateAccessories()" [formGroup]="accessoriesForm" autocomplete="off" clrForm>
       <clr-checkbox-container>
         <clr-checkbox-wrapper>
-          <input clrCheckbox formControlName="charger" type="checkbox" />
-          <label> Charger </label>
+          <input clrCheckbox formControlName="charger" type="checkbox"/>
+          <label>
+            Charger
+          </label>
         </clr-checkbox-wrapper>
         <clr-checkbox-wrapper>
-          <input clrCheckbox formControlName="chargingCable" type="checkbox" />
-          <label> Charging Cable </label>
+          <input clrCheckbox formControlName="chargingCable" type="checkbox"/>
+          <label>
+            Charging Cable
+          </label>
         </clr-checkbox-wrapper>
         <clr-checkbox-wrapper>
-          <input clrCheckbox formControlName="originalPackaging" type="checkbox" />
-          <label> Original Packaging </label>
+          <input clrCheckbox formControlName="originalPackaging" type="checkbox"/>
+          <label>
+            Original Packaging
+          </label>
         </clr-checkbox-wrapper>
       </clr-checkbox-container>
     </form>
   </div>
   <div class="modal-footer">
     <button (click)="modalOpen.set(false)" class="btn btn-outline btn-link" type="button">
-      <cds-icon shape="close" />
+      <cds-icon shape="close"/>
       Cancel
     </button>
-    <button
-      (click)="updateAccessories()"
-      [clrLoading]="isSubmitting()"
-      [disabled]="accessoriesForm.invalid"
-      class="btn btn-primary"
-      type="submit"
-    >
+    <button (click)="updateAccessories()" [clrLoading]="isSubmitting()" [disabled]="accessoriesForm.invalid"
+            class="btn btn-primary"
+            type="submit">
       Set Selling Accessories
     </button>
   </div>

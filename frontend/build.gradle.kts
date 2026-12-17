@@ -30,26 +30,8 @@ val npmLint = tasks.register<NpmTask>("npmLint") {
     dependsOn(tasks.npmInstall)
 }
 
-val npmFormatCheck = tasks.register<NpmTask>("npmFormatCheck") {
-    description = "Checks the frontend formatting with Prettier"
-    group = "verification"
-
-    args.set(listOf("run", "format:check"))
-
-    dependsOn(tasks.npmInstall)
-}
-
-val npmFormat = tasks.register<NpmTask>("npmFormat") {
-    description = "Formats the frontend with Prettier"
-    group = "formatting"
-
-    args.set(listOf("run", "format"))
-
-    dependsOn(tasks.npmInstall)
-}
-
 tasks.check {
-    dependsOn(npmLint, npmFormatCheck)
+    dependsOn(npmLint)
 }
 
 // Bind the Angular test task to Gradle's native lifecycle

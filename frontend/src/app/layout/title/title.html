@@ -1,6 +1,6 @@
 @let current = header();
 @if (current.kind === 'component') {
-  <ng-container *ngComponentOutlet="current.component; inputs: current.inputs" />
+  <ng-container *ngComponentOutlet="current.component; inputs: current.inputs"/>
 } @else {
   <h1>
     {{ current.text }}

@@ -1,5 +1,5 @@
 <h4 class="mt-2!">
-  <cds-icon shape="calendar" size="lg" />
+  <cds-icon shape="calendar" size="lg"/>
   Bestelt / gekauft
   <clr-badge clrType="outlined">
     {{ devicesOrdered().length }}
@@ -7,38 +7,45 @@
 </h4>
 
 <clr-datagrid [clrDgLoading]="devicesResource.isLoading()">
-  <clr-dg-column> Device </clr-dg-column>
-  <clr-dg-column> Buying Date </clr-dg-column>
-  <clr-dg-column> Model </clr-dg-column>
-  <clr-dg-placeholder> No Devices. </clr-dg-placeholder>
+  <clr-dg-column>
+    Device
+  </clr-dg-column>
+  <clr-dg-column>
+    Buying Date
+  </clr-dg-column>
+  <clr-dg-column>
+    Model
+  </clr-dg-column>
+  <clr-dg-placeholder>
+    No Devices.
+  </clr-dg-placeholder>
   <clr-dg-row *clrDgItems="let device of visibleDevicesOrdered()" [clrDgItem]="device">
     <clr-dg-cell>
-      <a [routerLink]="['/devices', device.deviceId]"> #{{ device.deviceId }} </a>
+      <a [routerLink]="['/devices', device.deviceId]">
+        #{{ device.deviceId }}
+      </a>
     </clr-dg-cell>
     <clr-dg-cell>
-      {{ device.buyingDate | date: 'dd.MM.yyyy' }}
+      {{ device.buyingDate | date:'dd.MM.yyyy' }}
     </clr-dg-cell>
     <clr-dg-cell>
       {{ device.model?.name }}
     </clr-dg-cell>
     <clr-dg-row-detail *clrIfExpanded>
       Chip: {{ device.appleSilicon?.name | orElse }}
-      <br />
+      <br>
       Unified Memory: {{ device.unifiedMemory?.name | orElse }}
-      <br />
+      <br>
       Storage: {{ device.storage?.name | orElse }}
     </clr-dg-row-detail>
   </clr-dg-row>
 
   @if (hiddenRowCount() > 0) {
     <clr-dg-footer>
-      <button
-        (click)="expanded.set(!expanded())"
-        [attr.aria-expanded]="expanded()"
-        class="btn btn-link btn-sm toggle-rows"
-        type="button"
-      >
-        <cds-icon [direction]="expanded() ? 'up' : 'down'" shape="angle" />
+      <button (click)="expanded.set(!expanded())" [attr.aria-expanded]="expanded()"
+              class="btn btn-link btn-sm toggle-rows"
+              type="button">
+        <cds-icon [direction]="expanded() ? 'up' : 'down'" shape="angle"/>
         @if (expanded()) {
           Show less
         } @else {

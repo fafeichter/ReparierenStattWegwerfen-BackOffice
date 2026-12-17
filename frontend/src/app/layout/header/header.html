@@ -1,26 +1,28 @@
 <header class="header">
   <div class="branding">
     <a [routerLink]="['/']" routerLinkActive="active">
-      <span class="title"> Reparieren Statt Wegwerfen - Back Office </span>
+      <span class="title">
+        Reparieren Statt Wegwerfen - Back Office
+      </span>
     </a>
   </div>
   <div class="header-actions">
     <a (click)="refreshPage()" aria-label="refresh" class="nav-link nav-icon cursor-pointer">
-      <cds-icon shape="refresh" />
+      <cds-icon shape="refresh"/>
     </a>
     <clr-dropdown>
       <button aria-label="open user profile" class="nav-text" clrDropdownTrigger>
-        <cds-icon shape="user" size="md" />
+        <cds-icon shape="user" size="md"/>
         {{ firstName() }}
-        <cds-icon direction="down" shape="angle" />
+        <cds-icon direction="down" shape="angle"/>
       </button>
       <clr-dropdown-menu *clrIfOpen clrPosition="bottom-right">
         <a [routerLink]="['/systeminfo']" clrDropdownItem>
-          <cds-icon shape="bug" />
+          <cds-icon shape="bug"/>
           System Info
         </a>
         <a (click)="logout()" clrDropdownItem>
-          <cds-icon shape="logout" />
+          <cds-icon shape="logout"/>
           Log Out
         </a>
       </clr-dropdown-menu>

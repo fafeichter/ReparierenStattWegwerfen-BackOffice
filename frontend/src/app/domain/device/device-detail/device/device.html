@@ -1,28 +1,30 @@
 @if (device()?.status?.id === 8) {
   <clr-alert [clrAlertClosable]="false" clrAlertType="warning">
     <clr-alert-item>
-      <span class="alert-text"> Device is archived. Do not modify! </span>
+      <span class="alert-text">
+        Device is archived. Do not modify!
+      </span>
     </clr-alert-item>
   </clr-alert>
 }
 <clr-card [id]="navItem().id">
   <clr-card-header>
-    <cds-icon [shape]="navItem().icon" size="lg" />
+    <cds-icon [shape]="navItem().icon" size="lg"/>
     {{ navItem().label }}
   </clr-card-header>
   <div class="card-block">
-    <app-model [device]="device()" />
-    <hr />
-    <app-hardware (changed)="onDeviceChanged()" [device]="device()" />
-    <hr />
-    <app-status (changed)="onDeviceChanged()" [device]="device()" />
-    <hr />
-    <app-grade (changed)="onDeviceChanged()" [device]="device()" />
-    <hr />
-    <app-serial-number (changed)="onDeviceChanged()" [device]="device()" />
-    <hr />
-    <app-battery (changed)="onDeviceChanged()" [device]="device()" />
-    <hr />
-    <app-tags (changed)="onDeviceChanged()" [device]="device()" />
+    <app-model [device]="device()"/>
+    <hr>
+    <app-hardware (changed)="onDeviceChanged()" [device]="device()"/>
+    <hr>
+    <app-status (changed)="onDeviceChanged()" [device]="device()"/>
+    <hr>
+    <app-grade (changed)="onDeviceChanged()" [device]="device()"/>
+    <hr>
+    <app-serial-number (changed)="onDeviceChanged()" [device]="device()"/>
+    <hr>
+    <app-battery (changed)="onDeviceChanged()" [device]="device()"/>
+    <hr>
+    <app-tags (changed)="onDeviceChanged()" [device]="device()"/>
   </div>
 </clr-card>

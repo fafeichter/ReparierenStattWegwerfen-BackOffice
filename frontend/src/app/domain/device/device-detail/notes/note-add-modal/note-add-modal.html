@@ -1,34 +1,28 @@
 <clr-modal [(clrModalOpen)]="modalOpen" [clrModalStaticBackdrop]="false" clrModalSize="l">
-  <div class="modal-title">Add Note</div>
+  <div class="modal-title">
+    Add Note
+  </div>
   <div class="modal-body">
     <form (ngSubmit)="addNote()" [formGroup]="form" autocomplete="off" clrForm>
       <clr-textarea-container>
-        <label class="clr-required-mark"> Text </label>
-        <textarea
-          appAutofocus
-          class="w-full!"
-          clrTextarea
-          formControlName="text"
-          name="text"
-          required
-          rows="2"
-        ></textarea>
-        <clr-control-error *clrIfError="'required'"> Text is required </clr-control-error>
+        <label class="clr-required-mark">
+          Text
+        </label>
+        <textarea appAutofocus class="w-full!" clrTextarea formControlName="text" name="text" required
+                  rows="2"></textarea>
+        <clr-control-error *clrIfError="'required'">
+          Text is required
+        </clr-control-error>
       </clr-textarea-container>
     </form>
   </div>
   <div class="modal-footer">
     <button (click)="modalOpen.set(false)" class="btn btn-outline btn-link" type="button">
-      <cds-icon shape="close" />
+      <cds-icon shape="close"/>
       Cancel
     </button>
-    <button
-      (click)="addNote()"
-      [clrLoading]="isSubmitting()"
-      [disabled]="form.invalid"
-      class="btn btn-primary"
-      type="submit"
-    >
+    <button (click)="addNote()" [clrLoading]="isSubmitting()" [disabled]="form.invalid" class="btn btn-primary"
+            type="submit">
       Add Note
     </button>
   </div>

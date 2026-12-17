@@ -8,8 +8,6 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test --watch=false --reporters=default --reporters=junit --output-file=build/test-results/TEST-vitest-results.xml",
     "lint": "eslint src",
-    "format": "prettier --write \"src/**/*.{ts,html,css,json}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,html,css,json}\"",
     "preprod": "node set-build-info.js",
     "prod": "ng build --configuration production --output-path dist"
   },
