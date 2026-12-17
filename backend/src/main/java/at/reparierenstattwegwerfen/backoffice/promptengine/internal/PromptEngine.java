@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.promptengine.LlmModel;
 import at.reparierenstattwegwerfen.backoffice.promptengine.LlmPrompt;
 import at.reparierenstattwegwerfen.backoffice.promptengine.PromptData;
 import at.reparierenstattwegwerfen.backoffice.promptengine.PromptDataProvider;
+import at.reparierenstattwegwerfen.backoffice.promptengine.PromptExecutor;
 import at.reparierenstattwegwerfen.backoffice.promptengine.internal.provider.LlmProvider;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.ai.chat.prompt.ChatOptions;
@@ -22,7 +23,7 @@ import java.util.Map;
  * @since 04.12.2026
  */
 @Component
-public class PromptEngine {
+public class PromptEngine implements PromptExecutor {
 
 	private final ApplicationContext applicationContext;
 	private final PromptCache promptCache;
@@ -42,6 +43,7 @@ public class PromptEngine {
 		}
 	}
 
+	@Override
 	@SuppressWarnings("unchecked")
 	public <I, O> O execute(Class<?> promptType, I input, Class<O> outputType) {
 		LlmPrompt prompt = AnnotatedElementUtils.findMergedAnnotation(promptType, LlmPrompt.class);

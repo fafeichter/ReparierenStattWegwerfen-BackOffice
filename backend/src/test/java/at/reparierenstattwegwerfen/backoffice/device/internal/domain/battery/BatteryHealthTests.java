@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainValidationException;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -20,13 +21,13 @@ class BatteryHealthTests {
 
 	@Test
 	void rejectsCapacityOutsideZeroToHundred() {
-		assertThatThrownBy(() -> new BatteryHealth(-1, 10)).isInstanceOf(IllegalArgumentException.class);
-		assertThatThrownBy(() -> new BatteryHealth(101, 10)).isInstanceOf(IllegalArgumentException.class);
+		assertThatThrownBy(() -> new BatteryHealth(-1, 10)).isInstanceOf(DomainValidationException.class);
+		assertThatThrownBy(() -> new BatteryHealth(101, 10)).isInstanceOf(DomainValidationException.class);
 	}
 
 	@Test
 	void rejectsNegativeCycleCount() {
-		assertThatThrownBy(() -> new BatteryHealth(90, -1)).isInstanceOf(IllegalArgumentException.class);
+		assertThatThrownBy(() -> new BatteryHealth(90, -1)).isInstanceOf(DomainValidationException.class);
 	}
 
 	@Test

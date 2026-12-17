@@ -11,6 +11,7 @@ import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
 import org.springframework.messaging.support.ChannelInterceptor;
 import org.springframework.messaging.support.MessageHeaderAccessor;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.oauth2.core.OAuth2AccessToken;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtException;
@@ -23,6 +24,8 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class WebSocketJwtInboundChannelInterceptor implements ChannelInterceptor {
+
+	private static final String BEARER_PREFIX = OAuth2AccessToken.TokenType.BEARER.getValue() + " ";
 
 	private final JwtDecoder jwtDecoder;
 	private final KeycloakJwtAuthenticationConverter jwtConverter;
@@ -50,11 +53,11 @@ public class WebSocketJwtInboundChannelInterceptor implements ChannelInterceptor
 	private void authenticate(StompHeaderAccessor headerAccessor) {
 		String authorizationHeader = headerAccessor.getFirstNativeHeader(HttpHeaders.AUTHORIZATION);
 
-		if (authorizationHeader == null || !authorizationHeader.regionMatches(true, 0, "Bearer ", 0, 7)) {
+		if (authorizationHeader == null || !authorizationHeader.regionMatches(true, 0, BEARER_PREFIX, 0, BEARER_PREFIX.length())) {
 			throw new MessageDeliveryException("No JWT in headers");
 		}
 		try {
-			Jwt jwt = jwtDecoder.decode(authorizationHeader.substring(7).trim());
+			Jwt jwt = jwtDecoder.decode(authorizationHeader.substring(BEARER_PREFIX.length()).trim());
 
 			if (jwt.getExpiresAt() == null) {
 				throw new MessageDeliveryException("JWT has no expiration date");
@@ -63,7 +66,9 @@ public class WebSocketJwtInboundChannelInterceptor implements ChannelInterceptor
 			headerAccessor.setUser(jwtConverter.convert(jwt));
 			websocketRegistry.authenticated(headerAccessor.getSessionId(), jwt.getExpiresAt());
 		} catch (JwtException exception) {
-			throw new MessageDeliveryException("Invalid JWT token");
+			MessageDeliveryException failure = new MessageDeliveryException("Invalid JWT token");
+			failure.initCause(exception);
+			throw failure;
 		}
 	}
 

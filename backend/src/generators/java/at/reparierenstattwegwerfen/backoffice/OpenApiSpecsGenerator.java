@@ -17,11 +17,13 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.HttpStatus;
 import org.springframework.modulith.core.ApplicationModule;
 import org.springframework.modulith.core.ApplicationModuleIdentifier;
 import org.springframework.modulith.core.ApplicationModules;
+import org.springframework.web.util.UriComponentsBuilder;
 
-import java.net.URI;
+import java.net.InetAddress;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
@@ -78,24 +80,33 @@ public class OpenApiSpecsGenerator {
 		Files.createDirectories(directory);
 
 		try (ConfigurableApplicationContext context = SpringApplication.run(OpenApiSpecsGenerator.class, "--server.port=0")) {
-			String port = context.getEnvironment().getRequiredProperty("local.server.port");
-			try (HttpClient client = HttpClient.newHttpClient()) {
+			int port = context.getEnvironment().getRequiredProperty("local.server.port", Integer.class);
 
+			try (HttpClient client = HttpClient.newHttpClient()) {
 				for (String module : modules) {
 					HttpRequest request = HttpRequest.newBuilder(
-						URI.create("http://localhost:" + port + DEFAULT_API_DOCS_URL + "/" + module)
-					).GET().build();
+						UriComponentsBuilder.newInstance()
+							.scheme("http")
+							.host(InetAddress.getLoopbackAddress().getHostAddress())
+							.port(port)
+							.path(DEFAULT_API_DOCS_URL + "/" + module)
+							.build()
+							.toUri())
+						.GET()
+						.build();
 
 					HttpResponse<byte[]> response = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
-					if (response.statusCode() != 200) {
+					if (response.statusCode() != HttpStatus.OK.value()) {
 						throw new IllegalStateException(
 							"OpenAPI spec for module " + module + " returned HTTP " + response.statusCode()
 						);
 					}
+
 					Files.write(directory.resolve(module + ".json"), response.body());
 				}
 			}
 		}
+
 		System.exit(0);
 	}
 

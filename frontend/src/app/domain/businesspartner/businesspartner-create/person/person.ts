@@ -70,8 +70,8 @@ export class Person {
   createBusinessPartnerPerson() {
     this.isSubmitting.set(true);
 
-    let personValues = this.businessPartnerPersonForm.value.person;
-    let addressValues = this.businessPartnerPersonForm.value.address;
+    const personValues = this.businessPartnerPersonForm.value.person;
+    const addressValues = this.businessPartnerPersonForm.value.address;
     const countryValue = addressValues!.country;
     const country = this.businessPartnerAddressCountries().find(
       (country) => this.countryLabel(country) === countryValue,

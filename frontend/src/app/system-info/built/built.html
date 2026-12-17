@@ -1,25 +1,22 @@
 <clr-card [id]="navItem().id">
   <clr-card-header>
-    <cds-icon [shape]="navItem().icon" size="lg"/>
+    <cds-icon [shape]="navItem().icon" size="lg" />
     {{ navItem().label }}
   </clr-card-header>
   <clr-card-body>
     <clr-card-body-text>
       <ul>
-        <li>
-          Build Date: {{ buildInfo.date | date:'dd. MMM yyyy HH:mm:ss' }}
-        </li>
-        <li>
-          Branch: {{ buildInfo.branch }}
-        </li>
-        <li>
-          Commit: {{ buildInfo.commit }}
-        </li>
+        <li>Build Date: {{ buildInfo.date | date: 'dd. MMM yyyy HH:mm:ss' }}</li>
+        <li>Branch: {{ buildInfo.branch }}</li>
+        <li>Commit: {{ buildInfo.commit }}</li>
         <li>
           GitHub:
-          <a href="https://github.com/fafeichter/ReparierenStattWegwerfen-BackOffice" target="_blank">
+          <a
+            href="https://github.com/fafeichter/ReparierenStattWegwerfen-BackOffice"
+            target="_blank"
+          >
             https://github.com/fafeichter/ReparierenStattWegwerfen-BackOffice
-            <cds-icon shape="pop-out"/>
+            <cds-icon shape="pop-out" />
           </a>
         </li>
       </ul>

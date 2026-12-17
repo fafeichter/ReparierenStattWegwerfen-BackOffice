@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.websocket;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.earnings.DeviceEarningsUseCase;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.AbstractDeviceActivityEvent;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingPriceChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceSparePartAdded;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceSparePartDeleted;

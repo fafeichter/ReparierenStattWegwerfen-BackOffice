@@ -15,6 +15,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.*;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainEvent;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainValidationException;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import org.junit.jupiter.api.Test;
 
@@ -305,7 +306,7 @@ class DeviceTests {
 	@Test
 	void registerRejectsNegativePurchasePrice() {
 		assertThatThrownBy(() -> Device.register(registration().purchasePrice(Money.of("-1.0")).build()))
-			.isInstanceOf(IllegalArgumentException.class);
+			.isInstanceOf(DomainValidationException.class);
 	}
 
 	@Test
@@ -313,7 +314,7 @@ class DeviceTests {
 		Device device = device();
 
 		assertThatThrownBy(() -> device.changeSellingDetails(LocalDate.of(2026, 5, 5), Money.of("-5.0"), ACTOR))
-			.isInstanceOf(IllegalArgumentException.class);
+			.isInstanceOf(DomainValidationException.class);
 		assertThat(device.pullDomainEvents()).isEmpty();
 	}
 

@@ -15,6 +15,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.*;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.*;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainValidationException;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -184,7 +185,7 @@ public class Device extends AggregateRoot implements NamedId {
 		Objects.requireNonNull(registration.getSellerBusinessPartnerId(), "sellerBusinessPartnerId must not be null");
 		Objects.requireNonNull(registration.getPurchasePrice(), "purchasePrice must not be null");
 		if (registration.getPurchasePrice().isNegative()) {
-			throw new IllegalArgumentException("Purchase price must not be negative");
+			throw new DomainValidationException("Purchase price must not be negative");
 		}
 	}
 
@@ -505,7 +506,7 @@ public class Device extends AggregateRoot implements NamedId {
 
 	public boolean changeSellingDetails(LocalDate newSellingDate, Money newSellingPrice, Actor actor) {
 		if (newSellingPrice != null && newSellingPrice.isNegative()) {
-			throw new IllegalArgumentException("Selling price must not be negative");
+			throw new DomainValidationException("Selling price must not be negative");
 		}
 
 		boolean dateChanged = !Objects.equals(sellingDetails.getDate(), newSellingDate);

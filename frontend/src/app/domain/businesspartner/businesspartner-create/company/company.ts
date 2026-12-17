@@ -91,9 +91,9 @@ export class Company {
   createBusinessPartnerCompany() {
     this.isSubmitting.set(true);
 
-    let companyValues = this.businessPartnerCompanyForm.value.company;
-    let contactPersonValues = this.businessPartnerCompanyForm.value.contactPerson;
-    let addressValues = this.businessPartnerCompanyForm.value.address;
+    const companyValues = this.businessPartnerCompanyForm.value.company;
+    const contactPersonValues = this.businessPartnerCompanyForm.value.contactPerson;
+    const addressValues = this.businessPartnerCompanyForm.value.address;
 
     const countryValue = addressValues!.country;
     const country = this.businessPartnerAddressCountries().find(

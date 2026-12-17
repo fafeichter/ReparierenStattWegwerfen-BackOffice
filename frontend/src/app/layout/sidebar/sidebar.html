@@ -1,25 +1,31 @@
 <clr-vertical-nav [clrVerticalNavCollapsed]="isMobile()" [clrVerticalNavCollapsible]="true">
   <a [routerLink]="['/dashboard']" clrVerticalNavLink routerLinkActive="active">
-    <cds-icon clrVerticalNavIcon shape="home"/>
+    <cds-icon clrVerticalNavIcon shape="home" />
     Dashboard
   </a>
   <div class="nav-divider"></div>
   <a [routerLink]="['/devices']" clrVerticalNavLink routerLinkActive="active">
-    <cds-icon [shape]="DEVICE_ICONS.DEVICES" clrVerticalNavIcon/>
+    <cds-icon [shape]="DEVICE_ICONS.DEVICES" clrVerticalNavIcon />
     Devices
   </a>
   <a [routerLink]="['/businesspartners']" clrVerticalNavLink routerLinkActive="active">
-    <cds-icon [shape]="BUSINESS_PARTNER_ICONS.BUSINESS_PARTNERS" clrVerticalNavIcon/>
+    <cds-icon [shape]="BUSINESS_PARTNER_ICONS.BUSINESS_PARTNERS" clrVerticalNavIcon />
     Business Partners
   </a>
   <div class="nav-divider"></div>
-  <a [queryParams]="{ type: 'macbook' }" [routerLinkActiveOptions]="{
-    paths: 'subset',
-    queryParams: 'ignored',
-    fragment: 'ignored',
-    matrixParams: 'ignored'
-  }" [routerLink]="['/models']" clrVerticalNavLink routerLinkActive="active">
-    <cds-icon [shape]="MODEL_ICONS.MODELS" clrVerticalNavIcon/>
+  <a
+    [queryParams]="{ type: 'macbook' }"
+    [routerLinkActiveOptions]="{
+      paths: 'subset',
+      queryParams: 'ignored',
+      fragment: 'ignored',
+      matrixParams: 'ignored',
+    }"
+    [routerLink]="['/models']"
+    clrVerticalNavLink
+    routerLinkActive="active"
+  >
+    <cds-icon [shape]="MODEL_ICONS.MODELS" clrVerticalNavIcon />
     Models
   </a>
 </clr-vertical-nav>

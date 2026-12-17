@@ -2,6 +2,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.AggregateRoot;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainValidationException;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import lombok.Builder;
 import lombok.Getter;
@@ -35,7 +36,7 @@ public class DeviceInstalledSparePart extends AggregateRoot {
 	public static DeviceInstalledSparePart install(Integer deviceId, Integer sparePartId, Money priceNet, Actor actor) {
 		Objects.requireNonNull(priceNet, "priceNet must not be null");
 		if (priceNet.isNegative()) {
-			throw new IllegalArgumentException("Spare part price must not be negative");
+			throw new DomainValidationException("Spare part price must not be negative");
 		}
 		DeviceInstalledSparePart sparePart = new DeviceInstalledSparePart(null, deviceId, sparePartId, priceNet,
 			LocalDateTime.now());

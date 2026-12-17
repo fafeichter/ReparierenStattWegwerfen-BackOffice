@@ -1,19 +1,28 @@
 <dl>
-  <dt>
-    Serial Number
-  </dt>
+  <dt>Serial Number</dt>
   <dd>
     @if (!serialNumberEditModeActive()) {
       {{ device()?.serialNumber | orElse }}
       <button (click)="activateSerialNumberEditMode()" class="btn btn-link ml-1!">
-        <cds-icon shape="edit"/>
+        <cds-icon shape="edit" />
         Edit
       </button>
     } @else {
-      <form (ngSubmit)="changeSerialNumber()" [formGroup]="serialNumberForm" autocomplete="off" clrForm
-            clrLayout="vertical">
+      <form
+        (ngSubmit)="changeSerialNumber()"
+        [formGroup]="serialNumberForm"
+        autocomplete="off"
+        clrForm
+        clrLayout="vertical"
+      >
         <clr-input-container>
-          <input appAutofocus clrInput deviceSerialNumber formControlName="newSerialNumber" type="text">
+          <input
+            appAutofocus
+            clrInput
+            deviceSerialNumber
+            formControlName="newSerialNumber"
+            type="text"
+          />
           <clr-control-error *clrIfError="'required'">
             Serial Number must be provided
           </clr-control-error>
@@ -28,11 +37,11 @@
           </clr-control-error>
         </clr-input-container>
         <button (click)="serialNumberEditModeActive.set(false)" class="btn btn-link" type="button">
-          <cds-icon shape="close"/>
+          <cds-icon shape="close" />
           Cancel
         </button>
         <button [disabled]="serialNumberForm.invalid" class="btn btn-link ml-1!" type="submit">
-          <cds-icon shape="check"/>
+          <cds-icon shape="check" />
           Save
         </button>
       </form>

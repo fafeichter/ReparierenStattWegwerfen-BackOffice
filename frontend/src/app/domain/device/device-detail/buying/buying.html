@@ -1,46 +1,40 @@
 <clr-card [id]="navItem().id">
   <clr-card-header>
-    <cds-icon [shape]="navItem().icon" size="lg"/>
+    <cds-icon [shape]="navItem().icon" size="lg" />
     {{ navItem().label }}
   </clr-card-header>
   <div class="card-block">
     <dl>
-      <dt>
-        Date
-      </dt>
+      <dt>Date</dt>
       <dd>
-        {{ deviceBuying()?.date | date:'dd.MM.yyyy' }}
+        {{ deviceBuying()?.date | date: 'dd.MM.yyyy' }}
       </dd>
-      <dt>
-        Price
-      </dt>
+      <dt>Price</dt>
       <dd>
-        {{ deviceBuying()?.price | currency:'EUR':'symbol':'1.2-2' }}
+        {{ deviceBuying()?.price | currency: 'EUR' : 'symbol' : '1.2-2' }}
       </dd>
-      <dt>
-        URL
-      </dt>
+      <dt>URL</dt>
       <dd>
         <a [href]="deviceBuying()?.url" target="_blank">
           {{ deviceBuying()?.url }}
-          <cds-icon shape="pop-out"/>
+          <cds-icon shape="pop-out" />
         </a>
       </dd>
     </dl>
-    <hr>
+    <hr />
 
     <dl>
-      <dt>
-        Seller
-      </dt>
+      <dt>Seller</dt>
       <dd>
         <a [routerLink]="['/businesspartners', deviceBuying()?.seller?.id]">
           {{ deviceBuying()?.seller?.name }}
         </a>
         <button
-          [queryParams]="{ 'editAddress': true, 'deviceId':  deviceId()}"
-          [routerLink]="['/businesspartners', deviceBuying()?.seller?.id]" class="btn btn-link ml-1!">
-          <cds-icon shape="pop-out"/>
+          [queryParams]="{ editAddress: true, deviceId: deviceId() }"
+          [routerLink]="['/businesspartners', deviceBuying()?.seller?.id]"
+          class="btn btn-link ml-1!"
+        >
+          <cds-icon shape="pop-out" />
           Edit
         </button>
       </dd>

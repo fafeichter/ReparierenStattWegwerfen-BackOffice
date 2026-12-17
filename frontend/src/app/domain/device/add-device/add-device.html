@@ -1,22 +1,26 @@
 <button (click)="modalOpen.set(true)" class="btn btn-secondary mt-3! rounded-xl!">
-  <cds-icon shape="plus"/>
+  <cds-icon shape="plus" />
   Add Device
 </button>
 
 @if (modalOpen()) {
   <clr-modal [(clrModalOpen)]="modalOpen" [clrModalStaticBackdrop]="false" clrModalSize="xl">
-    <div class="modal-title">
-      Add Device
-    </div>
+    <div class="modal-title">Add Device</div>
     <div class="modal-body">
       <form (ngSubmit)="addDevice()" [formGroup]="form" autocomplete="off" clrForm>
         <clr-input-container>
-          <label class="clr-required-mark">
-            URL
-          </label>
-          <input #input (click)="input.select()" (focusout)="resolveModelDetails()" appAutofocus clrInput
-                 formControlName="url" required size="999"
-                 type="url"/>
+          <label class="clr-required-mark"> URL </label>
+          <input
+            #input
+            (click)="input.select()"
+            (focusout)="resolveModelDetails()"
+            appAutofocus
+            clrInput
+            formControlName="url"
+            required
+            size="999"
+            type="url"
+          />
           <clr-control-helper>
             From Kleinanzeigen, Willhaben etc.
             @if (devicesWithSameAdUrl()?.length) {
@@ -24,17 +28,22 @@
                 <clr-alert [clrAlertClosable]="false" clrAlertType="warning">
                   <clr-alert-item>
                     <div class="alert-text">
-                    <span class="font-bold">
-                      This URL is also used by at least one other device
-                    </span>
-                      <div class="mt-1 mb-2">
-                        Each device usually needs its own URL.
-                      </div>
-                      @for (deviceIdWithSameAdUrl of devicesWithSameAdUrl(); track deviceIdWithSameAdUrl) {
+                      <span class="font-bold">
+                        This URL is also used by at least one other device
+                      </span>
+                      <div class="mt-1 mb-2">Each device usually needs its own URL.</div>
+                      @for (
+                        deviceIdWithSameAdUrl of devicesWithSameAdUrl();
+                        track deviceIdWithSameAdUrl
+                      ) {
                         <div class="mt-1">
-                          <a [routerLink]="['/devices', deviceIdWithSameAdUrl]" class="ml-1" target="_blank">
+                          <a
+                            [routerLink]="['/devices', deviceIdWithSameAdUrl]"
+                            class="ml-1"
+                            target="_blank"
+                          >
                             #{{ deviceIdWithSameAdUrl }}
-                            <cds-icon shape="pop-out"/>
+                            <cds-icon shape="pop-out" />
                           </a>
                         </div>
                       }
@@ -44,66 +53,60 @@
               </div>
             }
           </clr-control-helper>
-          <clr-control-error *clrIfError="'required'">
-            URL is required
-          </clr-control-error>
-          <clr-control-error *clrIfError="'pattern'">
-            Please enter a valid URL
-          </clr-control-error>
+          <clr-control-error *clrIfError="'required'"> URL is required </clr-control-error>
+          <clr-control-error *clrIfError="'pattern'"> Please enter a valid URL </clr-control-error>
         </clr-input-container>
         <clr-number-input-container>
-          <label class="clr-required-mark">
-            Price
-          </label>
-          <input clrNumberInput formControlName="price" prefix="€" required type="number"/>
-          <clr-control-error *clrIfError="'required'">
-            Price is required
-          </clr-control-error>
-          <clr-control-error *clrIfError="'min'">
-            Please enter a valid price
-          </clr-control-error>
+          <label class="clr-required-mark"> Price </label>
+          <input clrNumberInput formControlName="price" prefix="€" required type="number" />
+          <clr-control-error *clrIfError="'required'"> Price is required </clr-control-error>
+          <clr-control-error *clrIfError="'min'"> Please enter a valid price </clr-control-error>
         </clr-number-input-container>
         <clr-date-container>
-          <label class="clr-required-mark">
-            Buying Date
-          </label>
-          <input [max]="(now | date:'yyyy-MM-dd')!" autocomplete="off" clrDate formControlName="buyingDate" required
-                 type="date"/>
-          <clr-control-error *clrIfError="'required'">
-            Buying date is required
-          </clr-control-error>
+          <label class="clr-required-mark"> Buying Date </label>
+          <input
+            [max]="(now | date: 'yyyy-MM-dd')!"
+            autocomplete="off"
+            clrDate
+            formControlName="buyingDate"
+            required
+            type="date"
+          />
+          <clr-control-error *clrIfError="'required'"> Buying date is required </clr-control-error>
           <clr-control-error *clrIfError="'futureDate'">
             Date must be in past or present
           </clr-control-error>
         </clr-date-container>
         <clr-input-container>
-          <label class="clr-required-mark">
-            Model
-          </label>
+          <label class="clr-required-mark"> Model </label>
         </clr-input-container>
       </form>
       @if (isLoadingModel()) {
-        <clr-progress-bar class="mt-2!" clrLoop/>
+        <clr-progress-bar class="mt-2!" clrLoop />
       } @else {
         @if (found(); as model) {
           <div [style.background-color]="getConfidenceColor(model.confidence)" class="found">
             <div class="font-bold mb-1">
               {{ model.model?.name }}
-              {{ model.modelAppleSiliconUnifiedMemory?.name | orElse }} / {{ model.modelStorage?.name | orElse }}
+              {{ model.modelAppleSiliconUnifiedMemory?.name | orElse }} /
+              {{ model.modelStorage?.name | orElse }}
               <a [routerLink]="['/models', model.model.id]" class="ml-1" target="_blank">
-                <cds-icon shape="pop-out"/>
+                <cds-icon shape="pop-out" />
               </a>
             </div>
             Chip: {{ model.modelAppleSilicon?.name | orElse }}
-            <br>
+            <br />
             Color: {{ model.modelColor?.name | orElse }}
-            <br>
-            Battery: {{ model.batteryMaximumCapacity | orElse }} % ({{ model.batteryCycleCount | orElse }} cycles)
-            <br>
+            <br />
+            Battery: {{ model.batteryMaximumCapacity | orElse }} % ({{
+              model.batteryCycleCount | orElse
+            }}
+            cycles)
+            <br />
             Serial Number: {{ model.serialNumber | orElse }}
-            <hr>
+            <hr />
             Seller: {{ model.sellerFirstName | orElse }} {{ model.sellerLastName | orElse }}
-            <hr>
+            <hr />
             {{ model.reportedDefect | orElse }}
           </div>
         }
@@ -111,13 +114,16 @@
     </div>
     <div class="modal-footer">
       <button (click)="modalOpen.set(false)" class="btn btn-outline btn-link" type="button">
-        <cds-icon shape="close"/>
+        <cds-icon shape="close" />
         Cancel
       </button>
-      <button (click)="addDevice()"
-              [clrLoading]="isSubmitting()"
-              [disabled]="form.invalid || isLoadingModel() || isLoadingDevicesWithSameUrl()"
-              class="btn btn-primary" type="submit">
+      <button
+        (click)="addDevice()"
+        [clrLoading]="isSubmitting()"
+        [disabled]="form.invalid || isLoadingModel() || isLoadingDevicesWithSameUrl()"
+        class="btn btn-primary"
+        type="submit"
+      >
         Add Device
       </button>
     </div>

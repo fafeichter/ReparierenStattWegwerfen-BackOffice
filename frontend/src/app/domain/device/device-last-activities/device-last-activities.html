@@ -1,6 +1,6 @@
 <clr-card>
   <clr-card-header>
-    <cds-icon shape="clock" size="lg"/>
+    <cds-icon shape="clock" size="lg" />
     Last Activities
   </clr-card-header>
   <div class="card-block">
@@ -9,9 +9,7 @@
         @for (activity of deviceLastActivities(); track activity.deviceId) {
           <tr>
             <td class="left">
-              <a [routerLink]="['/devices', activity.deviceId]">
-                #{{ activity.deviceId }}
-              </a>
+              <a [routerLink]="['/devices', activity.deviceId]"> #{{ activity.deviceId }} </a>
             </td>
             <td class="left">
               {{ activity.action }}
@@ -20,7 +18,7 @@
               {{ activity.actor }}
             </td>
             <td class="right">
-              {{ activity.date | date:'dd. MMM yyyy HH:mm' }}
+              {{ activity.date | date: 'dd. MMM yyyy HH:mm' }}
             </td>
           </tr>
         }

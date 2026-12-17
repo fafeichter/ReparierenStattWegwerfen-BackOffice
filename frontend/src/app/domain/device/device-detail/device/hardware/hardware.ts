@@ -84,7 +84,7 @@ export class Hardware {
   }
 
   loadMemoryOptions($event: Event) {
-    const selectedAppleSiliconId: number = Number(($event.target as HTMLSelectElement).value);
+    const selectedAppleSiliconId = Number(($event.target as HTMLSelectElement).value);
     this.loadMemoryOptionsForAppleSilicon(selectedAppleSiliconId);
   }
 

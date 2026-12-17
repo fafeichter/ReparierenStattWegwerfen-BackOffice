@@ -32,7 +32,9 @@ import org.springframework.web.socket.handler.WebSocketHandlerDecorator;
 @ImportRuntimeHints(WebSocketConfig.Hints.class)
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
-	private final WebSocketJwtInboundChannelInterceptor jwtInboundChangnelInterceptor;
+	private static final long HEARTBEAT_INTERVAL_MILLIS = 10_000;
+
+	private final WebSocketJwtInboundChannelInterceptor jwtInboundChannelInterceptor;
 	private final WebSocketSessionRegistry webSocketSessionRegistry;
 
 	@Lazy
@@ -47,13 +49,13 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 	@Override
 	public void configureMessageBroker(MessageBrokerRegistry broker) {
 		broker.enableSimpleBroker("/topic")
-			.setHeartbeatValue(new long[]{10_000, 10_000})
+			.setHeartbeatValue(new long[]{HEARTBEAT_INTERVAL_MILLIS, HEARTBEAT_INTERVAL_MILLIS})
 			.setTaskScheduler(heartbeatScheduler);
 	}
 
 	@Override
 	public void configureClientInboundChannel(ChannelRegistration registration) {
-		registration.interceptors(jwtInboundChangnelInterceptor);
+		registration.interceptors(jwtInboundChannelInterceptor);
 	}
 
 	@Override

@@ -29,5 +29,5 @@ dt:hover,
 dt:hover + dd,
 dd:hover,
 dt:has(+ dd:hover) {
-  background-color: rgba(107, 209, 247, .05);
+  background-color: rgba(107, 209, 247, 0.05);
 }

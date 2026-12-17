@@ -1,6 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.promptengine;
 
-import at.reparierenstattwegwerfen.backoffice.promptengine.internal.PromptEngine;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.ResolvableType;
@@ -19,14 +18,14 @@ public abstract class AbstractPrompt<I, O> {
 		.as(AbstractPrompt.class)
 		.getGeneric(1)
 		.resolve();
-	private PromptEngine engine;
+	private PromptExecutor executor;
 
 	protected O execute(I input) {
-		return engine.execute(ClassUtils.getUserClass(getClass()), input, outputType);
+		return executor.execute(ClassUtils.getUserClass(getClass()), input, outputType);
 	}
 
 	@Autowired
-	protected void setEngine(PromptEngine engine) {
-		this.engine = engine;
+	protected void setExecutor(PromptExecutor executor) {
+		this.executor = executor;
 	}
 }

@@ -1,6 +1,6 @@
 <clr-card [id]="navItem().id">
   <clr-card-header>
-    <cds-icon [shape]="navItem().icon" size="lg"/>
+    <cds-icon [shape]="navItem().icon" size="lg" />
     {{ navItem().label }}
   </clr-card-header>
   <clr-card-body>
@@ -12,34 +12,19 @@
           <li>
             OpenAI:
             <ul>
-              <li>
-                Model: {{ openAiModel?.model }}
-              </li>
-              <li>
-                Reasoning Effort: {{ openAiModel?.reasoningEffort | orElse }}
-              </li>
-              <li>
-                Temperature: {{ openAiModel?.temperature | orElse }}
-              </li>
-              <li>
-                Service Tier: {{ openAiModel?.serviceTier | orElse }}
-              </li>
+              <li>Model: {{ openAiModel?.model }}</li>
+              <li>Reasoning Effort: {{ openAiModel?.reasoningEffort | orElse }}</li>
+              <li>Temperature: {{ openAiModel?.temperature | orElse }}</li>
+              <li>Service Tier: {{ openAiModel?.serviceTier | orElse }}</li>
             </ul>
           </li>
-          <li>Gemini:
+          <li>
+            Gemini:
             <ul>
-              <li>
-                Model: {{ geminiAiModel?.model }}
-              </li>
-              <li>
-                Thinking Level: {{ geminiAiModel?.thinkingLevel | orElse }}
-              </li>
-              <li>
-                Temperature: {{ geminiAiModel?.temperature | orElse }}
-              </li>
-              <li>
-                Service Tier: {{ geminiAiModel?.serviceTier | orElse }}
-              </li>
+              <li>Model: {{ geminiAiModel?.model }}</li>
+              <li>Thinking Level: {{ geminiAiModel?.thinkingLevel | orElse }}</li>
+              <li>Temperature: {{ geminiAiModel?.temperature | orElse }}</li>
+              <li>Service Tier: {{ geminiAiModel?.serviceTier | orElse }}</li>
             </ul>
           </li>
         </ul>

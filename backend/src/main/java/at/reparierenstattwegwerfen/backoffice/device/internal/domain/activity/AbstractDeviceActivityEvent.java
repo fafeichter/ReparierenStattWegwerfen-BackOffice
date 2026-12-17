@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.device.internal.domain;
+package at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainEvent;

@@ -8,6 +8,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.oauth2.core.oidc.StandardClaimNames;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Component;
 
@@ -22,13 +23,17 @@ import java.util.Map;
 @Component
 public class KeycloakJwtAuthenticationConverter implements Converter<Jwt, AbstractAuthenticationToken> {
 
+	private static final String REALM_ACCESS_CLAIM = "realm_access";
+	private static final String ROLES_CLAIM = "roles";
+	private static final String ROLE_PREFIX = "ROLE_";
+
 	@Override
 	public AbstractAuthenticationToken convert(@NonNull Jwt jwt) {
 		// Extract Keycloak roles from 'realm_access.roles'
 		List<? extends GrantedAuthority> authorities = extractRealmRoles(jwt);
 
 		// Select the principal username
-		String username = jwt.getClaimAsString("preferred_username");
+		String username = jwt.getClaimAsString(StandardClaimNames.PREFERRED_USERNAME);
 		if (username == null) {
 			username = jwt.getSubject();
 		}
@@ -49,15 +54,15 @@ public class KeycloakJwtAuthenticationConverter implements Converter<Jwt, Abstra
 
 	@SuppressWarnings("unchecked")
 	private List<? extends GrantedAuthority> extractRealmRoles(Jwt jwt) {
-		Map<String, Object> realmAccess = jwt.getClaim("realm_access");
+		Map<String, Object> realmAccess = jwt.getClaim(REALM_ACCESS_CLAIM);
 
-		if (realmAccess == null || !realmAccess.containsKey("roles")) {
+		if (realmAccess == null || !realmAccess.containsKey(ROLES_CLAIM)) {
 			return Collections.emptyList();
 		}
 
-		return ((List<String>) realmAccess.get("roles"))
+		return ((List<String>) realmAccess.get(ROLES_CLAIM))
 			.stream()
-			.map(role -> new SimpleGrantedAuthority("ROLE_" + role))
+			.map(role -> new SimpleGrantedAuthority(ROLE_PREFIX + role))
 			.toList();
 	}
 }

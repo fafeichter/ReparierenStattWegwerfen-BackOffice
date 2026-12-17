@@ -6,6 +6,15 @@
   <property name="severity" value="error"/>
   <property name="fileExtensions" value="java"/>
 
+  <module name="RegexpSingleline">
+    <property name="format" value="^ +[^ *]"/>
+    <property name="message" value="Indent with tabs, not spaces"/>
+  </module>
+  <module name="RegexpMultiline">
+    <property name="format" value="\n\z"/>
+    <property name="message" value="No trailing newline at the end of the file"/>
+  </module>
+
   <module name="TreeWalker">
     <property name="tabWidth" value="4"/>
 
@@ -28,5 +37,33 @@
     <module name="MemberName">
       <property name="format" value="^(id|os|[a-z][a-zA-Z0-9]{2,})$"/>
     </module>
+
+    <module name="PackageName"/>
+    <module name="TypeName"/>
+    <module name="MethodName"/>
+    <module name="ConstantName"/>
+    <module name="StaticVariableName"/>
+    <module name="ClassTypeParameterName"/>
+    <module name="MethodTypeParameterName"/>
+
+    <module name="UnusedImports"/>
+    <module name="RedundantImport"/>
+    <module name="IllegalImport"/>
+
+    <module name="ModifierOrder"/>
+    <module name="RedundantModifier"/>
+    <module name="FinalClass"/>
+    <module name="InterfaceIsType"/>
+    <module name="ArrayTypeStyle"/>
+    <module name="UpperEll"/>
+
+    <module name="EmptyStatement"/>
+    <module name="EmptyCatchBlock"/>
+    <module name="OneStatementPerLine"/>
+    <module name="MultipleVariableDeclarations"/>
+    <module name="EqualsHashCode"/>
+    <module name="StringLiteralEquality"/>
+    <module name="SimplifyBooleanExpression"/>
+    <module name="SimplifyBooleanReturn"/>
   </module>
 </module>

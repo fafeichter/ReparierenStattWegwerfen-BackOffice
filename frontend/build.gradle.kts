@@ -21,6 +21,37 @@ val npmTest = tasks.register<NpmTask>("npmTest") {
     dependsOn(tasks.npmInstall, project(":backend").tasks.named("generateApiClients"))
 }
 
+val npmLint = tasks.register<NpmTask>("npmLint") {
+    description = "Lints the Angular frontend with ESLint"
+    group = "verification"
+
+    args.set(listOf("run", "lint"))
+
+    dependsOn(tasks.npmInstall)
+}
+
+val npmFormatCheck = tasks.register<NpmTask>("npmFormatCheck") {
+    description = "Checks the frontend formatting with Prettier"
+    group = "verification"
+
+    args.set(listOf("run", "format:check"))
+
+    dependsOn(tasks.npmInstall)
+}
+
+val npmFormat = tasks.register<NpmTask>("npmFormat") {
+    description = "Formats the frontend with Prettier"
+    group = "formatting"
+
+    args.set(listOf("run", "format"))
+
+    dependsOn(tasks.npmInstall)
+}
+
+tasks.check {
+    dependsOn(npmLint, npmFormatCheck)
+}
+
 // Bind the Angular test task to Gradle's native lifecycle
 tasks.test {
     dependsOn(npmTest)

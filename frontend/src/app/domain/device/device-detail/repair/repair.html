@@ -1,11 +1,11 @@
 <clr-card [id]="navItem().id">
   <clr-card-header>
-    <cds-icon [shape]="navItem().icon" size="lg"/>
+    <cds-icon [shape]="navItem().icon" size="lg" />
     {{ navItem().label }}
   </clr-card-header>
   <div class="card-block">
-    <app-defects [deviceId]="deviceId()"/>
-    <hr>
-    <app-spare-parts [deviceId]="deviceId()"/>
+    <app-defects [deviceId]="deviceId()" />
+    <hr />
+    <app-spare-parts [deviceId]="deviceId()" />
   </div>
 </clr-card>

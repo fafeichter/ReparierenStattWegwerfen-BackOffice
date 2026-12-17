@@ -21,6 +21,7 @@ import static com.tngtech.archunit.core.domain.JavaClass.Predicates.*;
 import static com.tngtech.archunit.core.domain.JavaModifier.ABSTRACT;
 import static com.tngtech.archunit.core.domain.properties.HasName.Predicates.name;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.*;
+import static com.tngtech.archunit.library.dependencies.SlicesRuleDefinition.slices;
 
 /**
  * @author Fabian Feichter
@@ -339,6 +340,14 @@ class ArchitectureTests {
 			.and().doNotHaveSimpleName("DomainEvent")
 			.should().haveSimpleNameStartingWith("Abstract")
 			.andShould().haveSimpleNameEndingWith("Event")
+			.check(classes);
+	}
+
+	@Test
+	void packagesAreFreeOfCycles() {
+		slices()
+			.matching(BASE_PACKAGE + ".(**)")
+			.should().beFreeOfCycles()
 			.check(classes);
 	}
 
