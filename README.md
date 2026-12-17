@@ -96,7 +96,6 @@ Aggregate roots that change over time (device, device note, installed spare part
 | Observer / publish-subscribe                | `@ApplicationModuleListener` and WebSocket publishers that push events to the Angular app                              |
 | Argument resolver                           | `ActorArgumentResolver` hands the authenticated `Actor` to controllers                                                 |
 | Cache-aside (reference data)                | `@Cacheable` on read-only reference data that never changes at runtime                                                 |
-| Externalized configuration                  | `@ConfigurationProperties` for the ad download limits and host allowlist (`backoffice.model.ad-download`)               |
 | Template method                             | `AbstractDeviceActivityEvent` and `AbstractBusinessPartnerEvent` as event base classes                                 |
 
 ![Application Modules](docs/spring-modulith/modules.svg)

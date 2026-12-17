@@ -5,8 +5,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import java.util.List;
-
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -16,13 +14,11 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  */
 class ModelAdUrlGuardTests {
 
-	private final ModelAdUrlGuard guard = new ModelAdUrlGuard(List.of("willhaben.at", "kleinanzeigen.de"));
-
 	@Test
 	void acceptsAllowedHostsAndTheirSubdomains() {
-		assertThat(guard.check("https://www.willhaben.at/iad/kaufen-und-verkaufen/d/macbook-123")).isNotNull();
-		assertThat(guard.check("https://kleinanzeigen.de/s-anzeige/ipad/1")).isNotNull();
-		assertThat(guard.check("https://WWW.Kleinanzeigen.de/s-anzeige/ipad/1")).isNotNull();
+		assertThat(ModelAdUrlGuard.check("https://www.willhaben.at/iad/kaufen-und-verkaufen/d/macbook-123")).isNotNull();
+		assertThat(ModelAdUrlGuard.check("https://kleinanzeigen.de/s-anzeige/ipad/1")).isNotNull();
+		assertThat(ModelAdUrlGuard.check("https://WWW.Kleinanzeigen.de/s-anzeige/ipad/1")).isNotNull();
 	}
 
 	@ParameterizedTest
@@ -37,6 +33,6 @@ class ModelAdUrlGuardTests {
 		""
 	})
 	void rejectsOtherHosts(String url) {
-		assertThatThrownBy(() -> guard.check(url)).isInstanceOf(DomainValidationException.class);
+		assertThatThrownBy(() -> ModelAdUrlGuard.check(url)).isInstanceOf(DomainValidationException.class);
 	}
 }

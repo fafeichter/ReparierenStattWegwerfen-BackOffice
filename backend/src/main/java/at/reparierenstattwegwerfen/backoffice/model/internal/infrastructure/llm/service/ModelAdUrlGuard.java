@@ -11,35 +11,35 @@ import java.util.Locale;
  * @author Fabian Feichter
  * @since 17.12.2026
  */
-class ModelAdUrlGuard {
+final class ModelAdUrlGuard {
 
-	private final List<String> allowedHosts;
+	private static final List<String> ALLOWED_HOSTS = List.of("willhaben.at", "kleinanzeigen.de");
 
-	ModelAdUrlGuard(List<String> allowedHosts) {
-		this.allowedHosts = List.copyOf(allowedHosts);
+	private ModelAdUrlGuard() {
 	}
 
-	URI check(String url) {
+	static URI check(String url) {
+		URI uri = parse(url);
+		String host = uri.getHost() == null ? null : uri.getHost().toLowerCase(Locale.ROOT);
+		if (host == null || !isAllowedHost(host)) {
+			throw new DomainValidationException("Ads can only be loaded from " + String.join(", ", ALLOWED_HOSTS));
+		}
+		return uri;
+	}
+
+	private static URI parse(String url) {
 		if (url == null || url.isBlank()) {
 			throw new DomainValidationException("The ad URL must not be empty");
 		}
 		try {
-			return check(new URI(url.strip()));
+			return new URI(url.strip());
 		} catch (URISyntaxException exception) {
 			throw new DomainValidationException("The ad URL is not a valid URL");
 		}
 	}
 
-	URI check(URI uri) {
-		String host = uri.getHost() == null ? null : uri.getHost().toLowerCase(Locale.ROOT);
-		if (host == null || !isAllowedHost(host)) {
-			throw new DomainValidationException("Ads can only be loaded from " + String.join(", ", allowedHosts));
-		}
-		return uri;
-	}
-
-	private boolean isAllowedHost(String host) {
-		return allowedHosts.stream()
+	private static boolean isAllowedHost(String host) {
+		return ALLOWED_HOSTS.stream()
 			.anyMatch(allowed -> host.equals(allowed) || host.endsWith("." + allowed));
 	}
 }
