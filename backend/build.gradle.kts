@@ -206,29 +206,24 @@ tasks.register("generate") {
     dependsOn(apiClientsTasks)
 }
 
-val generateSpringModulithPuml = tasks.register<Test>("generateSpringModulithPuml") {
+val generateSpringModulithPuml = tasks.register<JavaExec>("generateSpringModulithPuml") {
     group = "documentation"
-    description = "Runs only the Spring Modulith documentation tests to generate PUML files."
+    description = "Generates the Spring Modulith PlantUML files."
 
-    // Wire the custom Test task to the test source set
-    testClassesDirs = sourceSets["test"].output.classesDirs
     classpath = sourceSets["test"].runtimeClasspath
+    mainClass = "at.reparierenstattwegwerfen.backoffice.ModulithDocumentationGenerator"
 
-    filter {
-        // leading wildcard so it matches regardless of package
-        includeTestsMatching("*DocumentationTests.writeDocumentationSnippets")
-    }
+    outputs.dir(layout.buildDirectory.dir("spring-modulith-docs"))
+}
 
-    // The test produces files as a side effect; Gradle should not track
-    // the output and re-generate the files every time
-    outputs.upToDateWhen { false }
+tasks.named("plantumlModules") {
+    dependsOn(generateSpringModulithPuml)
 }
 
 tasks.register("generateModulithDoc") {
     group = "documentation"
     description = "Generates the module dependency SVG for the README"
 
-    dependsOn(generateSpringModulithPuml)
     dependsOn("plantumlModules")
 }
 

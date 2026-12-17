@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-  <configuration default="false" name="generateDoc" type="GradleRunConfiguration" factoryName="Gradle">
+  <configuration default="false" name="runCheckstyle" type="GradleRunConfiguration" factoryName="Gradle">
     <ExternalSystemSettings>
       <option name="executionName"/>
       <option name="externalProjectPath" value="$PROJECT_DIR$"/>
@@ -10,7 +10,8 @@
       </option>
       <option name="taskNames">
         <list>
-          <option value="generateModulithDoc"/>
+          <option value="checkstyleMain"/>
+          <option value="checkstyleTest"/>
         </list>
       </option>
       <option name="vmOptions"/>
