@@ -22,22 +22,22 @@
       </tr>
       </thead>
       <tbody>
-      @for (activity of visibleDeviceActivities(); track activity.deviceActivityId) {
-        <tr>
-          <td class="left">
-            {{ activity.action }}
-          </td>
-          <td class="left">
-            {{ activity.value }}
-          </td>
-          <td class="center">
-            {{ activity.actor }}
-          </td>
-          <td class="right">
-            {{ activity.date | date:'dd. MMM yyyy HH:mm:ss' }}
-          </td>
-        </tr>
-      }
+        @for (activity of visibleDeviceActivities(); track activity.deviceActivityId) {
+          <tr>
+            <td class="left">
+              {{ activity.action }}
+            </td>
+            <td class="left">
+              {{ activity.value }}
+            </td>
+            <td class="center">
+              {{ activity.actor }}
+            </td>
+            <td class="right">
+              {{ activity.date | date:'dd. MMM yyyy HH:mm:ss' }}
+            </td>
+          </tr>
+        }
       </tbody>
       @if (hiddenRowCount() > 0) {
         <tfoot>
@@ -49,8 +49,8 @@
               @if (expanded()) {
                 Show less
               } @else {
-              Show {{ hiddenRowCount() }} more
-            }
+                Show {{ hiddenRowCount() }} more
+              }
             </button>
           </td>
         </tr>
