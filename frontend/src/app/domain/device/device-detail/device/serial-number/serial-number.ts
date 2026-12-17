@@ -14,7 +14,7 @@ import { DeviceSerialNumber } from '../../../device-serial-number.directive';
 })
 export class SerialNumber {
   readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
-  readonly deviceId = computed(() => this.device()?.deviceId!);
+  readonly deviceId = computed(() => this.device()?.deviceId as number);
   readonly changed = output();
   serialNumberEditModeActive = signal<boolean>(false);
   serialNumberForm = new FormGroup({

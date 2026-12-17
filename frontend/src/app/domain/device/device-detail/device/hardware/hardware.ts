@@ -23,7 +23,7 @@ import {
 })
 export class Hardware {
   readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
-  readonly deviceId = computed(() => this.device()?.deviceId!);
+  readonly deviceId = computed(() => this.device()?.deviceId as number);
   readonly changed = output();
   modelMemories = signal<NamedIdResponse[]>([]);
   modelStorages = signal<NamedIdResponse[]>([]);
@@ -78,7 +78,7 @@ export class Hardware {
     });
 
     if (this.device()!.appleSilicon) {
-      this.loadMemoryOptionsForAppleSilicon(this.device()!.appleSilicon?.id!);
+      this.loadMemoryOptionsForAppleSilicon(this.device()!.appleSilicon?.id as number);
       this.loadStorageOptions();
     }
   }

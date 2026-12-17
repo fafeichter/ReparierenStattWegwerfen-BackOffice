@@ -11,7 +11,7 @@ import { ClrFormsModule, ClrIcon, ClrLabel } from '@clr/angular';
 })
 export class Tags {
   readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
-  readonly deviceId = computed(() => this.device()?.deviceId!);
+  readonly deviceId = computed(() => this.device()?.deviceId as number);
   readonly changed = output();
   tagEditModeActive = signal<boolean>(false);
   tagForm = new FormGroup({

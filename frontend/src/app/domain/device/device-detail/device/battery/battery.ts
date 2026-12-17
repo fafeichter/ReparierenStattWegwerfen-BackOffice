@@ -19,7 +19,7 @@ import { Autofocus } from '../../../../../clarity-addons/input/autofocus';
 })
 export class Battery {
   readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
-  readonly deviceId = computed(() => this.device()?.deviceId!);
+  readonly deviceId = computed(() => this.device()?.deviceId as number);
   readonly changed = output();
   deviceBatteryStatus = signal<NamedIdResponse[]>([]);
   batteryEditModeActive = signal<boolean>(false);

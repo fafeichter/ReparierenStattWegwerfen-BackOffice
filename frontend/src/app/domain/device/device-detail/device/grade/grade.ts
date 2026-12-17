@@ -16,7 +16,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 })
 export class Grade {
   readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
-  readonly deviceId = computed(() => this.device()?.deviceId!);
+  readonly deviceId = computed(() => this.device()?.deviceId as number);
   readonly changed = output();
   deviceGrades = signal<DeviceGradeResponse[]>([]);
   gradeEditModeActive = signal<boolean>(false);
