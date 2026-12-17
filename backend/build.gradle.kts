@@ -115,7 +115,7 @@ tasks.named<BootBuildImage>("bootBuildImage") {
 }
 
 checkstyle {
-    toolVersion = "11.1.0"
+    toolVersion = "14.5.0"
     configFile = file("config/checkstyle/checkstyle.xml")
     maxWarnings = 0
 }

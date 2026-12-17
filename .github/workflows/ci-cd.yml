@@ -8,7 +8,7 @@ on:
 
 env:
   JAVA_VERSION: '25'
-  NODE_VERSION: '26.13.1'
+  NODE_VERSION: '26.15.0'
 
 jobs:
   build:
