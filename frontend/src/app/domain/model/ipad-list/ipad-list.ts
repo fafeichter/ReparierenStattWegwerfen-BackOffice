@@ -3,9 +3,9 @@ import { DatePipe } from '@angular/common';
 import { ClrDatagridModule, ClrDatagridSortOrder } from '@clr/angular';
 import { ModelControllerService, ModelResponse } from '@api/model';
 import { RouterLink } from '@angular/router';
-import { ReleaseDateComparator } from '../models-list/ReleaseDateComparator';
-import { NameFilter } from '../models-list/NameFilter';
-import { ReleaseDateFilter } from '../models-list/ReleaseDateFilter';
+import { ReleaseDateComparator } from '../models-list/release-date-comparator';
+import { NameFilter } from '../models-list/name-filter';
+import { ReleaseDateFilter } from '../models-list/release-date-filter';
 
 @Component({
   imports: [ClrDatagridModule, RouterLink, DatePipe],

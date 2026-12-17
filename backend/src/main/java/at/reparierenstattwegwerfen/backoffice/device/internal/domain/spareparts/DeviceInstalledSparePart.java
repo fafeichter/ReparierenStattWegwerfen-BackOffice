@@ -54,7 +54,7 @@ public final class DeviceInstalledSparePart extends AggregateRoot {
 			.deviceId(deviceId)
 			.oldDeviceSparePartId(id)
 			.oldDeviceSparePartName(sparePartName)
-			.oldDeviceSparePartPriceNetto(Money.toBigDecimal(priceNet))
+			.oldDeviceSparePartPriceNetto(Money.amountOrNull(priceNet))
 			.build());
 	}
 }

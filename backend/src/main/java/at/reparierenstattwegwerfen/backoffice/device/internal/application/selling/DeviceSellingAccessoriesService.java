@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.SellingAccessories;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -23,19 +24,19 @@ public class DeviceSellingAccessoriesService implements DeviceSellingAccessories
 	@Transactional(readOnly = true)
 	@Override
 	public DeviceSellingAccessoriesDetails getSellingAccessoriesForDevice(Integer deviceId) {
-		Device device = deviceRepository.getById(deviceId);
+		SellingAccessories accessories = deviceRepository.getById(DeviceId.of(deviceId)).getSellingAccessories();
 
 		return DeviceSellingAccessoriesDetails.builder()
-			.charger(device.getSellingAccessoryCharger())
-			.chargingCable(device.getSellingAccessoryChargingCable())
-			.originalPackaging(device.getSellingAccessoryOriginalPackaging())
+			.charger(accessories.getCharger())
+			.chargingCable(accessories.getChargingCable())
+			.originalPackaging(accessories.getOriginalPackaging())
 			.build();
 	}
 
 	@Transactional
 	@Override
 	public void updateSellingAccessories(Integer deviceId, UpdateDeviceSellingAccessoriesCommand command, Actor actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 
 		SellingAccessories newAccessories = new SellingAccessories(command.getCharger(), command.getChargingCable(),
 			command.getOriginalPackaging());

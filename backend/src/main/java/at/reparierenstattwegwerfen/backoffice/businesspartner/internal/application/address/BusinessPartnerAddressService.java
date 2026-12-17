@@ -5,6 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.ad
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartner;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -28,7 +29,7 @@ public class BusinessPartnerAddressService implements BusinessPartnerAddressUseC
 		BusinessPartnerAddressFromShippingLabel label = addressExtractionPort.extractAddress(shippingLabelImage);
 
 		transactionTemplate.executeWithoutResult(_ -> {
-			BusinessPartner businessPartner = businessPartnerRepository.getById(businessPartnerId);
+			BusinessPartner businessPartner = businessPartnerRepository.getById(BusinessPartnerId.of(businessPartnerId));
 			businessPartner.applyShippingLabel(label, Actor.system());
 
 			businessPartnerRepository.save(businessPartner);

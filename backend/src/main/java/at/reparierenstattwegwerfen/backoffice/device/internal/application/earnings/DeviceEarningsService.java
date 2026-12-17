@@ -5,6 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepos
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.earnings.DeviceEarning;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceInstalledSparePart;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceInstalledSparePartRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -27,9 +28,9 @@ public class DeviceEarningsService implements DeviceEarningsUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public BigDecimal getDeviceEarnings(Integer deviceId) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 		List<DeviceInstalledSparePart> spareParts = deviceInstalledSparePartRepository.findAllByDeviceId(deviceId);
 
-		return Money.toBigDecimal(new DeviceEarning(device, spareParts).getEarning());
+		return Money.amountOrNull(new DeviceEarning(device, spareParts).getEarning());
 	}
 }

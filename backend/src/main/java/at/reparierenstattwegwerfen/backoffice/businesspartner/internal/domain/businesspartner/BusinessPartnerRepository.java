@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
 
@@ -9,9 +10,9 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
  */
 public interface BusinessPartnerRepository {
 
-	BusinessPartner getById(Integer businessPartnerId);
+	BusinessPartner getById(BusinessPartnerId businessPartnerId);
 
-	BusinessPartner getByIdWithAddress(Integer businessPartnerId);
+	BusinessPartner getByIdWithAddress(BusinessPartnerId businessPartnerId);
 
 	BusinessPartner save(BusinessPartner businessPartner);
 

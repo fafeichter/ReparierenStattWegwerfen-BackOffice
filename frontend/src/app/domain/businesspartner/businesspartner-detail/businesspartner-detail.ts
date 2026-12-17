@@ -10,7 +10,7 @@ import { PageSidebar } from '../../../clarity-addons/page-sidebar/page-sidebar';
 import { DEVICE_ICONS } from '../../device/device-icons';
 
 @Component({
-  selector: 'app-businesspartner-detail',
+  selector: 'app-business-partner-detail',
   imports: [
     ClrFileInputModule,
     ReactiveFormsModule,
@@ -25,7 +25,7 @@ import { DEVICE_ICONS } from '../../device/device-icons';
   templateUrl: './businesspartner-detail.html',
   styleUrl: './businesspartner-detail.css',
 })
-export class BusinesspartnerDetail {
+export class BusinessPartnerDetail {
   navItems: NavItem[] = [
     { id: 'contact', label: 'Contact', icon: 'user' },
     { id: 'devices', label: 'Devices', icon: DEVICE_ICONS.DEVICES },

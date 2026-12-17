@@ -2,6 +2,7 @@ package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.per
 
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelAppleSiliconUnifiedMemory;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelAppleSiliconUnifiedMemoryRepository;
+import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.mapper.ModelItemIdsMapper;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.mapper.ModelPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository.SpringDataModelAppleSiliconUnifiedMemoryRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.ReferenceDataCache;
@@ -10,7 +11,9 @@ import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author Fabian Feichter
@@ -64,5 +67,13 @@ public class ModelAppleSiliconUnifiedMemoryRepositoryAdapter implements ModelApp
 			.stream()
 			.map(mapper::toDomain)
 			.toList();
+	}
+
+	@Override
+	public Map<Integer, List<Integer>> findIdsByModels(Collection<Integer> modelIds) {
+		if (modelIds.isEmpty()) {
+			return Map.of();
+		}
+		return ModelItemIdsMapper.groupByModel(jpaRepository.getUnifiedMemoryIdsForModels(modelIds));
 	}
 }

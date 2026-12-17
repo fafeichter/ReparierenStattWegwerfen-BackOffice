@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.earnings;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.SellingDetails;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceInstalledSparePart;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import lombok.RequiredArgsConstructor;
@@ -20,15 +21,16 @@ public class DeviceEarning {
 	public Money getEarning() {
 		Money purchasePrice = device.getPurchasePrice();
 		Money sparePartsNet = getSparePartsNetCost();
-		Money sellingPrice = device.getSellingPrice();
+		SellingDetails sellingDetails = device.getSellingDetails();
+		Money sellingPrice = sellingDetails.getPrice();
 		if (sellingPrice == null) {
-			return Money.ZERO.subtract(purchasePrice).subtract(sparePartsNet);
+			return purchasePrice.negate().subtract(sparePartsNet);
 		}
 
-		Money grossDifference = sellingPrice.subtract(purchasePrice);
-		Money vat = VatRate.AUSTRIA.vatPortionOfGross(grossDifference);
+		Money grossMargin = sellingPrice.subtract(purchasePrice);
+		Money vat = VatRate.AUSTRIA.vatPortionOfMargin(grossMargin);
 
-		return grossDifference.subtract(vat).subtract(sparePartsNet);
+		return grossMargin.subtract(vat).subtract(sparePartsNet);
 	}
 
 	private Money getSparePartsNetCost() {

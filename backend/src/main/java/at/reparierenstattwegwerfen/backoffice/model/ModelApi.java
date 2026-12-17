@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.ModelId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 
 /**
@@ -8,11 +9,11 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
  */
 public interface ModelApi {
 
-	NamedIdRef getModel(Integer modelId);
+	NamedIdRef getModel(ModelId modelId);
 
-	String getTechnicalSpecsUrl(Integer modelId);
+	String getTechnicalSpecsUrl(ModelId modelId);
 
-	String getModelNumber(Integer modelId);
+	String getModelNumber(ModelId modelId);
 
-	NamedIdRef getModelSeries(Integer modelId);
+	NamedIdRef getModelSeries(ModelId modelId);
 }

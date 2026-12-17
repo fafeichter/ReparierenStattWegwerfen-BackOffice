@@ -5,6 +5,8 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceInstalledSparePartRepository;
 import at.reparierenstattwegwerfen.backoffice.model.ModelApi;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.ModelId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import at.reparierenstattwegwerfen.backoffice.sparepart.SparePartApi;
@@ -43,7 +45,7 @@ public class DeviceSparePartsService implements DeviceSparePartsUseCase {
 				return DeviceSparePartSummary.builder()
 					.deviceSparePartId(deviceSparePart.getId())
 					.name(sparePart.getName())
-					.priceNetto(Money.toBigDecimal(deviceSparePart.getPriceNet()))
+					.priceNetto(Money.amountOrNull(deviceSparePart.getPriceNet()))
 					.date(deviceSparePart.getDate())
 					.build();
 			}).toList();
@@ -58,7 +60,7 @@ public class DeviceSparePartsService implements DeviceSparePartsUseCase {
 			.map(DeviceInstalledSparePart::getSparePartId)
 			.collect(toUnmodifiableSet());
 
-		Integer modelId = deviceRepository.getById(deviceId).getModelId();
+		ModelId modelId = deviceRepository.getById(DeviceId.of(deviceId)).getModelId();
 		Integer modelSeriesId = modelApi.getModelSeries(modelId).getId();
 
 		return sparePartApi.getSparePartsForModelSeriesExcluding(modelSeriesId, alreadyAddedSparePartsIds);

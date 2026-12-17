@@ -39,4 +39,14 @@ class VatRateTests {
 
 		assertThat(tenPercent.vatPortionOfGross(Money.of("110.00"))).isEqualTo(Money.of("10.00"));
 	}
+
+	@Test
+	void marginVatEqualsGrossVatForAPositiveMargin() {
+		assertThat(VatRate.AUSTRIA.vatPortionOfMargin(Money.of("120.00"))).isEqualTo(Money.of("20.00"));
+	}
+
+	@Test
+	void negativeMarginCarriesNoVatCredit() {
+		assertThat(VatRate.AUSTRIA.vatPortionOfMargin(Money.of("-120.00"))).isEqualTo(Money.ZERO);
+	}
 }

@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.b
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressCountry;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressFromShippingLabel;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainEvent;
 import org.junit.jupiter.api.Test;
 
@@ -194,7 +195,7 @@ class BusinessPartnerTests {
 
 	@Test
 	void asGoodAsNewIdIsOne() {
-		assertThat(BusinessPartner.AS_GOOD_AS_NEW_ID).isEqualTo(1);
+		assertThat(BusinessPartner.AS_GOOD_AS_NEW_ID).isEqualTo(new BusinessPartnerId(1));
 	}
 
 	@Test

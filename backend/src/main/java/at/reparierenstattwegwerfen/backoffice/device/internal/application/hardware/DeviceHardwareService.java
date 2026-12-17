@@ -3,7 +3,9 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.hardw
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.SerialNumber;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -23,9 +25,9 @@ public class DeviceHardwareService implements DeviceHardwareUseCase {
 	@Transactional
 	@Override
 	public void updateSerialNumber(Integer deviceId, String newSerialNumber, Actor actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 
-		if (device.changeSerialNumber(newSerialNumber, actor)) {
+		if (device.changeSerialNumber(SerialNumber.ofNullable(newSerialNumber), actor)) {
 			deviceRepository.save(device);
 			eventPublisher.publishEventsOf(device);
 		}
@@ -34,7 +36,7 @@ public class DeviceHardwareService implements DeviceHardwareUseCase {
 	@Transactional
 	@Override
 	public void updateHardwareConfigOfDevice(Integer deviceId, UpdateHardwareConfigCommand command, Actor actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 
 		HardwareConfig newHardwareConfig = new HardwareConfig(
 			command.getModelAppleSiliconId(),

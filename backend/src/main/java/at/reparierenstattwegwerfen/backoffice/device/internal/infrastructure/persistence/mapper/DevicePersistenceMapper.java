@@ -6,11 +6,15 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.Dev
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DefectConfirmation;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.DeviceGrade;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.SerialNumber;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.SellingAccessories;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.SellingDetails;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusClassification;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.*;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.AdUrl;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.ModelId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -30,16 +34,16 @@ public interface DevicePersistenceMapper {
 		}
 		Device device = Device.reconstitute()
 			.id(entity.getId())
-			.modelId(entity.getModelId())
+			.modelId(ModelId.ofNullable(entity.getModelId()))
 			.buyingDate(entity.getBuyingDate())
 			.hardwareConfig(new HardwareConfig(entity.getModelAppleSiliconId(),
 				entity.getModelAppleSiliconUnifiedMemoryId(), entity.getModelStorageId(), entity.getModelColorId()))
-			.url(entity.getUrl())
-			.serialNumber(entity.getSerialNumber())
+			.url(AdUrl.ofNullable(entity.getUrl()))
+			.serialNumber(SerialNumber.ofNullable(entity.getSerialNumber()))
 			.status(toDomain(entity.getStatus()))
 			.statusDate(entity.getStatusDate())
-			.sellerBusinessPartnerId(entity.getSellerBusinessPartnerId())
-			.buyerBusinessPartnerId(entity.getBuyerBusinessPartnerId())
+			.sellerBusinessPartnerId(BusinessPartnerId.ofNullable(entity.getSellerBusinessPartnerId()))
+			.buyerBusinessPartnerId(BusinessPartnerId.ofNullable(entity.getBuyerBusinessPartnerId()))
 			.purchasePrice(toMoney(entity.getPurchasePrice()))
 			.grade(toDomain(entity.getGrade()))
 			.reportedDefect(entity.getReportedDefect())
@@ -57,6 +61,17 @@ public interface DevicePersistenceMapper {
 	}
 
 	@Mapping(target = "reportedDefectConfirmed", source = "defectConfirmation")
+	@Mapping(target = "modelAppleSiliconId", source = "hardwareConfig.appleSiliconId")
+	@Mapping(target = "modelAppleSiliconUnifiedMemoryId", source = "hardwareConfig.appleSiliconUnifiedMemoryId")
+	@Mapping(target = "modelStorageId", source = "hardwareConfig.storageId")
+	@Mapping(target = "modelColorId", source = "hardwareConfig.colorId")
+	@Mapping(target = "sellingDate", source = "sellingDetails.date")
+	@Mapping(target = "sellingPrice", source = "sellingDetails.price")
+	@Mapping(target = "sellingAccessoryCharger", source = "sellingAccessories.charger")
+	@Mapping(target = "sellingAccessoryChargingCable", source = "sellingAccessories.chargingCable")
+	@Mapping(target = "sellingAccessoryOriginalPackaging", source = "sellingAccessories.originalPackaging")
+	@Mapping(target = "batteryMaximumCapacity", source = "batteryHealth.maximumCapacity")
+	@Mapping(target = "batteryCycleCount", source = "batteryHealth.cycleCount")
 	DeviceEntity toEntity(Device domain);
 
 	default DeviceStatus toDomain(DeviceStatusEntity entity) {
@@ -121,11 +136,27 @@ public interface DevicePersistenceMapper {
 	DeviceBatteryStatusEntity toEntity(DeviceBatteryStatus domain);
 
 	default Money toMoney(BigDecimal amount) {
-		return Money.of(amount);
+		return Money.ofNullable(amount).orElse(null);
 	}
 
 	default BigDecimal toBigDecimal(Money money) {
-		return money == null ? null : money.getAmount();
+		return Money.amountOrNull(money);
+	}
+
+	default Integer modelIdToInteger(ModelId modelId) {
+		return ModelId.valueOrNull(modelId);
+	}
+
+	default Integer businessPartnerIdToInteger(BusinessPartnerId businessPartnerId) {
+		return BusinessPartnerId.valueOrNull(businessPartnerId);
+	}
+
+	default String adUrlToString(AdUrl url) {
+		return AdUrl.valueOrNull(url);
+	}
+
+	default String serialNumberToString(SerialNumber serialNumber) {
+		return SerialNumber.valueOrNull(serialNumber);
 	}
 
 	default Boolean toBoolean(DefectConfirmation confirmation) {

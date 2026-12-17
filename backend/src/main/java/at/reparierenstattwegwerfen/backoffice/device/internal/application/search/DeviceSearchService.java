@@ -11,6 +11,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.Devi
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusClassification;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
@@ -63,7 +64,7 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 					.appleSilicon(modelLookup.appleSilicon(device))
 					.unifiedMemory(modelLookup.unifiedMemory(device))
 					.storage(modelLookup.storage(device))
-					.earning(Money.toBigDecimal(deviceEarning.getEarning()))
+					.earning(Money.amountOrNull(deviceEarning.getEarning()))
 					.lastActivity(lastActivityByDevice.get(device.getId()))
 					.build();
 			});
@@ -82,7 +83,7 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public DeviceOrderedSummary getDeviceOrdered(Integer deviceId) {
-		return toOrderedSummary(deviceRepository.getById(deviceId));
+		return toOrderedSummary(deviceRepository.getById(DeviceId.of(deviceId)));
 	}
 
 	private DeviceOrderedSummary toOrderedSummary(Device device) {
@@ -110,7 +111,7 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public DeviceToFinishSummary getDeviceToFinish(Integer deviceId) {
-		return toToFinishSummary(deviceRepository.getById(deviceId));
+		return toToFinishSummary(deviceRepository.getById(DeviceId.of(deviceId)));
 	}
 
 	@Transactional(readOnly = true)
@@ -185,7 +186,7 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public DeviceOfferedForSaleSummary getDeviceOfferedForSale(Integer deviceId) {
-		return toOfferedForSaleSummary(deviceRepository.getById(deviceId));
+		return toOfferedForSaleSummary(deviceRepository.getById(DeviceId.of(deviceId)));
 	}
 
 	private DeviceOfferedForSaleSummary toOfferedForSaleSummary(Device device) {

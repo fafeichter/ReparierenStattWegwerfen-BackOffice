@@ -1,6 +1,5 @@
 package at.reparierenstattwegwerfen.backoffice.system.internal.infrastructure.websocket;
 
-import at.reparierenstattwegwerfen.backoffice.system.internal.infrastructure.config.rest.KeycloakJwtAuthenticationConverter;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.http.HttpHeaders;
@@ -15,6 +14,7 @@ import org.springframework.security.oauth2.core.OAuth2AccessToken;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtException;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.stereotype.Component;
 
 /**
@@ -28,7 +28,7 @@ public class WebSocketJwtInboundChannelInterceptor implements ChannelInterceptor
 	private static final String BEARER_PREFIX = OAuth2AccessToken.TokenType.BEARER.getValue() + " ";
 
 	private final JwtDecoder jwtDecoder;
-	private final KeycloakJwtAuthenticationConverter jwtConverter;
+	private final JwtAuthenticationConverter jwtConverter;
 	private final WebSocketSessionRegistry websocketRegistry;
 
 	@Override

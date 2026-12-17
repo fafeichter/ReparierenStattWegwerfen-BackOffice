@@ -2,8 +2,13 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.detai
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.BatteryHealth;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.SerialNumber;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagRepository;
 import at.reparierenstattwegwerfen.backoffice.model.*;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.ModelId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -30,8 +35,10 @@ public class DeviceBaseDetailsService implements DeviceBaseDetailsUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public DeviceBaseDetails getDeviceBaseDetails(Integer deviceId) {
-		Device device = deviceRepository.getById(deviceId);
-		Integer deviceModelId = device.getModelId();
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
+		ModelId deviceModelId = device.getModelId();
+		HardwareConfig hardware = device.getHardwareConfig();
+		BatteryHealth batteryHealth = device.getBatteryHealth();
 
 		return DeviceBaseDetails.builder()
 			.deviceId(deviceId)
@@ -40,21 +47,21 @@ public class DeviceBaseDetailsService implements DeviceBaseDetailsUseCase {
 			.modelNumber(modelApi.getModelNumber(deviceModelId))
 			.grade(NamedIdRef.from(device.getGrade()))
 			.technicalSpecsUrl(modelApi.getTechnicalSpecsUrl(deviceModelId))
-			.appleSilicon(Optional.ofNullable(device.getModelAppleSiliconId())
+			.appleSilicon(Optional.ofNullable(hardware.getAppleSiliconId())
 				.map(modelAppleSiliconApi::getAppleSilicon)
 				.orElse(null))
-			.unifiedMemory(Optional.ofNullable(device.getModelAppleSiliconUnifiedMemoryId())
+			.unifiedMemory(Optional.ofNullable(hardware.getAppleSiliconUnifiedMemoryId())
 				.map(modelUnifiedMemoryApi::getUnifiedMemory)
 				.orElse(null))
-			.storage(Optional.ofNullable(device.getModelStorageId())
+			.storage(Optional.ofNullable(hardware.getStorageId())
 				.map(modelStorageApi::getStorage)
 				.orElse(null))
-			.color(Optional.ofNullable(device.getModelColorId())
+			.color(Optional.ofNullable(hardware.getColorId())
 				.map(modelColorApi::getColor)
 				.orElse(null))
-			.serialNumber(device.getSerialNumber())
-			.batteryMaximumCapacity(device.getBatteryMaximumCapacity())
-			.batteryCycleCount(device.getBatteryCycleCount())
+			.serialNumber(SerialNumber.valueOrNull(device.getSerialNumber()))
+			.batteryMaximumCapacity(batteryHealth.getMaximumCapacity())
+			.batteryCycleCount(batteryHealth.getCycleCount())
 			.batteryStatus(NamedIdRef.from(device.getBatteryStatus()))
 			.tags(deviceTagRepository.findAllAddedToDevice(deviceId).stream().map(NamedIdRef::from).toList())
 			.build();

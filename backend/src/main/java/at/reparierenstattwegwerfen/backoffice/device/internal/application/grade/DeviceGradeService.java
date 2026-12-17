@@ -5,6 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepos
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.DeviceGrade;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.DeviceGradeRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -36,7 +37,7 @@ public class DeviceGradeService implements DeviceGradeUseCase {
 	@Transactional
 	@Override
 	public void updateGrade(Integer deviceId, Integer newGradeId, Actor actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 
 		if (!device.hasGrade(newGradeId)) {
 			DeviceGrade newGrade = deviceGradeRepository.getById(newGradeId);

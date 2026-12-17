@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.b
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressFromShippingLabel;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.AggregateRoot;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
 import lombok.Getter;
 
@@ -13,17 +14,17 @@ import lombok.Getter;
 @Getter
 public abstract sealed class BusinessPartner extends AggregateRoot implements NamedId permits BusinessPartnerPerson, BusinessPartnerCompany {
 
-	public static final Integer AS_GOOD_AS_NEW_ID = 1;
+	public static final BusinessPartnerId AS_GOOD_AS_NEW_ID = new BusinessPartnerId(1);
 
 	private final Integer id;
-	private final String telephone;
-	private final String email;
+	private final PhoneNumber telephone;
+	private final EmailAddress email;
 	private String firstName;
 	private String lastName;
 	private boolean scammer;
 	private BusinessPartnerAddress address;
 
-	protected BusinessPartner(Integer id, String firstName, String lastName, String telephone, String email,
+	protected BusinessPartner(Integer id, String firstName, String lastName, PhoneNumber telephone, EmailAddress email,
 							  boolean scammer, BusinessPartnerAddress address) {
 		this.id = id;
 		this.firstName = firstName;
@@ -36,6 +37,10 @@ public abstract sealed class BusinessPartner extends AggregateRoot implements Na
 
 	@Override
 	public abstract String getName();
+
+	public BusinessPartnerId getBusinessPartnerId() {
+		return BusinessPartnerId.ofNullable(id);
+	}
 
 	public void markAsScammer(Actor actor) {
 		this.scammer = true;

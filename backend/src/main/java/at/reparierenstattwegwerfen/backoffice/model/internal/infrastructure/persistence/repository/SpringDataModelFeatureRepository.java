@@ -3,7 +3,6 @@ package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.per
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity.ModelFeatureEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
@@ -11,7 +10,6 @@ import java.util.List;
  * @author Fabian Feichter
  * @since 12.12.2026
  */
-@Repository
 public interface SpringDataModelFeatureRepository extends JpaRepository<ModelFeatureEntity, Integer> {
 
 	@Query("""

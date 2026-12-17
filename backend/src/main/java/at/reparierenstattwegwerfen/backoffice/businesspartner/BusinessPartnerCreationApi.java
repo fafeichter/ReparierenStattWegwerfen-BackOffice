@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 
 
 /**
@@ -9,11 +10,11 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
  */
 public interface BusinessPartnerCreationApi {
 
-	Integer createBusinessPartnerPerson(CreateBusinessPartnerPersonCommand businessPartnerPerson, Actor actor);
+	BusinessPartnerId createBusinessPartnerPerson(CreateBusinessPartnerPersonCommand businessPartnerPerson, Actor actor);
 
-	Integer createBusinessPartnerCompany(CreateBusinessPartnerCompanyCommand businessPartnerCompany, Actor actor);
+	BusinessPartnerId createBusinessPartnerCompany(CreateBusinessPartnerCompanyCommand businessPartnerCompany, Actor actor);
 
-	Integer createBusinessPartnerPlaceholder(CreateBusinessPartnerPlaceholderCommand businessPartnerPlaceholder, Actor actor);
+	BusinessPartnerId createBusinessPartnerPlaceholder(CreateBusinessPartnerPlaceholderCommand businessPartnerPlaceholder, Actor actor);
 
-	Integer getAsGoodAsNewBusinessPartnerId();
+	BusinessPartnerId getAsGoodAsNewBusinessPartnerId();
 }

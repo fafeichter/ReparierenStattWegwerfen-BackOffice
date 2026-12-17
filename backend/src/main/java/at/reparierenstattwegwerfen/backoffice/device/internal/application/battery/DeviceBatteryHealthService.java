@@ -7,6 +7,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.Dev
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -28,7 +29,7 @@ public class DeviceBatteryHealthService implements DeviceBatteryHealthUseCase {
 	@Override
 	public void updateBatteryHealth(Integer deviceId, UpdateBatteryHealthCommand command, Actor actor) {
 		BatteryHealth newBatteryHealth = new BatteryHealth(command.getMaximumCapacity(), command.getCycleCount());
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 
 		if (device.isBatteryHealthDifferent(newBatteryHealth)) {
 			DeviceBatteryStatus derivedStatus = resolveDerivedStatus(device, newBatteryHealth);

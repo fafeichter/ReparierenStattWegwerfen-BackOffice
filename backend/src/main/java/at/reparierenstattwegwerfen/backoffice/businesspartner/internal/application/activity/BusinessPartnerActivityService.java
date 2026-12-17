@@ -5,6 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.bu
 import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBuyerAssigned;
 import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBuyerRemoved;
 import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceSellerAssigned;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.context.ApplicationEventPublisher;
@@ -31,13 +32,13 @@ public class BusinessPartnerActivityService implements BusinessPartnerActivityUs
 
 	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerCreated event) {
-		String name = businessPartnerRepository.getById(event.getBusinessPartnerId()).getName();
+		String name = businessPartnerRepository.getById(BusinessPartnerId.of(event.getBusinessPartnerId())).getName();
 		record(event, CREATED, name);
 	}
 
 	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerAddressChanged event) {
-		String name = businessPartnerRepository.getById(event.getBusinessPartnerId()).getAddress().getName();
+		String name = businessPartnerRepository.getById(BusinessPartnerId.of(event.getBusinessPartnerId())).getAddress().getName();
 		record(event, ADDRESS_CHANGED, name);
 	}
 
@@ -69,13 +70,13 @@ public class BusinessPartnerActivityService implements BusinessPartnerActivityUs
 
 	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerMarkedAsScammer event) {
-		String name = businessPartnerRepository.getById(event.getBusinessPartnerId()).getName();
+		String name = businessPartnerRepository.getById(BusinessPartnerId.of(event.getBusinessPartnerId())).getName();
 		record(event, MARKED_AS_SCAMMER, name);
 	}
 
 	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerUnmarkedAsScammer event) {
-		String name = businessPartnerRepository.getById(event.getBusinessPartnerId()).getName();
+		String name = businessPartnerRepository.getById(BusinessPartnerId.of(event.getBusinessPartnerId())).getName();
 		record(event, UNMARKED_AS_SCAMMER, name);
 	}
 

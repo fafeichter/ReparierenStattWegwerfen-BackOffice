@@ -2,6 +2,7 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.applicat
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.*;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -27,7 +28,7 @@ class BusinessPartnerServiceTests {
 	void setUp() {
 		service = new BusinessPartnerService(repository, new BusinessPartnerDetailsMapper(), new DomainEventPublisher(events));
 		person = BusinessPartnerPerson.reconstitute().id(5).firstName("Max").lastName("Mustermann").build();
-		when(repository.getById(5)).thenReturn(person);
+		when(repository.getById(new BusinessPartnerId(5))).thenReturn(person);
 		when(repository.save(person)).thenReturn(person);
 	}
 
@@ -58,8 +59,8 @@ class BusinessPartnerServiceTests {
 	@Test
 	void lookupReturnsNamedIdRef() {
 		BusinessPartner found = person;
-		when(repository.getById(5)).thenReturn(found);
+		when(repository.getById(new BusinessPartnerId(5))).thenReturn(found);
 
-		assertThat(service.getBusinessPartner(5).getName()).isEqualTo("Max Mustermann");
+		assertThat(service.getBusinessPartner(new BusinessPartnerId(5)).getName()).isEqualTo("Max Mustermann");
 	}
 }

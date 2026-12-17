@@ -5,6 +5,8 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPart
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -30,9 +32,9 @@ public class DeviceBusinessPartnerCompanyService implements DeviceBusinessPartne
 														   Actor actor) {
 		CreateBusinessPartnerCompanyCommand publishedCommand = mapper.toPublishedCommand(businessPartnerCompany);
 
-		Integer buyerBusinessPartnerId = businessPartnerCreationApi.createBusinessPartnerCompany(publishedCommand, actor);
+		BusinessPartnerId buyerBusinessPartnerId = businessPartnerCreationApi.createBusinessPartnerCompany(publishedCommand, actor);
 
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 		device.assignBuyer(buyerBusinessPartnerId, actor);
 
 		deviceRepository.save(device);

@@ -4,7 +4,6 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesC
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity.ModelAppleSiliconEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
 import java.util.List;
@@ -16,7 +15,6 @@ import static at.reparierenstattwegwerfen.backoffice.model.internal.domain.Model
  * @author Fabian Feichter
  * @since 20.06.2026
  */
-@Repository
 public interface SpringDataModelAppleSiliconRepository extends JpaRepository<ModelAppleSiliconEntity, Integer> {
 
 	@Query("""
@@ -48,4 +46,12 @@ public interface SpringDataModelAppleSiliconRepository extends JpaRepository<Mod
 	default List<ModelAppleSiliconEntity> getAppleSiliconsForIPads() {
 		return getAppleSiliconsForSeries(IPADS);
 	}
+
+	@Query("""
+		select available_silicon.model.id, available_silicon.modelAppleSilicon.id
+		from ModelAvailableAppleSiliconEntity available_silicon
+		where available_silicon.model.id in :modelIds
+		order by available_silicon.modelAppleSilicon.sortOrder
+		""")
+	List<Object[]> getAppleSiliconIdsForModels(Collection<Integer> modelIds);
 }

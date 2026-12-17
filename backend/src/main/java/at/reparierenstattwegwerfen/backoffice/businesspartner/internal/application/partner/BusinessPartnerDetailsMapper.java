@@ -4,6 +4,8 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.bu
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerAddress;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerCompany;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerPerson;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.EmailAddress;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.PhoneNumber;
 import org.springframework.stereotype.Component;
 
 /**
@@ -19,8 +21,8 @@ class BusinessPartnerDetailsMapper {
 				.id(person.getId())
 				.firstName(person.getFirstName())
 				.lastName(person.getLastName())
-				.telephone(person.getTelephone())
-				.email(person.getEmail())
+				.telephone(PhoneNumber.valueOrNull(person.getTelephone()))
+				.email(EmailAddress.valueOrNull(person.getEmail()))
 				.scammer(person.isScammer())
 				.address(toAddressDetails(person.getAddress()))
 				.build();
@@ -30,8 +32,8 @@ class BusinessPartnerDetailsMapper {
 				.uid(company.getUid())
 				.firstName(company.getFirstName())
 				.lastName(company.getLastName())
-				.telephone(company.getTelephone())
-				.email(company.getEmail())
+				.telephone(PhoneNumber.valueOrNull(company.getTelephone()))
+				.email(EmailAddress.valueOrNull(company.getEmail()))
 				.scammer(company.isScammer())
 				.address(toAddressDetails(company.getAddress()))
 				.build();

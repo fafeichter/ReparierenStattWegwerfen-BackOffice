@@ -4,7 +4,7 @@
   </dt>
   <dd>
     @if (deviceAccessories()?.charger !== null) {
-      <cds-icon [shape]="deviceAccessories()?.charger ? 'check': 'close'"/>
+      <cds-icon [shape]="deviceAccessories()?.charger ? 'check': 'times'"/>
       <span class="ml-1">
             {{ deviceAccessories()?.charger ? 'Yes' : 'No' }}
           </span>
@@ -17,7 +17,7 @@
   </dt>
   <dd>
     @if (deviceAccessories()?.chargingCable !== null) {
-      <cds-icon [shape]="deviceAccessories()?.chargingCable ? 'check': 'close'"/>
+      <cds-icon [shape]="deviceAccessories()?.chargingCable ? 'check': 'times'"/>
       <span class="ml-1">
             {{ deviceAccessories()?.chargingCable ? 'Yes' : 'No' }}
           </span>
@@ -30,7 +30,7 @@
   </dt>
   <dd>
     @if (deviceAccessories()?.originalPackaging !== null) {
-      <cds-icon [shape]="deviceAccessories()?.originalPackaging ? 'check': 'close'"/>
+      <cds-icon [shape]="deviceAccessories()?.originalPackaging ? 'check': 'times'"/>
       <span class="ml-1">
             {{ deviceAccessories()?.originalPackaging ? 'Yes' : 'No' }}
           </span>
@@ -42,7 +42,7 @@
   </dt>
   <dd>
     <button (click)="modalOpen.set(true)" class="btn btn-link">
-      <cds-icon shape="edit"/>
+      <cds-icon shape="pencil"/>
       Edit
     </button>
   </dd>

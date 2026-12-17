@@ -21,7 +21,7 @@
   </div>
   <div class="modal-footer">
     <button (click)="modalOpen.set(false)" class="btn btn-outline btn-link" type="button">
-      <cds-icon shape="close"/>
+      <cds-icon shape="times"/>
       Cancel
     </button>
     <button (click)="updateDefects()" [clrLoading]="isSubmitting()" [disabled]="defectsForm.invalid"

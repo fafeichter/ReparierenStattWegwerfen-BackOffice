@@ -7,6 +7,7 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelFeature
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelFeatureRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.*;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.ModelId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -31,26 +32,26 @@ public class ModelService implements ModelUseCase, ModelApi {
 
 	@Transactional(readOnly = true)
 	@Override
-	public NamedIdRef getModel(Integer modelId) {
-		return NamedIdRef.from(modelRepository.getById(modelId));
+	public NamedIdRef getModel(ModelId modelId) {
+		return NamedIdRef.from(modelRepository.getById(modelId.value()));
 	}
 
 	@Transactional(readOnly = true)
 	@Override
-	public String getTechnicalSpecsUrl(Integer modelId) {
-		return modelRepository.getTechnicalSpecsUrl(modelId);
+	public String getTechnicalSpecsUrl(ModelId modelId) {
+		return modelRepository.getTechnicalSpecsUrl(modelId.value());
 	}
 
 	@Transactional(readOnly = true)
 	@Override
-	public String getModelNumber(Integer modelId) {
-		return modelRepository.getModelNumber(modelId);
+	public String getModelNumber(ModelId modelId) {
+		return modelRepository.getModelNumber(modelId.value());
 	}
 
 	@Transactional(readOnly = true)
 	@Override
-	public NamedIdRef getModelSeries(Integer modelId) {
-		return NamedIdRef.from(modelRepository.getSeries(modelId));
+	public NamedIdRef getModelSeries(ModelId modelId) {
+		return NamedIdRef.from(modelRepository.getSeries(modelId.value()));
 	}
 
 	@Transactional(readOnly = true)

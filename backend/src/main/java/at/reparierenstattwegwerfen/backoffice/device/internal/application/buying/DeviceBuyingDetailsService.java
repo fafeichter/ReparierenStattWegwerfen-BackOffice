@@ -3,6 +3,8 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.buyin
 import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerLookupApi;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.AdUrl;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -22,11 +24,11 @@ public class DeviceBuyingDetailsService implements DeviceBuyingDetailsUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public DeviceBuyingDetails getDeviceBuyingDetails(Integer deviceId) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 
 		return DeviceBuyingDetails.builder()
-			.url(device.getUrl())
-			.price(Money.toBigDecimal(device.getPurchasePrice()))
+			.url(AdUrl.valueOrNull(device.getUrl()))
+			.price(Money.amountOrNull(device.getPurchasePrice()))
 			.seller(businessPartnerLookupApi.getBusinessPartner(device.getSellerBusinessPartnerId()))
 			.date(device.getBuyingDate())
 			.build();

@@ -23,7 +23,7 @@ public interface DeviceInstalledSparePartPersistenceMapper {
 			.id(entity.getId())
 			.deviceId(entity.getDeviceId())
 			.sparePartId(entity.getSparePartId())
-			.priceNet(Money.of(entity.getPriceNetto()))
+			.priceNet(Money.ofNullable(entity.getPriceNetto()).orElse(null))
 			.date(entity.getDate())
 			.build();
 	}

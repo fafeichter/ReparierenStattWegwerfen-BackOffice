@@ -3,8 +3,12 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.BatteryHealth;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatus;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.SerialNumber;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.AdUrl;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.ModelId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import lombok.Builder;
 import lombok.Value;
@@ -19,15 +23,15 @@ import java.time.LocalDate;
 @Builder
 public class DeviceRegistration {
 	Actor actor;
-	Integer modelId;
+	ModelId modelId;
 	LocalDate buyingDate;
-	String url;
+	AdUrl url;
 	DeviceStatus createdStatus;
 	HardwareConfig hardwareConfig;
 	BatteryHealth batteryHealth;
 	DeviceBatteryStatus batteryStatus;
-	String serialNumber;
+	SerialNumber serialNumber;
 	Money purchasePrice;
 	String reportedDefect;
-	Integer sellerBusinessPartnerId;
+	BusinessPartnerId sellerBusinessPartnerId;
 }

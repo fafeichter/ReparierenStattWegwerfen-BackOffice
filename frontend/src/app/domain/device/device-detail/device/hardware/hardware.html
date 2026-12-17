@@ -27,7 +27,7 @@
     <dt></dt>
     <dd>
       <button (click)="activateHardwareConfigEditMode()" class="btn btn-link">
-        <cds-icon shape="edit"/>
+        <cds-icon shape="pencil"/>
         Edit
       </button>
     </dd>
@@ -95,7 +95,7 @@
       <dt></dt>
       <dd>
         <button (click)="hardwareConfigEditModeActive.set(false)" class="btn btn-link" type="button">
-          <cds-icon shape="close"/>
+          <cds-icon shape="times"/>
           Cancel
         </button>
         <button [disabled]="hardwareConfigForm.invalid" class="btn btn-link ml-1!" type="submit">

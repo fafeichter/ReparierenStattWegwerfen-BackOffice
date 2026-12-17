@@ -1,6 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author Fabian Feichter
@@ -15,4 +17,6 @@ public interface ModelColorRepository {
 	List<ModelColor> findForMacBooks();
 
 	List<ModelColor> findForIPads();
+
+	Map<Integer, List<Integer>> findIdsByModels(Collection<Integer> modelIds);
 }

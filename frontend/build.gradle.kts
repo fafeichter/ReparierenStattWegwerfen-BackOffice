@@ -1,11 +1,15 @@
 import com.github.gradle.node.npm.task.NpmTask
 
 plugins {
-    java
+    base
     alias(libs.plugins.node.gradle)
 }
 
 val skipFrontendBuild = project.findProperty("skipFrontendBuild")?.toString()?.toBoolean() ?: false
+
+node {
+    npmInstallCommand = if (System.getenv("CI").toBoolean()) "ci" else "install"
+}
 
 tasks.clean {
     delete("dist")
@@ -31,25 +35,19 @@ val npmLint = tasks.register<NpmTask>("npmLint") {
 }
 
 tasks.check {
-    dependsOn(npmLint)
-}
-
-// Bind the Angular test task to Gradle's native lifecycle
-tasks.test {
-    dependsOn(npmTest)
+    dependsOn(npmLint, npmTest)
 }
 
 // Custom task to handle 'npm run prod'
 val npmBuild = tasks.register<NpmTask>("npmBuild") {
     description = "Builds the frontend production assets"
+    group = "build"
+
     args.set(listOf("run", "prod"))
     dependsOn(tasks.npmInstall, project(":backend").tasks.named("generateApiClients"))
     onlyIf { !skipFrontendBuild }
 }
 
-// Tells Gradle to run the frontend build whenever a JAR is requested
-tasks.jar {
+tasks.assemble {
     dependsOn(npmBuild)
-    // Skips creating a jar if there are no compiled classes/resources
-    onlyIf { !sourceSets["main"].output.isEmpty }
 }

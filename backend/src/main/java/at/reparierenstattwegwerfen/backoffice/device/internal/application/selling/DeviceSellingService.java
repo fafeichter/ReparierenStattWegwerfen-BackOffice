@@ -4,6 +4,8 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerLoo
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
@@ -27,22 +29,22 @@ public class DeviceSellingService implements DeviceSellingUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public DeviceSellingDetails getDeviceSellingDetails(Integer deviceId) {
-		Device device = deviceRepository.getById(deviceId);
-		Optional<Integer> buyerBusinessPartnerId = Optional.ofNullable(device.getBuyerBusinessPartnerId());
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
+		Optional<BusinessPartnerId> buyerBusinessPartnerId = Optional.ofNullable(device.getBuyerBusinessPartnerId());
 
 		return DeviceSellingDetails.builder()
-			.price(Money.toBigDecimal(device.getSellingPrice()))
+			.price(Money.amountOrNull(device.getSellingDetails().getPrice()))
 			.buyer(buyerBusinessPartnerId.map(businessPartnerLookupApi::getBusinessPartner).orElse(null))
-			.date(device.getSellingDate())
+			.date(device.getSellingDetails().getDate())
 			.build();
 	}
 
 	@Transactional
 	@Override
 	public void setSellingDetails(Integer deviceId, SetDeviceSellingDetailsCommand command, Actor actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 
-		if (device.changeSellingDetails(command.getSellingDate(), Money.of(command.getSellingPrice()), actor)) {
+		if (device.changeSellingDetails(command.getSellingDate(), Money.ofNullable(command.getSellingPrice()).orElse(null), actor)) {
 			deviceRepository.save(device);
 			eventPublisher.publishEventsOf(device);
 		}

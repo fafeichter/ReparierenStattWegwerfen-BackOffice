@@ -3,6 +3,8 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastr
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartner;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerCompany;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerPerson;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.EmailAddress;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.PhoneNumber;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.entity.BusinessPartnerCompanyEntity;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.entity.BusinessPartnerEntity;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.entity.BusinessPartnerPersonEntity;
@@ -25,8 +27,8 @@ public class BusinessPartnerPersistenceMapper {
 				.id(person.getId())
 				.firstName(person.getFirstName())
 				.lastName(person.getLastName())
-				.telephone(person.getTelephone())
-				.email(person.getEmail())
+				.telephone(PhoneNumber.ofNullable(person.getTelephone()))
+				.email(EmailAddress.ofNullable(person.getEmail()))
 				.scammer(Boolean.TRUE.equals(person.getScammer()))
 				.address(addressMapper.toDomain(person.getAddress()))
 				.build();
@@ -36,8 +38,8 @@ public class BusinessPartnerPersistenceMapper {
 				.uid(company.getUid())
 				.firstName(company.getFirstName())
 				.lastName(company.getLastName())
-				.telephone(company.getTelephone())
-				.email(company.getEmail())
+				.telephone(PhoneNumber.ofNullable(company.getTelephone()))
+				.email(EmailAddress.ofNullable(company.getEmail()))
 				.scammer(Boolean.TRUE.equals(company.getScammer()))
 				.address(addressMapper.toDomain(company.getAddress()))
 				.build();
@@ -61,8 +63,8 @@ public class BusinessPartnerPersistenceMapper {
 		entity.setVersion(domain.getVersion());
 		entity.setFirstName(domain.getFirstName());
 		entity.setLastName(domain.getLastName());
-		entity.setTelephone(domain.getTelephone());
-		entity.setEmail(domain.getEmail());
+		entity.setTelephone(PhoneNumber.valueOrNull(domain.getTelephone()));
+		entity.setEmail(EmailAddress.valueOrNull(domain.getEmail()));
 		entity.setScammer(domain.isScammer());
 		entity.setAddress(addressMapper.toEntity(domain.getAddress()));
 

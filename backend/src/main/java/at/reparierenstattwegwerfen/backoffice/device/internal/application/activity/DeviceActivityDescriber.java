@@ -37,6 +37,7 @@ import at.reparierenstattwegwerfen.backoffice.model.ModelAppleSiliconApi;
 import at.reparierenstattwegwerfen.backoffice.model.ModelColorApi;
 import at.reparierenstattwegwerfen.backoffice.model.ModelStorageApi;
 import at.reparierenstattwegwerfen.backoffice.model.ModelUnifiedMemoryApi;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import at.reparierenstattwegwerfen.backoffice.sparepart.SparePartApi;
 import lombok.RequiredArgsConstructor;
@@ -169,7 +170,7 @@ public class DeviceActivityDescriber {
 
 	public String describe(DeviceSparePartAdded event) {
 		DeviceInstalledSparePart installedSparePart = deviceInstalledSparePartRepository.getById(event.getDeviceSparePartId());
-		Price sparePartPriceNetto = new Price(Money.toBigDecimal(installedSparePart.getPriceNet()));
+		Price sparePartPriceNetto = new Price(Money.amountOrNull(installedSparePart.getPriceNet()));
 
 		return sparePartApi.getSparePartById(installedSparePart.getSparePartId()).getName() + ": " +
 			sparePartPriceNetto.formatAsEuro();
@@ -182,15 +183,18 @@ public class DeviceActivityDescriber {
 	}
 
 	public String describe(DeviceSellerAssigned event) {
-		return businessPartnerLookupApi.getBusinessPartner(event.getSellerBusinessPartnerId()).getName();
+		BusinessPartnerId businessPartnerId = BusinessPartnerId.of(event.getSellerBusinessPartnerId());
+		return businessPartnerLookupApi.getBusinessPartner(businessPartnerId).getName();
 	}
 
 	public String describe(DeviceBuyerAssigned event) {
-		return businessPartnerLookupApi.getBusinessPartner(event.getBuyerBusinessPartnerId()).getName();
+		BusinessPartnerId businessPartnerId = BusinessPartnerId.of(event.getBuyerBusinessPartnerId());
+		return businessPartnerLookupApi.getBusinessPartner(businessPartnerId).getName();
 	}
 
 	public String describe(DeviceBuyerRemoved event) {
-		return businessPartnerLookupApi.getBusinessPartner(event.getOldBuyerBusinessPartnerId()).getName();
+		BusinessPartnerId businessPartnerId = BusinessPartnerId.of(event.getOldBuyerBusinessPartnerId());
+		return businessPartnerLookupApi.getBusinessPartner(businessPartnerId).getName();
 	}
 
 	public String describe(DeviceAccessoriesChanged event) {

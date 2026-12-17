@@ -5,7 +5,6 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.pers
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity.ModelSeriesEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
 import java.util.List;
@@ -17,7 +16,6 @@ import static at.reparierenstattwegwerfen.backoffice.model.internal.domain.Model
  * @author Fabian Feichter
  * @since 09.06.2026
  */
-@Repository
 public interface SpringDataModelRepository extends JpaRepository<ModelEntity, Integer> {
 
 	@Query("""

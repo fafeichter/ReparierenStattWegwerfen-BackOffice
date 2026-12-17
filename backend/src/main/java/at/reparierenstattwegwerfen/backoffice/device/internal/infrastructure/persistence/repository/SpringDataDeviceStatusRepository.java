@@ -5,7 +5,6 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.Devi
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceStatusEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
 import java.util.List;
@@ -18,7 +17,6 @@ import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.stat
  * @author Fabian Feichter
  * @since 20.06.2026
  */
-@Repository
 public interface SpringDataDeviceStatusRepository extends JpaRepository<DeviceStatusEntity, Integer> {
 
 	@Query("""

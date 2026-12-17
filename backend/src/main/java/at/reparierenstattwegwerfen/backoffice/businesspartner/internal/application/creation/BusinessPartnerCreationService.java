@@ -7,6 +7,7 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPart
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressCountryRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.*;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
@@ -31,13 +32,13 @@ public class BusinessPartnerCreationService implements BusinessPartnerCreationAp
 
 	@Transactional
 	@Override
-	public Integer createBusinessPartnerPlaceholder(CreateBusinessPartnerPlaceholderCommand command, Actor actor) {
+	public BusinessPartnerId createBusinessPartnerPlaceholder(CreateBusinessPartnerPlaceholderCommand command, Actor actor) {
 		return persist(BusinessPartnerPerson.createPlaceholder(command.getFirstName(), command.getLastName(), actor));
 	}
 
 	@Transactional
 	@Override
-	public Integer createBusinessPartnerPerson(CreateBusinessPartnerPersonCommand command, Actor actor) {
+	public BusinessPartnerId createBusinessPartnerPerson(CreateBusinessPartnerPersonCommand command, Actor actor) {
 		CreateBusinessPartnerPersonCommand.Person person = command.getPerson();
 		CreateBusinessPartnerPersonCommand.Address address = command.getAddress();
 
@@ -54,7 +55,7 @@ public class BusinessPartnerCreationService implements BusinessPartnerCreationAp
 
 	@Transactional
 	@Override
-	public Integer createBusinessPartnerCompany(CreateBusinessPartnerCompanyCommand command, Actor actor) {
+	public BusinessPartnerId createBusinessPartnerCompany(CreateBusinessPartnerCompanyCommand command, Actor actor) {
 		CreateBusinessPartnerCompanyCommand.Company company = command.getCompany();
 		CreateBusinessPartnerCompanyCommand.ContactPerson contactPerson = command.getContactPerson();
 		CreateBusinessPartnerCompanyCommand.Address address = command.getAddress();
@@ -73,7 +74,7 @@ public class BusinessPartnerCreationService implements BusinessPartnerCreationAp
 	}
 
 	@Override
-	public Integer getAsGoodAsNewBusinessPartnerId() {
+	public BusinessPartnerId getAsGoodAsNewBusinessPartnerId() {
 		return BusinessPartner.AS_GOOD_AS_NEW_ID;
 	}
 
@@ -83,10 +84,10 @@ public class BusinessPartnerCreationService implements BusinessPartnerCreationAp
 			businessPartnerAddressCountryRepository.getById(countryId));
 	}
 
-	private Integer persist(BusinessPartner newBusinessPartner) {
+	private BusinessPartnerId persist(BusinessPartner newBusinessPartner) {
 		BusinessPartner saved = businessPartnerRepository.save(newBusinessPartner);
 		eventPublisher.publishEventsOf(newBusinessPartner, saved.getId());
 
-		return saved.getId();
+		return saved.getBusinessPartnerId();
 	}
 }

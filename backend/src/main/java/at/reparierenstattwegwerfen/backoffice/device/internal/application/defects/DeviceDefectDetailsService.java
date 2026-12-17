@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.defec
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -22,7 +23,7 @@ public class DeviceDefectDetailsService implements DeviceDefectDetailsUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public DeviceDefectsDetails load(Integer deviceId) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 
 		return DeviceDefectsDetails.builder()
 			.reportedDefect(device.getReportedDefect())
@@ -34,7 +35,7 @@ public class DeviceDefectDetailsService implements DeviceDefectDetailsUseCase {
 	@Transactional
 	@Override
 	public void update(Integer deviceId, UpdateDeviceDefectsCommand command, Actor actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 
 		if (device.updateDefects(command.getReportedDefect(), command.getCorrectedDefect(), actor)) {
 			deviceRepository.save(device);
@@ -45,7 +46,7 @@ public class DeviceDefectDetailsService implements DeviceDefectDetailsUseCase {
 	@Transactional
 	@Override
 	public void confirmReportedDefect(Integer deviceId, Actor actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 		device.confirmReportedDefect(actor);
 
 		deviceRepository.save(device);

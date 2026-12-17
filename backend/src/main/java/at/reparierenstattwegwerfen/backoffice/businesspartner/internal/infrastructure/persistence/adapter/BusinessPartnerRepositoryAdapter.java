@@ -6,6 +6,7 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastru
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.mapper.BusinessPartnerPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.repository.SpringDataBusinessPartnerAddressRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.repository.SpringDataBusinessPartnerRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
 import at.reparierenstattwegwerfen.backoffice.springsupport.PageMapper;
@@ -36,16 +37,16 @@ public class BusinessPartnerRepositoryAdapter implements BusinessPartnerReposito
 	}
 
 	@Override
-	public BusinessPartner getByIdWithAddress(Integer businessPartnerId) {
-		return toDomain(jpaRepository.getBusinessPartnerDetails(businessPartnerId));
+	public BusinessPartner getByIdWithAddress(BusinessPartnerId businessPartnerId) {
+		return toDomain(jpaRepository.getBusinessPartnerDetails(businessPartnerId.value()));
 	}
 
 	@Override
-	public BusinessPartner getById(Integer businessPartnerId) {
+	public BusinessPartner getById(BusinessPartnerId businessPartnerId) {
 		// findById instead of getReferenceById: BusinessPartnerEntity is abstract (JOINED inheritance),
 		// so Hibernate can't use an enhanced proxy and would need a runtime-generated HibernateProxy,
 		// which is not possible in a GraalVM native image.
-		return toDomain(jpaRepository.findById(businessPartnerId)
+		return toDomain(jpaRepository.findById(businessPartnerId.value())
 			.orElseThrow(() -> new EntityNotFoundException("BusinessPartner " + businessPartnerId + " not found")));
 	}
 

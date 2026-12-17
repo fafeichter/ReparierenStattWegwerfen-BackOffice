@@ -14,10 +14,10 @@ import { RouterLink } from '@angular/router';
 import { OrElsePipe } from '../../../pipes/or-else-pipe';
 
 @Component({
-  selector: 'app-businesspartners',
+  selector: 'app-business-partners',
   imports: [ClrDatagridModule, ClrTabsModule, RouterLink, ClrLabel, OrElsePipe],
-  templateUrl: './business-partners.component.html',
-  styleUrl: './business-partners.component.css',
+  templateUrl: './business-partners.html',
+  styleUrl: './business-partners.css',
 })
 export class BusinessPartners {
   protected page = signal(1);

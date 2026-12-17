@@ -22,6 +22,13 @@ class DeviceEarningTests {
 		return DeviceInstalledSparePart.reconstitute().priceNet(Money.of(price)).build();
 	}
 
+	private static Device sold(String purchasePrice, String sellingPrice) {
+		return Device.reconstitute()
+			.purchasePrice(Money.of(purchasePrice))
+			.sellingDetails(new SellingDetails(LocalDate.of(2026, 1, 1), Money.of(sellingPrice)))
+			.build();
+	}
+
 	@Test
 	void unsoldDeviceEarningIsNegativePurchasePriceMinusSpareParts() {
 		Device device = Device.reconstitute().purchasePrice(Money.of("100.0")).build();
@@ -33,26 +40,30 @@ class DeviceEarningTests {
 
 	@Test
 	void soldDeviceEarningDeductsVatAndSpareParts() {
-		Device device = Device.reconstitute()
-			.purchasePrice(Money.of("100.0"))
-			.sellingDetails(new SellingDetails(LocalDate.of(2026, 1, 1), Money.of("250.0")))
-			.build();
-
-		Money earning = new DeviceEarning(device, List.of(sparePart("20.0"))).getEarning();
+		Money earning = new DeviceEarning(sold("100.0", "250.0"), List.of(sparePart("20.0"))).getEarning();
 
 		assertThat(earning).isEqualTo(Money.of("105.0"));
 	}
 
 	@Test
 	void vatIsRoundedToCentsAndEarningStaysExact() {
-		Device device = Device.reconstitute()
-			.purchasePrice(Money.of("0.0"))
-			.sellingDetails(new SellingDetails(LocalDate.of(2026, 1, 1), Money.of("100.0")))
-			.build();
-
-		Money earning = new DeviceEarning(device, List.of()).getEarning();
+		Money earning = new DeviceEarning(sold("0.0", "100.0"), List.of()).getEarning();
 
 		assertThat(earning).isEqualTo(Money.of("83.33"));
+	}
+
+	@Test
+	void sellingAtALossYieldsNoVatCredit() {
+		Money earning = new DeviceEarning(sold("300.0", "180.0"), List.of(sparePart("15.0"))).getEarning();
+
+		assertThat(earning).isEqualTo(Money.of("-135.0"));
+	}
+
+	@Test
+	void sellingAtCostYieldsNoVat() {
+		Money earning = new DeviceEarning(sold("200.0", "200.0"), List.of()).getEarning();
+
+		assertThat(earning).isEqualTo(Money.ZERO);
 	}
 
 	@Test

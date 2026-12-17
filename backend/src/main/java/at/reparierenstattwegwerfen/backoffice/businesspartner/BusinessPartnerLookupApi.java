@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 
 /**
@@ -8,5 +9,5 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
  */
 public interface BusinessPartnerLookupApi {
 
-	NamedIdRef getBusinessPartner(Integer businessPartnerId);
+	NamedIdRef getBusinessPartner(BusinessPartnerId businessPartnerId);
 }

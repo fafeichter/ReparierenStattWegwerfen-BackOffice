@@ -1,8 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
 
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -11,13 +14,13 @@ import java.util.List;
  */
 public interface DeviceRepository {
 
-	Device getById(Integer deviceId);
+	Device getById(DeviceId deviceId);
 
 	Device save(Device device);
 
-	List<Device> findAllBySeller(Integer sellerBusinessPartnerId);
+	List<Device> findAllBySeller(BusinessPartnerId sellerBusinessPartnerId);
 
-	List<Device> findAllByBuyer(Integer buyerBusinessPartnerId);
+	List<Device> findAllByBuyer(BusinessPartnerId buyerBusinessPartnerId);
 
 	List<Device> findAllOrdered();
 
@@ -25,7 +28,7 @@ public interface DeviceRepository {
 
 	List<Device> findAllOfferedForSale();
 
-	List<Device> findAllToArchive();
+	List<DeviceId> findIdsToArchive(LocalDate soldBefore);
 
 	PageResult<Device> search(PageQuery page, Boolean includeInactiveDevices);
 

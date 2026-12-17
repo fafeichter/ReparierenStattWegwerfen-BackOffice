@@ -5,6 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepos
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
@@ -37,7 +38,7 @@ public class DeviceStatusService implements DeviceStatusUseCase {
 	@Transactional
 	@Override
 	public void updateStatusOfDevice(Integer deviceId, Integer newStatusId, Actor actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 
 		if (!device.hasStatus(newStatusId)) {
 			DeviceStatus newStatus = deviceStatusRepository.getById(newStatusId);

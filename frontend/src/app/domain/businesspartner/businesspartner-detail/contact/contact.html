@@ -52,7 +52,7 @@
       @if (businessPartner.type === BusinessPartnerPersonDetailResponse.TypeEnum.Person) {
         @if (!addressEditModeActive()) {
           <button (click)="addressEditModeActive.set(true)" class="btn btn-link">
-            <cds-icon shape="edit"/>
+            <cds-icon shape="pencil"/>
             Edit
           </button>
         } @else {
@@ -91,7 +91,7 @@
               </div>
             }
             <button (click)="cancelForm()" class="btn btn-link" type="button">
-              <cds-icon shape="close"/>
+              <cds-icon shape="times"/>
               Cancel
             </button>
           }

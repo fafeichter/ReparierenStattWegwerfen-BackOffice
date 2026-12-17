@@ -6,8 +6,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;
 
@@ -17,10 +17,9 @@ import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.stat
  * @author Fabian Feichter
  * @since 20.06.2026
  */
-@Repository
 public interface SpringDataDeviceRepository extends JpaRepository<DeviceEntity, Integer> {
 
-	List<DeviceEntity> getDeviceBySellerBusinessPartnerId(Integer sellerBusinessPartnerId);
+	List<DeviceEntity> findAllBySellerBusinessPartnerId(Integer sellerBusinessPartnerId);
 
 	@Query("""
 		select d
@@ -46,28 +45,33 @@ public interface SpringDataDeviceRepository extends JpaRepository<DeviceEntity, 
 		return findAllWithStatusIn(List.of(OFFERED_FOR_SALE));
 	}
 
-	List<DeviceEntity> getByBuyerBusinessPartnerId(Integer sellerBusinessPartnerId);
+	List<DeviceEntity> findAllByBuyerBusinessPartnerId(Integer buyerBusinessPartnerId);
 
 	@Query("""
+		select d.id
 		from DeviceEntity d
-		where d.status.code = :soldStatus
-		and d.sellingDate < current_date - 365 day
+		where d.status.code = :status
+		and d.sellingDate < :soldBefore
+		order by d.id
 		""")
-	List<DeviceEntity> findDevicesSoldBeforeOneYear(DeviceStatusCode soldStatus);
+	List<Integer> findIdsWithStatusSoldBefore(DeviceStatusCode status, LocalDate soldBefore);
 
-	default List<DeviceEntity> findDevicesToArchive() {
-		return findDevicesSoldBeforeOneYear(SOLD);
-	}
-
-	@Query("""
+	@Query(value = """
+		select d
 		from DeviceEntity d
+		join fetch d.status s
+		left join fetch s.deviceStatusClassification
+		left join fetch d.grade
+		left join fetch d.batteryStatus
 		where :includeInactiveDevices = true
-		or d.status.id in (
-			select s.id
-			from DeviceStatusEntity s
-			where s.isEndstatus is false
-		)
+		or s.isEndstatus is false
 		order by d.id desc
+		""", countQuery = """
+		select count(d)
+		from DeviceEntity d
+		join d.status s
+		where :includeInactiveDevices = true
+		or s.isEndstatus is false
 		""")
 	Page<DeviceEntity> search(Pageable page, Boolean includeInactiveDevices);
 

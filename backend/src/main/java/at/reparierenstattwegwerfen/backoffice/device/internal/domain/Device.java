@@ -20,42 +20,60 @@ import lombok.Getter;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Objects;
 
 /**
  * @author Fabian Feichter
  * @since 12.10.2026
  */
-@Getter
 public final class Device extends AggregateRoot implements NamedId {
 
+	@Getter
 	private Integer id;
-	private Integer modelId;
+	@Getter
+	private ModelId modelId;
+	@Getter
 	private LocalDate buyingDate;
+	@Getter
 	private HardwareConfig hardwareConfig;
-	private String url;
-	private String serialNumber;
+	@Getter
+	private AdUrl url;
+	@Getter
+	private SerialNumber serialNumber;
+	@Getter
 	private DeviceStatus status;
+	@Getter
 	private LocalDateTime statusDate;
-	private Integer sellerBusinessPartnerId;
-	private Integer buyerBusinessPartnerId;
+	@Getter
+	private BusinessPartnerId sellerBusinessPartnerId;
+	@Getter
+	private BusinessPartnerId buyerBusinessPartnerId;
+	@Getter
 	private Money purchasePrice;
+	@Getter
 	private DeviceGrade grade;
+	@Getter
 	private String reportedDefect;
+	@Getter
 	private DefectConfirmation defectConfirmation;
+	@Getter
 	private String correctedDefect;
+	@Getter
 	private SellingDetails sellingDetails;
+	@Getter
 	private SellingAccessories sellingAccessories;
+	@Getter
 	private BatteryHealth batteryHealth;
+	@Getter
 	private DeviceBatteryStatus batteryStatus;
+	@Getter
 	private Integer invoiceNumber;
 
 	@Builder(builderMethodName = "reconstitute")
-	private Device(Integer id, Integer modelId, LocalDate buyingDate, HardwareConfig hardwareConfig, String url,
-				   String serialNumber, DeviceStatus status, LocalDateTime statusDate,
-				   Integer sellerBusinessPartnerId, Integer buyerBusinessPartnerId, Money purchasePrice,
+	private Device(Integer id, ModelId modelId, LocalDate buyingDate, HardwareConfig hardwareConfig, AdUrl url,
+				   SerialNumber serialNumber, DeviceStatus status, LocalDateTime statusDate,
+				   BusinessPartnerId sellerBusinessPartnerId, BusinessPartnerId buyerBusinessPartnerId,
+				   Money purchasePrice,
 				   DeviceGrade grade, String reportedDefect, DefectConfirmation defectConfirmation,
 				   String correctedDefect, SellingDetails sellingDetails, SellingAccessories sellingAccessories,
 				   BatteryHealth batteryHealth, DeviceBatteryStatus batteryStatus, Integer invoiceNumber) {
@@ -158,7 +176,7 @@ public final class Device extends AggregateRoot implements NamedId {
 			device.recordLazily(id -> DeviceSerialNumberChanged.builder()
 				.actor(system)
 				.deviceId(id)
-				.serialNumber(registration.getSerialNumber())
+				.serialNumber(registration.getSerialNumber().value())
 				.build());
 		}
 		device.recordLazily(id -> DeviceReportedDefectChanged.builder()
@@ -168,7 +186,7 @@ public final class Device extends AggregateRoot implements NamedId {
 			.build());
 		device.recordLazily(id -> DeviceSellerAssigned.builder()
 			.actor(system)
-			.sellerBusinessPartnerId(registration.getSellerBusinessPartnerId())
+			.sellerBusinessPartnerId(registration.getSellerBusinessPartnerId().value())
 			.deviceId(id)
 			.build());
 
@@ -182,6 +200,7 @@ public final class Device extends AggregateRoot implements NamedId {
 		Objects.requireNonNull(registration.getBatteryHealth(), "batteryHealth must not be null");
 		Objects.requireNonNull(registration.getReportedDefect(), "reportedDefect must not be null");
 		Objects.requireNonNull(registration.getSellerBusinessPartnerId(), "sellerBusinessPartnerId must not be null");
+		Objects.requireNonNull(registration.getUrl(), "url must not be null");
 		Objects.requireNonNull(registration.getPurchasePrice(), "purchasePrice must not be null");
 		if (registration.getPurchasePrice().isNegative()) {
 			throw new DomainValidationException("Purchase price must not be negative");
@@ -193,60 +212,8 @@ public final class Device extends AggregateRoot implements NamedId {
 		return "#" + getId();
 	}
 
-	public Integer getStatusId() {
-		return status != null ? status.getId() : null;
-	}
-
-	public Integer getGradeId() {
-		return grade != null ? grade.getId() : null;
-	}
-
-	public Integer getBatteryStatusId() {
-		return batteryStatus != null ? batteryStatus.getId() : null;
-	}
-
-	public Integer getModelAppleSiliconId() {
-		return hardwareConfig.getAppleSiliconId();
-	}
-
-	public Integer getModelAppleSiliconUnifiedMemoryId() {
-		return hardwareConfig.getAppleSiliconUnifiedMemoryId();
-	}
-
-	public Integer getModelStorageId() {
-		return hardwareConfig.getStorageId();
-	}
-
-	public Integer getModelColorId() {
-		return hardwareConfig.getColorId();
-	}
-
-	public LocalDate getSellingDate() {
-		return sellingDetails.getDate();
-	}
-
-	public Money getSellingPrice() {
-		return sellingDetails.getPrice();
-	}
-
-	public Boolean getSellingAccessoryCharger() {
-		return sellingAccessories.getCharger();
-	}
-
-	public Boolean getSellingAccessoryChargingCable() {
-		return sellingAccessories.getChargingCable();
-	}
-
-	public Boolean getSellingAccessoryOriginalPackaging() {
-		return sellingAccessories.getOriginalPackaging();
-	}
-
-	public Integer getBatteryMaximumCapacity() {
-		return batteryHealth.getMaximumCapacity();
-	}
-
-	public Integer getBatteryCycleCount() {
-		return batteryHealth.getCycleCount();
+	public DeviceId getDeviceId() {
+		return DeviceId.ofNullable(id);
 	}
 
 	public boolean hasInvoiceNumber() {
@@ -254,15 +221,15 @@ public final class Device extends AggregateRoot implements NamedId {
 	}
 
 	public boolean hasStatus(Integer statusId) {
-		return Objects.equals(getStatusId(), statusId);
+		return Objects.equals(statusId(), statusId);
 	}
 
 	public boolean hasGrade(Integer gradeId) {
-		return Objects.equals(getGradeId(), gradeId);
+		return Objects.equals(grade != null ? grade.getId() : null, gradeId);
 	}
 
 	public boolean hasBatteryStatus(Integer batteryStatusId) {
-		return Objects.equals(getBatteryStatusId(), batteryStatusId);
+		return Objects.equals(batteryStatus != null ? batteryStatus.getId() : null, batteryStatusId);
 	}
 
 	public boolean isBatteryHealthDifferent(BatteryHealth health) {
@@ -273,7 +240,7 @@ public final class Device extends AggregateRoot implements NamedId {
 		return batteryStatus == null ? health.determineStatusCode() != null : batteryStatus.getCode() != health.determineStatusCode();
 	}
 
-	public boolean changeSerialNumber(String newSerialNumber, Actor actor) {
+	public boolean changeSerialNumber(SerialNumber newSerialNumber, Actor actor) {
 		if (Objects.equals(newSerialNumber, serialNumber)) {
 			return false;
 		}
@@ -281,7 +248,7 @@ public final class Device extends AggregateRoot implements NamedId {
 		record(DeviceSerialNumberChanged.builder()
 			.actor(actor)
 			.deviceId(id)
-			.serialNumber(newSerialNumber)
+			.serialNumber(SerialNumber.valueOrNull(newSerialNumber))
 			.build());
 		return true;
 	}
@@ -382,55 +349,32 @@ public final class Device extends AggregateRoot implements NamedId {
 
 	public boolean updateDefects(String newReportedDefect, String newCorrectedDefect, Actor actor) {
 		Objects.requireNonNull(newReportedDefect, "reportedDefect must not be null");
+		String normalizedCorrectedDefect = newCorrectedDefect == null || newCorrectedDefect.isBlank()
+			? null
+			: newCorrectedDefect;
+
 		boolean reportedDefectChanged = !newReportedDefect.equals(reportedDefect);
-		if (reportedDefectChanged) {
-			reportedDefect = newReportedDefect;
-		}
-
-		boolean wasConfirmedOrUnknown = defectConfirmation.isConfirmedOrUnknown();
-		boolean correctedDefectChanged = !Objects.equals(newCorrectedDefect, correctedDefect);
-		if (correctedDefectChanged) {
-			correctedDefect = newCorrectedDefect;
-			defectConfirmation = DefectConfirmation.NOT_CONFIRMED;
-		}
-
+		boolean correctedDefectChanged = !Objects.equals(normalizedCorrectedDefect, correctedDefect);
 		if (!reportedDefectChanged && !correctedDefectChanged) {
 			return false;
 		}
 
-		List<DomainEvent> deferred = new ArrayList<>();
 		if (reportedDefectChanged) {
-			DomainEvent event = DeviceReportedDefectChanged.builder()
+			reportedDefect = newReportedDefect;
+			record(DeviceReportedDefectChanged.builder()
 				.actor(actor)
 				.deviceId(id)
 				.reportedDefect(newReportedDefect)
-				.build();
-			deferred.add(event);
+				.build());
 		}
 
 		if (correctedDefectChanged) {
-			if (wasConfirmedOrUnknown) {
-				DomainEvent event = DeviceReportedDefectNotConfirmed.builder()
-					.actor(actor)
-					.deviceId(id)
-					.reportedDefect(reportedDefect)
-					.correctedDefect(newCorrectedDefect)
-					.build();
-				deferred.add(event);
-			}
-			if (newCorrectedDefect != null && !newCorrectedDefect.isBlank()) {
-				DomainEvent event = DeviceCorrectedDefectChanged.builder()
-					.actor(actor)
-					.deviceId(id)
-					.correctedDefect(newCorrectedDefect)
-					.build();
-				deferred.add(event);
-			} else {
+			if (normalizedCorrectedDefect == null) {
 				confirmReportedDefect(actor);
+			} else {
+				correctDefect(normalizedCorrectedDefect, actor);
 			}
 		}
-
-		recordAll(deferred);
 		return true;
 	}
 
@@ -441,6 +385,26 @@ public final class Device extends AggregateRoot implements NamedId {
 			.actor(actor)
 			.deviceId(id)
 			.reportedDefect(reportedDefect)
+			.build());
+	}
+
+	private void correctDefect(String newCorrectedDefect, Actor actor) {
+		boolean wasConfirmedOrUnknown = defectConfirmation.isConfirmedOrUnknown();
+		defectConfirmation = DefectConfirmation.NOT_CONFIRMED;
+		correctedDefect = newCorrectedDefect;
+
+		if (wasConfirmedOrUnknown) {
+			record(DeviceReportedDefectNotConfirmed.builder()
+				.actor(actor)
+				.deviceId(id)
+				.reportedDefect(reportedDefect)
+				.correctedDefect(newCorrectedDefect)
+				.build());
+		}
+		record(DeviceCorrectedDefectChanged.builder()
+			.actor(actor)
+			.deviceId(id)
+			.correctedDefect(newCorrectedDefect)
 			.build());
 	}
 
@@ -459,21 +423,21 @@ public final class Device extends AggregateRoot implements NamedId {
 		return true;
 	}
 
-	public void assignBuyer(Integer buyerId, Actor actor) {
-		buyerBusinessPartnerId = buyerId;
+	public void assignBuyer(BusinessPartnerId buyerId, Actor actor) {
+		buyerBusinessPartnerId = Objects.requireNonNull(buyerId, "buyerId must not be null");
 		record(DeviceBuyerAssigned.builder()
 			.actor(actor)
-			.buyerBusinessPartnerId(buyerId)
+			.buyerBusinessPartnerId(buyerId.value())
 			.deviceId(id)
 			.build());
 	}
 
 	public void removeBuyer(Actor actor) {
-		Integer oldBuyerId = buyerBusinessPartnerId;
+		BusinessPartnerId oldBuyerId = buyerBusinessPartnerId;
 		buyerBusinessPartnerId = null;
 		record(DeviceBuyerRemoved.builder()
 			.actor(actor)
-			.oldBuyerBusinessPartnerId(oldBuyerId)
+			.oldBuyerBusinessPartnerId(BusinessPartnerId.valueOrNull(oldBuyerId))
 			.deviceId(id)
 			.build());
 	}
@@ -526,7 +490,7 @@ public final class Device extends AggregateRoot implements NamedId {
 			record(DeviceSellingPriceChanged.builder()
 				.actor(actor)
 				.deviceId(id)
-				.sellingPrice(Money.toBigDecimal(newSellingPrice))
+				.sellingPrice(Money.amountOrNull(newSellingPrice))
 				.build());
 		}
 		record(DeviceSellingDetailsChanged.builder()
@@ -536,8 +500,12 @@ public final class Device extends AggregateRoot implements NamedId {
 		return true;
 	}
 
+	private Integer statusId() {
+		return status != null ? status.getId() : null;
+	}
+
 	private void transitionTo(DeviceStatus newStatus, Actor actor) {
-		Integer oldStatusId = getStatusId();
+		Integer oldStatusId = statusId();
 		DeviceStatusChanged event = statusChangedEvent(actor, oldStatusId, newStatus);
 		status = newStatus;
 		statusDate = event.getOccurredAt();

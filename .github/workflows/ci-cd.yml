@@ -31,7 +31,7 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - name: Build with Gradle
-        run: ./gradlew build testClasses -x test -x checkstyleMain -x checkstyleTest -x checkstyleGenerators -x npmLint
+        run: ./gradlew build testClasses -x test -x npmTest -x checkstyleMain -x checkstyleTest -x checkstyleGenerators -x npmLint
       - name: Upload Angular build output
         uses: actions/upload-artifact@v7
         with:

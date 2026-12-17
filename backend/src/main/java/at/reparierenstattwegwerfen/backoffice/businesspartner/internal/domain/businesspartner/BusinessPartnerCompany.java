@@ -16,7 +16,7 @@ public final class BusinessPartnerCompany extends BusinessPartner {
 
 	@Builder(builderMethodName = "reconstitute")
 	private BusinessPartnerCompany(Integer id, String name, String uid, String firstName, String lastName,
-								   String telephone, String email, boolean scammer, BusinessPartnerAddress address) {
+								   PhoneNumber telephone, EmailAddress email, boolean scammer, BusinessPartnerAddress address) {
 		super(id, firstName, lastName, telephone, email, scammer, address);
 		this.name = name;
 		this.uid = uid;

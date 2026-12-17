@@ -5,15 +5,6 @@ import { OidcSecurityService } from 'angular-auth-oidc-client';
 import { EMPTY, firstValueFrom, map, Observable, switchMap, timer } from 'rxjs';
 import { stompConfig, stompTokenConfig } from './stomp.config';
 
-function tokenExp(token: string): number | null {
-  try {
-    const payload = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-    return JSON.parse(atob(payload)).exp ?? null;
-  } catch {
-    return null;
-  }
-}
-
 @Injectable({ providedIn: 'root' })
 export class StompService {
   private readonly oidc = inject(OidcSecurityService);
@@ -37,7 +28,7 @@ export class StompService {
           return;
         }
 
-        this.connectionTokenExp = tokenExp(token);
+        this.connectionTokenExp = await this.accessTokenExp();
         this.rxStomp.configure({
           connectHeaders: { Authorization: `Bearer ${token}` },
         });
@@ -70,7 +61,7 @@ export class StompService {
     try {
       const current = await firstValueFrom(this.oidc.getAccessToken());
 
-      if (current && this.secondsLeft(current) >= stompTokenConfig.minValiditySeconds) {
+      if (current && (await this.secondsLeft()) >= stompTokenConfig.minValiditySeconds) {
         return current;
       }
 
@@ -82,8 +73,19 @@ export class StompService {
     }
   }
 
-  private secondsLeft(token: string): number {
-    const exp = tokenExp(token);
+  private async accessTokenExp(): Promise<number | null> {
+    try {
+      const payload: unknown = await firstValueFrom(this.oidc.getPayloadFromAccessToken());
+      const exp = (payload as { exp?: unknown } | null)?.exp;
+
+      return typeof exp === 'number' ? exp : null;
+    } catch {
+      return null;
+    }
+  }
+
+  private async secondsLeft(): Promise<number> {
+    const exp = await this.accessTokenExp();
 
     return exp === null ? 0 : exp - Date.now() / 1000;
   }

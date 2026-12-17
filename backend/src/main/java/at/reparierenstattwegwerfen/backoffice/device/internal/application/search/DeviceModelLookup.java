@@ -29,19 +29,19 @@ public class DeviceModelLookup {
 	}
 
 	public NamedIdRef appleSilicon(Device device) {
-		return Optional.ofNullable(device.getModelAppleSiliconId())
+		return Optional.ofNullable(device.getHardwareConfig().getAppleSiliconId())
 			.map(modelAppleSiliconApi::getAppleSilicon)
 			.orElse(null);
 	}
 
 	public NamedIdRef unifiedMemory(Device device) {
-		return Optional.ofNullable(device.getModelAppleSiliconUnifiedMemoryId())
+		return Optional.ofNullable(device.getHardwareConfig().getAppleSiliconUnifiedMemoryId())
 			.map(modelUnifiedMemoryApi::getUnifiedMemory)
 			.orElse(null);
 	}
 
 	public NamedIdRef storage(Device device) {
-		return Optional.ofNullable(device.getModelStorageId())
+		return Optional.ofNullable(device.getHardwareConfig().getStorageId())
 			.map(modelStorageApi::getStorage)
 			.orElse(null);
 	}

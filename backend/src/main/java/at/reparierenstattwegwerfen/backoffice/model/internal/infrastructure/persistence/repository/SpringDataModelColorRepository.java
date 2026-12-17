@@ -4,7 +4,6 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesC
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity.ModelColorEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.stereotype.Repository;
 
 import java.util.Collection;
 import java.util.List;
@@ -16,7 +15,6 @@ import static at.reparierenstattwegwerfen.backoffice.model.internal.domain.Model
  * @author Fabian Feichter
  * @since 20.06.2026
  */
-@Repository
 public interface SpringDataModelColorRepository extends JpaRepository<ModelColorEntity, Integer> {
 
 	@Query("""
@@ -48,4 +46,12 @@ public interface SpringDataModelColorRepository extends JpaRepository<ModelColor
 	default List<ModelColorEntity> getColorsForIPads() {
 		return getColorsForSeries(IPADS);
 	}
+
+	@Query("""
+		select available_color.model.id, available_color.color.id
+		from ModelAvailableColorEntity available_color
+		where available_color.model.id in :modelIds
+		order by available_color.color.sortOrder
+		""")
+	List<Object[]> getColorIdsForModels(Collection<Integer> modelIds);
 }

@@ -12,7 +12,7 @@ import {
 } from 'angular-auth-oidc-client';
 import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
 import { Configuration as ModelConfig } from '@api/model';
-import { Configuration as BusinesspartnerConfig } from '@api/businesspartner';
+import { Configuration as BusinessPartnerConfig } from '@api/businesspartner';
 import { Configuration as DeviceConfig } from '@api/device';
 import { Configuration as AccountingConfig } from '@api/accounting';
 import { Configuration as SparePartConfig } from '@api/sparepart';
@@ -33,8 +33,8 @@ export const appConfig: ApplicationConfig = {
     { provide: AbstractSecurityStorage, useClass: DefaultLocalStorageService },
     { provide: ModelConfig, useValue: new ModelConfig({ basePath: environment.backendRestUrl }) },
     {
-      provide: BusinesspartnerConfig,
-      useValue: new BusinesspartnerConfig({ basePath: environment.backendRestUrl }),
+      provide: BusinessPartnerConfig,
+      useValue: new BusinessPartnerConfig({ basePath: environment.backendRestUrl }),
     },
     { provide: DeviceConfig, useValue: new DeviceConfig({ basePath: environment.backendRestUrl }) },
     {

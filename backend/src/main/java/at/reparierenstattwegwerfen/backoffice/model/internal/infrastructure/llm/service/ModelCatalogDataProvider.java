@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.YearMonth;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -35,13 +36,6 @@ public class ModelCatalogDataProvider {
 	private final ModelColorRepository modelColorRepository;
 	private final ModelAppleSiliconUnifiedMemoryRepository modelAppleSiliconUnifiedMemoryRepository;
 	private final ModelAppleSiliconRepository modelAppleSiliconRepository;
-
-	private static List<Integer> ids(List<? extends NamedId> items) {
-		return items.stream()
-			.map(NamedId::getId)
-			.distinct()
-			.toList();
-	}
 
 	/**
 	 * De-duplicates by id (Macbook and iPad lists can overlap), sorts by id and maps to the reference record.
@@ -99,32 +93,32 @@ public class ModelCatalogDataProvider {
 			ModelReferenceData.Color::new
 		);
 
-		List<ModelReferenceData.Model> models = select(modelType, modelRepository::findAllMacBooks,
-			modelRepository::findAllIPads)
-			.map(this::provide)
+		List<Model> catalogModels = select(modelType, modelRepository::findAllMacBooks, modelRepository::findAllIPads)
 			.toList();
+		List<ModelReferenceData.Model> models = toModelReferences(catalogModels);
 
 		return new ModelReferenceData(silicons, storages, unifiedMemories, colors, models);
 	}
 
-	private ModelReferenceData.Model provide(Model model) {
-		Integer modelId = model.getId();
-		List<ModelAppleSilicon> appleSiliconsForModel = modelAppleSiliconRepository.findByModel(modelId);
-		List<ModelStorage> storagesForModel = modelStorageRepository.findByModel(modelId);
-		List<ModelColor> colorsForModel = modelColorRepository.findByModel(modelId);
-		List<ModelAppleSiliconUnifiedMemory> unifiedMemoriesForModel = modelAppleSiliconUnifiedMemoryRepository.findByModel(modelId);
+	private List<ModelReferenceData.Model> toModelReferences(List<Model> models) {
+		List<Integer> modelIds = models.stream().map(Model::getId).distinct().toList();
+		Map<Integer, List<Integer>> siliconIds = modelAppleSiliconRepository.findIdsByModels(modelIds);
+		Map<Integer, List<Integer>> colorIds = modelColorRepository.findIdsByModels(modelIds);
+		Map<Integer, List<Integer>> storageIds = modelStorageRepository.findIdsByModels(modelIds);
+		Map<Integer, List<Integer>> unifiedMemoryIds = modelAppleSiliconUnifiedMemoryRepository.findIdsByModels(modelIds);
 
-		return new ModelReferenceData.Model(
-			modelId,
-			model.getModelNumber(),
-			model.getName(),
-			YearMonth.of(model.getReleaseYear(), model.getReleaseMonth()),
-			model.getDisplaySizeExact(),
-			ids(appleSiliconsForModel),
-			ids(colorsForModel),
-			ids(storagesForModel),
-			ids(unifiedMemoriesForModel)
-		);
+		return models.stream()
+			.map(model -> new ModelReferenceData.Model(
+				model.getId(),
+				model.getModelNumber(),
+				model.getName(),
+				YearMonth.of(model.getReleaseYear(), model.getReleaseMonth()),
+				model.getDisplaySizeExact(),
+				siliconIds.getOrDefault(model.getId(), List.of()),
+				colorIds.getOrDefault(model.getId(), List.of()),
+				storageIds.getOrDefault(model.getId(), List.of()),
+				unifiedMemoryIds.getOrDefault(model.getId(), List.of())))
+			.toList();
 	}
 
 

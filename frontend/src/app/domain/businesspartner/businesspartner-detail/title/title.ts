@@ -10,11 +10,11 @@ import { BUSINESS_PARTNER_ICONS } from '../../businesspartner-icons';
 
 @Component({
   imports: [ClrLabel, ClrIcon],
-  selector: 'app-title',
+  selector: 'app-business-partner-page-title',
   styleUrl: './title.css',
   templateUrl: './title.html',
 })
-export class Title {
+export class BusinessPartnerPageTitle {
   readonly route = input.required<ActivatedRouteSnapshot>();
 
   protected readonly businessPartnerResource = inject(

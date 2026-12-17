@@ -25,4 +25,8 @@ public class VatRate {
 			.divide(percent.add(HUNDRED), INTERMEDIATE_SCALE, RoundingMode.HALF_UP);
 		return Money.of(portion);
 	}
+
+	public Money vatPortionOfMargin(Money grossMargin) {
+		return vatPortionOfGross(grossMargin).max(Money.ZERO);
+	}
 }

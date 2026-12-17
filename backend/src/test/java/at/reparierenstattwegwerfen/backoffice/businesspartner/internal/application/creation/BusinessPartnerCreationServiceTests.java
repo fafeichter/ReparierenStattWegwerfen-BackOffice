@@ -7,6 +7,7 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.ad
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressCountryRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.*;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -70,10 +71,10 @@ class BusinessPartnerCreationServiceTests {
 
 	@Test
 	void createsPlaceholderAndPublishesOnlyCreated() {
-		Integer id = service.createBusinessPartnerPlaceholder(
+		BusinessPartnerId id = service.createBusinessPartnerPlaceholder(
 			CreateBusinessPartnerPlaceholderCommand.builder().firstName("Erika").lastName("Musterfrau").build(), ACTOR);
 
-		assertThat(id).isEqualTo(42);
+		assertThat(id).isEqualTo(new BusinessPartnerId(42));
 		assertThat(publishedEvents()).singleElement().isInstanceOf(BusinessPartnerCreated.class);
 	}
 
@@ -85,9 +86,9 @@ class BusinessPartnerCreationServiceTests {
 				.street("Hauptstrasse").houseNumber("1").zipCode("1010").city("Wien").countryId(1).build())
 			.build();
 
-		Integer id = service.createBusinessPartnerPerson(command, ACTOR);
+		BusinessPartnerId id = service.createBusinessPartnerPerson(command, ACTOR);
 
-		assertThat(id).isEqualTo(42);
+		assertThat(id).isEqualTo(new BusinessPartnerId(42));
 		ArgumentCaptor<BusinessPartner> saved = ArgumentCaptor.forClass(BusinessPartner.class);
 		verify(repository).save(saved.capture());
 		assertThat(saved.getValue().getFirstName()).isEqualTo("Max");
@@ -123,6 +124,6 @@ class BusinessPartnerCreationServiceTests {
 
 	@Test
 	void asGoodAsNewBusinessPartnerIsOne() {
-		assertThat(service.getAsGoodAsNewBusinessPartnerId()).isEqualTo(1);
+		assertThat(service.getAsGoodAsNewBusinessPartnerId()).isEqualTo(new BusinessPartnerId(1));
 	}
 }

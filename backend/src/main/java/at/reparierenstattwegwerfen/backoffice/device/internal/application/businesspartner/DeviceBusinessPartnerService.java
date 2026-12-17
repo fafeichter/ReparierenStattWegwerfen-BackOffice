@@ -5,6 +5,8 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerLoo
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
@@ -29,11 +31,11 @@ public class DeviceBusinessPartnerService implements DeviceBusinessPartnerUseCas
 	@Transactional(readOnly = true)
 	@Override
 	public DeviceBusinessPartnersDetails getDevicesOfBusinessPartner(Integer businessPartnerId) {
-		List<NamedIdRef> soldDevices = deviceRepository.findAllBySeller(businessPartnerId)
+		List<NamedIdRef> soldDevices = deviceRepository.findAllBySeller(BusinessPartnerId.of(businessPartnerId))
 			.stream()
 			.map(NamedIdRef::from)
 			.toList();
-		List<NamedIdRef> boughtDevices = deviceRepository.findAllByBuyer(businessPartnerId)
+		List<NamedIdRef> boughtDevices = deviceRepository.findAllByBuyer(BusinessPartnerId.of(businessPartnerId))
 			.stream()
 			.map(NamedIdRef::from)
 			.toList();
@@ -44,8 +46,8 @@ public class DeviceBusinessPartnerService implements DeviceBusinessPartnerUseCas
 	@Transactional
 	@Override
 	public NamedIdRef setBuyerToAsGoodAsNew(Integer deviceId, Actor actor) {
-		Device device = deviceRepository.getById(deviceId);
-		int asGoodAsNewBusinessPartnerId = businessPartnerCreationApi.getAsGoodAsNewBusinessPartnerId();
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
+		BusinessPartnerId asGoodAsNewBusinessPartnerId = businessPartnerCreationApi.getAsGoodAsNewBusinessPartnerId();
 		device.assignBuyer(asGoodAsNewBusinessPartnerId, actor);
 
 		deviceRepository.save(device);
@@ -57,7 +59,7 @@ public class DeviceBusinessPartnerService implements DeviceBusinessPartnerUseCas
 	@Transactional
 	@Override
 	public void unsetBuyer(Integer deviceId, Actor actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 		device.removeBuyer(actor);
 
 		deviceRepository.save(device);

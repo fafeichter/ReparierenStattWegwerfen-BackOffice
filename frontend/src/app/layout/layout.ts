@@ -4,7 +4,7 @@ import { RouterOutlet } from '@angular/router';
 import { Header } from './header/header';
 import { Sidebar } from './sidebar/sidebar';
 import { Breadcrumbs } from './breadcrumbs/breadcrumbs';
-import { Title } from './title/title';
+import { PageTitle } from './title/title';
 import { Footer } from './footer/footer';
 import { Alerts } from './alerts/alerts';
 
@@ -17,7 +17,7 @@ import { Alerts } from './alerts/alerts';
     Header,
     Sidebar,
     Breadcrumbs,
-    Title,
+    PageTitle,
     ClrMainContainerModule,
     Footer,
     Alerts,

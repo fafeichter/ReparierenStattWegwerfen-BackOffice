@@ -10,8 +10,12 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.Dev
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.SerialNumber;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.AdUrl;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.ModelId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
@@ -41,15 +45,15 @@ public class DeviceCreationService implements DeviceCreationUseCase {
 
 		DeviceRegistration registration = DeviceRegistration.builder()
 			.actor(actor)
-			.modelId(command.getModelId())
+			.modelId(ModelId.of(command.getModelId()))
 			.buyingDate(command.getBuyingDate())
-			.url(command.getUrl())
+			.url(AdUrl.of(command.getUrl()))
 			.createdStatus(deviceStatusRepository.getByCode(CREATED))
 			.hardwareConfig(new HardwareConfig(command.getModelAppleSiliconId(),
 				command.getModelAppleSiliconUnifiedMemoryId(), command.getModelStorageId(), command.getModelColorId()))
 			.batteryHealth(batteryHealth)
 			.batteryStatus(resolveBatteryStatus(batteryHealth))
-			.serialNumber(command.getSerialNumber())
+			.serialNumber(SerialNumber.ofNullable(command.getSerialNumber()))
 			.purchasePrice(Money.of(command.getPurchasePrice()))
 			.reportedDefect(command.getDefect())
 			.sellerBusinessPartnerId(createSeller(command))
@@ -68,7 +72,7 @@ public class DeviceCreationService implements DeviceCreationUseCase {
 		return batteryStatusCode != null ? deviceBatteryStatusRepository.getByCode(batteryStatusCode) : null;
 	}
 
-	private Integer createSeller(CreateNewDeviceCommand command) {
+	private BusinessPartnerId createSeller(CreateNewDeviceCommand command) {
 		CreateBusinessPartnerPlaceholderCommand placeholder = CreateBusinessPartnerPlaceholderCommand.builder()
 			.firstName(command.getBusinessPartnerPlaceholder().getFirstName())
 			.lastName(command.getBusinessPartnerPlaceholder().getLastName())

@@ -82,6 +82,8 @@ Aggregate roots that change over time (device, device note, installed spare part
 | Modular Monolith (Spring Modulith)          | Modules with `allowedDependencies`, verified by tests and documented in `docs/spring-modulith`                         |
 | Hexagonal architecture (ports and adapters) | `internal/{domain,application,infrastructure,interfaces}` in each module, enforced by ArchUnit (`ArchitectureTests`)   |
 | Aggregate root, entity, value object        | Domain classes with private state and intention-revealing methods (`Device`, `BusinessPartner`, `Money`, `Actor`, ...) |
+| Typed identifiers                           | `DeviceId`, `BusinessPartnerId`, `ModelId` in the shared kernel for references between aggregates and module APIs      |
+| Self-validating value objects               | `Money`, `AdUrl`, `SerialNumber`, `EmailAddress`, `PhoneNumber`, `VatRate`                             |
 | Repository (domain port)                    | `…Repository` interfaces in the domain, implemented by `…RepositoryAdapter` on top of `SpringData…Repository`          |
 | Domain events                               | Aggregates record events (`AggregateRoot`); services save and then publish them via `DomainEventPublisher`             |
 | Transactional outbox                        | Spring Modulith event publication registry (`event_publication`) for reliable, asynchronous listeners                  |
@@ -94,6 +96,7 @@ Aggregate roots that change over time (device, device note, installed spare part
 | Observer / publish-subscribe                | `@ApplicationModuleListener` and WebSocket publishers that push events to the Angular app                              |
 | Argument resolver                           | `ActorArgumentResolver` hands the authenticated `Actor` to controllers                                                 |
 | Cache-aside (reference data)                | `@Cacheable` on read-only reference data that never changes at runtime                                                 |
+| Externalized configuration                  | `@ConfigurationProperties` for the ad download limits and host allowlist (`backoffice.model.ad-download`)               |
 | Template method                             | `AbstractDeviceActivityEvent` and `AbstractBusinessPartnerEvent` as event base classes                                 |
 
 ![Application Modules](docs/spring-modulith/modules.svg)
@@ -154,12 +157,30 @@ within IntelliJ IDEA.
 
 ### Environment Configuration
 
-Create a `secrets.env` file in the root directory and provide the required secrets:
+The local MySQL and Keycloak containers in `compose.yaml` read their versions and credentials from the committed
+`.env` file in the root directory. It only contains local development defaults, which work out of the box:
+
+| Variable                                                                     | Purpose                                          |
+|------------------------------------------------------------------------------|--------------------------------------------------|
+| `TIMEZONE`                                                                   | Time zone of the containers                      |
+| `MYSQL_VERSION`                                                              | MySQL image tag                                  |
+| `MYSQL_ROOT_PASSWORD`, `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`      | Application database                             |
+| `KEYCLOAK_VERSION`                                                           | Keycloak image tag                               |
+| `KEYCLOAK_ADMIN_USER`, `KEYCLOAK_ADMIN_PASSWORD`                             | Keycloak admin console (http://localhost:9000)   |
+| `KEYCLOAK_DATABASE`, `KEYCLOAK_DATABASE_USER`, `KEYCLOAK_DATABASE_PASSWORD`  | Keycloak database (see `keycloak-database.sql`)  |
+
+The AI features need API keys. Create a `secrets.env` file from its template and provide your keys:
+
+```bash
+cp secrets.env.example secrets.env
+```
 
 ```.env
 OPENAI_API_KEY=<your_api_key>
 GEMINI_API_KEY=<your_api_key>
 ```
+
+`secrets.env` is git-ignored; never commit real API keys.
 
 ### Optional Dependencies
 

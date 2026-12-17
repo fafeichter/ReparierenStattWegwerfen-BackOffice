@@ -5,6 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepos
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatus;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
@@ -37,7 +38,7 @@ public class DeviceBatteryStatusService implements DeviceBatteryStatusUseCase {
 	@Transactional
 	@Override
 	public void updateBatteryStatus(Integer deviceId, Integer newBatteryStatusId, Actor actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 
 		if (!device.hasBatteryStatus(newBatteryStatusId)) {
 			DeviceBatteryStatus newBatteryStatus = deviceBatteryStatusRepository.getById(newBatteryStatusId);

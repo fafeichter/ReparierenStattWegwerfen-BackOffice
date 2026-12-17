@@ -10,12 +10,18 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.buying.Devi
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.DeviceGrade;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.DeviceGradeChanged;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.DeviceSerialNumberChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.SerialNumber;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.*;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.AdUrl;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainEvent;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainValidationException;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.ModelId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import org.junit.jupiter.api.Test;
 
@@ -51,15 +57,15 @@ class DeviceTests {
 	private static DeviceRegistration.DeviceRegistrationBuilder registration() {
 		return DeviceRegistration.builder()
 			.actor(ACTOR)
-			.modelId(3)
+			.modelId(new ModelId(3))
 			.buyingDate(LocalDate.of(2026, 1, 2))
-			.url("http://example.org")
+			.url(AdUrl.of("https://www.willhaben.at/iad/kaufen-und-verkaufen/d/macbook-1"))
 			.createdStatus(status(CREATED))
 			.hardwareConfig(HardwareConfig.none())
 			.batteryHealth(new BatteryHealth(null, null))
 			.purchasePrice(Money.of("100.0"))
 			.reportedDefect("defect")
-			.sellerBusinessPartnerId(9);
+			.sellerBusinessPartnerId(new BusinessPartnerId(9));
 	}
 
 	private static DeviceGrade grade(int id) {
@@ -99,10 +105,10 @@ class DeviceTests {
 		Device device = Device.register(registration()
 			.batteryHealth(new BatteryHealth(90, 100))
 			.batteryStatus(batteryStatus)
-			.serialNumber("SN")
+			.serialNumber(SerialNumber.of("C02XK1JHJG5J"))
 			.build());
 
-		assertThat(device.getBatteryStatusId()).isEqualTo(1);
+		assertThat(device.hasBatteryStatus(1)).isTrue();
 		assertThat(device.pullDomainEvents(1)).hasSize(7);
 	}
 
@@ -144,12 +150,14 @@ class DeviceTests {
 
 	@Test
 	void changeSerialNumberReturnsTrueOnlyWhenDifferent() {
-		Device device = Device.reconstitute().id(1).serialNumber("A").build();
+		Device device = Device.reconstitute().id(1).serialNumber(SerialNumber.of("AAAAAAAAAA")).build();
 
-		assertThat(device.changeSerialNumber("A", ACTOR)).isFalse();
-		assertThat(device.changeSerialNumber("B", ACTOR)).isTrue();
-		assertThat(device.getSerialNumber()).isEqualTo("B");
-		assertThat(device.pullDomainEvents()).hasSize(1);
+		assertThat(device.changeSerialNumber(SerialNumber.of("aaaaaaaaaa"), ACTOR)).isFalse();
+		assertThat(device.changeSerialNumber(SerialNumber.of("BBBBBBBBBB"), ACTOR)).isTrue();
+		assertThat(device.getSerialNumber()).isEqualTo(SerialNumber.of("BBBBBBBBBB"));
+		assertThat(device.pullDomainEvents()).singleElement()
+			.isInstanceOfSatisfying(DeviceSerialNumberChanged.class,
+				event -> assertThat(event.getSerialNumber()).isEqualTo("BBBBBBBBBB"));
 	}
 
 	@Test
@@ -167,7 +175,7 @@ class DeviceTests {
 	}
 
 	@Test
-	void clearingCorrectedDefectConfirmsReportedDefectAndPublishesConfirmedFirst() {
+	void clearingCorrectedDefectConfirmsReportedDefectInTheOrderTheFactsHappen() {
 		Device device = Device.reconstitute()
 			.id(1)
 			.reportedDefect("display")
@@ -179,10 +187,47 @@ class DeviceTests {
 
 		List<DomainEvent> events = device.pullDomainEvents();
 		assertThat(events).hasSize(2);
-		assertThat(events.get(0)).isInstanceOf(DeviceReportedDefectConfirmed.class);
-		assertThat(events.get(1)).isInstanceOf(DeviceReportedDefectChanged.class);
+		assertThat(events.get(0)).isInstanceOf(DeviceReportedDefectChanged.class);
+		assertThat(events.get(1)).isInstanceOf(DeviceReportedDefectConfirmed.class);
 		assertThat(device.getDefectConfirmation()).isEqualTo(DefectConfirmation.CONFIRMED);
 		assertThat(device.getCorrectedDefect()).isNull();
+	}
+
+	@Test
+	void clearingCorrectedDefectNeverPublishesNotConfirmedAndConfirmedTogether() {
+		Device device = Device.reconstitute()
+			.id(1)
+			.reportedDefect("display")
+			.correctedDefect("water")
+			.defectConfirmation(DefectConfirmation.UNKNOWN)
+			.build();
+
+		assertThat(device.updateDefects("display", null, ACTOR)).isTrue();
+
+		assertThat(device.pullDomainEvents()).singleElement().isInstanceOf(DeviceReportedDefectConfirmed.class);
+	}
+
+	@Test
+	void changingTheCorrectedDefectAgainOnlyPublishesCorrectedChanged() {
+		Device device = Device.reconstitute()
+			.id(1)
+			.reportedDefect("display")
+			.correctedDefect("water")
+			.defectConfirmation(DefectConfirmation.NOT_CONFIRMED)
+			.build();
+
+		assertThat(device.updateDefects("display", "keyboard", ACTOR)).isTrue();
+
+		assertThat(device.pullDomainEvents()).singleElement().isInstanceOf(DeviceCorrectedDefectChanged.class);
+		assertThat(device.getCorrectedDefect()).isEqualTo("keyboard");
+	}
+
+	@Test
+	void blankCorrectedDefectWithoutPreviousCorrectionIsNoChange() {
+		Device device = device();
+
+		assertThat(device.updateDefects("display", "  ", ACTOR)).isFalse();
+		assertThat(device.pullDomainEvents()).isEmpty();
 	}
 
 	@Test
@@ -211,7 +256,7 @@ class DeviceTests {
 
 		assertThat(device.updateBatteryHealth(health, derived, ACTOR)).isTrue();
 		assertThat(device.pullDomainEvents()).hasSize(2);
-		assertThat(device.getBatteryStatusId()).isEqualTo(1);
+		assertThat(device.hasBatteryStatus(1)).isTrue();
 	}
 
 	@Test
@@ -262,8 +307,8 @@ class DeviceTests {
 		boolean changed = device.changeSellingDetails(LocalDate.of(2026, 5, 5), Money.of("150.0"), ACTOR);
 
 		assertThat(changed).isTrue();
-		assertThat(device.getSellingDate()).isEqualTo(LocalDate.of(2026, 5, 5));
-		assertThat(device.getSellingPrice()).isEqualTo(Money.of("150.0"));
+		assertThat(device.getSellingDetails().getDate()).isEqualTo(LocalDate.of(2026, 5, 5));
+		assertThat(device.getSellingDetails().getPrice()).isEqualTo(Money.of("150.0"));
 		assertThat(device.pullDomainEvents()).extracting(DomainEvent::getClass).containsExactly(
 			DeviceSellingDateChanged.class, DeviceSellingPriceChanged.class, DeviceSellingDetailsChanged.class);
 	}
@@ -324,7 +369,7 @@ class DeviceTests {
 
 		assertThat(device.changeGrade(grade(2), ACTOR)).isTrue();
 
-		assertThat(device.getGradeId()).isEqualTo(2);
+		assertThat(device.getGrade().getId()).isEqualTo(2);
 		assertThat(device.hasGrade(2)).isTrue();
 		assertThat(device.pullDomainEvents())
 			.singleElement()
@@ -343,7 +388,7 @@ class DeviceTests {
 
 		assertThat(device.changeBatteryStatus(batteryStatus(4, NOT_REPLACED), ACTOR)).isTrue();
 
-		assertThat(device.getBatteryStatusId()).isEqualTo(4);
+		assertThat(device.getBatteryStatus().getId()).isEqualTo(4);
 		assertThat(device.hasBatteryStatus(4)).isTrue();
 		assertThat(device.pullDomainEvents())
 			.singleElement()
@@ -360,9 +405,7 @@ class DeviceTests {
 
 		assertThat(device.changeSellingAccessories(accessories, ACTOR)).isTrue();
 
-		assertThat(device.getSellingAccessoryCharger()).isTrue();
-		assertThat(device.getSellingAccessoryChargingCable()).isFalse();
-		assertThat(device.getSellingAccessoryOriginalPackaging()).isNull();
+		assertThat(device.getSellingAccessories()).isEqualTo(accessories);
 		assertThat(device.pullDomainEvents())
 			.singleElement()
 			.isInstanceOfSatisfying(DeviceAccessoriesChanged.class, event -> {
@@ -378,9 +421,9 @@ class DeviceTests {
 	void assignBuyerStoresBuyerAndRecordsEvent() {
 		Device device = device();
 
-		device.assignBuyer(15, ACTOR);
+		device.assignBuyer(new BusinessPartnerId(15), ACTOR);
 
-		assertThat(device.getBuyerBusinessPartnerId()).isEqualTo(15);
+		assertThat(device.getBuyerBusinessPartnerId()).isEqualTo(new BusinessPartnerId(15));
 		assertThat(device.pullDomainEvents())
 			.singleElement()
 			.isInstanceOfSatisfying(DeviceBuyerAssigned.class, event -> {
@@ -392,7 +435,7 @@ class DeviceTests {
 	@Test
 	void removeBuyerClearsBuyerAndRecordsTheFormerOne() {
 		Device device = device();
-		device.assignBuyer(15, ACTOR);
+		device.assignBuyer(new BusinessPartnerId(15), ACTOR);
 		device.pullDomainEvents();
 
 		device.removeBuyer(ACTOR);
@@ -405,12 +448,11 @@ class DeviceTests {
 	}
 
 	@Test
-	void exposesNestedValuesThroughConvenienceAccessors() {
+	void exposesStateAsValueObjects() {
 		Device device = Device.reconstitute()
 			.id(7)
+			.modelId(new ModelId(3))
 			.status(status(SOLD))
-			.grade(grade(3))
-			.batteryStatus(batteryStatus(4, NOT_REPLACED))
 			.hardwareConfig(new HardwareConfig(11, 12, 13, 14))
 			.sellingDetails(new SellingDetails(LocalDate.of(2026, 3, 4), Money.of("99.90")))
 			.sellingAccessories(new SellingAccessories(true, false, true))
@@ -419,18 +461,13 @@ class DeviceTests {
 			.build();
 
 		assertThat(device.getName()).isEqualTo("#7");
-		assertThat(device.getStatusId()).isEqualTo(SOLD.ordinal() + 1);
-		assertThat(device.getGradeId()).isEqualTo(3);
-		assertThat(device.getBatteryStatusId()).isEqualTo(4);
-		assertThat(device.getModelAppleSiliconId()).isEqualTo(11);
-		assertThat(device.getModelAppleSiliconUnifiedMemoryId()).isEqualTo(12);
-		assertThat(device.getModelStorageId()).isEqualTo(13);
-		assertThat(device.getModelColorId()).isEqualTo(14);
-		assertThat(device.getSellingDate()).isEqualTo(LocalDate.of(2026, 3, 4));
-		assertThat(device.getSellingPrice()).isEqualTo(Money.of("99.90"));
-		assertThat(device.getSellingAccessoryOriginalPackaging()).isTrue();
-		assertThat(device.getBatteryMaximumCapacity()).isEqualTo(88);
-		assertThat(device.getBatteryCycleCount()).isEqualTo(321);
+		assertThat(device.getDeviceId()).isEqualTo(new DeviceId(7));
+		assertThat(device.getModelId()).isEqualTo(new ModelId(3));
+		assertThat(device.hasStatus(SOLD.ordinal() + 1)).isTrue();
+		assertThat(device.getHardwareConfig()).isEqualTo(new HardwareConfig(11, 12, 13, 14));
+		assertThat(device.getSellingDetails()).isEqualTo(new SellingDetails(LocalDate.of(2026, 3, 4), Money.of("99.90")));
+		assertThat(device.getSellingAccessories()).isEqualTo(new SellingAccessories(true, false, true));
+		assertThat(device.getBatteryHealth()).isEqualTo(new BatteryHealth(88, 321));
 		assertThat(device.hasInvoiceNumber()).isTrue();
 	}
 
@@ -438,14 +475,13 @@ class DeviceTests {
 	void reconstitutedDeviceWithoutOptionalPartsUsesEmptyDefaults() {
 		Device device = Device.reconstitute().id(7).build();
 
-		assertThat(device.getStatusId()).isNull();
-		assertThat(device.getGradeId()).isNull();
-		assertThat(device.getBatteryStatusId()).isNull();
-		assertThat(device.getModelColorId()).isNull();
-		assertThat(device.getSellingDate()).isNull();
-		assertThat(device.getSellingPrice()).isNull();
-		assertThat(device.getSellingAccessoryCharger()).isNull();
-		assertThat(device.getBatteryCycleCount()).isNull();
+		assertThat(device.getStatus()).isNull();
+		assertThat(device.getGrade()).isNull();
+		assertThat(device.getBatteryStatus()).isNull();
+		assertThat(device.getHardwareConfig()).isEqualTo(HardwareConfig.none());
+		assertThat(device.getSellingDetails()).isEqualTo(SellingDetails.none());
+		assertThat(device.getSellingAccessories()).isEqualTo(SellingAccessories.none());
+		assertThat(device.getBatteryHealth()).isEqualTo(new BatteryHealth(null, null));
 		assertThat(device.getDefectConfirmation()).isEqualTo(DefectConfirmation.UNKNOWN);
 		assertThat(device.hasInvoiceNumber()).isFalse();
 		assertThat(device.hasStatus(1)).isFalse();

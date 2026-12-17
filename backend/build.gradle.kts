@@ -12,6 +12,9 @@ plugins {
     alias(libs.plugins.plantuml)
 }
 
+val isMacOsOnAppleSilicon = System.getProperty("os.name").lowercase().contains("mac") &&
+    System.getProperty("os.arch") in setOf("aarch64", "arm64")
+
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-actuator")
     implementation("org.springframework.boot:spring-boot-starter-cache")
@@ -34,7 +37,9 @@ dependencies {
     annotationProcessor("org.hibernate.orm:hibernate-processor")
     developmentOnly("org.springframework.boot:spring-boot-devtools")
     developmentOnly("org.springframework.boot:spring-boot-docker-compose")
-    developmentOnly("io.netty:netty-resolver-dns-native-macos::osx-aarch_64")
+    if (isMacOsOnAppleSilicon) {
+        developmentOnly("io.netty:netty-resolver-dns-native-macos::osx-aarch_64")
+    }
     runtimeOnly("com.mysql:mysql-connector-j")
     developmentOnly("org.springframework.ai:spring-ai-spring-boot-docker-compose")
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
@@ -91,6 +96,8 @@ val copyFrontendAssets = tasks.register<Copy>("copyFrontendAssets") {
 
     from(project(":frontend").projectDir.resolve("dist/browser"))
     into(layout.buildDirectory.dir("resources/main/static"))
+
+    mustRunAfter(":frontend:npmBuild")
 }
 
 // Hooks the asset copy directly into Gradle's native compilation flow
@@ -193,13 +200,6 @@ plantuml {
             sourceFile = project.file("${project.layout.buildDirectory.get()}/spring-modulith-docs/components.puml")
         }
     }
-}
-
-tasks.register("generate") {
-    group = "openapi"
-    description = "Generates all TypeScript API clients."
-
-    dependsOn(apiClientsTasks)
 }
 
 val generateSpringModulithPuml = tasks.register<JavaExec>("generateSpringModulithPuml") {

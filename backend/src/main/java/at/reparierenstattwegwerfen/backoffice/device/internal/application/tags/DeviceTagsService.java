@@ -5,6 +5,8 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepos
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.*;
 import at.reparierenstattwegwerfen.backoffice.model.ModelApi;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.ModelId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
@@ -30,7 +32,7 @@ public class DeviceTagsService implements DeviceTagsUseCase {
 	@Transactional
 	@Override
 	public void addTagToDevice(Integer deviceId, Integer newDeviceTagId, Actor actor) {
-		Device device = deviceRepository.getById(deviceId);
+		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 		DeviceTag tag = deviceTagRepository.getById(newDeviceTagId);
 
 		DeviceTagAssignment assignment = DeviceTagAssignment.assign(device.getId(), tag.getId(), actor);
@@ -54,7 +56,7 @@ public class DeviceTagsService implements DeviceTagsUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public List<NamedIdRef> getRemainingTagsForDevice(Integer deviceId) {
-		Integer deviceModelId = deviceRepository.getById(deviceId).getModelId();
+		ModelId deviceModelId = deviceRepository.getById(DeviceId.of(deviceId)).getModelId();
 		Integer deviceModelSeriesId = modelApi.getModelSeries(deviceModelId).getId();
 
 		return deviceTagRepository.findAllRemainingForDevice(deviceId, deviceModelSeriesId)

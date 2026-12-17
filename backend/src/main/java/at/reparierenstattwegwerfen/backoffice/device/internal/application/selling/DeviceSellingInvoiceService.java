@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.accounting.AccountingApi;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceSold;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.modulith.events.ApplicationModuleListener;
@@ -25,12 +26,12 @@ public class DeviceSellingInvoiceService implements DeviceSellingInvoiceUseCase 
 	@Transactional(readOnly = true)
 	@Override
 	public Integer getDeviceSellingInvoiceNumber(Integer deviceId) {
-		return deviceRepository.getById(deviceId).getInvoiceNumber();
+		return deviceRepository.getById(DeviceId.of(deviceId)).getInvoiceNumber();
 	}
 
 	@ApplicationModuleListener
 	public void assignInvoiceNumber(DeviceSold event) {
-		Device device = deviceRepository.getById(event.getDeviceId());
+		Device device = deviceRepository.getById(DeviceId.of(event.getDeviceId()));
 
 		if (!device.hasInvoiceNumber()) {
 			device.assignInvoiceNumber(accountingApi.requestNextInvoiceNumber());

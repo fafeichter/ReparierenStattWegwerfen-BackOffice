@@ -10,7 +10,7 @@ import lombok.Builder;
 public final class BusinessPartnerPerson extends BusinessPartner {
 
 	@Builder(builderMethodName = "reconstitute")
-	private BusinessPartnerPerson(Integer id, String firstName, String lastName, String telephone, String email,
+	private BusinessPartnerPerson(Integer id, String firstName, String lastName, PhoneNumber telephone, EmailAddress email,
 								  boolean scammer, BusinessPartnerAddress address) {
 		super(id, firstName, lastName, telephone, email, scammer, address);
 	}
