@@ -156,18 +156,6 @@ within IntelliJ IDEA.
 
 ### Environment Configuration
 
-The local MySQL and Keycloak containers in `compose.yaml` read their versions and credentials from the committed
-`.env` file in the root directory. It only contains local development defaults, which work out of the box:
-
-| Variable                                                                    | Purpose                                         |
-|-----------------------------------------------------------------------------|-------------------------------------------------|
-| `TIMEZONE`                                                                  | Time zone of the containers                     |
-| `MYSQL_VERSION`                                                             | MySQL image tag                                 |
-| `MYSQL_ROOT_PASSWORD`, `MYSQL_DATABASE`, `MYSQL_USER`, `MYSQL_PASSWORD`     | Application database                            |
-| `KEYCLOAK_VERSION`                                                          | Keycloak image tag                              |
-| `KEYCLOAK_ADMIN_USER`, `KEYCLOAK_ADMIN_PASSWORD`                            | Keycloak admin console (http://localhost:9000)  |
-| `KEYCLOAK_DATABASE`, `KEYCLOAK_DATABASE_USER`, `KEYCLOAK_DATABASE_PASSWORD` | Keycloak database (see `keycloak-database.sql`) |
-
 The AI features need API keys. Create a `secrets.env` file from its template and provide your keys:
 
 ```bash
@@ -178,8 +166,6 @@ cp secrets.env.example secrets.env
 OPENAI_API_KEY=<your_api_key>
 GEMINI_API_KEY=<your_api_key>
 ```
-
-`secrets.env` is git-ignored; never commit real API keys.
 
 ### Optional Dependencies
 

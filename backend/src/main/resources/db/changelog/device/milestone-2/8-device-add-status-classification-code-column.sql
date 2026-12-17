@@ -2,7 +2,7 @@
 
 --changeset fabian:8-device-add-status-classification-code-column
 ALTER TABLE device_status_classification
-    ADD COLUMN code varchar(64) NULL;
+    ADD COLUMN code varchar(64) NULL AFTER name;
 
 --changeset fabian:8-device-fill-status-classification-code-column
 UPDATE device_status_classification

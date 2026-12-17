@@ -76,35 +76,34 @@ public class OpenApiSpecsGenerator {
 			.filter(module -> !MODULES_TO_IGNORE.contains(module))
 			.toList();
 
-		Path directory = Paths.get("build/openapi");
-		Files.createDirectories(directory);
+		Path outputDirectory = Paths.get("build/openapi");
+		Files.createDirectories(outputDirectory);
 
-		try (ConfigurableApplicationContext context = SpringApplication.run(OpenApiSpecsGenerator.class, "--server.port=0")) {
+		try (ConfigurableApplicationContext context = SpringApplication.run(OpenApiSpecsGenerator.class,
+			"--server.port=0"); HttpClient client = HttpClient.newHttpClient()) {
 			int port = context.getEnvironment().getRequiredProperty("local.server.port", Integer.class);
+			for (String module : modules) {
+				HttpRequest request = HttpRequest.newBuilder(
+						UriComponentsBuilder.newInstance()
+							.scheme("http")
+							.host(InetAddress.getLoopbackAddress().getHostAddress())
+							.port(port)
+							.path(DEFAULT_API_DOCS_URL + "/" + module)
+							.build()
+							.toUri())
+					.GET()
+					.build();
 
-			try (HttpClient client = HttpClient.newHttpClient()) {
-				for (String module : modules) {
-					HttpRequest request = HttpRequest.newBuilder(
-							UriComponentsBuilder.newInstance()
-								.scheme("http")
-								.host(InetAddress.getLoopbackAddress().getHostAddress())
-								.port(port)
-								.path(DEFAULT_API_DOCS_URL + "/" + module)
-								.build()
-								.toUri())
-						.GET()
-						.build();
-
-					HttpResponse<byte[]> response = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
-					if (response.statusCode() != HttpStatus.OK.value()) {
-						throw new IllegalStateException(
-							"OpenAPI spec for module " + module + " returned HTTP " + response.statusCode()
-						);
-					}
-
-					Files.write(directory.resolve(module + ".json"), response.body());
+				HttpResponse<byte[]> openApiSpecsResponse = client.send(request, HttpResponse.BodyHandlers.ofByteArray());
+				if (openApiSpecsResponse.statusCode() != HttpStatus.OK.value()) {
+					throw new IllegalStateException(
+						"OpenAPI spec for module " + module + " returned HTTP " + openApiSpecsResponse.statusCode()
+					);
 				}
+
+				Files.write(outputDirectory.resolve(module + ".json"), openApiSpecsResponse.body());
 			}
+
 		}
 
 		System.exit(0);

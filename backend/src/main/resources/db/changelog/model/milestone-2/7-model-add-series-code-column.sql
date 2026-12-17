@@ -2,7 +2,7 @@
 
 --changeset fabian:7-model-add-series-code-column
 ALTER TABLE model_series
-    ADD COLUMN code varchar(64) NULL;
+    ADD COLUMN code varchar(64) NULL AFTER name;
 
 --changeset fabian:7-model-fill-series-code-column
 UPDATE model_series

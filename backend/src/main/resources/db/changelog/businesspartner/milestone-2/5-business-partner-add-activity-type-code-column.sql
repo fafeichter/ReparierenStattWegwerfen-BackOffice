@@ -2,7 +2,7 @@
 
 --changeset fabian:5-business-partner-add-activity-type-code-column
 ALTER TABLE business_partner_activity_type
-    ADD COLUMN code varchar(64) NULL;
+    ADD COLUMN code varchar(64) NULL AFTER name;
 
 --changeset fabian:5-business-partner-fill-activity-type-code-column
 UPDATE business_partner_activity_type

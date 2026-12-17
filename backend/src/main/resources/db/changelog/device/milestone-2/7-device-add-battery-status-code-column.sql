@@ -2,7 +2,7 @@
 
 --changeset fabian:7-device-add-battery-status-code-column
 ALTER TABLE device_battery_status
-    ADD COLUMN code varchar(64) NULL;
+    ADD COLUMN code varchar(64) NULL AFTER name;
 
 --changeset fabian:7-device-fill-battery-status-code-column
 UPDATE device_battery_status

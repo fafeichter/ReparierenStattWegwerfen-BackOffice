@@ -1,5 +1,6 @@
 import org.openapitools.generator.gradle.plugin.tasks.GenerateTask
 import org.springframework.boot.gradle.tasks.bundling.BootBuildImage
+import org.springframework.boot.gradle.tasks.run.BootRun
 
 plugins {
     java
@@ -132,7 +133,7 @@ tasks.withType<Checkstyle>().configureEach {
     exclude { it.file.path.contains("/build/generated/") }
 }
 
-tasks.named<org.springframework.boot.gradle.tasks.run.BootRun>("bootRun") {
+tasks.named<BootRun>("bootRun") {
     jvmArgs("--enable-native-access=ALL-UNNAMED")
 }
 

@@ -2,7 +2,7 @@
 
 --changeset fabian:9-device-add-activity-type-code-column
 ALTER TABLE device_activity_type
-    ADD COLUMN code varchar(64) NULL;
+    ADD COLUMN code varchar(64) NULL AFTER name;
 
 --changeset fabian:9-device-fill-activity-type-code-column
 UPDATE device_activity_type
