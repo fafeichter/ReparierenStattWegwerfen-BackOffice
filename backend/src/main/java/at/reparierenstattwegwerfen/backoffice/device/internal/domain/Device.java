@@ -29,7 +29,7 @@ import java.util.Objects;
  * @since 12.10.2026
  */
 @Getter
-public class Device extends AggregateRoot implements NamedId {
+public final class Device extends AggregateRoot implements NamedId {
 
 	private Integer id;
 	private Integer modelId;

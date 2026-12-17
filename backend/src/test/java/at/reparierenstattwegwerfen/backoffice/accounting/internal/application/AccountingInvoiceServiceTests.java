@@ -22,7 +22,7 @@ class AccountingInvoiceServiceTests {
 		assertThat(numbers.getCurrent().getCurrentInvoiceNumber()).isEqualTo(12);
 	}
 
-	private static class InMemoryNumbers implements AccountingInvoiceNumberRepository {
+	private static final class InMemoryNumbers implements AccountingInvoiceNumberRepository {
 
 		private AccountingInvoiceNumber stored = AccountingInvoiceNumber.reconstitute().id(1).currentInvoiceNumber(10).build();
 

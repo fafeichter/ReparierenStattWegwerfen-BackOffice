@@ -15,7 +15,7 @@ import java.util.Objects;
  * @since 29.06.2026
  */
 @Getter
-public class DeviceInstalledSparePart extends AggregateRoot {
+public final class DeviceInstalledSparePart extends AggregateRoot {
 
 	private final Integer id;
 	private final Integer deviceId;

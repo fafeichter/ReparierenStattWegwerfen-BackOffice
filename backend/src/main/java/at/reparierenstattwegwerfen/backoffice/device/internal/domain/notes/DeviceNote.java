@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
  * @since 29.06.2026
  */
 @Getter
-public class DeviceNote extends AggregateRoot implements NamedId {
+public final class DeviceNote extends AggregateRoot implements NamedId {
 
 	private final Integer id;
 	private final Integer deviceId;

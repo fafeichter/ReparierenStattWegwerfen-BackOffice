@@ -10,7 +10,7 @@ import lombok.Getter;
  * @since 15.12.2026
  */
 @Getter
-public class DeviceTagAssignment extends AggregateRoot {
+public final class DeviceTagAssignment extends AggregateRoot {
 
 	private final Integer id;
 	private final Integer deviceId;

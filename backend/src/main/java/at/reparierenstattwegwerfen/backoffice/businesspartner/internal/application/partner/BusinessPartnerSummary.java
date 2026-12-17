@@ -12,7 +12,7 @@ public sealed interface BusinessPartnerSummary
 
 	@Value
 	@Builder
-	public static class Person implements BusinessPartnerSummary {
+	class Person implements BusinessPartnerSummary {
 		Integer id;
 		String firstName;
 		String lastName;
@@ -22,7 +22,7 @@ public sealed interface BusinessPartnerSummary
 
 	@Value
 	@Builder
-	public static class Company implements BusinessPartnerSummary {
+	class Company implements BusinessPartnerSummary {
 		Integer id;
 		String name;
 		String uid;

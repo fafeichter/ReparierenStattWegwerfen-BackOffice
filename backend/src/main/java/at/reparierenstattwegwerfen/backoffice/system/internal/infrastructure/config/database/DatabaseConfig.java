@@ -17,7 +17,7 @@ import java.util.stream.Stream;
 @Configuration
 public class DatabaseConfig {
 
-	private final static String VALIDATOR_BEAN_NAME = "databaseStartupValidator";
+	private static final String VALIDATOR_BEAN_NAME = "databaseStartupValidator";
 
 	@Bean
 	public static BeanFactoryPostProcessor databaseDependencyPostProcessor() {
