@@ -4,7 +4,6 @@ import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBuyerAssign
 import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBuyerRemoved;
 import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceSellerAssigned;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.*;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.AbstractDeviceActivityEvent;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryHealthChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.buying.DeviceBuyingDateChanged;

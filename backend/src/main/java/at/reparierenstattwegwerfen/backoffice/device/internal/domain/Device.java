@@ -15,7 +15,6 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.*;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.*;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainValidationException;
 import lombok.Builder;
 import lombok.Getter;
 

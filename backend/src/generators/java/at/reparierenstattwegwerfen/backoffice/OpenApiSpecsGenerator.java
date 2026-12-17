@@ -85,13 +85,13 @@ public class OpenApiSpecsGenerator {
 			try (HttpClient client = HttpClient.newHttpClient()) {
 				for (String module : modules) {
 					HttpRequest request = HttpRequest.newBuilder(
-						UriComponentsBuilder.newInstance()
-							.scheme("http")
-							.host(InetAddress.getLoopbackAddress().getHostAddress())
-							.port(port)
-							.path(DEFAULT_API_DOCS_URL + "/" + module)
-							.build()
-							.toUri())
+							UriComponentsBuilder.newInstance()
+								.scheme("http")
+								.host(InetAddress.getLoopbackAddress().getHostAddress())
+								.port(port)
+								.path(DEFAULT_API_DOCS_URL + "/" + module)
+								.build()
+								.toUri())
 						.GET()
 						.build();
 
