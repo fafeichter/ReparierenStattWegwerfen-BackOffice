@@ -22,10 +22,10 @@ class DeviceActivityRecordingServiceTests {
 	private final DeviceActivityTypeRepository activityTypeRepository = mock(DeviceActivityTypeRepository.class);
 	private final DeviceActivityDescriber describer = new DeviceActivityDescriber(null, null, null, null, null, null,
 		null, null, null, null, null, null);
-	private final ApplicationEventPublisher events = mock(ApplicationEventPublisher.class);
+	private final ApplicationEventPublisher eventPublisher = mock(ApplicationEventPublisher.class);
 
 	private final DeviceActivityRecordingService service = new DeviceActivityRecordingService(activityRepository,
-		activityTypeRepository, describer, events);
+		activityTypeRepository, describer, eventPublisher);
 
 	@Test
 	void savesActivityAndPublishesCreatedEvent() {
@@ -47,7 +47,7 @@ class DeviceActivityRecordingServiceTests {
 		assertThat(activity.getValue().getDate()).isEqualTo(event.getOccurredAt());
 
 		ArgumentCaptor<DeviceActivityCreated> published = ArgumentCaptor.forClass(DeviceActivityCreated.class);
-		verify(events).publishEvent(published.capture());
+		verify(eventPublisher).publishEvent(published.capture());
 		assertThat(published.getValue().getDeviceActivityId()).isEqualTo(99);
 	}
 }

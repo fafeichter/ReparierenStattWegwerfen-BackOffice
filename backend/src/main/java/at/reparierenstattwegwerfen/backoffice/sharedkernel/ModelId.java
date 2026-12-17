@@ -1,5 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.sharedkernel;
 
+import org.jspecify.annotations.NonNull;
+
 import java.util.Objects;
 
 /**
@@ -9,8 +11,8 @@ import java.util.Objects;
 public record ModelId(int value) {
 
 	public ModelId {
-		if (value <= 0) {
-			throw new DomainValidationException("ModelId must be positive but was " + value);
+		if (value <= 1) {
+			throw new DomainValidationException("ModelId must be greater than 1 but was " + value);
 		}
 	}
 
@@ -27,7 +29,7 @@ public record ModelId(int value) {
 	}
 
 	@Override
-	public String toString() {
+	public @NonNull String toString() {
 		return String.valueOf(value);
 	}
 }

@@ -20,13 +20,13 @@ import static org.mockito.Mockito.*;
 class BusinessPartnerServiceTests {
 
 	private final BusinessPartnerRepository repository = mock(BusinessPartnerRepository.class);
-	private final ApplicationEventPublisher events = mock(ApplicationEventPublisher.class);
+	private final ApplicationEventPublisher eventPublisher = mock(ApplicationEventPublisher.class);
 	private BusinessPartnerService service;
 	private BusinessPartnerPerson person;
 
 	@BeforeEach
 	void setUp() {
-		service = new BusinessPartnerService(repository, new BusinessPartnerDetailsMapper(), new DomainEventPublisher(events));
+		service = new BusinessPartnerService(repository, new BusinessPartnerDetailsMapper(), new DomainEventPublisher(eventPublisher));
 		person = BusinessPartnerPerson.reconstitute().id(5).firstName("Max").lastName("Mustermann").build();
 		when(repository.getById(new BusinessPartnerId(5))).thenReturn(person);
 		when(repository.save(person)).thenReturn(person);
@@ -36,10 +36,10 @@ class BusinessPartnerServiceTests {
 	void markAsScammerSavesThenPublishesEvent() {
 		service.markAsScammer(5, Actor.of("tester"));
 
-		InOrder order = inOrder(repository, events);
+		InOrder order = inOrder(repository, eventPublisher);
 		order.verify(repository).save(person);
 		ArgumentCaptor<Object> event = ArgumentCaptor.forClass(Object.class);
-		order.verify(events).publishEvent(event.capture());
+		order.verify(eventPublisher).publishEvent(event.capture());
 		assertThat(person.isScammer()).isTrue();
 		assertThat(event.getValue()).isInstanceOf(BusinessPartnerMarkedAsScammer.class);
 	}
@@ -48,10 +48,10 @@ class BusinessPartnerServiceTests {
 	void unmarkAsScammerSavesThenPublishesEvent() {
 		service.unmarkAsScammer(5, Actor.of("tester"));
 
-		InOrder order = inOrder(repository, events);
+		InOrder order = inOrder(repository, eventPublisher);
 		order.verify(repository).save(person);
 		ArgumentCaptor<Object> event = ArgumentCaptor.forClass(Object.class);
-		order.verify(events).publishEvent(event.capture());
+		order.verify(eventPublisher).publishEvent(event.capture());
 		assertThat(person.isScammer()).isFalse();
 		assertThat(event.getValue()).isInstanceOf(BusinessPartnerUnmarkedAsScammer.class);
 	}

@@ -30,12 +30,12 @@ class BusinessPartnerCreationServiceTests {
 
 	private final BusinessPartnerRepository repository = mock(BusinessPartnerRepository.class);
 	private final BusinessPartnerAddressCountryRepository countryRepository = mock(BusinessPartnerAddressCountryRepository.class);
-	private final ApplicationEventPublisher events = mock(ApplicationEventPublisher.class);
+	private final ApplicationEventPublisher eventPublisher = mock(ApplicationEventPublisher.class);
 	private BusinessPartnerCreationService service;
 
 	@BeforeEach
 	void setUp() {
-		service = new BusinessPartnerCreationService(repository, countryRepository, new DomainEventPublisher(events));
+		service = new BusinessPartnerCreationService(repository, countryRepository, new DomainEventPublisher(eventPublisher));
 		BusinessPartnerAddressCountry austria = BusinessPartnerAddressCountry.builder().id(1).name("Austria").code("AT").build();
 		when(countryRepository.getById(1)).thenReturn(austria);
 		when(repository.save(any(BusinessPartner.class))).thenAnswer(invocation -> persisted(invocation.getArgument(0)));
@@ -65,7 +65,7 @@ class BusinessPartnerCreationServiceTests {
 
 	private List<Object> publishedEvents() {
 		ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
-		verify(events, org.mockito.Mockito.atLeast(0)).publishEvent(captor.capture());
+		verify(eventPublisher, org.mockito.Mockito.atLeast(0)).publishEvent(captor.capture());
 		return captor.getAllValues();
 	}
 

@@ -46,7 +46,7 @@ public class DeviceActivityRecordingService {
 	private final DeviceActivityRepository deviceActivityRepository;
 	private final DeviceActivityTypeRepository deviceActivityTypeRepository;
 	private final DeviceActivityDescriber describer;
-	private final ApplicationEventPublisher events;
+	private final ApplicationEventPublisher applicationEventPublisher;
 
 	@DeviceActivityListener
 	public void on(DeviceCreated event) {
@@ -209,6 +209,6 @@ public class DeviceActivityRecordingService {
 		DeviceActivityCreated deviceActivityCreatedEvent = DeviceActivityCreated.builder()
 			.deviceActivityId(deviceActivityId)
 			.build();
-		events.publishEvent(deviceActivityCreatedEvent);
+		applicationEventPublisher.publishEvent(deviceActivityCreatedEvent);
 	}
 }

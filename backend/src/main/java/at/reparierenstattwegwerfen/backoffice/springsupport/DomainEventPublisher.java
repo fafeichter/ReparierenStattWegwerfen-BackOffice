@@ -14,17 +14,17 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class DomainEventPublisher {
 
-	private final ApplicationEventPublisher events;
+	private final ApplicationEventPublisher applicationEventPublisher;
 
 	public void publishEventsOf(AggregateRoot aggregate) {
-		aggregate.pullDomainEvents().forEach(events::publishEvent);
+		aggregate.pullDomainEvents().forEach(applicationEventPublisher::publishEvent);
 	}
 
 	public void publishEventsOf(AggregateRoot aggregate, Integer persistedId) {
-		aggregate.pullDomainEvents(persistedId).forEach(events::publishEvent);
+		aggregate.pullDomainEvents(persistedId).forEach(applicationEventPublisher::publishEvent);
 	}
 
 	public void publish(DomainEvent event) {
-		events.publishEvent(event);
+		applicationEventPublisher.publishEvent(event);
 	}
 }

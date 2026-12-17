@@ -28,7 +28,7 @@ public class BusinessPartnerActivityService implements BusinessPartnerActivityUs
 	private final BusinessPartnerActivityRepository businessPartnerActivityRepository;
 	private final BusinessPartnerActivityTypeRepository businessPartnerActivityTypeRepository;
 	private final BusinessPartnerRepository businessPartnerRepository;
-	private final ApplicationEventPublisher events;
+	private final ApplicationEventPublisher applicationEventPublisher;
 
 	@BusinessPartnerActivityListener
 	public void on(BusinessPartnerCreated event) {
@@ -110,7 +110,7 @@ public class BusinessPartnerActivityService implements BusinessPartnerActivityUs
 		BusinessPartnerActivityCreated businessPartnerActivityCreatedEvent = BusinessPartnerActivityCreated.builder()
 			.businessPartnerActivityId(businessPartnerActivityId)
 			.build();
-		events.publishEvent(businessPartnerActivityCreatedEvent);
+		applicationEventPublisher.publishEvent(businessPartnerActivityCreatedEvent);
 	}
 
 	private BusinessPartnerActivityDetails toDetails(BusinessPartnerActivity activity) {
