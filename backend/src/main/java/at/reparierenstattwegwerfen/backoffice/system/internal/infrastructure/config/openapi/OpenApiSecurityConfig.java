@@ -7,6 +7,9 @@ import org.springframework.core.annotation.Order;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 
+import static org.springdoc.core.utils.Constants.ALL_PATTERN;
+import static org.springdoc.core.utils.Constants.DEFAULT_API_DOCS_URL;
+
 /**
  * @author Fabian Feichter
  * @since 12.12.2026
@@ -20,8 +23,8 @@ public class OpenApiSecurityConfig {
 	public SecurityFilterChain openApiFilterChain(HttpSecurity http) {
 		return http
 			.securityMatcher(
-				"/v3/api-docs",
-				"/v3/api-docs/**")
+				DEFAULT_API_DOCS_URL,
+				DEFAULT_API_DOCS_URL + ALL_PATTERN)
 			.authorizeHttpRequests(auth -> auth
 				.anyRequest()
 				.permitAll())

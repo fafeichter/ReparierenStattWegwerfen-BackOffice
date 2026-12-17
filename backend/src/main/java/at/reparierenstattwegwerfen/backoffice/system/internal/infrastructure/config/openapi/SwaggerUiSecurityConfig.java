@@ -7,6 +7,8 @@ import org.springframework.core.annotation.Order;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 
+import static org.springdoc.core.utils.Constants.*;
+
 /**
  * @author Fabian Feichter
  * @since 12.12.2026
@@ -20,8 +22,8 @@ public class SwaggerUiSecurityConfig {
 	public SecurityFilterChain swaggerFilterChain(HttpSecurity http) {
 		return http
 			.securityMatcher(
-				"/swagger-ui.html",
-				"/swagger-ui/**")
+				DEFAULT_SWAGGER_UI_PATH,
+				SWAGGER_UI_PREFIX + ALL_PATTERN)
 			.authorizeHttpRequests(auth -> auth
 				.anyRequest()
 				.permitAll())

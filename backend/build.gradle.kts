@@ -58,6 +58,14 @@ dependencies {
     testAnnotationProcessor("org.projectlombok:lombok")
 }
 
+val generators = sourceSets.create("generators") {
+    compileClasspath += sourceSets.main.get().output + sourceSets.test.get().output
+    runtimeClasspath += sourceSets.main.get().output + sourceSets.test.get().output
+}
+
+configurations[generators.implementationConfigurationName].extendsFrom(configurations.testImplementation.get())
+configurations[generators.runtimeOnlyConfigurationName].extendsFrom(configurations.testRuntimeOnly.get())
+
 dependencyManagement {
     imports {
         mavenBom("org.springframework.ai:spring-ai-bom:${libs.versions.spring.ai.get()}")
@@ -126,7 +134,7 @@ val generateOpenApiSpecs = tasks.register<JavaExec>("generateOpenApiSpecs") {
     group = "openapi"
     description = "Generates OpenAPI JSON definitions"
 
-    classpath = sourceSets["test"].runtimeClasspath
+    classpath = generators.runtimeClasspath
     mainClass = "at.reparierenstattwegwerfen.backoffice.OpenApiSpecsGenerator"
 
     outputs.files(
@@ -198,7 +206,7 @@ val generateSpringModulithPuml = tasks.register<JavaExec>("generateSpringModulit
     group = "documentation"
     description = "Generates the Spring Modulith PlantUML files."
 
-    classpath = sourceSets["test"].runtimeClasspath
+    classpath = generators.runtimeClasspath
     mainClass = "at.reparierenstattwegwerfen.backoffice.ModulithDocumentationGenerator"
 
     outputs.dir(layout.buildDirectory.dir("spring-modulith-docs"))
