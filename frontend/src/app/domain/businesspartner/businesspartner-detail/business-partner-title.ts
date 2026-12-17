@@ -4,7 +4,7 @@ import { map, Observable, shareReplay } from 'rxjs';
 import {
   BusinessPartnerCompanyDetailResponse,
   BusinessPartnerControllerService,
-  BusinessPartnerDetailResponse,
+  BusinessPartnerDetailResponse
 } from '@api/businesspartner';
 import { TitleFn } from '../../../layout/route-title.service';
 

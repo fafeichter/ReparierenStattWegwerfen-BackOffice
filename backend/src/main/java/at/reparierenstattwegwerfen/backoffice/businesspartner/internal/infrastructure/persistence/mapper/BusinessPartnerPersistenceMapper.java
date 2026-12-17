@@ -1,10 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.mapper;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartner;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerCompany;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerPerson;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.EmailAddress;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.PhoneNumber;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.*;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.entity.BusinessPartnerCompanyEntity;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.entity.BusinessPartnerEntity;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.entity.BusinessPartnerPersonEntity;

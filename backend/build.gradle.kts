@@ -13,7 +13,7 @@ plugins {
 }
 
 val isMacOsOnAppleSilicon = System.getProperty("os.name").lowercase().contains("mac") &&
-    System.getProperty("os.arch") in setOf("aarch64", "arm64")
+        System.getProperty("os.arch") in setOf("aarch64", "arm64")
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-actuator")

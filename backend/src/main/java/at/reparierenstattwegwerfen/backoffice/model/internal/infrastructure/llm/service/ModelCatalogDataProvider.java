@@ -3,7 +3,10 @@ package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm
 import at.reparierenstattwegwerfen.backoffice.databasemetrics.LogDatabaseMetrics;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.Model;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelRepository;
-import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.*;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelAppleSiliconRepository;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelAppleSiliconUnifiedMemoryRepository;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelColorRepository;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelStorageRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.dto.ModelReferenceData;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
 import lombok.RequiredArgsConstructor;

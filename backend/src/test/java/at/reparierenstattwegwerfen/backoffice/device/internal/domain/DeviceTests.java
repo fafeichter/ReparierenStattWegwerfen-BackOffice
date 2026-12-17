@@ -15,14 +15,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.Ha
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.SerialNumber;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.*;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.AdUrl;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainEvent;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainValidationException;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.ModelId;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.*;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
@@ -81,7 +74,7 @@ class DeviceTests {
 
 		device.changeStatus(status(code), ACTOR);
 
-		return device.pullDomainEvents().get(0).getClass();
+		return device.pullDomainEvents().getFirst().getClass();
 	}
 
 	@Test
@@ -122,7 +115,7 @@ class DeviceTests {
 		assertThat(device.changeStatus(status(SOLD), ACTOR)).isTrue();
 		List<DomainEvent> events = device.pullDomainEvents();
 		assertThat(events).singleElement().isInstanceOf(DeviceSold.class);
-		DeviceStatusChanged changed = (DeviceStatusChanged) events.get(0);
+		DeviceStatusChanged changed = (DeviceStatusChanged) events.getFirst();
 		assertThat(changed.getOldStatusId()).isEqualTo(CREATED.ordinal() + 1);
 		assertThat(changed.getNewStatusId()).isEqualTo(SOLD.ordinal() + 1);
 		assertThat(device.getStatusDate()).isEqualTo(changed.getOccurredAt());
@@ -134,7 +127,7 @@ class DeviceTests {
 
 		device.changeStatus(status(ARCHIVED), ACTOR);
 
-		assertThat(device.pullDomainEvents().get(0).getClass()).isEqualTo(DeviceStatusChanged.class);
+		assertThat(device.pullDomainEvents().getFirst().getClass()).isEqualTo(DeviceStatusChanged.class);
 	}
 
 	@Test
@@ -143,7 +136,7 @@ class DeviceTests {
 
 		device.archive(status(ARCHIVED));
 
-		DeviceStatusChanged event = (DeviceStatusChanged) device.pullDomainEvents().get(0);
+		DeviceStatusChanged event = (DeviceStatusChanged) device.pullDomainEvents().getFirst();
 		assertThat(event.getActor().isSystem()).isTrue();
 		assertThat(device.hasStatus(ARCHIVED.ordinal() + 1)).isTrue();
 	}

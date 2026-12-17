@@ -12,11 +12,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.Dev
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.SerialNumber;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusRepository;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.AdUrl;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.ModelId;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.*;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

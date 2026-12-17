@@ -11,11 +11,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.Devi
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusClassification;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusRepository;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
