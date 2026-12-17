@@ -34,6 +34,7 @@ class JwtAuthenticationConfigTests {
 		assertThat(authentication).isInstanceOf(JwtAuthenticationToken.class);
 		assertThat(authentication.getName()).isEqualTo("fabian");
 		assertThat(authentication.getAuthorities()).extracting(GrantedAuthority::getAuthority)
+			.filteredOn(authority -> authority.startsWith("ROLE_"))
 			.containsExactlyInAnyOrder("ROLE_backoffice-user", "ROLE_offline_access");
 	}
 

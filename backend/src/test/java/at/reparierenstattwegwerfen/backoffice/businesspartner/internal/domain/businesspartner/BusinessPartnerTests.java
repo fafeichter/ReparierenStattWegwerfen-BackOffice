@@ -221,8 +221,7 @@ class BusinessPartnerTests {
 		assertThat(company.getTelephone()).isNull();
 		assertThat(company.getEmail()).isNull();
 		assertThat(company.getAddress()).isSameAs(address);
-		assertThat(company.pullDomainEvents(3))
-			.extracting(DomainEvent::getClass)
+		assertThat(company.pullDomainEvents(3).stream().<Class<?>>map(DomainEvent::getClass).toList())
 			.containsExactly(BusinessPartnerCreated.class, BusinessPartnerAddressChanged.class);
 	}
 

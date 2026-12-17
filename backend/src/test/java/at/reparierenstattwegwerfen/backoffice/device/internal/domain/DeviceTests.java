@@ -69,6 +69,10 @@ class DeviceTests {
 		return DeviceBatteryStatus.reconstitute().id(id).code(code).build();
 	}
 
+	private static List<Class<?>> eventTypes(List<DomainEvent> events) {
+		return events.stream().<Class<?>>map(DomainEvent::getClass).toList();
+	}
+
 	private static Class<?> eventClassAfterChangingTo(DeviceStatusCode code) {
 		Device device = Device.reconstitute().id(7).status(status(SELLER_CHANGED_MIND)).build();
 
@@ -302,7 +306,7 @@ class DeviceTests {
 		assertThat(changed).isTrue();
 		assertThat(device.getSellingDetails().getDate()).isEqualTo(LocalDate.of(2026, 5, 5));
 		assertThat(device.getSellingDetails().getPrice()).isEqualTo(Money.of("150.0"));
-		assertThat(device.pullDomainEvents()).extracting(DomainEvent::getClass).containsExactly(
+		assertThat(eventTypes(device.pullDomainEvents())).containsExactly(
 			DeviceSellingDateChanged.class, DeviceSellingPriceChanged.class, DeviceSellingDetailsChanged.class);
 	}
 
@@ -315,12 +319,12 @@ class DeviceTests {
 		boolean changed = device.changeSellingDetails(LocalDate.of(2026, 5, 5), Money.of("160.0"), ACTOR);
 
 		assertThat(changed).isTrue();
-		assertThat(device.pullDomainEvents()).extracting(DomainEvent::getClass)
+		assertThat(eventTypes(device.pullDomainEvents()))
 			.containsExactly(DeviceSellingPriceChanged.class, DeviceSellingDetailsChanged.class);
 
 		device.changeSellingDetails(LocalDate.of(2026, 6, 1), Money.of("160.0"), ACTOR);
 
-		assertThat(device.pullDomainEvents()).extracting(DomainEvent::getClass)
+		assertThat(eventTypes(device.pullDomainEvents()))
 			.containsExactly(DeviceSellingDateChanged.class, DeviceSellingDetailsChanged.class);
 	}
 
