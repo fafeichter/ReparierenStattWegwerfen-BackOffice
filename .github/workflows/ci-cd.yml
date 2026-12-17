@@ -117,7 +117,7 @@ jobs:
 
   artifact:
     name: Build and publish artifact
-    needs: [ checkstyle, test-backend, test-frontend ]
+    needs: [ code-style, test-backend, test-frontend ]
     runs-on: ubuntu-26.04
     environment: Production
     steps:
