@@ -120,27 +120,15 @@ tasks.named<org.springframework.boot.gradle.tasks.run.BootRun>("bootRun") {
     jvmArgs("--enable-native-access=ALL-UNNAMED")
 }
 
-tasks.named<Test>("test") {
-    useJUnitPlatform {
-        excludeTags("openapi")
-    }
-}
-
 val apiModules = listOf("model", "businesspartner", "device", "accounting", "sparepart", "system")
 
-val generateOpenApiSpecs = tasks.register<Test>("generateOpenApiSpecs") {
+val generateOpenApiSpecs = tasks.register<JavaExec>("generateOpenApiSpecs") {
     group = "openapi"
     description = "Generates OpenAPI JSON definitions"
 
-    testClassesDirs = sourceSets["test"].output.classesDirs
     classpath = sourceSets["test"].runtimeClasspath
+    mainClass = "at.reparierenstattwegwerfen.backoffice.OpenApiSpecsGenerator"
 
-    useJUnitPlatform {
-        includeTags("openapi")
-    }
-
-    // Declared output: Gradle re-runs if it is missing and restores it
-    // from the build cache when the test classes and classpath are unchanged.
     outputs.files(
         apiModules.map { module ->
             layout.buildDirectory.file("openapi/$module.json")
