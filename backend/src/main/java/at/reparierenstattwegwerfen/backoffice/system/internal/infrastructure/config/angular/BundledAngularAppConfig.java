@@ -1,7 +1,10 @@
 package at.reparierenstattwegwerfen.backoffice.system.internal.infrastructure.config.angular;
 
 import org.jspecify.annotations.NonNull;
+import org.springframework.aot.hint.RuntimeHints;
+import org.springframework.aot.hint.RuntimeHintsRegistrar;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.ImportRuntimeHints;
 import org.springframework.context.annotation.Profile;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
@@ -17,6 +20,7 @@ import java.io.IOException;
  */
 @Configuration
 @Profile("prod")
+@ImportRuntimeHints(BundledAngularAppConfig.Registrar.class)
 public class BundledAngularAppConfig implements WebMvcConfigurer {
 
 	public static final String FRONTEND_LOCATION = "/static";
@@ -39,5 +43,12 @@ public class BundledAngularAppConfig implements WebMvcConfigurer {
 						new ClassPathResource(STATIC_INDEX_HTML);
 				}
 			});
+	}
+
+	static class Registrar implements RuntimeHintsRegistrar {
+		@Override
+		public void registerHints(RuntimeHints hints, ClassLoader classLoader) {
+			hints.resources().registerPattern("static/**");
+		}
 	}
 }
