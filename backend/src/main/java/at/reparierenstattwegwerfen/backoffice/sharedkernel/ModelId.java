@@ -11,8 +11,8 @@ import java.util.Objects;
 public record ModelId(int value) {
 
 	public ModelId {
-		if (value <= 1) {
-			throw new DomainValidationException("ModelId must be greater than 1 but was " + value);
+		if (value < 1) {
+			throw new DomainValidationException("ModelId must be greater or equal than 1 but was " + value);
 		}
 	}
 

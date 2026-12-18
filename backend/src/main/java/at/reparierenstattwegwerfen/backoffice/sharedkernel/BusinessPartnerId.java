@@ -11,8 +11,8 @@ import java.util.Objects;
 public record BusinessPartnerId(int value) {
 
 	public BusinessPartnerId {
-		if (value <= 1) {
-			throw new DomainValidationException("BusinessPartnerId must be greater than 1 but was " + value);
+		if (value < 1) {
+			throw new DomainValidationException("BusinessPartnerId must be greater or equal than 1 but was " + value);
 		}
 	}
 

@@ -11,8 +11,8 @@ import java.util.Objects;
 public record DeviceId(int value) {
 
 	public DeviceId {
-		if (value <= 1) {
-			throw new DomainValidationException("DeviceId must be greater than 1 but was " + value);
+		if (value < 1) {
+			throw new DomainValidationException("DeviceId must be greater or equal than 1 but was " + value);
 		}
 	}
 
