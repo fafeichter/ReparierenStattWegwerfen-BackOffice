@@ -17,7 +17,7 @@ import java.time.LocalDate;
  */
 @Value
 @Builder
-public class DeviceRegistration {
+public class DeviceCreation {
 	Actor actor;
 	ModelId modelId;
 	LocalDate buyingDate;

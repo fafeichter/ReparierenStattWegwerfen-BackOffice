@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainValidationException;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import org.junit.jupiter.api.Test;
@@ -18,7 +19,7 @@ class DeviceInstalledSparePartTests {
 
 	@Test
 	void installRecordsAddedEventWithPersistedId() {
-		DeviceInstalledSparePart sparePart = DeviceInstalledSparePart.install(5, 9, Money.of("12.5"), ACTOR);
+		DeviceInstalledSparePart sparePart = DeviceInstalledSparePart.install(new DeviceId(5), 9, Money.of("12.5"), ACTOR);
 
 		assertThat(sparePart.pullDomainEvents(33)).singleElement().isInstanceOfSatisfying(DeviceSparePartAdded.class,
 			event -> {
@@ -29,16 +30,16 @@ class DeviceInstalledSparePartTests {
 
 	@Test
 	void installRejectsMissingOrNegativePrice() {
-		assertThatThrownBy(() -> DeviceInstalledSparePart.install(5, 9, null, ACTOR))
+		assertThatThrownBy(() -> DeviceInstalledSparePart.install(new DeviceId(5), 9, null, ACTOR))
 			.isInstanceOf(NullPointerException.class);
-		assertThatThrownBy(() -> DeviceInstalledSparePart.install(5, 9, Money.of("-0.01"), ACTOR))
+		assertThatThrownBy(() -> DeviceInstalledSparePart.install(new DeviceId(5), 9, Money.of("-0.01"), ACTOR))
 			.isInstanceOf(DomainValidationException.class);
 	}
 
 	@Test
 	void removeRecordsDeletedEventWithExactPrice() {
 		DeviceInstalledSparePart sparePart = DeviceInstalledSparePart.reconstitute()
-			.id(4).deviceId(5).sparePartId(9).priceNet(Money.of("19.99")).build();
+			.id(4).deviceId(new DeviceId(5)).sparePartId(9).priceNet(Money.of("19.99")).build();
 
 		sparePart.remove("Display", ACTOR);
 

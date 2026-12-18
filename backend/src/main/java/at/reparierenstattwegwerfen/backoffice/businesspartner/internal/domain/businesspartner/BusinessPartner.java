@@ -5,6 +5,8 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.AggregateRoot;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 /**
@@ -12,28 +14,18 @@ import lombok.Getter;
  * @since 15.12.2026
  */
 @Getter
+@AllArgsConstructor(access = AccessLevel.PROTECTED)
 public abstract sealed class BusinessPartner extends AggregateRoot implements NamedId permits BusinessPartnerPerson, BusinessPartnerCompany {
 
 	public static final BusinessPartnerId AS_GOOD_AS_NEW_ID = new BusinessPartnerId(1);
 
 	private final Integer id;
-	private final PhoneNumber telephone;
-	private final EmailAddress email;
 	private String firstName;
 	private String lastName;
+	private final PhoneNumber telephone;
+	private final EmailAddress email;
 	private boolean scammer;
 	private BusinessPartnerAddress address;
-
-	protected BusinessPartner(Integer id, String firstName, String lastName, PhoneNumber telephone, EmailAddress email,
-							  boolean scammer, BusinessPartnerAddress address) {
-		this.id = id;
-		this.firstName = firstName;
-		this.lastName = lastName;
-		this.telephone = telephone;
-		this.email = email;
-		this.scammer = scammer;
-		this.address = address;
-	}
 
 	@Override
 	public abstract String getName();

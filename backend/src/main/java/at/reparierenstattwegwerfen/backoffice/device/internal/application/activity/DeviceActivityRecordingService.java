@@ -27,6 +27,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.Devi
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagAdded;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagRemoved;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
@@ -202,7 +203,7 @@ public class DeviceActivityRecordingService {
 
 	private void record(Integer deviceId, Actor actor, LocalDateTime occurredAt, DeviceActivityTypeCode activityTypeCode, String description) {
 		DeviceActivityType deviceActivityType = deviceActivityTypeRepository.getByCode(activityTypeCode);
-		DeviceActivity devoceActivity = DeviceActivity.record(deviceId, actor, occurredAt, deviceActivityType, description);
+		DeviceActivity devoceActivity = DeviceActivity.record(DeviceId.of(deviceId), actor, occurredAt, deviceActivityType, description);
 
 		Integer deviceActivityId = deviceActivityRepository.save(devoceActivity);
 

@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -21,11 +22,11 @@ public class BusinessPartnerActivity implements NamedId {
 	private final Integer id;
 	private final String name;
 	private final String actor;
-	private final Integer businessPartnerId;
+	private final BusinessPartnerId businessPartnerId;
 	private final BusinessPartnerActivityType activityType;
 	private final LocalDateTime date;
 
-	public static BusinessPartnerActivity record(LocalDateTime date, Actor actor, Integer businessPartnerId,
+	public static BusinessPartnerActivity record(LocalDateTime date, Actor actor, BusinessPartnerId businessPartnerId,
 												 BusinessPartnerActivityType activityType, String name) {
 		return new BusinessPartnerActivity(null, name, actor.getUsername(), businessPartnerId, activityType, date);
 	}

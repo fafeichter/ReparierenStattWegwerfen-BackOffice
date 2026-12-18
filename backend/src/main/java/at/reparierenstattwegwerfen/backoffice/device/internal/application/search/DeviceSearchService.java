@@ -41,16 +41,16 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 	@Override
 	public PageResult<DeviceSummary> search(PageQuery page, Boolean includeInactiveDevices) {
 		PageResult<Device> devices = deviceRepository.search(page, includeInactiveDevices);
-		List<Integer> deviceIds = devices.getContent().stream().map(Device::getId).toList();
-		Map<Integer, List<DeviceInstalledSparePart>> sparePartsByDevice = deviceInstalledSparePartRepository
+		List<DeviceId> deviceIds = devices.getContent().stream().map(Device::getDeviceId).toList();
+		Map<DeviceId, List<DeviceInstalledSparePart>> sparePartsByDevice = deviceInstalledSparePartRepository
 			.findAllByDeviceIds(deviceIds);
-		Map<Integer, LocalDateTime> lastActivityByDevice = deviceActivityRepository
+		Map<DeviceId, LocalDateTime> lastActivityByDevice = deviceActivityRepository
 			.findLastActivityDates(deviceIds);
 
 		return devices
 			.map(device -> {
 				List<DeviceInstalledSparePart> spareParts = sparePartsByDevice
-					.getOrDefault(device.getId(), List.of());
+					.getOrDefault(device.getDeviceId(), List.of());
 				DeviceEarning deviceEarning = new DeviceEarning(device, spareParts);
 
 				return DeviceSummary.builder()
@@ -61,7 +61,7 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 					.unifiedMemory(modelLookup.unifiedMemory(device))
 					.storage(modelLookup.storage(device))
 					.earning(Money.amountOrNull(deviceEarning.getEarning()))
-					.lastActivity(lastActivityByDevice.get(device.getId()))
+					.lastActivity(lastActivityByDevice.get(device.getDeviceId()))
 					.build();
 			});
 	}
@@ -199,12 +199,12 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public List<Integer> findDeviceIdsBySerialNumber(String serialNumber) {
-		return deviceRepository.findIdsBySerialNumber(serialNumber);
+		return deviceRepository.findIdsBySerialNumber(serialNumber).stream().map(DeviceId::value).toList();
 	}
 
 	@Transactional(readOnly = true)
 	@Override
 	public List<Integer> findDeviceIdsByUrl(String url) {
-		return deviceRepository.findIdsByUrl(url);
+		return deviceRepository.findIdsByUrl(url).stream().map(DeviceId::value).toList();
 	}
 }

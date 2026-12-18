@@ -2,6 +2,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.activ
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivity;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -22,7 +23,7 @@ public class DeviceActivityQueryService implements DeviceActivityUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public List<DeviceActivitySummary> getActivitiesForDevice(Integer deviceId) {
-		return deviceActivityRepository.findByDevice(deviceId)
+		return deviceActivityRepository.findByDevice(DeviceId.of(deviceId))
 			.stream()
 			.map(this::toSummary)
 			.toList();
@@ -52,7 +53,7 @@ public class DeviceActivityQueryService implements DeviceActivityUseCase {
 	private DeviceActivitySummary toSummary(DeviceActivity activity) {
 		return DeviceActivitySummary.builder()
 			.deviceActivityId(activity.getId())
-			.deviceId(activity.getDeviceId())
+			.deviceId(activity.getDeviceId().value())
 			.action(activity.getActivityType().getName())
 			.value(activity.getName())
 			.actor(activity.getActor())
@@ -62,7 +63,7 @@ public class DeviceActivityQueryService implements DeviceActivityUseCase {
 
 	private DeviceLastActivitySummary toLastActivitySummary(DeviceActivity activity) {
 		return DeviceLastActivitySummary.builder()
-			.deviceId(activity.getDeviceId())
+			.deviceId(activity.getDeviceId().value())
 			.action(activity.getActivityType().getName())
 			.actor(activity.getActor())
 			.date(activity.getDate())

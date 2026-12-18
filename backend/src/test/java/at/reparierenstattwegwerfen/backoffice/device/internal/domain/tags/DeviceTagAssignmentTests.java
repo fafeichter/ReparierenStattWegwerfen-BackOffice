@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -15,16 +16,16 @@ class DeviceTagAssignmentTests {
 
 	@Test
 	void assignCreatesUnsavedAssignmentForDeviceAndTag() {
-		DeviceTagAssignment assignment = DeviceTagAssignment.assign(7, 5, ACTOR);
+		DeviceTagAssignment assignment = DeviceTagAssignment.assign(new DeviceId(7), 5, ACTOR);
 
 		assertThat(assignment.getId()).isNull();
-		assertThat(assignment.getDeviceId()).isEqualTo(7);
+		assertThat(assignment.getDeviceId()).isEqualTo(new DeviceId(7));
 		assertThat(assignment.getTagId()).isEqualTo(5);
 	}
 
 	@Test
 	void assignRecordsTagAddedEvent() {
-		DeviceTagAssignment assignment = DeviceTagAssignment.assign(7, 5, ACTOR);
+		DeviceTagAssignment assignment = DeviceTagAssignment.assign(new DeviceId(7), 5, ACTOR);
 
 		assertThat(assignment.pullDomainEvents())
 			.singleElement()
@@ -37,7 +38,7 @@ class DeviceTagAssignmentTests {
 
 	@Test
 	void reconstitutedAssignmentRecordsNoEvents() {
-		DeviceTagAssignment assignment = DeviceTagAssignment.reconstitute().id(1).deviceId(7).tagId(5).build();
+		DeviceTagAssignment assignment = DeviceTagAssignment.reconstitute().id(1).deviceId(new DeviceId(7)).tagId(5).build();
 
 		assertThat(assignment.pullDomainEvents()).isEmpty();
 	}

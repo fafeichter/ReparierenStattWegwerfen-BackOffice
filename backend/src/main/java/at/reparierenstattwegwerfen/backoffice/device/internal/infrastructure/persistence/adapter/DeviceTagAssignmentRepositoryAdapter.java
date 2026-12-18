@@ -6,6 +6,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.per
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceTagAssignmentRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceTagRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
@@ -25,13 +26,13 @@ public class DeviceTagAssignmentRepositoryAdapter implements DeviceTagAssignment
 	public void save(DeviceTagAssignment assignment) {
 		var entity = new DeviceTagAssignmentEntity();
 		entity.setId(assignment.getId());
-		entity.setDevice(deviceJpaRepository.getReferenceById(assignment.getDeviceId()));
+		entity.setDevice(deviceJpaRepository.getReferenceById(assignment.getDeviceId().value()));
 		entity.setDeviceTag(tagJpaRepository.getReferenceById(assignment.getTagId()));
 		jpaRepository.save(entity);
 	}
 
 	@Override
-	public void deleteByDeviceIdAndTagId(Integer deviceId, Integer tagId) {
-		jpaRepository.deleteByDeviceIdAndDeviceTagId(deviceId, tagId);
+	public void deleteByDeviceIdAndTagId(DeviceId deviceId, Integer tagId) {
+		jpaRepository.deleteByDeviceIdAndDeviceTagId(deviceId.value(), tagId);
 	}
 }

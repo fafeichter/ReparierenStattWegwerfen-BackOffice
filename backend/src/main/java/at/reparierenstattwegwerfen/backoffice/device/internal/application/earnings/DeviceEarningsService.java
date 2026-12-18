@@ -29,7 +29,7 @@ public class DeviceEarningsService implements DeviceEarningsUseCase {
 	@Override
 	public BigDecimal getDeviceEarnings(Integer deviceId) {
 		Device device = deviceRepository.getById(DeviceId.of(deviceId));
-		List<DeviceInstalledSparePart> spareParts = deviceInstalledSparePartRepository.findAllByDeviceId(deviceId);
+		List<DeviceInstalledSparePart> spareParts = deviceInstalledSparePartRepository.findAllByDeviceId(device.getDeviceId());
 
 		return Money.amountOrNull(new DeviceEarning(device, spareParts).getEarning());
 	}

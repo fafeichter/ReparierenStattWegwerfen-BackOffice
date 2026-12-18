@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.De
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityType;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceActivityEntity;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceActivityTypeEntity;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import org.mapstruct.Mapper;
 
 /**
@@ -36,11 +37,15 @@ public interface DeviceActivityPersistenceMapper {
 			.id(entity.getId())
 			.name(entity.getName())
 			.actor(entity.getActor())
-			.deviceId(entity.getDeviceId())
+			.deviceId(DeviceId.ofNullable(entity.getDeviceId()))
 			.activityType(toDomain(entity.getActivityType()))
 			.date(entity.getDate())
 			.build();
 	}
 
 	DeviceActivityEntity toEntity(DeviceActivity domain);
+
+	default Integer deviceIdToInteger(DeviceId deviceId) {
+		return DeviceId.valueOrNull(deviceId);
+	}
 }

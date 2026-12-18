@@ -34,7 +34,7 @@ public class DeviceSparePartsService implements DeviceSparePartsUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public List<DeviceSparePartSummary> load(Integer deviceId) {
-		return deviceInstalledSparePartRepository.findAllByDeviceId(deviceId)
+		return deviceInstalledSparePartRepository.findAllByDeviceId(DeviceId.of(deviceId))
 			.stream()
 			.map(deviceSparePart -> {
 				NamedIdRef sparePart = sparePartApi.getSparePartById(deviceSparePart.getSparePartId());
@@ -51,7 +51,7 @@ public class DeviceSparePartsService implements DeviceSparePartsUseCase {
 	@Override
 	public List<NamedIdRef> getAvailableSparePartsForDevice(@NonNull Integer deviceId) {
 		Set<Integer> alreadyAddedSparePartsIds = deviceInstalledSparePartRepository
-			.findAllByDeviceId(deviceId)
+			.findAllByDeviceId(DeviceId.of(deviceId))
 			.stream()
 			.map(DeviceInstalledSparePart::getSparePartId)
 			.collect(toUnmodifiableSet());
@@ -65,7 +65,7 @@ public class DeviceSparePartsService implements DeviceSparePartsUseCase {
 	@Transactional
 	@Override
 	public void addDeviceSparePart(Integer deviceId, AddDeviceSparePartCommand command, Actor actor) {
-		DeviceInstalledSparePart sparePart = DeviceInstalledSparePart.install(deviceId, command.getSparePartId(),
+		DeviceInstalledSparePart sparePart = DeviceInstalledSparePart.install(DeviceId.of(deviceId), command.getSparePartId(),
 			Money.of(command.getPriceNetto()), actor);
 
 		Integer newDeviceSparePartId = deviceInstalledSparePartRepository.save(sparePart).getId();

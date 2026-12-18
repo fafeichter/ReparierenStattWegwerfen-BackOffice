@@ -1,5 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
+
 import java.util.List;
 
 /**
@@ -10,7 +12,7 @@ public interface DeviceTagRepository {
 
 	DeviceTag getById(Integer deviceTagId);
 
-	List<DeviceTag> findAllAddedToDevice(Integer deviceId);
+	List<DeviceTag> findAllAddedToDevice(DeviceId deviceId);
 
-	List<DeviceTag> findAllRemainingForDevice(Integer deviceId, Integer modelSeriesId);
+	List<DeviceTag> findAllRemainingForDevice(DeviceId deviceId, Integer modelSeriesId);
 }

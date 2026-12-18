@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
@@ -18,7 +19,7 @@ class DeviceNoteTests {
 	private static DeviceNote savedNote() {
 		return DeviceNote.reconstitute()
 			.id(3)
-			.deviceId(7)
+			.deviceId(new DeviceId(7))
 			.text("old text")
 			.date(LocalDateTime.of(2026, 1, 2, 3, 4))
 			.build();
@@ -26,10 +27,10 @@ class DeviceNoteTests {
 
 	@Test
 	void addCreatesUnsavedNoteWithTimestampAndNameEqualToText() {
-		DeviceNote note = DeviceNote.add(7, "Display scratched", ACTOR);
+		DeviceNote note = DeviceNote.add(new DeviceId(7), "Display scratched", ACTOR);
 
 		assertThat(note.getId()).isNull();
-		assertThat(note.getDeviceId()).isEqualTo(7);
+		assertThat(note.getDeviceId()).isEqualTo(new DeviceId(7));
 		assertThat(note.getText()).isEqualTo("Display scratched");
 		assertThat(note.getName()).isEqualTo("Display scratched");
 		assertThat(note.getDate()).isNotNull();
@@ -37,7 +38,7 @@ class DeviceNoteTests {
 
 	@Test
 	void addRecordsNoteAddedEventWithThePersistedId() {
-		DeviceNote note = DeviceNote.add(7, "Display scratched", ACTOR);
+		DeviceNote note = DeviceNote.add(new DeviceId(7), "Display scratched", ACTOR);
 
 		assertThat(note.pullDomainEvents(31))
 			.singleElement()

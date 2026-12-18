@@ -98,12 +98,12 @@ public class DeviceRepositoryAdapter implements DeviceRepository {
 	}
 
 	@Override
-	public List<Integer> findIdsBySerialNumber(String serialNumber) {
-		return jpaRepository.findDeviceIdsBySerialNumber(serialNumber);
+    public List<DeviceId> findIdsBySerialNumber(String serialNumber) {
+        return jpaRepository.findDeviceIdsBySerialNumber(serialNumber).stream().map(DeviceId::of).toList();
 	}
 
 	@Override
-	public List<Integer> findIdsByUrl(String deviceUrl) {
-		return jpaRepository.findDeviceIdsByUrl(deviceUrl);
+    public List<DeviceId> findIdsByUrl(String deviceUrl) {
+        return jpaRepository.findDeviceIdsByUrl(deviceUrl).stream().map(DeviceId::of).toList();
 	}
 }

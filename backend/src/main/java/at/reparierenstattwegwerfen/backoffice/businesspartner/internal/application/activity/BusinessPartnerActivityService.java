@@ -50,21 +50,21 @@ public class BusinessPartnerActivityService implements BusinessPartnerActivityUs
 	@BusinessPartnerActivityListener
 	public void on(DeviceSellerAssigned event) {
 		saveActivity(BusinessPartnerActivity.record(
-			event.getOccurredAt(), event.getActor(), event.getSellerBusinessPartnerId(),
+			event.getOccurredAt(), event.getActor(), BusinessPartnerId.of(event.getSellerBusinessPartnerId()),
 			activityType(ASSIGNED_AS_SELLER), "#" + event.getDeviceId()));
 	}
 
 	@BusinessPartnerActivityListener
 	public void on(DeviceBuyerAssigned event) {
 		saveActivity(BusinessPartnerActivity.record(
-			event.getOccurredAt(), event.getActor(), event.getBuyerBusinessPartnerId(),
+			event.getOccurredAt(), event.getActor(), BusinessPartnerId.of(event.getBuyerBusinessPartnerId()),
 			activityType(ASSIGNED_AS_BUYER), "#" + event.getDeviceId()));
 	}
 
 	@BusinessPartnerActivityListener
 	public void on(DeviceBuyerRemoved event) {
 		saveActivity(BusinessPartnerActivity.record(
-			event.getOccurredAt(), event.getActor(), event.getOldBuyerBusinessPartnerId(),
+			event.getOccurredAt(), event.getActor(), BusinessPartnerId.of(event.getOldBuyerBusinessPartnerId()),
 			activityType(REMOVED_AS_BUYER), "#" + event.getDeviceId()));
 	}
 
@@ -83,7 +83,7 @@ public class BusinessPartnerActivityService implements BusinessPartnerActivityUs
 	@Transactional(readOnly = true)
 	@Override
 	public List<BusinessPartnerActivityDetails> getActivitiesForBusinessPartner(Integer businessPartnerId) {
-		return businessPartnerActivityRepository.getAllByBusinessPartnerId(businessPartnerId)
+		return businessPartnerActivityRepository.getAllByBusinessPartnerId(BusinessPartnerId.of(businessPartnerId))
 			.stream()
 			.map(this::toDetails)
 			.toList();
@@ -97,7 +97,8 @@ public class BusinessPartnerActivityService implements BusinessPartnerActivityUs
 
 	private void record(AbstractBusinessPartnerEvent event, BusinessPartnerActivityTypeCode activityTypeCode, String name) {
 		saveActivity(BusinessPartnerActivity.record(
-			event.getOccurredAt(), event.getActor(), event.getBusinessPartnerId(), activityType(activityTypeCode), name));
+			event.getOccurredAt(), event.getActor(), BusinessPartnerId.of(event.getBusinessPartnerId()),
+			activityType(activityTypeCode), name));
 	}
 
 	private BusinessPartnerActivityType activityType(BusinessPartnerActivityTypeCode activityTypeCode) {
@@ -116,7 +117,7 @@ public class BusinessPartnerActivityService implements BusinessPartnerActivityUs
 	private BusinessPartnerActivityDetails toDetails(BusinessPartnerActivity activity) {
 		return BusinessPartnerActivityDetails.builder()
 			.businessPartnerActivityId(activity.getId())
-			.businessPartnerId(activity.getBusinessPartnerId())
+			.businessPartnerId(activity.getBusinessPartnerId().value())
 			.action(activity.getActivityType().getName())
 			.value(activity.getName())
 			.actor(activity.getActor())

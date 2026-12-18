@@ -32,7 +32,7 @@ public interface DeviceRepository {
 
 	PageResult<Device> search(PageQuery page, Boolean includeInactiveDevices);
 
-	List<Integer> findIdsBySerialNumber(String serialNumber);
+	List<DeviceId> findIdsBySerialNumber(String serialNumber);
 
-	List<Integer> findIdsByUrl(String deviceUrl);
+	List<DeviceId> findIdsByUrl(String deviceUrl);
 }

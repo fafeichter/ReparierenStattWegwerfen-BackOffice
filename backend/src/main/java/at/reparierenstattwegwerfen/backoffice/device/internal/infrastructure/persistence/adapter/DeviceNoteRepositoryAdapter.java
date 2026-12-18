@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes.Devic
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes.DeviceNoteRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.mapper.DeviceNotePersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceNoteRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
@@ -38,8 +39,8 @@ public class DeviceNoteRepositoryAdapter implements DeviceNoteRepository {
 	}
 
 	@Override
-	public List<DeviceNote> findAllByDeviceId(Integer deviceId) {
-		return jpaRepository.getDeviceNotesForDevice(deviceId)
+	public List<DeviceNote> findAllByDeviceId(DeviceId deviceId) {
+		return jpaRepository.getDeviceNotesForDevice(deviceId.value())
 			.stream()
 			.map(mapper::toDomain)
 			.toList();

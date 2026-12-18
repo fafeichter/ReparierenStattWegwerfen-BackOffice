@@ -2,6 +2,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.pe
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceInstalledSparePart;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceInstalledSparePartEntity;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -22,7 +23,7 @@ public interface DeviceInstalledSparePartPersistenceMapper {
 
 		return DeviceInstalledSparePart.reconstitute()
 			.id(entity.getId())
-			.deviceId(entity.getDeviceId())
+			.deviceId(DeviceId.ofNullable(entity.getDeviceId()))
 			.sparePartId(entity.getSparePartId())
 			.priceNet(Money.ofNullable(entity.getPriceNetto()).orElse(null))
 			.date(entity.getDate())
@@ -34,5 +35,9 @@ public interface DeviceInstalledSparePartPersistenceMapper {
 
 	default BigDecimal toBigDecimal(Money money) {
 		return money == null ? null : money.getAmount();
+	}
+
+	default Integer deviceIdToInteger(DeviceId deviceId) {
+		return DeviceId.valueOrNull(deviceId);
 	}
 }

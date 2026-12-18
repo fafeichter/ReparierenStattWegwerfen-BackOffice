@@ -47,8 +47,8 @@ class DeviceTests {
 			.build();
 	}
 
-	private static DeviceRegistration.DeviceRegistrationBuilder registration() {
-		return DeviceRegistration.builder()
+	private static DeviceCreation.DeviceCreationBuilder creation() {
+		return DeviceCreation.builder()
 			.actor(ACTOR)
 			.modelId(new ModelId(3))
 			.buyingDate(LocalDate.of(2026, 1, 2))
@@ -83,7 +83,7 @@ class DeviceTests {
 
 	@Test
 	void registerRecordsEventsInOriginalOrderWithPersistedId() {
-		Device device = Device.register(registration().build());
+		Device device = Device.create(creation().build());
 
 		List<DomainEvent> events = device.pullDomainEvents(42);
 
@@ -99,7 +99,7 @@ class DeviceTests {
 	void registerWithBatteryHealthRecordsBatteryEvents() {
 		DeviceBatteryStatus batteryStatus = DeviceBatteryStatus.reconstitute().id(1).code(NOT_REPLACED).build();
 
-		Device device = Device.register(registration()
+		Device device = Device.create(creation()
 			.batteryHealth(new BatteryHealth(90, 100))
 			.batteryStatus(batteryStatus)
 			.serialNumber(SerialNumber.of("C02XK1JHJG5J"))
@@ -287,13 +287,13 @@ class DeviceTests {
 
 	@Test
 	void registerRejectsMissingRequiredData() {
-		assertThatThrownBy(() -> Device.register(registration().modelId(null).build()))
+		assertThatThrownBy(() -> Device.create(creation().modelId(null).build()))
 			.isInstanceOf(NullPointerException.class);
-		assertThatThrownBy(() -> Device.register(registration().reportedDefect(null).build()))
+		assertThatThrownBy(() -> Device.create(creation().reportedDefect(null).build()))
 			.isInstanceOf(NullPointerException.class);
-		assertThatThrownBy(() -> Device.register(registration().purchasePrice(null).build()))
+		assertThatThrownBy(() -> Device.create(creation().purchasePrice(null).build()))
 			.isInstanceOf(NullPointerException.class);
-		assertThatThrownBy(() -> Device.register(registration().createdStatus(null).build()))
+		assertThatThrownBy(() -> Device.create(creation().createdStatus(null).build()))
 			.isInstanceOf(NullPointerException.class);
 	}
 
@@ -347,7 +347,7 @@ class DeviceTests {
 
 	@Test
 	void registerRejectsNegativePurchasePrice() {
-		assertThatThrownBy(() -> Device.register(registration().purchasePrice(Money.of("-1.0")).build()))
+		assertThatThrownBy(() -> Device.create(creation().purchasePrice(Money.of("-1.0")).build()))
 			.isInstanceOf(DomainValidationException.class);
 	}
 

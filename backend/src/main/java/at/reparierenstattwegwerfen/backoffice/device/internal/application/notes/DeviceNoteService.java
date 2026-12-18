@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.notes
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes.DeviceNote;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes.DeviceNoteRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -24,7 +25,7 @@ public class DeviceNoteService implements DeviceNoteUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public List<DeviceNoteSummary> getNotesForDevice(Integer deviceId) {
-		return deviceNoteRepository.findAllByDeviceId(deviceId)
+		return deviceNoteRepository.findAllByDeviceId(DeviceId.of(deviceId))
 			.stream()
 			.map(note -> DeviceNoteSummary.builder()
 				.noteId(note.getId())
@@ -37,7 +38,7 @@ public class DeviceNoteService implements DeviceNoteUseCase {
 	@Transactional
 	@Override
 	public void addNote(Integer deviceId, String text, Actor actor) {
-		DeviceNote note = DeviceNote.add(deviceId, text, actor);
+		DeviceNote note = DeviceNote.add(DeviceId.of(deviceId), text, actor);
 
 		Integer newNoteId = deviceNoteRepository.save(note).getId();
 

@@ -63,7 +63,7 @@ public class DeviceBaseDetailsService implements DeviceBaseDetailsUseCase {
 			.batteryMaximumCapacity(batteryHealth.getMaximumCapacity())
 			.batteryCycleCount(batteryHealth.getCycleCount())
 			.batteryStatus(NamedIdRef.from(device.getBatteryStatus()))
-			.tags(deviceTagRepository.findAllAddedToDevice(deviceId).stream().map(NamedIdRef::from).toList())
+			.tags(deviceTagRepository.findAllAddedToDevice(device.getDeviceId()).stream().map(NamedIdRef::from).toList())
 			.build();
 	}
 }

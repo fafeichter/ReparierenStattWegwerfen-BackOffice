@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.activ
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.DeviceSerialNumberChanged;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.context.ApplicationEventPublisher;
@@ -42,7 +43,7 @@ class DeviceActivityRecordingServiceTests {
 		verify(activityRepository).save(activity.capture());
 		assertThat(activity.getValue().getName()).isEqualTo("ABC123");
 		assertThat(activity.getValue().getActor()).isEqualTo("tester");
-		assertThat(activity.getValue().getDeviceId()).isEqualTo(5);
+		assertThat(activity.getValue().getDeviceId()).isEqualTo(new DeviceId(5));
 		assertThat(activity.getValue().getActivityType()).isSameAs(type);
 		assertThat(activity.getValue().getDate()).isEqualTo(event.getOccurredAt());
 

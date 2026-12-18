@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.De
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.mapper.DeviceActivityPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceActivityRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
 import at.reparierenstattwegwerfen.backoffice.springsupport.PageMapper;
 import lombok.RequiredArgsConstructor;
@@ -38,21 +39,21 @@ public class DeviceActivityRepositoryAdapter implements DeviceActivityRepository
 	}
 
 	@Override
-	public List<DeviceActivity> findByDevice(Integer deviceId) {
-		return jpaRepository.getDeviceById(deviceId)
+	public List<DeviceActivity> findByDevice(DeviceId deviceId) {
+		return jpaRepository.getDeviceById(deviceId.value())
 			.stream()
 			.map(mapper::toDomain)
 			.toList();
 	}
 
 	@Override
-	public Map<Integer, LocalDateTime> findLastActivityDates(Collection<Integer> deviceIds) {
-		Map<Integer, LocalDateTime> lastActivityDates = new HashMap<>();
+	public Map<DeviceId, LocalDateTime> findLastActivityDates(Collection<DeviceId> deviceIds) {
+		Map<DeviceId, LocalDateTime> lastActivityDates = new HashMap<>();
 		if (deviceIds.isEmpty()) {
 			return lastActivityDates;
 		}
-		for (Object[] row : jpaRepository.getLastActivityDatesForDevices(deviceIds)) {
-			lastActivityDates.put((Integer) row[0], (LocalDateTime) row[1]);
+		for (Object[] row : jpaRepository.getLastActivityDatesForDevices(deviceIds.stream().map(DeviceId::value).toList())) {
+			lastActivityDates.put(DeviceId.of((Integer) row[0]), (LocalDateTime) row[1]);
 		}
 		return lastActivityDates;
 	}

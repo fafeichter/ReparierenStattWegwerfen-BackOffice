@@ -35,7 +35,7 @@ public class DeviceTagsService implements DeviceTagsUseCase {
 		Device device = deviceRepository.getById(DeviceId.of(deviceId));
 		DeviceTag tag = deviceTagRepository.getById(newDeviceTagId);
 
-		DeviceTagAssignment assignment = DeviceTagAssignment.assign(device.getId(), tag.getId(), actor);
+		DeviceTagAssignment assignment = DeviceTagAssignment.assign(device.getDeviceId(), tag.getId(), actor);
 		deviceTagAssignmentRepository.save(assignment);
 
 		eventPublisher.publishEventsOf(assignment);
@@ -44,7 +44,7 @@ public class DeviceTagsService implements DeviceTagsUseCase {
 	@Transactional
 	@Override
 	public void removeTagFromDevice(Integer deviceId, Integer oldDeviceTagId, Actor actor) {
-		deviceTagAssignmentRepository.deleteByDeviceIdAndTagId(deviceId, oldDeviceTagId);
+		deviceTagAssignmentRepository.deleteByDeviceIdAndTagId(DeviceId.of(deviceId), oldDeviceTagId);
 
 		eventPublisher.publish(DeviceTagRemoved.builder()
 			.actor(actor)
@@ -59,7 +59,7 @@ public class DeviceTagsService implements DeviceTagsUseCase {
 		ModelId deviceModelId = deviceRepository.getById(DeviceId.of(deviceId)).getModelId();
 		Integer deviceModelSeriesId = modelApi.getModelSeries(deviceModelId).getId();
 
-		return deviceTagRepository.findAllRemainingForDevice(deviceId, deviceModelSeriesId)
+		return deviceTagRepository.findAllRemainingForDevice(DeviceId.of(deviceId), deviceModelSeriesId)
 			.stream()
 			.map(NamedIdRef::from)
 			.toList();

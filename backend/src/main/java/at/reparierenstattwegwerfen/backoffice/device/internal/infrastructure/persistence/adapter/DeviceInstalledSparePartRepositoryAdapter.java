@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceInstalledSparePartRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.mapper.DeviceInstalledSparePartPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceInstalledSparePartRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
@@ -38,22 +39,22 @@ public class DeviceInstalledSparePartRepositoryAdapter implements DeviceInstalle
 	}
 
 	@Override
-	public List<DeviceInstalledSparePart> findAllByDeviceId(Integer deviceId) {
-		return jpaRepository.getSparePartsForDevice(deviceId)
+	public List<DeviceInstalledSparePart> findAllByDeviceId(DeviceId deviceId) {
+		return jpaRepository.getSparePartsForDevice(deviceId.value())
 			.stream()
 			.map(mapper::toDomain)
 			.toList();
 	}
 
 	@Override
-	public Map<Integer, List<DeviceInstalledSparePart>> findAllByDeviceIds(Collection<Integer> deviceIds) {
-		Map<Integer, List<DeviceInstalledSparePart>> sparePartsByDevice = new HashMap<>();
+	public Map<DeviceId, List<DeviceInstalledSparePart>> findAllByDeviceIds(Collection<DeviceId> deviceIds) {
+		Map<DeviceId, List<DeviceInstalledSparePart>> sparePartsByDevice = new HashMap<>();
 
 		if (deviceIds.isEmpty()) {
 			return sparePartsByDevice;
 		}
 
-		jpaRepository.getSparePartsForDevices(deviceIds)
+		jpaRepository.getSparePartsForDevices(deviceIds.stream().map(DeviceId::value).toList())
 			.stream()
 			.map(mapper::toDomain)
 			.forEach(sparePart -> sparePartsByDevice

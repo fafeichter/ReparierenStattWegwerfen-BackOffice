@@ -2,6 +2,9 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.AggregateRoot;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -10,24 +13,19 @@ import lombok.Getter;
  * @since 15.12.2026
  */
 @Getter
+@Builder(builderMethodName = "reconstitute")
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
 public final class DeviceTagAssignment extends AggregateRoot {
 
 	private final Integer id;
-	private final Integer deviceId;
+	private final DeviceId deviceId;
 	private final Integer tagId;
 
-	@Builder(builderMethodName = "reconstitute")
-	private DeviceTagAssignment(Integer id, Integer deviceId, Integer tagId) {
-		this.id = id;
-		this.deviceId = deviceId;
-		this.tagId = tagId;
-	}
-
-	public static DeviceTagAssignment assign(Integer deviceId, Integer tagId, Actor actor) {
+	public static DeviceTagAssignment assign(DeviceId deviceId, Integer tagId, Actor actor) {
 		DeviceTagAssignment assignment = new DeviceTagAssignment(null, deviceId, tagId);
 		assignment.record(DeviceTagAdded.builder()
 			.actor(actor)
-			.deviceId(deviceId)
+			.deviceId(deviceId.value())
 			.newDeviceTagId(tagId)
 			.build());
 

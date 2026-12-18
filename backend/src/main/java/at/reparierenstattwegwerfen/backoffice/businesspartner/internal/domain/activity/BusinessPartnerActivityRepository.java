@@ -1,5 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
+
 import java.util.List;
 
 /**
@@ -10,7 +12,7 @@ public interface BusinessPartnerActivityRepository {
 
 	BusinessPartnerActivity getById(Integer activityId);
 
-	List<BusinessPartnerActivity> getAllByBusinessPartnerId(Integer businessPartnerId);
+    List<BusinessPartnerActivity> getAllByBusinessPartnerId(BusinessPartnerId businessPartnerId);
 
 	BusinessPartnerActivity save(BusinessPartnerActivity activity);
 }

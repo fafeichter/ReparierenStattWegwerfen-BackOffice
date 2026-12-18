@@ -1,5 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
+
 import java.util.List;
 
 /**
@@ -14,5 +16,5 @@ public interface DeviceNoteRepository {
 
 	void deleteById(Integer noteId);
 
-	List<DeviceNote> findAllByDeviceId(Integer deviceId);
+	List<DeviceNote> findAllByDeviceId(DeviceId deviceId);
 }

@@ -3,7 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.creat
 import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerCreationApi;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.CreateBusinessPartnerPlaceholderCommand;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRegistration;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceCreation;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.BatteryHealth;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatus;
@@ -39,7 +39,7 @@ public class DeviceCreationService implements DeviceCreationUseCase {
 	public Integer createDevice(CreateNewDeviceCommand command, Actor actor) {
 		BatteryHealth batteryHealth = new BatteryHealth(command.getBatteryMaximumCapacity(), command.getBatteryCycleCount());
 
-		DeviceRegistration registration = DeviceRegistration.builder()
+		DeviceCreation creation = DeviceCreation.builder()
 			.actor(actor)
 			.modelId(ModelId.of(command.getModelId()))
 			.buyingDate(command.getBuyingDate())
@@ -55,7 +55,7 @@ public class DeviceCreationService implements DeviceCreationUseCase {
 			.sellerBusinessPartnerId(createSeller(command))
 			.build();
 
-		Device device = Device.register(registration);
+		Device device = Device.create(creation);
 		Integer newDeviceId = deviceRepository.save(device).getId();
 
 		eventPublisher.publishEventsOf(device, newDeviceId);

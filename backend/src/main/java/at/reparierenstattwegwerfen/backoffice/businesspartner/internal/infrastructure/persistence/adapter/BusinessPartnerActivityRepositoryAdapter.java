@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.ac
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.BusinessPartnerActivityRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.mapper.BusinessPartnerActivityPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.repository.SpringDataBusinessPartnerActivityRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
@@ -26,8 +27,8 @@ public class BusinessPartnerActivityRepositoryAdapter implements BusinessPartner
 	}
 
 	@Override
-	public List<BusinessPartnerActivity> getAllByBusinessPartnerId(Integer businessPartnerId) {
-		return jpaRepository.getBusinessPartnerActivitiesForBusinessPartner(businessPartnerId)
+	public List<BusinessPartnerActivity> getAllByBusinessPartnerId(BusinessPartnerId businessPartnerId) {
+		return jpaRepository.getBusinessPartnerActivitiesForBusinessPartner(businessPartnerId.value())
 			.stream()
 			.map(mapper::toDomain)
 			.toList();

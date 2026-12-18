@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.Device
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.mapper.DeviceTagPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceTagRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.ReferenceDataCache;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheConfig;
@@ -31,16 +32,16 @@ public class DeviceTagRepositoryAdapter implements DeviceTagRepository {
 	}
 
 	@Override
-	public List<DeviceTag> findAllAddedToDevice(Integer deviceId) {
-		return jpaRepository.getAddedTagsForDevice(deviceId)
+	public List<DeviceTag> findAllAddedToDevice(DeviceId deviceId) {
+		return jpaRepository.getAddedTagsForDevice(deviceId.value())
 			.stream()
 			.map(mapper::toDomain)
 			.toList();
 	}
 
 	@Override
-	public List<DeviceTag> findAllRemainingForDevice(Integer deviceId, Integer modelSeriesId) {
-		return jpaRepository.getRemainingTagsForDevice(deviceId, modelSeriesId)
+	public List<DeviceTag> findAllRemainingForDevice(DeviceId deviceId, Integer modelSeriesId) {
+		return jpaRepository.getRemainingTagsForDevice(deviceId.value(), modelSeriesId)
 			.stream()
 			.map(mapper::toDomain)
 			.toList();

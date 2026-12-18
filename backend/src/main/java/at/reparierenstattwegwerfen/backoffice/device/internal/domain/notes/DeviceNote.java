@@ -2,7 +2,10 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.AggregateRoot;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -13,26 +16,20 @@ import java.time.LocalDateTime;
  * @since 29.06.2026
  */
 @Getter
+@Builder(builderMethodName = "reconstitute")
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
 public final class DeviceNote extends AggregateRoot implements NamedId {
 
 	private final Integer id;
-	private final Integer deviceId;
-	private final LocalDateTime date;
+	private final DeviceId deviceId;
 	private String text;
+	private final LocalDateTime date;
 
-	@Builder(builderMethodName = "reconstitute")
-	private DeviceNote(Integer id, Integer deviceId, String text, LocalDateTime date) {
-		this.id = id;
-		this.deviceId = deviceId;
-		this.text = text;
-		this.date = date;
-	}
-
-	public static DeviceNote add(Integer deviceId, String text, Actor actor) {
+	public static DeviceNote add(DeviceId deviceId, String text, Actor actor) {
 		DeviceNote note = new DeviceNote(null, deviceId, text, LocalDateTime.now());
 		note.recordLazily(noteId -> DeviceNoteAdded.builder()
 			.actor(actor)
-			.deviceId(deviceId)
+			.deviceId(deviceId.value())
 			.newNoteId(noteId)
 			.build());
 		return note;
@@ -42,7 +39,7 @@ public final class DeviceNote extends AggregateRoot implements NamedId {
 		text = newText;
 		record(DeviceNoteEdited.builder()
 			.actor(actor)
-			.deviceId(deviceId)
+			.deviceId(deviceId.value())
 			.noteId(id)
 			.noteNewText(newText)
 			.build());
@@ -51,7 +48,7 @@ public final class DeviceNote extends AggregateRoot implements NamedId {
 	public void delete(Actor actor) {
 		record(DeviceNoteDeleted.builder()
 			.actor(actor)
-			.deviceId(deviceId)
+			.deviceId(deviceId.value())
 			.oldNoteId(id)
 			.oldNoteText(text)
 			.build());

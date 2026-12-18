@@ -2,6 +2,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.pe
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes.DeviceNote;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceNoteEntity;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import org.mapstruct.Mapper;
 
 /**
@@ -18,7 +19,7 @@ public interface DeviceNotePersistenceMapper {
 
 		DeviceNote note = DeviceNote.reconstitute()
 			.id(entity.getId())
-			.deviceId(entity.getDeviceId())
+			.deviceId(DeviceId.ofNullable(entity.getDeviceId()))
 			.text(entity.getText())
 			.date(entity.getDate())
 			.build();
@@ -28,4 +29,8 @@ public interface DeviceNotePersistenceMapper {
 	}
 
 	DeviceNoteEntity toEntity(DeviceNote domain);
+
+	default Integer deviceIdToInteger(DeviceId deviceId) {
+		return DeviceId.valueOrNull(deviceId);
+	}
 }

@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
@@ -19,10 +20,10 @@ class DeviceActivityTests {
 		DeviceActivityType type = DeviceActivityType.reconstitute().id(2).name("Status").code(STATUS_CHANGED).build();
 		LocalDateTime occurredAt = LocalDateTime.of(2026, 5, 6, 7, 8);
 
-		DeviceActivity activity = DeviceActivity.record(7, Actor.of("tester"), occurredAt, type, "Sold");
+		DeviceActivity activity = DeviceActivity.record(new DeviceId(7), Actor.of("tester"), occurredAt, type, "Sold");
 
 		assertThat(activity.getId()).isNull();
-		assertThat(activity.getDeviceId()).isEqualTo(7);
+		assertThat(activity.getDeviceId()).isEqualTo(new DeviceId(7));
 		assertThat(activity.getActor()).isEqualTo("tester");
 		assertThat(activity.getDate()).isEqualTo(occurredAt);
 		assertThat(activity.getActivityType()).isSameAs(type);
