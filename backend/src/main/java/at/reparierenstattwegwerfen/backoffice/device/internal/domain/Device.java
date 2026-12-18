@@ -118,34 +118,34 @@ public final class Device extends AggregateRoot implements NamedId {
 		this.invoiceNumber = invoiceNumber;
 	}
 
-    public static Device create(DeviceCreation creation) {
-        validate(creation);
-        Actor actor = creation.getActor();
+	public static Device create(DeviceCreation creation) {
+		validate(creation);
+		Actor actor = creation.getActor();
 		Actor system = Actor.system();
-        HardwareConfig hardware = creation.getHardwareConfig();
-        BatteryHealth health = creation.getBatteryHealth();
+		HardwareConfig hardware = creation.getHardwareConfig();
+		BatteryHealth health = creation.getBatteryHealth();
 		LocalDateTime now = LocalDateTime.now();
 
 		Device device = Device.reconstitute()
-                .modelId(creation.getModelId())
-                .buyingDate(creation.getBuyingDate())
-                .url(creation.getUrl())
-                .status(creation.getCreatedStatus())
+			.modelId(creation.getModelId())
+			.buyingDate(creation.getBuyingDate())
+			.url(creation.getUrl())
+			.status(creation.getCreatedStatus())
 			.statusDate(now)
 			.hardwareConfig(hardware)
 			.batteryHealth(health)
-                .batteryStatus(health.determineStatusCode() != null ? creation.getBatteryStatus() : null)
-                .serialNumber(creation.getSerialNumber())
-                .purchasePrice(creation.getPurchasePrice())
-                .reportedDefect(creation.getReportedDefect())
-                .sellerBusinessPartnerId(creation.getSellerBusinessPartnerId())
+			.batteryStatus(health.determineStatusCode() != null ? creation.getBatteryStatus() : null)
+			.serialNumber(creation.getSerialNumber())
+			.purchasePrice(creation.getPurchasePrice())
+			.reportedDefect(creation.getReportedDefect())
+			.sellerBusinessPartnerId(creation.getSellerBusinessPartnerId())
 			.build();
 
-        device.recordLazily(id -> new DeviceCreated(actor, id, null, creation.getCreatedStatus().getId()));
+		device.recordLazily(id -> new DeviceCreated(actor, id, null, creation.getCreatedStatus().getId()));
 		device.recordLazily(id -> DeviceBuyingDateChanged.builder()
 			.actor(actor)
 			.deviceId(id)
-                .buyingDate(creation.getBuyingDate())
+			.buyingDate(creation.getBuyingDate())
 			.build());
 
 		if (hardware.getAppleSiliconId() != null) {
@@ -193,42 +193,42 @@ public final class Device extends AggregateRoot implements NamedId {
 			device.recordLazily(id -> DeviceBatteryStatusChanged.builder()
 				.actor(system)
 				.deviceId(id)
-                    .newBatteryStatusId(creation.getBatteryStatus() != null ? creation.getBatteryStatus().getId() : null)
+				.newBatteryStatusId(creation.getBatteryStatus() != null ? creation.getBatteryStatus().getId() : null)
 				.build());
 		}
 
-        if (creation.getSerialNumber() != null) {
+		if (creation.getSerialNumber() != null) {
 			device.recordLazily(id -> DeviceSerialNumberChanged.builder()
 				.actor(system)
 				.deviceId(id)
-                    .serialNumber(creation.getSerialNumber().value())
+				.serialNumber(creation.getSerialNumber().value())
 				.build());
 		}
 
 		device.recordLazily(id -> DeviceReportedDefectChanged.builder()
 			.actor(system)
 			.deviceId(id)
-                .reportedDefect(creation.getReportedDefect())
+			.reportedDefect(creation.getReportedDefect())
 			.build());
 		device.recordLazily(id -> DeviceSellerAssigned.builder()
 			.actor(system)
-                .sellerBusinessPartnerId(creation.getSellerBusinessPartnerId().value())
+			.sellerBusinessPartnerId(creation.getSellerBusinessPartnerId().value())
 			.deviceId(id)
 			.build());
 
 		return device;
 	}
 
-    private static void validate(DeviceCreation creation) {
-        Objects.requireNonNull(creation.getModelId(), "modelId must not be null");
-        Objects.requireNonNull(creation.getCreatedStatus(), "createdStatus must not be null");
-        Objects.requireNonNull(creation.getHardwareConfig(), "hardwareConfig must not be null");
-        Objects.requireNonNull(creation.getBatteryHealth(), "batteryHealth must not be null");
-        Objects.requireNonNull(creation.getReportedDefect(), "reportedDefect must not be null");
-        Objects.requireNonNull(creation.getSellerBusinessPartnerId(), "sellerBusinessPartnerId must not be null");
-        Objects.requireNonNull(creation.getUrl(), "url must not be null");
-        Objects.requireNonNull(creation.getPurchasePrice(), "purchasePrice must not be null");
-        if (creation.getPurchasePrice().isNegative()) {
+	private static void validate(DeviceCreation creation) {
+		Objects.requireNonNull(creation.getModelId(), "modelId must not be null");
+		Objects.requireNonNull(creation.getCreatedStatus(), "createdStatus must not be null");
+		Objects.requireNonNull(creation.getHardwareConfig(), "hardwareConfig must not be null");
+		Objects.requireNonNull(creation.getBatteryHealth(), "batteryHealth must not be null");
+		Objects.requireNonNull(creation.getReportedDefect(), "reportedDefect must not be null");
+		Objects.requireNonNull(creation.getSellerBusinessPartnerId(), "sellerBusinessPartnerId must not be null");
+		Objects.requireNonNull(creation.getUrl(), "url must not be null");
+		Objects.requireNonNull(creation.getPurchasePrice(), "purchasePrice must not be null");
+		if (creation.getPurchasePrice().isNegative()) {
 			throw new DomainValidationException("Purchase price must not be negative");
 		}
 	}

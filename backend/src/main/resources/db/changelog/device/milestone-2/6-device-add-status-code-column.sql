@@ -21,6 +21,6 @@ SET code = CASE device_status_id
                WHEN 12 THEN 'NEVER_RECEIVED_MONEY_REFUNDED'
     END;
 
---changeset fabian:6-device-add-status-code-unique-contraint
+--changeset fabian:6-device-add-status-code-unique-constraint
 ALTER TABLE device_status MODIFY COLUMN code varchar (64) NOT NULL,
     ADD CONSTRAINT uq_device_status_code UNIQUE (code);
