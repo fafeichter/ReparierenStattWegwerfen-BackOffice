@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.model.internal.application.applesilicon;
+package at.reparierenstattwegwerfen.backoffice.model.internal.application.silicon;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 
