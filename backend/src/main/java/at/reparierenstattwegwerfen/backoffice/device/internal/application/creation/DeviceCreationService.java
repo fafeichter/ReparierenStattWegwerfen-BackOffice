@@ -65,7 +65,8 @@ public class DeviceCreationService implements DeviceCreationUseCase {
 
 	private DeviceBatteryStatus resolveBatteryStatus(BatteryHealth batteryHealth) {
 		DeviceBatteryStatusCode batteryStatusCode = batteryHealth.determineStatusCode();
-		return batteryStatusCode != null ? deviceBatteryStatusRepository.getByCode(batteryStatusCode) : null;
+
+        return batteryStatusCode != null ? deviceBatteryStatusRepository.getByCode(batteryStatusCode) : null;
 	}
 
 	private BusinessPartnerId createSeller(CreateNewDeviceCommand command) {

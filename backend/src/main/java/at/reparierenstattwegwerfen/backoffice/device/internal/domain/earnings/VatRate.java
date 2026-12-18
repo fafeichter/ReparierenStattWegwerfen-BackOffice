@@ -23,6 +23,7 @@ public class VatRate {
 		BigDecimal portion = gross.getAmount()
 			.multiply(percent)
 			.divide(percent.add(HUNDRED), INTERMEDIATE_SCALE, RoundingMode.HALF_UP);
+
 		return Money.of(portion);
 	}
 

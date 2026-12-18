@@ -17,12 +17,16 @@ public class DeviceActivityResponse {
 
 	@NotEmpty
 	private final String action;
+
 	@NotEmpty
 	private final String value;
+
 	@NotEmpty
 	private final String actor;
+
 	@NotNull
 	private Integer deviceActivityId;
+
 	@NotNull
 	private LocalDateTime date;
 }

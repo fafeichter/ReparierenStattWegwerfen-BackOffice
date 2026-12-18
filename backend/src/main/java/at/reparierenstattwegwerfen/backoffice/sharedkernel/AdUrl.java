@@ -1,5 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.sharedkernel;
 
+import org.jspecify.annotations.NonNull;
+
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.Locale;
@@ -16,16 +18,19 @@ public record AdUrl(String value) {
 	public AdUrl {
 		Objects.requireNonNull(value, "ad URL must not be null");
 		value = value.strip();
+
 		if (value.isEmpty() || value.length() > MAX_LENGTH) {
 			throw new DomainValidationException("Ad URL must be between 1 and " + MAX_LENGTH + " characters long");
 		}
-		URI uri;
+
+        URI uri;
 		try {
 			uri = new URI(value);
 		} catch (URISyntaxException exception) {
 			throw new DomainValidationException("Ad URL is not a valid URL: " + value);
 		}
-		String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
+
+        String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
 		if (!scheme.equals("http") && !scheme.equals("https") || uri.getHost() == null) {
 			throw new DomainValidationException("Ad URL must be an absolute http(s) URL: " + value);
 		}
@@ -48,7 +53,7 @@ public record AdUrl(String value) {
 	}
 
 	@Override
-	public String toString() {
+    public @NonNull String toString() {
 		return value;
 	}
 }

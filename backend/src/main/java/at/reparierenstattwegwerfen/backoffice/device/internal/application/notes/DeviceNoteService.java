@@ -26,7 +26,11 @@ public class DeviceNoteService implements DeviceNoteUseCase {
 	public List<DeviceNoteSummary> getNotesForDevice(Integer deviceId) {
 		return deviceNoteRepository.findAllByDeviceId(deviceId)
 			.stream()
-			.map(note -> DeviceNoteSummary.builder().noteId(note.getId()).text(note.getText()).date(note.getDate()).build())
+			.map(note -> DeviceNoteSummary.builder()
+				.noteId(note.getId())
+				.text(note.getText())
+				.date(note.getDate())
+				.build())
 			.toList();
 	}
 

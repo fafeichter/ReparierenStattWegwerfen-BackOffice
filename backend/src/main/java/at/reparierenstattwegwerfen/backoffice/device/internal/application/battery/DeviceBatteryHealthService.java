@@ -42,9 +42,11 @@ public class DeviceBatteryHealthService implements DeviceBatteryHealthUseCase {
 
 	private DeviceBatteryStatus resolveDerivedStatus(Device device, BatteryHealth health) {
 		DeviceBatteryStatusCode derivedStatusCode = health.determineStatusCode();
+
 		if (device.isBatteryStatusOutdated(health) && derivedStatusCode != null) {
 			return deviceBatteryStatusRepository.getByCode(derivedStatusCode);
 		}
+
 		return null;
 	}
 }

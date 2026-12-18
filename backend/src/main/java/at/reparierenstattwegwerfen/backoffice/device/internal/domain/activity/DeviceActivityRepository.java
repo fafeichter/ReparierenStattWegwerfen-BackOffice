@@ -19,8 +19,6 @@ public interface DeviceActivityRepository {
 
 	List<DeviceActivity> findByDevice(Integer deviceId);
 
-	LocalDateTime findLastActivityDate(Integer deviceId);
-
 	Map<Integer, LocalDateTime> findLastActivityDates(Collection<Integer> deviceIds);
 
 	List<DeviceActivity> findLatest(PageQuery page);

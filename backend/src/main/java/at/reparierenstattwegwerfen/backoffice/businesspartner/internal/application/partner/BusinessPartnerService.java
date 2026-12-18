@@ -32,7 +32,8 @@ public class BusinessPartnerService implements BusinessPartnerUseCase, BusinessP
 	@Transactional(readOnly = true)
 	@Override
 	public BusinessPartnerDetails getDetails(Integer businessPartnerId) {
-		return detailsMapper.toDetails(businessPartnerRepository.getByIdWithAddress(BusinessPartnerId.of(businessPartnerId)));
+		BusinessPartner businessPartner = businessPartnerRepository.getByIdWithAddress(BusinessPartnerId.of(businessPartnerId));
+		return detailsMapper.toDetails(businessPartner);
 	}
 
 	@Transactional
@@ -40,6 +41,7 @@ public class BusinessPartnerService implements BusinessPartnerUseCase, BusinessP
 	public void markAsScammer(Integer businessPartnerId, Actor actor) {
 		BusinessPartner businessPartner = businessPartnerRepository.getById(BusinessPartnerId.of(businessPartnerId));
 		businessPartner.markAsScammer(actor);
+
 		businessPartnerRepository.save(businessPartner);
 		eventPublisher.publishEventsOf(businessPartner);
 	}
@@ -49,6 +51,7 @@ public class BusinessPartnerService implements BusinessPartnerUseCase, BusinessP
 	public void unmarkAsScammer(Integer businessPartnerId, Actor actor) {
 		BusinessPartner businessPartner = businessPartnerRepository.getById(BusinessPartnerId.of(businessPartnerId));
 		businessPartner.unmarkAsScammer(actor);
+
 		businessPartnerRepository.save(businessPartner);
 		eventPublisher.publishEventsOf(businessPartner);
 	}

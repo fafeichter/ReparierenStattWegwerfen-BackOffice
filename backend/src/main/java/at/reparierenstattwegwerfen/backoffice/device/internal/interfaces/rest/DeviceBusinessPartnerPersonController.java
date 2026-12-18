@@ -23,8 +23,7 @@ public class DeviceBusinessPartnerPersonController {
 	@PostMapping("/devices/{deviceId}/business-partners/person/buyer")
 	public void createBuyerBusinessPartnerPersonForDevice(
 		@PathVariable Integer deviceId,
-		@Valid @RequestBody CreateBusinessPartnerPersonBuyerRequest buyerBusinessPartnerPersonForDevice,
-		Actor actor) {
+		@Valid @RequestBody CreateBusinessPartnerPersonBuyerRequest buyerBusinessPartnerPersonForDevice, Actor actor) {
 		businessPartnerPersonUseCase.createBuyerBusinessPartnerPersonForDevice(deviceId,
 			commandMapper.toCommand(buyerBusinessPartnerPersonForDevice), actor);
 	}

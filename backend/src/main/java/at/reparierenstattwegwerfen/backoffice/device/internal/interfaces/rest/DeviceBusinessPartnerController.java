@@ -29,15 +29,13 @@ public class DeviceBusinessPartnerController {
 	}
 
 	@PostMapping("/devices/{deviceId}/business-partners/buyer/as-good-as-new")
-	public NamedIdResponse setBuyerToAsGoodAsNew(@PathVariable Integer deviceId,
-												 Actor actor) {
+	public NamedIdResponse setBuyerToAsGoodAsNew(@PathVariable Integer deviceId, Actor actor) {
 		return namedIdMapper.toResponse(businessPartnerUseCase.setBuyerToAsGoodAsNew(deviceId, actor));
 	}
 
 	@DeleteMapping("/devices/{deviceId}/business-partners/buyer")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
-	public void unsetBuyer(@PathVariable Integer deviceId,
-						   Actor actor) {
+	public void unsetBuyer(@PathVariable Integer deviceId, Actor actor) {
 		businessPartnerUseCase.unsetBuyer(deviceId, actor);
 	}
 }

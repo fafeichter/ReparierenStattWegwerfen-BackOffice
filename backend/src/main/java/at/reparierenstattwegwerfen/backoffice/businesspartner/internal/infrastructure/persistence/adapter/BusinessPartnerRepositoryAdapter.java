@@ -53,6 +53,7 @@ public class BusinessPartnerRepositoryAdapter implements BusinessPartnerReposito
 	@Override
 	public BusinessPartner save(BusinessPartner businessPartner) {
 		BusinessPartnerEntity entity = mapper.toEntity(businessPartner);
+
 		if (entity.getAddress() != null) {
 			entity.setAddress(addressJpaRepository.save(entity.getAddress()));
 		}

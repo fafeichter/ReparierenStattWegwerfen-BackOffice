@@ -31,8 +31,7 @@ public class DeviceGradeController {
 
 	@PutMapping("/{deviceId}/grade")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
-	public void updateGrade(@PathVariable Integer deviceId, @Valid @RequestBody UpdateDeviceGradeRequest request,
-							Actor actor) {
+	public void updateGrade(@PathVariable Integer deviceId, @Valid @RequestBody UpdateDeviceGradeRequest request, Actor actor) {
 		deviceGradeUseCase.updateGrade(deviceId, request.getGradeId(), actor);
 	}
 }

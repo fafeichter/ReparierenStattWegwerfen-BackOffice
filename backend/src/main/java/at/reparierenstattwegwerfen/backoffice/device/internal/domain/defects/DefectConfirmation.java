@@ -13,6 +13,7 @@ public enum DefectConfirmation {
 		if (confirmed == null) {
 			return UNKNOWN;
 		}
+
 		return confirmed ? CONFIRMED : NOT_CONFIRMED;
 	}
 

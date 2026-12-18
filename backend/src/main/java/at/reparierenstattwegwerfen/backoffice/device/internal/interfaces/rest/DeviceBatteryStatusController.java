@@ -32,8 +32,7 @@ public class DeviceBatteryStatusController {
 	@PutMapping("/{deviceId}/battery/status")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void updateBatteryStatus(@PathVariable Integer deviceId,
-									@Valid @RequestBody UpdateDeviceBatteryStatusRequest request,
-									Actor actor) {
+									@Valid @RequestBody UpdateDeviceBatteryStatusRequest request, Actor actor) {
 		deviceBatteryStatusUseCase.updateBatteryStatus(deviceId, request.getBatteryStatusId(), actor);
 	}
 }

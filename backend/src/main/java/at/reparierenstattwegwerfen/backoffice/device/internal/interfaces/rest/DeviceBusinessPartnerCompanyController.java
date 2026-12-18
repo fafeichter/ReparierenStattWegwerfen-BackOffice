@@ -21,10 +21,8 @@ public class DeviceBusinessPartnerCompanyController {
 	private final DeviceCommandRestMapper commandMapper;
 
 	@PostMapping("/devices/{deviceId}/business-partners/company/buyer")
-	public void createBuyerBusinessPartnerCompanyForDevice(
-		@PathVariable Integer deviceId,
-		@Valid @RequestBody CreateBusinessPartnerCompanyBuyerRequest businessPartnerCompany,
-		Actor actor) {
+	public void createBuyerBusinessPartnerCompanyForDevice(@PathVariable Integer deviceId,
+														   @Valid @RequestBody CreateBusinessPartnerCompanyBuyerRequest businessPartnerCompany, Actor actor) {
 		deviceBusinessPartnerCompanyUseCase.createBusinessPartnerCompanyBuyerForDevice(deviceId,
 			commandMapper.toCommand(businessPartnerCompany), actor);
 	}

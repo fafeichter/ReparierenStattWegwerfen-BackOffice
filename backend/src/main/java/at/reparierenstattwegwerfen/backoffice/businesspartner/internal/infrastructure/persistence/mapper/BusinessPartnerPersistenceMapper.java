@@ -42,6 +42,7 @@ public class BusinessPartnerPersistenceMapper {
 			default -> throw new IllegalArgumentException("Unsupported business partner entity " + entity.getClass());
 		};
 		businessPartner.restoreVersion(entity.getVersion());
+
 		return businessPartner;
 	}
 

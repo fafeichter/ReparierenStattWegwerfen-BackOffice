@@ -19,6 +19,7 @@ public interface DeviceInstalledSparePartPersistenceMapper {
 		if (entity == null) {
 			return null;
 		}
+
 		return DeviceInstalledSparePart.reconstitute()
 			.id(entity.getId())
 			.deviceId(entity.getDeviceId())

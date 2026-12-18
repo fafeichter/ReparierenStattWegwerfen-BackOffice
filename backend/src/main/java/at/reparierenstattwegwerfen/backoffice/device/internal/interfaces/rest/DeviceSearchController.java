@@ -38,7 +38,7 @@ public class DeviceSearchController {
 	public Page<DeviceResponse> search(@PageableDefault(direction = DESC) Pageable page,
 									   @RequestParam(defaultValue = "false") Boolean includeInactiveDevices) {
 		return PageMapper.toPage(deviceSearchUseCase.search(PageMapper.toQuery(page), includeInactiveDevices)
-			.map(summary -> mapper.toDeviceResponse(summary)));
+			.map(mapper::toDeviceResponse));
 	}
 
 	@GetMapping("/ids")
@@ -47,8 +47,8 @@ public class DeviceSearchController {
 		if ((serialNumber == null) == (url == null)) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Exactly one of serialNumber or url is required");
 		}
-		return serialNumber != null
-			? deviceSearchUseCase.findDeviceIdsBySerialNumber(serialNumber)
+
+		return serialNumber != null ? deviceSearchUseCase.findDeviceIdsBySerialNumber(serialNumber)
 			: deviceSearchUseCase.findDeviceIdsByUrl(url);
 	}
 

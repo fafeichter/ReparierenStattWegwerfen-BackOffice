@@ -48,15 +48,18 @@ public class DeviceInstalledSparePartRepositoryAdapter implements DeviceInstalle
 	@Override
 	public Map<Integer, List<DeviceInstalledSparePart>> findAllByDeviceIds(Collection<Integer> deviceIds) {
 		Map<Integer, List<DeviceInstalledSparePart>> sparePartsByDevice = new HashMap<>();
+
 		if (deviceIds.isEmpty()) {
 			return sparePartsByDevice;
 		}
+
 		jpaRepository.getSparePartsForDevices(deviceIds)
 			.stream()
 			.map(mapper::toDomain)
 			.forEach(sparePart -> sparePartsByDevice
 				.computeIfAbsent(sparePart.getDeviceId(), key -> new ArrayList<>())
 				.add(sparePart));
+
 		return sparePartsByDevice;
 	}
 }

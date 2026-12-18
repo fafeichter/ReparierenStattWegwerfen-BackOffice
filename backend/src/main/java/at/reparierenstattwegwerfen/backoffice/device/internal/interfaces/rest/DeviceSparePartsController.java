@@ -41,15 +41,13 @@ public class DeviceSparePartsController {
 
 	@PostMapping
 	public void addDeviceSparePart(@PathVariable Integer deviceId,
-								   @Valid @RequestBody CreateDeviceSparePartRequest newDeviceSparePart,
-								   Actor actor) {
+								   @Valid @RequestBody CreateDeviceSparePartRequest newDeviceSparePart, Actor actor) {
 		deviceSparePartsUseCase.addDeviceSparePart(deviceId, commandMapper.toCommand(newDeviceSparePart), actor);
 	}
 
 	@DeleteMapping("/{deviceSparePartId}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
-	public void deleteDeviceSparePart(@PathVariable Integer deviceId, @PathVariable Integer deviceSparePartId,
-									  Actor actor) {
+	public void deleteDeviceSparePart(@PathVariable Integer deviceId, @PathVariable Integer deviceSparePartId, Actor actor) {
 		deviceSparePartsUseCase.deleteDeviceSparePart(deviceId, deviceSparePartId, actor);
 	}
 }

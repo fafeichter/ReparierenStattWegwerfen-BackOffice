@@ -27,8 +27,7 @@ public class DeviceCreationController {
 	private final DeviceCommandRestMapper commandMapper;
 
 	@PostMapping
-	public ResponseEntity<Integer> createNewDevice(@Valid @RequestBody CreateNewDeviceRequest newDevice,
-												   Actor actor) {
+	public ResponseEntity<Integer> createNewDevice(@Valid @RequestBody CreateNewDeviceRequest newDevice, Actor actor) {
 		Integer deviceId = deviceCreationUseCase.createDevice(commandMapper.toCommand(newDevice), actor);
 		return ResponseEntity.created(URI.create("/api/devices/" + deviceId)).body(deviceId);
 	}

@@ -201,10 +201,10 @@ public class DeviceActivityRecordingService {
 	}
 
 	private void record(Integer deviceId, Actor actor, LocalDateTime occurredAt, DeviceActivityTypeCode activityTypeCode, String description) {
-		DeviceActivityType activityType = deviceActivityTypeRepository.getByCode(activityTypeCode);
-		DeviceActivity activity = DeviceActivity.record(deviceId, actor, occurredAt, activityType, description);
+		DeviceActivityType deviceActivityType = deviceActivityTypeRepository.getByCode(activityTypeCode);
+		DeviceActivity devoceActivity = DeviceActivity.record(deviceId, actor, occurredAt, deviceActivityType, description);
 
-		Integer deviceActivityId = deviceActivityRepository.save(activity);
+		Integer deviceActivityId = deviceActivityRepository.save(devoceActivity);
 
 		DeviceActivityCreated deviceActivityCreatedEvent = DeviceActivityCreated.builder()
 			.deviceActivityId(deviceActivityId)

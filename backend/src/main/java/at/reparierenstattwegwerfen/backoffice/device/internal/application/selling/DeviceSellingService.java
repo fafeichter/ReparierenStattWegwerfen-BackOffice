@@ -43,8 +43,9 @@ public class DeviceSellingService implements DeviceSellingUseCase {
 	@Override
 	public void setSellingDetails(Integer deviceId, SetDeviceSellingDetailsCommand command, Actor actor) {
 		Device device = deviceRepository.getById(DeviceId.of(deviceId));
+		Optional<Money> sellingPrice = Money.ofNullable(command.getSellingPrice());
 
-		if (device.changeSellingDetails(command.getSellingDate(), Money.ofNullable(command.getSellingPrice()).orElse(null), actor)) {
+		if (device.changeSellingDetails(command.getSellingDate(), sellingPrice.orElse(null), actor)) {
 			deviceRepository.save(device);
 			eventPublisher.publishEventsOf(device);
 		}

@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainValidationException;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 import java.util.regex.Pattern;
@@ -18,6 +19,7 @@ public record EmailAddress(String value) {
 	public EmailAddress {
 		Objects.requireNonNull(value, "e-mail address must not be null");
 		value = value.strip();
+
 		if (value.length() > MAX_LENGTH || !FORMAT.matcher(value).matches()) {
 			throw new DomainValidationException("Invalid e-mail address: '" + value + "'");
 		}
@@ -36,7 +38,7 @@ public record EmailAddress(String value) {
 	}
 
 	@Override
-	public String toString() {
+	public @NonNull String toString() {
 		return value;
 	}
 }

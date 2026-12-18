@@ -9,6 +9,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * @since 15.12.2026
  */
 public class StatementCountingInspector implements StatementInspector {
+
 	private static final ThreadLocal<AtomicInteger> COUNTER = ThreadLocal.withInitial(AtomicInteger::new);
 
 	public static void reset() {
@@ -22,6 +23,7 @@ public class StatementCountingInspector implements StatementInspector {
 	@Override
 	public String inspect(String sql) {
 		COUNTER.get().incrementAndGet();
+
 		return sql;
 	}
 }

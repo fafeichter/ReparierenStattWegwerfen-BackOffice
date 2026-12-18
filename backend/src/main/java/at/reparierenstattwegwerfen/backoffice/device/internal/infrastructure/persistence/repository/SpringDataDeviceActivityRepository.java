@@ -5,7 +5,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 
@@ -22,13 +21,6 @@ public interface SpringDataDeviceActivityRepository extends JpaRepository<Device
 		order by a.date desc
 		""")
 	List<DeviceActivityEntity> getDeviceById(Integer deviceId);
-
-	@Query("""
-		select max(a.date)
-		from DeviceActivityEntity a
-		where a.deviceId = :deviceId
-		""")
-	LocalDateTime getLastActivityDateForDevice(Integer deviceId);
 
 	@Query("""
 		select a.deviceId, max(a.date)

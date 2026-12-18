@@ -17,12 +17,16 @@ public class BusinessPartnerActivityResponse {
 
 	@NotEmpty
 	private final String action;
+
 	@NotEmpty
 	private final String value;
+
 	@NotEmpty
 	private final String actor;
+
 	@NotNull
 	private Integer businessPartnerActivityId;
+
 	@NotNull
 	private LocalDateTime date;
 }

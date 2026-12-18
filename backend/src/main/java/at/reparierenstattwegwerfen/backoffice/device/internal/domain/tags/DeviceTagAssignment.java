@@ -30,6 +30,7 @@ public final class DeviceTagAssignment extends AggregateRoot {
 			.deviceId(deviceId)
 			.newDeviceTagId(tagId)
 			.build());
+
 		return assignment;
 	}
 }

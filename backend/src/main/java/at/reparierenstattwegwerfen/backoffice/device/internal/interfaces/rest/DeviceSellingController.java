@@ -27,8 +27,7 @@ public class DeviceSellingController {
 	@PutMapping
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void setSellingDetails(@PathVariable Integer deviceId,
-								  @Valid @RequestBody DeviceSellingRequest deviceSellingRequest,
-								  Actor actor) {
+								  @Valid @RequestBody DeviceSellingRequest deviceSellingRequest, Actor actor) {
 		deviceSellingUseCase.setSellingDetails(deviceId, commandMapper.toCommand(deviceSellingRequest), actor);
 	}
 

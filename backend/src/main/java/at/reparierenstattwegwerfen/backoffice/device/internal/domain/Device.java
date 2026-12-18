@@ -30,42 +30,61 @@ public final class Device extends AggregateRoot implements NamedId {
 
 	@Getter
 	private Integer id;
+
 	@Getter
 	private ModelId modelId;
+
 	@Getter
 	private LocalDate buyingDate;
+
 	@Getter
 	private HardwareConfig hardwareConfig;
+
 	@Getter
 	private AdUrl url;
+
 	@Getter
 	private SerialNumber serialNumber;
+
 	@Getter
 	private DeviceStatus status;
+
 	@Getter
 	private LocalDateTime statusDate;
+
 	@Getter
 	private BusinessPartnerId sellerBusinessPartnerId;
+
 	@Getter
 	private BusinessPartnerId buyerBusinessPartnerId;
+
 	@Getter
 	private Money purchasePrice;
+
 	@Getter
 	private DeviceGrade grade;
+
 	@Getter
 	private String reportedDefect;
+
 	@Getter
 	private DefectConfirmation defectConfirmation;
+
 	@Getter
 	private String correctedDefect;
+
 	@Getter
 	private SellingDetails sellingDetails;
+
 	@Getter
 	private SellingAccessories sellingAccessories;
+
 	@Getter
 	private BatteryHealth batteryHealth;
+
 	@Getter
 	private DeviceBatteryStatus batteryStatus;
+
 	@Getter
 	private Integer invoiceNumber;
 
@@ -136,6 +155,7 @@ public final class Device extends AggregateRoot implements NamedId {
 				.modelAppleSiliconId(hardware.getAppleSiliconId())
 				.build());
 		}
+
 		if (hardware.getAppleSiliconUnifiedMemoryId() != null) {
 			device.recordLazily(id -> DeviceUnifiedMemoryChanged.builder()
 				.actor(system)
@@ -143,6 +163,7 @@ public final class Device extends AggregateRoot implements NamedId {
 				.modelUnifiedMemoryId(hardware.getAppleSiliconUnifiedMemoryId())
 				.build());
 		}
+
 		if (hardware.getStorageId() != null) {
 			device.recordLazily(id -> DeviceStorageChanged.builder()
 				.actor(system)
@@ -150,6 +171,7 @@ public final class Device extends AggregateRoot implements NamedId {
 				.modelStorageId(hardware.getStorageId())
 				.build());
 		}
+
 		if (hardware.getColorId() != null) {
 			device.recordLazily(id -> DeviceColorChanged.builder()
 				.actor(system)
@@ -157,6 +179,7 @@ public final class Device extends AggregateRoot implements NamedId {
 				.modelColorId(hardware.getColorId())
 				.build());
 		}
+
 		if (health.getMaximumCapacity() != null || health.getCycleCount() != null) {
 			device.recordLazily(id -> DeviceBatteryHealthChanged.builder()
 				.actor(system)
@@ -165,6 +188,7 @@ public final class Device extends AggregateRoot implements NamedId {
 				.cycleCount(health.getCycleCount())
 				.build());
 		}
+
 		if (health.determineStatusCode() != null) {
 			device.recordLazily(id -> DeviceBatteryStatusChanged.builder()
 				.actor(system)
@@ -172,6 +196,7 @@ public final class Device extends AggregateRoot implements NamedId {
 				.newBatteryStatusId(registration.getBatteryStatus() != null ? registration.getBatteryStatus().getId() : null)
 				.build());
 		}
+
 		if (registration.getSerialNumber() != null) {
 			device.recordLazily(id -> DeviceSerialNumberChanged.builder()
 				.actor(system)
@@ -179,6 +204,7 @@ public final class Device extends AggregateRoot implements NamedId {
 				.serialNumber(registration.getSerialNumber().value())
 				.build());
 		}
+
 		device.recordLazily(id -> DeviceReportedDefectChanged.builder()
 			.actor(system)
 			.deviceId(id)
@@ -244,12 +270,14 @@ public final class Device extends AggregateRoot implements NamedId {
 		if (Objects.equals(newSerialNumber, serialNumber)) {
 			return false;
 		}
+
 		serialNumber = newSerialNumber;
 		record(DeviceSerialNumberChanged.builder()
 			.actor(actor)
 			.deviceId(id)
 			.serialNumber(SerialNumber.valueOrNull(newSerialNumber))
 			.build());
+
 		return true;
 	}
 
@@ -263,6 +291,7 @@ public final class Device extends AggregateRoot implements NamedId {
 		if (!(appleSiliconChanged || unifiedMemoryChanged || storageChanged || colorChanged)) {
 			return false;
 		}
+
 		hardwareConfig = newConfig;
 
 		if (appleSiliconChanged) {
@@ -279,6 +308,7 @@ public final class Device extends AggregateRoot implements NamedId {
 				.modelUnifiedMemoryId(newConfig.getAppleSiliconUnifiedMemoryId())
 				.build());
 		}
+
 		if (storageChanged) {
 			record(DeviceStorageChanged.builder()
 				.actor(actor)
@@ -286,6 +316,7 @@ public final class Device extends AggregateRoot implements NamedId {
 				.modelStorageId(newConfig.getStorageId())
 				.build());
 		}
+
 		if (colorChanged) {
 			record(DeviceColorChanged.builder()
 				.actor(actor)
@@ -300,12 +331,14 @@ public final class Device extends AggregateRoot implements NamedId {
 		if (hasGrade(newGrade.getId())) {
 			return false;
 		}
+
 		grade = newGrade;
 		record(DeviceGradeChanged.builder()
 			.actor(actor)
 			.deviceId(id)
 			.newGradeId(newGrade.getId())
 			.build());
+
 		return true;
 	}
 
@@ -313,12 +346,14 @@ public final class Device extends AggregateRoot implements NamedId {
 		if (hasBatteryStatus(newBatteryStatus.getId())) {
 			return false;
 		}
+
 		batteryStatus = newBatteryStatus;
 		record(DeviceBatteryStatusChanged.builder()
 			.actor(actor)
 			.deviceId(id)
 			.newBatteryStatusId(newBatteryStatus.getId())
 			.build());
+
 		return true;
 	}
 
@@ -326,17 +361,21 @@ public final class Device extends AggregateRoot implements NamedId {
 		if (!isBatteryHealthDifferent(newHealth)) {
 			return false;
 		}
+
 		boolean statusOutdated = isBatteryStatusOutdated(newHealth);
 		batteryHealth = newHealth;
+
 		if (statusOutdated) {
 			batteryStatus = derivedStatus;
 		}
+
 		record(DeviceBatteryHealthChanged.builder()
 			.actor(actor)
 			.deviceId(id)
 			.maximumCapacity(newHealth.getMaximumCapacity())
 			.cycleCount(newHealth.getCycleCount())
 			.build());
+
 		if (statusOutdated) {
 			record(DeviceBatteryStatusChanged.builder()
 				.actor(Actor.system())
@@ -344,17 +383,18 @@ public final class Device extends AggregateRoot implements NamedId {
 				.newBatteryStatusId(derivedStatus != null ? derivedStatus.getId() : null)
 				.build());
 		}
+
 		return true;
 	}
 
 	public boolean updateDefects(String newReportedDefect, String newCorrectedDefect, Actor actor) {
 		Objects.requireNonNull(newReportedDefect, "reportedDefect must not be null");
 		String normalizedCorrectedDefect = newCorrectedDefect == null || newCorrectedDefect.isBlank()
-			? null
-			: newCorrectedDefect;
+			? null : newCorrectedDefect;
 
 		boolean reportedDefectChanged = !newReportedDefect.equals(reportedDefect);
 		boolean correctedDefectChanged = !Objects.equals(normalizedCorrectedDefect, correctedDefect);
+
 		if (!reportedDefectChanged && !correctedDefectChanged) {
 			return false;
 		}
@@ -375,6 +415,7 @@ public final class Device extends AggregateRoot implements NamedId {
 				correctDefect(normalizedCorrectedDefect, actor);
 			}
 		}
+
 		return true;
 	}
 
@@ -412,6 +453,7 @@ public final class Device extends AggregateRoot implements NamedId {
 		if (sellingAccessories.equals(newAccessories)) {
 			return false;
 		}
+
 		sellingAccessories = newAccessories;
 		record(DeviceAccessoriesChanged.builder()
 			.actor(actor)
@@ -420,6 +462,7 @@ public final class Device extends AggregateRoot implements NamedId {
 			.chargingCable(newAccessories.getChargingCable())
 			.originalPackaging(newAccessories.getOriginalPackaging())
 			.build());
+
 		return true;
 	}
 
@@ -446,7 +489,9 @@ public final class Device extends AggregateRoot implements NamedId {
 		if (hasStatus(newStatus.getId())) {
 			return false;
 		}
+
 		transitionTo(newStatus, actor);
+
 		return true;
 	}
 
@@ -458,12 +503,14 @@ public final class Device extends AggregateRoot implements NamedId {
 		if (hasInvoiceNumber()) {
 			return false;
 		}
+
 		invoiceNumber = newInvoiceNumber;
 		record(DeviceSellingInvoiceNumberAssigned.builder()
 			.actor(Actor.system())
 			.deviceId(id)
 			.invoiceNumber(newInvoiceNumber)
 			.build());
+
 		return true;
 	}
 
@@ -474,6 +521,7 @@ public final class Device extends AggregateRoot implements NamedId {
 
 		boolean dateChanged = !Objects.equals(sellingDetails.getDate(), newSellingDate);
 		boolean priceChanged = !Objects.equals(sellingDetails.getPrice(), newSellingPrice);
+
 		if (!dateChanged && !priceChanged) {
 			return false;
 		}
@@ -497,6 +545,7 @@ public final class Device extends AggregateRoot implements NamedId {
 			.actor(actor)
 			.deviceId(id)
 			.build());
+
 		return true;
 	}
 
@@ -514,6 +563,7 @@ public final class Device extends AggregateRoot implements NamedId {
 
 	private DeviceStatusChanged statusChangedEvent(Actor actor, Integer oldStatusId, DeviceStatus newStatus) {
 		Integer newStatusId = newStatus.getId();
+
 		return switch (newStatus.getCode()) {
 			case CREATED -> new DeviceCreated(actor, id, oldStatusId, newStatusId);
 			case ARRIVED -> new DeviceArrived(actor, id, oldStatusId, newStatusId);

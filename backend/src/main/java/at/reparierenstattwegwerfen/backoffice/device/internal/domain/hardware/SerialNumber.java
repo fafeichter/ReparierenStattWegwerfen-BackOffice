@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainValidationException;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Locale;
 import java.util.Objects;
@@ -17,6 +18,7 @@ public record SerialNumber(String value) {
 	public SerialNumber {
 		Objects.requireNonNull(value, "serial number must not be null");
 		value = value.strip().toUpperCase(Locale.ROOT);
+
 		if (!FORMAT.matcher(value).matches()) {
 			throw new DomainValidationException(
 				"Serial number must consist of 8 to 12 letters and digits but was '" + value + "'");
@@ -36,7 +38,7 @@ public record SerialNumber(String value) {
 	}
 
 	@Override
-	public String toString() {
+    public @NonNull String toString() {
 		return value;
 	}
 }

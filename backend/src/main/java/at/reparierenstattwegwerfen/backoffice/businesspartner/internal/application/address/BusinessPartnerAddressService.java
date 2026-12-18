@@ -26,11 +26,11 @@ public class BusinessPartnerAddressService implements BusinessPartnerAddressUseC
 
 	@Override
 	public void extractAddressFromImage(Integer businessPartnerId, byte[] shippingLabelImage) {
-		BusinessPartnerAddressFromShippingLabel label = addressExtractionPort.extractAddress(shippingLabelImage);
+		BusinessPartnerAddressFromShippingLabel shippingLabel = addressExtractionPort.extractAddress(shippingLabelImage);
 
 		transactionTemplate.executeWithoutResult(_ -> {
 			BusinessPartner businessPartner = businessPartnerRepository.getById(BusinessPartnerId.of(businessPartnerId));
-			businessPartner.applyShippingLabel(label, Actor.system());
+			businessPartner.applyShippingLabel(shippingLabel, Actor.system());
 
 			businessPartnerRepository.save(businessPartner);
 			eventPublisher.publishEventsOf(businessPartner);

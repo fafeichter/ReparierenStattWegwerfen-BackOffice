@@ -26,7 +26,6 @@ public class DeviceBatteryHealthController {
 	public void updateBattery(@PathVariable Integer deviceId,
 							  @Valid @RequestBody BatteryHealthRequest batteryHealthRequest,
 							  Actor actor) {
-		deviceBatteryHealthUseCase.updateBatteryHealth(deviceId, commandMapper.toCommand(batteryHealthRequest),
-			actor);
+		deviceBatteryHealthUseCase.updateBatteryHealth(deviceId, commandMapper.toCommand(batteryHealthRequest), actor);
 	}
 }

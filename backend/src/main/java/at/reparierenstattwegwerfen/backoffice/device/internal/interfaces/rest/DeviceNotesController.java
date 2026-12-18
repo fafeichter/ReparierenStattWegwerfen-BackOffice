@@ -30,25 +30,20 @@ public class DeviceNotesController {
 	}
 
 	@PostMapping
-	public void addDeviceNote(@PathVariable Integer deviceId, @Valid @RequestBody DeviceNoteRequest request,
-							  Actor actor) {
+	public void addDeviceNote(@PathVariable Integer deviceId, @Valid @RequestBody DeviceNoteRequest request, Actor actor) {
 		deviceNoteUseCase.addNote(deviceId, request.getText(), actor);
 	}
 
 	@PutMapping("/{deviceNoteId}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
-	public void editDeviceNote(@PathVariable Integer deviceId,
-							   @PathVariable Integer deviceNoteId,
-							   @Valid @RequestBody DeviceNoteRequest request,
-							   Actor actor) {
+	public void editDeviceNote(@PathVariable Integer deviceId, @PathVariable Integer deviceNoteId,
+							   @Valid @RequestBody DeviceNoteRequest request, Actor actor) {
 		deviceNoteUseCase.editNote(deviceId, deviceNoteId, request.getText(), actor);
 	}
 
 	@DeleteMapping("/{deviceNoteId}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
-	public void deleteDeviceNote(@PathVariable Integer deviceId,
-								 @PathVariable Integer deviceNoteId,
-								 Actor actor) {
+	public void deleteDeviceNote(@PathVariable Integer deviceId, @PathVariable Integer deviceNoteId, Actor actor) {
 		deviceNoteUseCase.deleteNote(deviceId, deviceNoteId, actor);
 	}
 }

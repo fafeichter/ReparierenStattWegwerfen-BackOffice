@@ -30,15 +30,13 @@ public class DeviceTagsController {
 	}
 
 	@PostMapping
-	public void addTag(@PathVariable Integer deviceId, @Valid @RequestBody AddDeviceTagRequest request,
-					   Actor actor) {
+	public void addTag(@PathVariable Integer deviceId, @Valid @RequestBody AddDeviceTagRequest request, Actor actor) {
 		deviceTagsUseCase.addTagToDevice(deviceId, request.getTagId(), actor);
 	}
 
 	@DeleteMapping("/{tagId}")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
-	public void removeTag(@PathVariable Integer deviceId, @PathVariable Integer tagId,
-						  Actor actor) {
+	public void removeTag(@PathVariable Integer deviceId, @PathVariable Integer tagId, Actor actor) {
 		deviceTagsUseCase.removeTagFromDevice(deviceId, tagId, actor);
 	}
 }

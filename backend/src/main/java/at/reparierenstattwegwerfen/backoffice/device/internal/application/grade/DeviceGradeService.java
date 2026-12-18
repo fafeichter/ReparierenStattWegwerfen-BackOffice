@@ -30,7 +30,10 @@ public class DeviceGradeService implements DeviceGradeUseCase {
 	public List<DeviceGradeSummary> getAllGrades() {
 		return deviceGradeRepository.findAll()
 			.stream()
-			.map(deviceGrade -> DeviceGradeSummary.builder().id(deviceGrade.getId()).name(deviceGrade.getName()).build())
+			.map(deviceGrade -> DeviceGradeSummary.builder()
+				.id(deviceGrade.getId())
+				.name(deviceGrade.getName())
+				.build())
 			.toList();
 	}
 

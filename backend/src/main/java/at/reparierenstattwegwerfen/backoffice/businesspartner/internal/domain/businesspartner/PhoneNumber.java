@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainValidationException;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Objects;
 import java.util.regex.Pattern;
@@ -20,6 +21,7 @@ public record PhoneNumber(String value) {
 		Objects.requireNonNull(value, "phone number must not be null");
 		value = value.strip();
 		long digits = value.chars().filter(Character::isDigit).count();
+
 		if (value.length() > MAX_LENGTH || digits < MIN_DIGITS || !FORMAT.matcher(value).matches()) {
 			throw new DomainValidationException("Invalid phone number: '" + value + "'");
 		}
@@ -38,7 +40,7 @@ public record PhoneNumber(String value) {
 	}
 
 	@Override
-	public String toString() {
+	public @NonNull String toString() {
 		return value;
 	}
 }

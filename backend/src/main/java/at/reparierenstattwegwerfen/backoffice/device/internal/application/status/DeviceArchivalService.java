@@ -38,6 +38,7 @@ public class DeviceArchivalService {
 
 	int archiveDevicesSoldBefore(LocalDate soldBefore) {
 		List<DeviceId> deviceIds = transactionTemplate.execute(_ -> deviceRepository.findIdsToArchive(soldBefore));
+
 		if (deviceIds == null || deviceIds.isEmpty()) {
 			return 0;
 		}

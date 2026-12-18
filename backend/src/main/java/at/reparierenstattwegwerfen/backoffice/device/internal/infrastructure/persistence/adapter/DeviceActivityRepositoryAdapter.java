@@ -46,11 +46,6 @@ public class DeviceActivityRepositoryAdapter implements DeviceActivityRepository
 	}
 
 	@Override
-	public LocalDateTime findLastActivityDate(Integer deviceId) {
-		return jpaRepository.getLastActivityDateForDevice(deviceId);
-	}
-
-	@Override
 	public Map<Integer, LocalDateTime> findLastActivityDates(Collection<Integer> deviceIds) {
 		Map<Integer, LocalDateTime> lastActivityDates = new HashMap<>();
 		if (deviceIds.isEmpty()) {

@@ -15,6 +15,7 @@ public interface DeviceNotePersistenceMapper {
 		if (entity == null) {
 			return null;
 		}
+
 		DeviceNote note = DeviceNote.reconstitute()
 			.id(entity.getId())
 			.deviceId(entity.getDeviceId())
@@ -22,6 +23,7 @@ public interface DeviceNotePersistenceMapper {
 			.date(entity.getDate())
 			.build();
 		note.restoreVersion(entity.getVersion());
+
 		return note;
 	}
 

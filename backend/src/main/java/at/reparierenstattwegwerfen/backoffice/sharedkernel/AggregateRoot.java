@@ -32,6 +32,7 @@ public abstract class AggregateRoot {
 			.map(factory -> factory.apply(persistedId))
 			.toList();
 		pendingEvents.clear();
+
 		return events;
 	}
 

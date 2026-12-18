@@ -32,6 +32,7 @@ public interface DevicePersistenceMapper {
 		if (entity == null) {
 			return null;
 		}
+
 		Device device = Device.reconstitute()
 			.id(entity.getId())
 			.modelId(ModelId.ofNullable(entity.getModelId()))
@@ -57,6 +58,7 @@ public interface DevicePersistenceMapper {
 			.invoiceNumber(entity.getInvoiceNumber())
 			.build();
 		device.restoreVersion(entity.getVersion());
+
 		return device;
 	}
 
