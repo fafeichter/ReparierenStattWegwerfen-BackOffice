@@ -4,7 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.ad
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressCountryRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.mapper.BusinessPartnerAddressCountryPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.repository.SpringDataBusinessPartnerAddressCountryRepository;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.ReferenceDataCache;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.InMemoryDataCache;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.cache.annotation.Cacheable;
@@ -17,7 +17,7 @@ import java.util.List;
  * @since 15.12.2026
  */
 @Repository
-@CacheConfig(cacheNames = "businessPartnerAddressCountryRepository", keyGenerator = ReferenceDataCache.KEY_GENERATOR)
+@CacheConfig(cacheNames = "businessPartnerAddressCountryRepository", keyGenerator = InMemoryDataCache.KEY_GENERATOR)
 @RequiredArgsConstructor
 public class BusinessPartnerAddressCountryRepositoryAdapter implements BusinessPartnerAddressCountryRepository {
 

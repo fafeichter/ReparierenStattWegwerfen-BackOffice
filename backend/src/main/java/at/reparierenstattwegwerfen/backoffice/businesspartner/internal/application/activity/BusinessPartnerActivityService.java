@@ -2,9 +2,9 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.applicat
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity.*;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.*;
-import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBuyerAssigned;
-import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBuyerRemoved;
-import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceSellerAssigned;
+import at.reparierenstattwegwerfen.backoffice.crossdomainevents.DeviceBuyerAssigned;
+import at.reparierenstattwegwerfen.backoffice.crossdomainevents.DeviceBuyerRemoved;
+import at.reparierenstattwegwerfen.backoffice.crossdomainevents.DeviceSellerAssigned;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;

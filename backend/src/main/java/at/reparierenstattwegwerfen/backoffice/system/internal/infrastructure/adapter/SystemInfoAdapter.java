@@ -1,7 +1,7 @@
-package at.reparierenstattwegwerfen.backoffice.system.internal.infrastructure.systeminfo;
+package at.reparierenstattwegwerfen.backoffice.system.internal.infrastructure.adapter;
 
-import at.reparierenstattwegwerfen.backoffice.system.internal.application.systeminfo.SystemInfoDetails;
-import at.reparierenstattwegwerfen.backoffice.system.internal.application.systeminfo.SystemInfoPort;
+import at.reparierenstattwegwerfen.backoffice.system.internal.application.info.SystemInfoDetails;
+import at.reparierenstattwegwerfen.backoffice.system.internal.application.info.SystemInfoPort;
 import com.zaxxer.hikari.HikariDataSource;
 import com.zaxxer.hikari.HikariPoolMXBean;
 import jakarta.annotation.PostConstruct;

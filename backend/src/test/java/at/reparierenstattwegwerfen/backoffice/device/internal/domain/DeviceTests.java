@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain;
 
-import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBuyerAssigned;
-import at.reparierenstattwegwerfen.backoffice.crossdomainevent.DeviceBuyerRemoved;
+import at.reparierenstattwegwerfen.backoffice.crossdomainevents.DeviceBuyerAssigned;
+import at.reparierenstattwegwerfen.backoffice.crossdomainevents.DeviceBuyerRemoved;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.BatteryHealth;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatus;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusChanged;

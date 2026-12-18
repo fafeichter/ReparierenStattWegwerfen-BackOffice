@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.crossdomainevent;
+package at.reparierenstattwegwerfen.backoffice.crossdomainevents;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainEvent;

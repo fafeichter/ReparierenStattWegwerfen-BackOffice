@@ -5,7 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.De
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityTypeRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.mapper.DeviceActivityPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceActivityTypeRepository;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.ReferenceDataCache;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.InMemoryDataCache;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.cache.annotation.Cacheable;
@@ -16,7 +16,7 @@ import org.springframework.stereotype.Repository;
  * @since 12.10.2026
  */
 @Repository
-@CacheConfig(cacheNames = "deviceActivityTypeRepository", keyGenerator = ReferenceDataCache.KEY_GENERATOR)
+@CacheConfig(cacheNames = "deviceActivityTypeRepository", keyGenerator = InMemoryDataCache.KEY_GENERATOR)
 @RequiredArgsConstructor
 public class DeviceActivityTypeRepositoryAdapter implements DeviceActivityTypeRepository {
 

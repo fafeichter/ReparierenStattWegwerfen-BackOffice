@@ -1,10 +1,11 @@
-package at.reparierenstattwegwerfen.backoffice.system.internal.application.systeminfo;
+package at.reparierenstattwegwerfen.backoffice.system.internal.application.info;
+
 
 /**
  * @author Fabian Feichter
  * @since 15.12.2026
  */
-public interface SystemInfoUseCase {
+public interface SystemInfoPort {
 
 	SystemInfoDetails getSystemInfo();
 

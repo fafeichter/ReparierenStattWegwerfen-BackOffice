@@ -5,7 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.Mod
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.mapper.ModelItemIdsMapper;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.mapper.ModelPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository.SpringDataModelStorageRepository;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.ReferenceDataCache;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.InMemoryDataCache;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.cache.annotation.Cacheable;
@@ -20,7 +20,7 @@ import java.util.Map;
  * @since 25.10.2026
  */
 @Repository
-@CacheConfig(cacheNames = "modelStorageRepository", keyGenerator = ReferenceDataCache.KEY_GENERATOR)
+@CacheConfig(cacheNames = "modelStorageRepository", keyGenerator = InMemoryDataCache.KEY_GENERATOR)
 @RequiredArgsConstructor
 public class ModelStorageRepositoryAdapter implements ModelStorageRepository {
 

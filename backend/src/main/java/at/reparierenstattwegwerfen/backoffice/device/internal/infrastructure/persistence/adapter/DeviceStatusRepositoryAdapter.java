@@ -5,7 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.Devi
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.mapper.DevicePersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceStatusRepository;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.ReferenceDataCache;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.InMemoryDataCache;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.cache.annotation.Cacheable;
@@ -18,7 +18,7 @@ import java.util.List;
  * @since 12.10.2026
  */
 @Repository
-@CacheConfig(cacheNames = "deviceStatusRepository", keyGenerator = ReferenceDataCache.KEY_GENERATOR)
+@CacheConfig(cacheNames = "deviceStatusRepository", keyGenerator = InMemoryDataCache.KEY_GENERATOR)
 @RequiredArgsConstructor
 public class DeviceStatusRepositoryAdapter implements DeviceStatusRepository {
 

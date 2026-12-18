@@ -1,6 +1,6 @@
-package at.reparierenstattwegwerfen.backoffice.springsupport;
+package at.reparierenstattwegwerfen.backoffice.springsupport.internal;
 
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.ReferenceDataCache;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.InMemoryDataCache;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.cache.interceptor.KeyGenerator;
 import org.springframework.context.annotation.Bean;
@@ -14,10 +14,10 @@ import java.util.Arrays;
  */
 @Configuration
 @EnableCaching
-public class ReferenceDataCacheConfig {
+public class InMemoryCacheConfig {
 
-	@Bean(ReferenceDataCache.KEY_GENERATOR)
-	public KeyGenerator referenceDataKeyGenerator() {
+	@Bean(InMemoryDataCache.KEY_GENERATOR)
+	public KeyGenerator inMemoryCacheKeyGenerator() {
 		return (_, method, params) -> method.getName() + Arrays.deepToString(params);
 	}
 }

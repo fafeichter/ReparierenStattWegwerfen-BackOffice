@@ -8,7 +8,7 @@
 	"businesspartner",
 	"sparepart",
 	"accounting",
-	"crossdomainevent",
+	"crossdomainevents",
 	"springsupport",
 	"databasemetrics"
 })

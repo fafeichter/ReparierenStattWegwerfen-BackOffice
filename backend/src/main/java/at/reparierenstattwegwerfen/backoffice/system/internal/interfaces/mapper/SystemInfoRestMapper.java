@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.system.internal.interfaces.mapper;
 
-import at.reparierenstattwegwerfen.backoffice.system.internal.application.systeminfo.SystemInfoDetails;
+import at.reparierenstattwegwerfen.backoffice.system.internal.application.info.SystemInfoDetails;
 import at.reparierenstattwegwerfen.backoffice.system.internal.interfaces.dtos.SystemInfoResponse;
 import org.mapstruct.Mapper;
 

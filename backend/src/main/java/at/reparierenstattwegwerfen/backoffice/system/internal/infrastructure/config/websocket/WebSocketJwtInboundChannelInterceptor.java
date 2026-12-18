@@ -1,5 +1,6 @@
-package at.reparierenstattwegwerfen.backoffice.system.internal.infrastructure.websocket;
+package at.reparierenstattwegwerfen.backoffice.system.internal.infrastructure.config.websocket;
 
+import at.reparierenstattwegwerfen.backoffice.system.internal.infrastructure.websocket.WebSocketSessionRegistry;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.springframework.http.HttpHeaders;

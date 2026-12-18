@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.system.internal.application.systeminfo;
+package at.reparierenstattwegwerfen.backoffice.system.internal.application.info;
 
 import lombok.Builder;
 import lombok.Value;

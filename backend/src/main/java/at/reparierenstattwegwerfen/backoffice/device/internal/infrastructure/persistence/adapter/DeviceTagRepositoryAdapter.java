@@ -5,7 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.Device
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.mapper.DeviceTagPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceTagRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.ReferenceDataCache;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.InMemoryDataCache;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheConfig;
 import org.springframework.cache.annotation.Cacheable;
@@ -18,7 +18,7 @@ import java.util.List;
  * @since 12.10.2026
  */
 @Repository
-@CacheConfig(cacheNames = "deviceTagRepository", keyGenerator = ReferenceDataCache.KEY_GENERATOR)
+@CacheConfig(cacheNames = "deviceTagRepository", keyGenerator = InMemoryDataCache.KEY_GENERATOR)
 @RequiredArgsConstructor
 public class DeviceTagRepositoryAdapter implements DeviceTagRepository {
 

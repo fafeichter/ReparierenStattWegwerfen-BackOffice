@@ -63,7 +63,7 @@ public class OpenApiSpecsGenerator {
 	private static final List<String> MODULES_TO_IGNORE = List.of(
 		"springsupport",
 		"sharedkernel",
-		"crossdomainevent",
+		"crossdomainevents",
 		"promptengine",
 		"databasemetrics"
 	);

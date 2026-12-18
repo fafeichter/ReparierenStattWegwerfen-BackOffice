@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.springsupport;
+package at.reparierenstattwegwerfen.backoffice.springsupport.internal;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DomainValidationException;
 import jakarta.persistence.EntityNotFoundException;

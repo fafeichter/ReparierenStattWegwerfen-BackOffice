@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.springsupport;
+package at.reparierenstattwegwerfen.backoffice.springsupport.internal;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import org.jspecify.annotations.NonNull;
@@ -28,6 +28,7 @@ public class ActorArgumentResolver implements HandlerMethodArgumentResolver {
 	public Object resolveArgument(@NonNull MethodParameter parameter, ModelAndViewContainer mavContainer,
 								  @NonNull NativeWebRequest webRequest, WebDataBinderFactory binderFactory) {
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+
 		if (authentication instanceof JwtAuthenticationToken jwtAuthentication) {
 			return Actor.of(jwtAuthentication.getName());
 		}

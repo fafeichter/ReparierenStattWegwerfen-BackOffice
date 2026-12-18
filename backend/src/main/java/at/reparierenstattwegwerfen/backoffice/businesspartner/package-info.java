@@ -4,7 +4,7 @@
  */
 @ApplicationModule(displayName = "Business Partner", allowedDependencies = {
 	"sharedkernel",
-	"crossdomainevent",
+	"crossdomainevents",
 	"promptengine",
 	"springsupport"
 })

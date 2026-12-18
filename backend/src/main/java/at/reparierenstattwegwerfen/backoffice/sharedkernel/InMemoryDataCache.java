@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
  * @since 16.12.2026
  */
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-public final class ReferenceDataCache {
+public final class InMemoryDataCache {
 
-	public static final String KEY_GENERATOR = "referenceDataKeyGenerator";
+	public static final String KEY_GENERATOR = "inMemoryCacheKeyGenerator";
 }

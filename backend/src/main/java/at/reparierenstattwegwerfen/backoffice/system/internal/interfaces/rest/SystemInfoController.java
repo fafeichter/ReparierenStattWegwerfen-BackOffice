@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.system.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.system.internal.application.systeminfo.SystemInfoUseCase;
+import at.reparierenstattwegwerfen.backoffice.system.internal.application.info.SystemInfoUseCase;
 import at.reparierenstattwegwerfen.backoffice.system.internal.interfaces.dtos.SystemInfoResponse;
 import at.reparierenstattwegwerfen.backoffice.system.internal.interfaces.mapper.SystemInfoRestMapper;
 import lombok.RequiredArgsConstructor;
