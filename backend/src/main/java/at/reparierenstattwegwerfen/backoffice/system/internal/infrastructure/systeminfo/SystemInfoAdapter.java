@@ -82,6 +82,7 @@ public class SystemInfoAdapter implements SystemInfoPort {
 			this.cachedDatabaseVersion = metaData.getDatabaseProductVersion();
 			this.cachedIsolationLevel = toIsolationLevelName(connection.getTransactionIsolation());
 		}
+
 		this.cachedBatchFetchSize = entityManagerFactory.unwrap(SessionFactoryImplementor.class)
 			.getSessionFactoryOptions().getDefaultBatchFetchSize();
 	}

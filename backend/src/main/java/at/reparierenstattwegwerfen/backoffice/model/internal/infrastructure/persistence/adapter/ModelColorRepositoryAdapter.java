@@ -65,6 +65,7 @@ public class ModelColorRepositoryAdapter implements ModelColorRepository {
 		if (modelIds.isEmpty()) {
 			return Map.of();
 		}
+
 		return ModelItemIdsMapper.groupByModel(jpaRepository.getColorIdsForModels(modelIds));
 	}
 }

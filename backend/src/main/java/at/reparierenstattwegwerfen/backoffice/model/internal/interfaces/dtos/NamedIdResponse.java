@@ -13,6 +13,7 @@ import lombok.Value;
 public class NamedIdResponse {
 	@NotNull
 	Integer id;
+
 	@NotNull
 	String name;
 }

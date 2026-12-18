@@ -47,6 +47,7 @@ public class WebSocketJwtInboundChannelInterceptor implements ChannelInterceptor
 			}
 			case SEND -> throw new MessageDeliveryException("Clients are not allowed to send messages");
 		}
+
 		return message;
 	}
 
@@ -68,6 +69,7 @@ public class WebSocketJwtInboundChannelInterceptor implements ChannelInterceptor
 		} catch (JwtException exception) {
 			MessageDeliveryException failure = new MessageDeliveryException("Invalid JWT token");
 			failure.initCause(exception);
+
 			throw failure;
 		}
 	}

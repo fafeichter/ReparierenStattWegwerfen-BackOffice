@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.springsupport;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import org.jspecify.annotations.NonNull;
 import org.springframework.core.MethodParameter;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -24,15 +25,17 @@ public class ActorArgumentResolver implements HandlerMethodArgumentResolver {
 	}
 
 	@Override
-	public Object resolveArgument(MethodParameter parameter, ModelAndViewContainer mavContainer,
-								  NativeWebRequest webRequest, WebDataBinderFactory binderFactory) {
+	public Object resolveArgument(@NonNull MethodParameter parameter, ModelAndViewContainer mavContainer,
+								  @NonNull NativeWebRequest webRequest, WebDataBinderFactory binderFactory) {
 		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
 		if (authentication instanceof JwtAuthenticationToken jwtAuthentication) {
 			return Actor.of(jwtAuthentication.getName());
 		}
+
 		if (authentication == null || !authentication.isAuthenticated()) {
 			throw new IllegalStateException("No authenticated user available");
 		}
+
 		return Actor.of(authentication.getName());
 	}
 }

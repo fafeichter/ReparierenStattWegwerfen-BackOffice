@@ -74,6 +74,7 @@ public class ModelStorageRepositoryAdapter implements ModelStorageRepository {
 		if (modelIds.isEmpty()) {
 			return Map.of();
 		}
+
 		return ModelItemIdsMapper.groupByModel(jpaRepository.getStorageIdsForModels(modelIds));
 	}
 }

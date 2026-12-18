@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.model.internal.application.unifiedmemory.ModelUnifiedMemoryUseCase;
+import at.reparierenstattwegwerfen.backoffice.model.internal.application.memory.ModelUnifiedMemoryUseCase;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.dtos.NamedIdResponse;
 import at.reparierenstattwegwerfen.backoffice.model.internal.interfaces.mapper.ModelRestMapper;
 import lombok.RequiredArgsConstructor;

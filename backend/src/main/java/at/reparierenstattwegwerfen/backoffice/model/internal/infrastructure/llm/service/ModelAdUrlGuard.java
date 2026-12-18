@@ -21,9 +21,11 @@ final class ModelAdUrlGuard {
 	static URI check(String url) {
 		URI uri = parse(url);
 		String host = uri.getHost() == null ? null : uri.getHost().toLowerCase(Locale.ROOT);
+
 		if (host == null || !isAllowedHost(host)) {
 			throw new DomainValidationException("Ads can only be loaded from " + String.join(", ", ALLOWED_HOSTS));
 		}
+
 		return uri;
 	}
 
@@ -31,6 +33,7 @@ final class ModelAdUrlGuard {
 		if (url == null || url.isBlank()) {
 			throw new DomainValidationException("The ad URL must not be empty");
 		}
+
 		try {
 			return new URI(url.strip());
 		} catch (URISyntaxException exception) {

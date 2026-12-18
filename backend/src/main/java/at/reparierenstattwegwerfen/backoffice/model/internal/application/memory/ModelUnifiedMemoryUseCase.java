@@ -1,4 +1,4 @@
-package at.reparierenstattwegwerfen.backoffice.model.internal.application.unifiedmemory;
+package at.reparierenstattwegwerfen.backoffice.model.internal.application.memory;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 

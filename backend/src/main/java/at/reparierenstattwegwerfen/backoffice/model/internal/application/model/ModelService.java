@@ -141,6 +141,10 @@ public class ModelService implements ModelUseCase, ModelApi {
 	}
 
 	private ModelDetails.Size toSize(Integer id, Short size, DataUnit unit) {
-		return ModelDetails.Size.builder().id(id).size(size).unit(unit.getSuffix()).build();
+		return ModelDetails.Size.builder()
+			.id(id)
+			.size(size)
+			.unit(unit.getSuffix())
+			.build();
 	}
 }

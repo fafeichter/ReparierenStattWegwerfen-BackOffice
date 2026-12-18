@@ -21,6 +21,7 @@ public final class ModelItemIdsMapper {
 
 		Map<Integer, List<Integer>> result = new LinkedHashMap<>();
 		idsByModel.forEach((modelId, itemIds) -> result.put(modelId, List.copyOf(itemIds)));
+
 		return result;
 	}
 }

@@ -31,6 +31,7 @@ public enum DataUnit {
 				return candidate;
 			}
 		}
+
 		throw new IllegalArgumentException("Unsupported data unit suffix '" + suffix + "'");
 	}
 }

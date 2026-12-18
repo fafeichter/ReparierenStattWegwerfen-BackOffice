@@ -74,6 +74,7 @@ public class ModelAppleSiliconUnifiedMemoryRepositoryAdapter implements ModelApp
 		if (modelIds.isEmpty()) {
 			return Map.of();
 		}
+
 		return ModelItemIdsMapper.groupByModel(jpaRepository.getUnifiedMemoryIdsForModels(modelIds));
 	}
 }

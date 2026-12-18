@@ -18,6 +18,6 @@ public class ReferenceDataCacheConfig {
 
 	@Bean(ReferenceDataCache.KEY_GENERATOR)
 	public KeyGenerator referenceDataKeyGenerator() {
-		return (target, method, params) -> method.getName() + Arrays.deepToString(params);
+		return (_, method, params) -> method.getName() + Arrays.deepToString(params);
 	}
 }

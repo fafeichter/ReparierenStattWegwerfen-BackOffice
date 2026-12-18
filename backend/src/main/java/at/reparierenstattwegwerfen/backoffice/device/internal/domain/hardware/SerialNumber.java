@@ -38,7 +38,7 @@ public record SerialNumber(String value) {
 	}
 
 	@Override
-    public @NonNull String toString() {
+	public @NonNull String toString() {
 		return value;
 	}
 }

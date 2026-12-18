@@ -17,6 +17,7 @@ public class JwtAuthenticationConfig {
 		JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
 		converter.setPrincipalClaimName(StandardClaimNames.PREFERRED_USERNAME);
 		converter.setJwtGrantedAuthoritiesConverter(new KeycloakRealmRolesConverter());
+
 		return converter;
 	}
 }

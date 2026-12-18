@@ -65,6 +65,7 @@ public class ModelAppleSiliconRepositoryAdapter implements ModelAppleSiliconRepo
 		if (modelIds.isEmpty()) {
 			return Map.of();
 		}
+
 		return ModelItemIdsMapper.groupByModel(jpaRepository.getAppleSiliconIdsForModels(modelIds));
 	}
 }

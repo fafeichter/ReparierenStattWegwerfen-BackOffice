@@ -21,6 +21,7 @@ public final class PageMapper {
 			.stream()
 			.map(order -> new SortOrder(order.getProperty(), order.isDescending()))
 			.toList();
+
 		return new PageQuery(pageable.getPageNumber(), pageable.getPageSize(), sort);
 	}
 
@@ -29,6 +30,7 @@ public final class PageMapper {
 			.stream()
 			.map(order -> new Sort.Order(order.isDescending() ? Sort.Direction.DESC : Sort.Direction.ASC, order.getProperty()))
 			.toList();
+
 		return PageRequest.of(query.getPage(), query.getSize(), Sort.by(orders));
 	}
 
