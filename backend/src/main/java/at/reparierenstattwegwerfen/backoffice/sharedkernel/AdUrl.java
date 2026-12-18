@@ -23,14 +23,14 @@ public record AdUrl(String value) {
 			throw new DomainValidationException("Ad URL must be between 1 and " + MAX_LENGTH + " characters long");
 		}
 
-        URI uri;
+		URI uri;
 		try {
 			uri = new URI(value);
 		} catch (URISyntaxException exception) {
 			throw new DomainValidationException("Ad URL is not a valid URL: " + value);
 		}
 
-        String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
+		String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase(Locale.ROOT);
 		if (!scheme.equals("http") && !scheme.equals("https") || uri.getHost() == null) {
 			throw new DomainValidationException("Ad URL must be an absolute http(s) URL: " + value);
 		}
@@ -53,7 +53,7 @@ public record AdUrl(String value) {
 	}
 
 	@Override
-    public @NonNull String toString() {
+	public @NonNull String toString() {
 		return value;
 	}
 }
