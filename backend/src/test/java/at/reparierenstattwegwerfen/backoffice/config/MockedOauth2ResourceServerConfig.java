@@ -23,7 +23,7 @@ import java.util.Base64;
 @TestConfiguration
 public class MockedOauth2ResourceServerConfig {
 
-	@Value("classpath:jwt/public_key")
+	@Value("classpath:jwt/public_key.txt")
 	private Resource publicKeyPEM;
 
 	@Bean
