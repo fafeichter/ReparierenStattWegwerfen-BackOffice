@@ -18,15 +18,6 @@ export class Header {
   );
   private readonly router = inject(Router);
 
-  refreshPage() {
-    const currentUrl = this.router.url;
-
-    // Navigate to the same URL but skip updating the browser history location
-    this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
-      this.router.navigate([currentUrl]);
-    });
-  }
-
   logout() {
     this.oidcSecurityService.logoff().subscribe();
   }
