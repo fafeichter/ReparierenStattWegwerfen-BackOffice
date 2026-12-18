@@ -27,7 +27,7 @@ export const BUSINESS_PARTNER_TYPE_ICONS: Record<BusinessPartnerType, string> = 
 };
 
 @Component({
-  selector: 'app-businesspartner-create',
+  selector: 'app-business-partner-create',
   imports: [
     ClrInputModule,
     ReactiveFormsModule,
@@ -43,7 +43,7 @@ export const BUSINESS_PARTNER_TYPE_ICONS: Record<BusinessPartnerType, string> = 
   templateUrl: './businesspartner-create.html',
   styleUrl: './businesspartner-create.css',
 })
-export class BusinesspartnerCreate {
+export class BusinessPartnerCreate {
   readonly businessPartnerTypes = Object.values(BusinessPartnerType);
   businessPartnerTypeIcons = BUSINESS_PARTNER_TYPE_ICONS;
   protected readonly BusinessPartnerType = BusinessPartnerType;

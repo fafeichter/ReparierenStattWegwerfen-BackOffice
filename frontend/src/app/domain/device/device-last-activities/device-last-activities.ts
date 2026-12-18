@@ -1,7 +1,7 @@
 import { Component, DestroyRef, inject, linkedSignal, OnInit } from '@angular/core';
 import { ClrCardModule, ClrIcon } from '@clr/angular';
 import { DatePipe } from '@angular/common';
-import { DeviceActivityControllerService, DeviceLastActivityDto } from '@api/device';
+import { DeviceActivityControllerService, DeviceLastActivityResponse } from '@api/device';
 import { RouterLink } from '@angular/router';
 import { StompService } from '../../../websocket/stomp-service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -20,7 +20,7 @@ export class DeviceLastActivities implements OnInit {
   ).getLastActivitiesResource(() => ({ page: { page: 0, size: PAGE_SIZE } }));
 
   // Seeded from the resource; writable so websocket updates can modify it locally.
-  readonly deviceLastActivities = linkedSignal<DeviceLastActivityDto[] | undefined>(() =>
+  readonly deviceLastActivities = linkedSignal<DeviceLastActivityResponse[] | undefined>(() =>
     this.lastActivitiesResource.hasValue() ? this.lastActivitiesResource.value() : undefined,
   );
 
@@ -29,12 +29,12 @@ export class DeviceLastActivities implements OnInit {
 
   ngOnInit(): void {
     this.webSocket
-      .stream<DeviceLastActivityDto>(`/topic/devices/lastactivity`)
+      .stream<DeviceLastActivityResponse>(`/topic/devices/lastactivity`)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((newActivity) => this.applyActivity(newActivity));
   }
 
-  private applyActivity(newActivity: DeviceLastActivityDto): void {
+  private applyActivity(newActivity: DeviceLastActivityResponse): void {
     this.deviceLastActivities.update((currentActivities) => {
       // Initial load not finished yet: ignore, the loaded data will include it.
       if (!currentActivities) {

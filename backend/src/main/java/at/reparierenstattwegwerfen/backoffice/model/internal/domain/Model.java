@@ -1,26 +1,31 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.domain;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
+import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
 
 import java.math.BigDecimal;
+import java.time.YearMonth;
 
 /**
  * @author Fabian Feichter
  * @since 25.10.2026
  */
 @Getter
-@Setter
+@Builder(builderMethodName = "reconstitute")
 public class Model implements NamedId {
 
-	private Integer id;
-	private String name;
-	private ModelSeries modelSeries;
-	private String modelNumber;
-	private String technicalSpecsUrl;
-	private Short releaseYear;
-	private Short releaseMonth;
-	private Short displaySize;
-	private BigDecimal displaySizeExact;
+	private final Integer id;
+	private final String name;
+	private final ModelSeries modelSeries;
+	private final String modelNumber;
+	private final String technicalSpecsUrl;
+	private final Short releaseYear;
+	private final Short releaseMonth;
+	private final Short displaySize;
+	private final BigDecimal displaySizeExact;
+
+	public YearMonth getReleaseDate() {
+		return YearMonth.of(releaseYear, releaseMonth);
+	}
 }

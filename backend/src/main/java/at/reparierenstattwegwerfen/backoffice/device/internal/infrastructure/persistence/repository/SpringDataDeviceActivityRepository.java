@@ -1,19 +1,17 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.model.DeviceActivityEntity;
+import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceActivityEntity;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.stereotype.Repository;
 
-import java.time.LocalDateTime;
+import java.util.Collection;
 import java.util.List;
 
 /**
  * @author Fabian Feichter
  * @since 29.06.2026
  */
-@Repository
 public interface SpringDataDeviceActivityRepository extends JpaRepository<DeviceActivityEntity, Integer> {
 
 	@Query("""
@@ -25,11 +23,12 @@ public interface SpringDataDeviceActivityRepository extends JpaRepository<Device
 	List<DeviceActivityEntity> getDeviceById(Integer deviceId);
 
 	@Query("""
-		select max(a.date)
+		select a.deviceId, max(a.date)
 		from DeviceActivityEntity a
-		where a.deviceId = :deviceId
+		where a.deviceId in :deviceIds
+		group by a.deviceId
 		""")
-	LocalDateTime getLastActivityDateForDevice(Integer deviceId);
+	List<Object[]> getLastActivityDatesForDevices(Collection<Integer> deviceIds);
 
 	@Query("""
 		from DeviceActivityEntity a

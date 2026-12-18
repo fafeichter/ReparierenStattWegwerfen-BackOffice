@@ -1,11 +1,11 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
-  BatteryHealthDto,
-  DeviceBaseDetailsDto,
+  BatteryHealthRequest,
+  DeviceBaseDetailsResponse,
   DeviceBatteryHealthControllerService,
   DeviceBatteryStatusControllerService,
-  NamedIdDto,
+  NamedIdResponse,
 } from '@api/device';
 import { OrElsePipe } from '../../../../../pipes/or-else-pipe';
 import { ClrIcon, ClrInputModule, ClrLabel } from '@clr/angular';
@@ -18,10 +18,10 @@ import { Autofocus } from '../../../../../clarity-addons/input/autofocus';
   templateUrl: './battery.html',
 })
 export class Battery {
-  readonly device = input.required<DeviceBaseDetailsDto | undefined>();
-  readonly deviceId = computed(() => this.device()?.deviceId!);
+  readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
+  readonly deviceId = computed(() => this.device()?.deviceId as number);
   readonly changed = output();
-  deviceBatteryStatus = signal<NamedIdDto[]>([]);
+  deviceBatteryStatus = signal<NamedIdResponse[]>([]);
   batteryEditModeActive = signal<boolean>(false);
   batteryStatusEditModeActive = signal<boolean>(false);
   batteryForm = new FormGroup({
@@ -46,7 +46,7 @@ export class Battery {
   }
 
   changeBattery() {
-    const newBatteryHealth: BatteryHealthDto = {
+    const newBatteryHealth: BatteryHealthRequest = {
       cycleCount: this.batteryForm.controls.newCycleCount.value!,
       maximumCapacity: this.batteryForm.controls.newMaximumCapacity.value!,
     };
@@ -70,9 +70,13 @@ export class Battery {
 
   changeBatteryStatus() {
     const newBatteryStatusId = Number(this.batteryStatusForm.controls.newBatteryStatusId.value!);
-    this.batteryStatusApi.updateBatteryStatus(this.deviceId(), newBatteryStatusId).subscribe(() => {
-      this.batteryStatusEditModeActive.set(false);
-      this.changed.emit();
-    });
+    this.batteryStatusApi
+      .updateBatteryStatus(this.deviceId(), {
+        batteryStatusId: newBatteryStatusId,
+      })
+      .subscribe(() => {
+        this.batteryStatusEditModeActive.set(false);
+        this.changed.emit();
+      });
   }
 }

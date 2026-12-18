@@ -2,8 +2,11 @@ package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.a
 
 /**
  * @author Fabian Feichter
- * @since 13.10.2026
+ * @since 15.12.2026
  */
 public interface BusinessPartnerActivityTypeRepository {
-	BusinessPartnerActivityType getBusinessPartnerActivityTypeById(Integer businessPartnerActivityTypeId);
+
+	BusinessPartnerActivityType getById(Integer activityTypeId);
+
+	BusinessPartnerActivityType getByCode(BusinessPartnerActivityTypeCode code);
 }

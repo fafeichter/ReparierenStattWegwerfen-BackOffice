@@ -9,7 +9,7 @@
 	"sparepart",
 	"accounting",
 	"crossdomainevent",
-	"sharedapi",
+	"springsupport",
 	"databasemetrics"
 })
 package at.reparierenstattwegwerfen.backoffice.device;

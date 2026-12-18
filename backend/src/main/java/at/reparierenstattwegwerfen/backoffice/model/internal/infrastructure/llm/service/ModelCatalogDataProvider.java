@@ -3,8 +3,11 @@ package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm
 import at.reparierenstattwegwerfen.backoffice.databasemetrics.LogDatabaseMetrics;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.Model;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelRepository;
-import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.*;
-import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.model.ModelReferenceData;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelAppleSiliconRepository;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelAppleSiliconUnifiedMemoryRepository;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelColorRepository;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelStorageRepository;
+import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.dto.ModelReferenceData;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
@@ -14,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.YearMonth;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.TreeMap;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -35,13 +39,6 @@ public class ModelCatalogDataProvider {
 	private final ModelColorRepository modelColorRepository;
 	private final ModelAppleSiliconUnifiedMemoryRepository modelAppleSiliconUnifiedMemoryRepository;
 	private final ModelAppleSiliconRepository modelAppleSiliconRepository;
-
-	private static List<Integer> ids(List<? extends NamedId> items) {
-		return items.stream()
-			.map(NamedId::getId)
-			.distinct()
-			.toList();
-	}
 
 	/**
 	 * De-duplicates by id (Macbook and iPad lists can overlap), sorts by id and maps to the reference record.
@@ -74,57 +71,57 @@ public class ModelCatalogDataProvider {
 	@Transactional(readOnly = true)
 	public ModelReferenceData getModelReferenceData(ModelType modelType) {
 		List<ModelReferenceData.Storage> storages = toReferences(
-			select(modelType, modelStorageRepository::getStoragesForMacBooks, modelStorageRepository::getStoragesForIPads),
+			select(modelType, modelStorageRepository::findForMacBooks, modelStorageRepository::findForIPads),
 			ModelReferenceData.Storage::new
 		);
 
 		List<ModelReferenceData.Memory> unifiedMemories = toReferences(
 			select(
 				modelType,
-				modelAppleSiliconUnifiedMemoryRepository::getUnifiedMemoriesForMacBooks,
-				modelAppleSiliconUnifiedMemoryRepository::getUnifiedMemoriesForIPads
+				modelAppleSiliconUnifiedMemoryRepository::findForMacBooks,
+				modelAppleSiliconUnifiedMemoryRepository::findForIPads
 			),
 			ModelReferenceData.Memory::new
 		);
 
 		List<ModelReferenceData.Silicon> silicons = toReferences(
 			select(modelType,
-				modelAppleSiliconRepository::getAppleSiliconsForMacBooks,
-				modelAppleSiliconRepository::getAppleSiliconsForIPads),
+				modelAppleSiliconRepository::findForMacBooks,
+				modelAppleSiliconRepository::findForIPads),
 			ModelReferenceData.Silicon::new
 		);
 
 		List<ModelReferenceData.Color> colors = toReferences(
-			select(modelType, modelColorRepository::getColorsForMacBooks, modelColorRepository::getColorsForIPads),
+			select(modelType, modelColorRepository::findForMacBooks, modelColorRepository::findForIPads),
 			ModelReferenceData.Color::new
 		);
 
-		List<ModelReferenceData.Model> models = select(modelType, modelRepository::findAllMacBooks,
-			modelRepository::findAllIPads)
-			.map(this::provide)
+		List<Model> catalogModels = select(modelType, modelRepository::findAllMacBooks, modelRepository::findAllIPads)
 			.toList();
+		List<ModelReferenceData.Model> models = toModelReferences(catalogModels);
 
 		return new ModelReferenceData(silicons, storages, unifiedMemories, colors, models);
 	}
 
-	private ModelReferenceData.Model provide(Model model) {
-		Integer modelId = model.getId();
-		List<ModelAppleSilicon> appleSiliconsForModel = modelAppleSiliconRepository.getAppleSiliconsForModel(modelId);
-		List<ModelStorage> storagesForModel = modelStorageRepository.getStoragesForModel(modelId);
-		List<ModelColor> colorsForModel = modelColorRepository.getColorsForModel(modelId);
-		List<ModelAppleSiliconUnifiedMemory> unifiedMemoriesForModel = modelAppleSiliconUnifiedMemoryRepository.getUnifiedMemoriesForModel(modelId);
+	private List<ModelReferenceData.Model> toModelReferences(List<Model> models) {
+		List<Integer> modelIds = models.stream().map(Model::getId).distinct().toList();
+		Map<Integer, List<Integer>> siliconIds = modelAppleSiliconRepository.findIdsByModels(modelIds);
+		Map<Integer, List<Integer>> colorIds = modelColorRepository.findIdsByModels(modelIds);
+		Map<Integer, List<Integer>> storageIds = modelStorageRepository.findIdsByModels(modelIds);
+		Map<Integer, List<Integer>> unifiedMemoryIds = modelAppleSiliconUnifiedMemoryRepository.findIdsByModels(modelIds);
 
-		return new ModelReferenceData.Model(
-			modelId,
-			model.getModelNumber(),
-			model.getName(),
-			YearMonth.of(model.getReleaseYear(), model.getReleaseMonth()),
-			model.getDisplaySizeExact(),
-			ids(appleSiliconsForModel),
-			ids(colorsForModel),
-			ids(storagesForModel),
-			ids(unifiedMemoriesForModel)
-		);
+		return models.stream()
+			.map(model -> new ModelReferenceData.Model(
+				model.getId(),
+				model.getModelNumber(),
+				model.getName(),
+				YearMonth.of(model.getReleaseYear(), model.getReleaseMonth()),
+				model.getDisplaySizeExact(),
+				siliconIds.getOrDefault(model.getId(), List.of()),
+				colorIds.getOrDefault(model.getId(), List.of()),
+				storageIds.getOrDefault(model.getId(), List.of()),
+				unifiedMemoryIds.getOrDefault(model.getId(), List.of())))
+			.toList();
 	}
 
 

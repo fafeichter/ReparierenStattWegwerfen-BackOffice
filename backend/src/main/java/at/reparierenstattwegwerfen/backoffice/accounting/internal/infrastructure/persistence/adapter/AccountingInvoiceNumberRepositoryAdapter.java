@@ -19,8 +19,8 @@ public class AccountingInvoiceNumberRepositoryAdapter implements AccountingInvoi
 	private final AccountingInvoiceNumberPersistenceMapper mapper;
 
 	@Override
-	public AccountingInvoiceNumber getCurrentAccountingInvoiceNumber() {
-		return jpaRepository.findAll()
+	public AccountingInvoiceNumber getCurrent() {
+		return jpaRepository.findAllForUpdate()
 			.stream()
 			.findFirst()
 			.map(mapper::toDomain)

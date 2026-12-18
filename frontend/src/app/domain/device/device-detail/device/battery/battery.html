@@ -9,7 +9,7 @@
       {{ device()?.batteryCycleCount | orElse }}
       cycles
       <button (click)="activateBatteryEditMode()" class="btn btn-link">
-        <cds-icon shape="edit"/>
+        <cds-icon shape="pencil"/>
         Edit
       </button>
     } @else {
@@ -27,7 +27,7 @@
           </div>
         </clr-input-container>
         <button (click)="batteryEditModeActive.set(false)" class="btn btn-link" type="button">
-          <cds-icon shape="close"/>
+          <cds-icon shape="times"/>
           Cancel
         </button>
         <button [disabled]="batteryForm.invalid" class="btn btn-link" type="submit">
@@ -46,7 +46,7 @@
         {{ device()?.batteryStatus?.name | orElse }}
       </clr-label>
       <button (click)="activateBatteryStatusEditMode()" class="btn btn-link">
-        <cds-icon shape="edit"/>
+        <cds-icon shape="pencil"/>
         Edit
       </button>
     } @else {
@@ -63,7 +63,7 @@
           }
         </select>
         <button (click)="batteryStatusEditModeActive.set(false)" class="btn btn-link" type="button">
-          <cds-icon shape="close"/>
+          <cds-icon shape="times"/>
           Cancel
         </button>
       </form>

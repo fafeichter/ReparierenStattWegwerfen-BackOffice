@@ -14,7 +14,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { DeviceDefectsControllerService, DeviceDefectsDto } from '@api/device';
+import { DeviceDefectsControllerService, DeviceDefectsRequest } from '@api/device';
 import { Autofocus } from '../../../../../../clarity-addons/input/autofocus';
 
 @Component({
@@ -68,7 +68,7 @@ export class DefectsModal {
   updateDefects() {
     this.isSubmitting.set(true);
 
-    const defects: DeviceDefectsDto = {
+    const defects: DeviceDefectsRequest = {
       reportedDefect: this.defectsForm.controls.reportedDefect.value!.trim(),
       correctedDefect: this.defectsForm.controls.correctedDefect.value!.trim(),
     };

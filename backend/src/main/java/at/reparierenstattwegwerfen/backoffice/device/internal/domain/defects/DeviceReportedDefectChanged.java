@@ -1,9 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
-import org.springframework.security.core.userdetails.UserDetails;
 
 /**
  * @author Fabian Feichter
@@ -15,8 +15,8 @@ public class DeviceReportedDefectChanged extends AbstractDeviceActivityEvent {
 	private final String reportedDefect;
 
 	@Builder
-	public DeviceReportedDefectChanged(Object source, UserDetails actor, Integer deviceId, String reportedDefect) {
-		super(source, deviceId, actor);
+	public DeviceReportedDefectChanged(Actor actor, Integer deviceId, String reportedDefect) {
+		super(deviceId, actor);
 		this.reportedDefect = reportedDefect;
 	}
 }

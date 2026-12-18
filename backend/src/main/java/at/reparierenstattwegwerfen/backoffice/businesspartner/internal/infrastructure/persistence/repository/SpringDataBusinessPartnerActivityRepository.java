@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.repository;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.model.BusinessPartnerActivityEntity;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.entity.BusinessPartnerActivityEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 

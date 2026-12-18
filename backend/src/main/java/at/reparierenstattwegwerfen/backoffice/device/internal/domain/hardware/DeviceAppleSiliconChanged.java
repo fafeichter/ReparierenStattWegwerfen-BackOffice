@@ -1,9 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
-import org.springframework.security.core.userdetails.UserDetails;
 
 /**
  * @author Fabian Feichter
@@ -15,8 +15,8 @@ public class DeviceAppleSiliconChanged extends AbstractDeviceActivityEvent {
 	private final Integer modelAppleSiliconId;
 
 	@Builder
-	public DeviceAppleSiliconChanged(Object source, UserDetails actor, Integer deviceId, Integer modelAppleSiliconId) {
-		super(source, deviceId, actor);
+	public DeviceAppleSiliconChanged(Actor actor, Integer deviceId, Integer modelAppleSiliconId) {
+		super(deviceId, actor);
 		this.modelAppleSiliconId = modelAppleSiliconId;
 	}
 }

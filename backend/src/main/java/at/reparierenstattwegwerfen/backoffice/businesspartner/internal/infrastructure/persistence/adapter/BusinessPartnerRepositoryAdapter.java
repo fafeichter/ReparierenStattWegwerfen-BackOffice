@@ -1,60 +1,67 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.adapter;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartner;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.BusinessPartnerRepository;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartner;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerRepository;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.entity.BusinessPartnerEntity;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.mapper.BusinessPartnerPersistenceMapper;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.model.BusinessPartnerEntity;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.repository.SpringDataBusinessPartnerAddressRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.repository.SpringDataBusinessPartnerRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
+import at.reparierenstattwegwerfen.backoffice.springsupport.PageMapper;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.hibernate.Hibernate;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Repository;
 
 /**
  * @author Fabian Feichter
- * @since 13.10.2026
+ * @since 15.12.2026
  */
 @Repository
 @RequiredArgsConstructor
 public class BusinessPartnerRepositoryAdapter implements BusinessPartnerRepository {
+
 	private final SpringDataBusinessPartnerRepository jpaRepository;
+	private final SpringDataBusinessPartnerAddressRepository addressJpaRepository;
 	private final BusinessPartnerPersistenceMapper mapper;
 
 	@Override
-	public Page<BusinessPartner> searchBusinessPartners(Pageable page) {
-		return jpaRepository.search(page)
+	public PageResult<BusinessPartner> search(PageQuery query) {
+		Page<BusinessPartner> page = jpaRepository.search(PageMapper.toPageable(query))
 			.map(this::toDomain);
+
+		return PageMapper.toResult(page, query);
 	}
 
 	@Override
-	public BusinessPartner getBusinessPartnerDetails(Integer businessPartnerId) {
-		return toDomain(jpaRepository.getBusinessPartnerDetails(businessPartnerId));
+	public BusinessPartner getByIdWithAddress(BusinessPartnerId businessPartnerId) {
+		return toDomain(jpaRepository.getBusinessPartnerDetails(businessPartnerId.value()));
 	}
 
 	@Override
-	public BusinessPartner getBusinessPartnerById(Integer businessPartnerId) {
+	public BusinessPartner getById(BusinessPartnerId businessPartnerId) {
 		// findById instead of getReferenceById: BusinessPartnerEntity is abstract (JOINED inheritance),
 		// so Hibernate can't use an enhanced proxy and would need a runtime-generated HibernateProxy,
 		// which is not possible in a GraalVM native image.
-		return toDomain(jpaRepository.findById(businessPartnerId)
+		return toDomain(jpaRepository.findById(businessPartnerId.value())
 			.orElseThrow(() -> new EntityNotFoundException("BusinessPartner " + businessPartnerId + " not found")));
 	}
 
 	@Override
-	public BusinessPartner saveBusinessPartner(BusinessPartner businessPartner) {
-		return toDomain(jpaRepository.save(mapper.toEntity(businessPartner)));
-	}
+	public BusinessPartner save(BusinessPartner businessPartner) {
+		BusinessPartnerEntity entity = mapper.toEntity(businessPartner);
 
-	@Override
-	public void markBusinessPartnerAsScammer(Integer businessPartnerId) {
-		jpaRepository.markBusinessPartnerAsScammer(businessPartnerId);
-	}
+		if (entity.getAddress() != null) {
+			entity.setAddress(addressJpaRepository.save(entity.getAddress()));
+		}
 
-	@Override
-	public void unmarkBusinessPartnerAsScammer(Integer businessPartnerId) {
-		jpaRepository.unmarkBusinessPartnerAsScammer(businessPartnerId);
+		BusinessPartner saved = toDomain(jpaRepository.save(entity));
+		businessPartner.restorePersistedAddress(saved.getAddress());
+
+		return saved;
 	}
 
 	private BusinessPartner toDomain(BusinessPartnerEntity entity) {

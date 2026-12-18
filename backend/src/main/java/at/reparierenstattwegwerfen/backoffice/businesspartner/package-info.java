@@ -6,7 +6,7 @@
 	"sharedkernel",
 	"crossdomainevent",
 	"promptengine",
-	"sharedapi"
+	"springsupport"
 })
 package at.reparierenstattwegwerfen.backoffice.businesspartner;
 

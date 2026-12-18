@@ -1,12 +1,5 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  input,
-  numberAttribute,
-} from '@angular/core';
-import { ModelControllerService, SiliconDto, SizeDto } from '@api/model';
+import { Component, computed, inject, input, numberAttribute } from '@angular/core';
+import { ModelControllerService, SiliconResponse, SizeResponse } from '@api/model';
 import { ClrCardModule, ClrIcon, ClrLabel } from '@clr/angular';
 import { DatePipe } from '@angular/common';
 import { TitleFn } from '../../../layout/route-title.service';
@@ -23,7 +16,6 @@ export const modelTitle: TitleFn = (route) =>
   selector: 'app-model-detail',
   imports: [ClrLabel, ClrIcon, DatePipe, Scrollspy, ClrCardModule, PageSidebar],
   templateUrl: './model-detail.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './model-detail.css',
 })
 export class ModelDetail {
@@ -60,7 +52,7 @@ export class ModelDetail {
    * Every size offered by at least one chip. `availableOn` lists the variant name when all
    * its chips offer the size, otherwise the individual chip names.
    */
-  private availability(pick: (silicon: SiliconDto) => SizeDto[]) {
+  private availability(pick: (silicon: SiliconResponse) => SizeResponse[]) {
     const sizes = new Map(
       this.silicons()
         .flatMap((silicon) => pick(silicon))
@@ -70,7 +62,7 @@ export class ModelDetail {
     return [...sizes.values()]
       .sort((a, b) => toGb(a) - toGb(b))
       .map((size) => {
-        const offers = (s: SiliconDto) => pick(s).some((o) => o.id === size.id);
+        const offers = (s: SiliconResponse) => pick(s).some((o) => o.id === size.id);
         return {
           id: size.id,
           label: `${size.size} ${size.unit}`,
@@ -84,6 +76,6 @@ export class ModelDetail {
 }
 
 /** The database only stores GB and TB. */
-function toGb(size: SizeDto): number {
+function toGb(size: SizeResponse): number {
   return size.unit === 'TB' ? size.size * 1024 : size.size;
 }

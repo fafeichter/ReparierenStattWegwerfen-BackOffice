@@ -12,7 +12,7 @@
     spec/attribute fields. Ignore CSS, &lt;script&gt; blocks, nav/menu chrome,
     and images.
 
-    STOP READING at the first occurrence of any of these section markers
+    STOP READING at the first occurrence of these section markers
     (and anything after them): "Das könnte dich auch interessieren",
     "Andere Anzeigen des Anbieters", "Weitere Anzeigen für dich",
     "Mehr von diesem Anbieter", or close variants. Do this filtering FIRST,

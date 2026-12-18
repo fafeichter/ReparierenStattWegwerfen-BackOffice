@@ -26,8 +26,8 @@ public class PromptCache {
 		return promptCache.computeIfAbsent(location, loc -> {
 			try {
 				return resourceLoader.getResource(loc).getContentAsString(UTF_8);
-			} catch (IOException e) {
-				throw new UncheckedIOException("Cannot load prompt " + loc, e);
+			} catch (IOException exception) {
+				throw new UncheckedIOException("Cannot load prompt " + loc, exception);
 			}
 		});
 	}

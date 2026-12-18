@@ -1,12 +1,14 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingAccessoriesService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingAccessoriesDto;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingAccessoriesFormDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.selling.DeviceSellingAccessoriesUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingAccessoriesRequest;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingAccessoriesResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceDetailsRestMapper;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -18,17 +20,21 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class DeviceSellingAccessoriesController {
 
-	private final DeviceSellingAccessoriesService sellingAccessoriesService;
+	private final DeviceSellingAccessoriesUseCase sellingAccessoriesUseCase;
+	private final DeviceDetailsRestMapper mapper;
+	private final DeviceCommandRestMapper commandMapper;
 
-	@GetMapping("/")
-	public DeviceSellingAccessoriesDto getSellingAccessories(@PathVariable Integer deviceId) {
-		return sellingAccessoriesService.getSellingAccessoriesForDevice(deviceId);
+	@GetMapping
+	public DeviceSellingAccessoriesResponse getSellingAccessories(@PathVariable Integer deviceId) {
+		return mapper.toResponse(sellingAccessoriesUseCase.getSellingAccessoriesForDevice(deviceId));
 	}
 
-	@PostMapping("/")
+	@PutMapping
+	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void updateSellingAccessories(@PathVariable Integer deviceId,
-										 @Valid @RequestBody DeviceSellingAccessoriesFormDto accessoriesFormDto,
-										 @AuthenticationPrincipal UserDetails currentUser) {
-		sellingAccessoriesService.updateSellingAccessories(deviceId, accessoriesFormDto, currentUser);
+										 @Valid @RequestBody DeviceSellingAccessoriesRequest accessoriesRequest,
+										 Actor actor) {
+		sellingAccessoriesUseCase.updateSellingAccessories(deviceId, commandMapper.toCommand(accessoriesRequest),
+			actor);
 	}
 }

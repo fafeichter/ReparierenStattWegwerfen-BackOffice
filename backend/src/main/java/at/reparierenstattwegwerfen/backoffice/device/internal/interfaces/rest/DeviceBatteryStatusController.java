@@ -1,10 +1,13 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusService;
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.battery.DeviceBatteryStatusUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.NamedIdResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.UpdateDeviceBatteryStatusRequest;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.NamedIdRestMapper;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,17 +21,18 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DeviceBatteryStatusController {
 
-	private final DeviceBatteryStatusService deviceBatteryStatusService;
+	private final DeviceBatteryStatusUseCase deviceBatteryStatusUseCase;
+	private final NamedIdRestMapper namedIdMapper;
 
-	@GetMapping("/battery/status")
-	public List<NamedIdDto> getAllBatteryStatus() {
-		return deviceBatteryStatusService.getAllStatus();
+	@GetMapping("/battery-statuses")
+	public List<NamedIdResponse> getAllBatteryStatus() {
+		return namedIdMapper.toResponses(deviceBatteryStatusUseCase.getAllStatus());
 	}
 
-
-	@PostMapping("/{deviceId}/battery/status")
-	public void updateBatteryStatus(@PathVariable Integer deviceId, @RequestBody Integer newBatteryStatusId,
-									@AuthenticationPrincipal UserDetails currentUser) {
-		deviceBatteryStatusService.updateBatteryStatus(deviceId, newBatteryStatusId, currentUser);
+	@PutMapping("/{deviceId}/battery/status")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void updateBatteryStatus(@PathVariable Integer deviceId,
+									@Valid @RequestBody UpdateDeviceBatteryStatusRequest request, Actor actor) {
+		deviceBatteryStatusUseCase.updateBatteryStatus(deviceId, request.getBatteryStatusId(), actor);
 	}
 }

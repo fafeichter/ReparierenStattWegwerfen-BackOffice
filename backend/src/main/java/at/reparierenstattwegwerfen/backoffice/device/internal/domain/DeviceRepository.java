@@ -1,8 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain;
 
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
 
+import java.time.LocalDate;
 import java.util.List;
 
 /**
@@ -11,27 +14,25 @@ import java.util.List;
  */
 public interface DeviceRepository {
 
-	Device getDeviceById(Integer deviceId);
+	Device getById(DeviceId deviceId);
 
-	Device saveDevice(Device device);
+	Device save(Device device);
 
-	List<Device> getDeviceBySellerBusinessPartnerId(Integer sellerBusinessPartnerId);
+	List<Device> findAllBySeller(BusinessPartnerId sellerBusinessPartnerId);
 
-	List<Device> getDevicesOrdered();
+	List<Device> findAllByBuyer(BusinessPartnerId buyerBusinessPartnerId);
 
-	List<Device> getDevicesToFinish();
+	List<Device> findAllOrdered();
 
-	List<Device> getDevicesOfferedForSale();
+	List<Device> findAllToFinish();
 
-	List<Device> getByBuyerBusinessPartnerId(Integer buyerBusinessPartnerId);
+	List<Device> findAllOfferedForSale();
 
-	void archiveSoldDevices(List<Integer> deviceIds);
+	List<DeviceId> findIdsToArchive(LocalDate soldBefore);
 
-	List<Device> findDevicesToArchive();
+	PageResult<Device> search(PageQuery page, Boolean includeInactiveDevices);
 
-	Page<Device> search(Pageable page, Boolean includeInactiveDevices);
+	List<DeviceId> findIdsBySerialNumber(String serialNumber);
 
-	List<Integer> findDeviceIdsBySerialNumber(String serialNumber);
-
-	List<Integer> findDeviceIdsByUrl(String deviceUrl);
+	List<DeviceId> findIdsByUrl(String deviceUrl);
 }

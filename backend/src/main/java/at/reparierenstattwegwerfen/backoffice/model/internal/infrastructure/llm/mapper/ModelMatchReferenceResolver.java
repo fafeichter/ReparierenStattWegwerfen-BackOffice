@@ -5,7 +5,7 @@ import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.Mod
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelAppleSiliconUnifiedMemoryRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelColorRepository;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware.ModelStorageRepository;
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import lombok.RequiredArgsConstructor;
 import org.mapstruct.Named;
 import org.springframework.stereotype.Component;
@@ -29,27 +29,27 @@ public class ModelMatchReferenceResolver {
 	private final ModelAppleSiliconUnifiedMemoryRepository modelMemoryRepository;
 
 	@Named("model")
-	public NamedIdDto model(Integer modelId) {
-		return NamedIdDto.from(modelRepository.getModelById(modelId));
+	public NamedIdRef model(Integer modelId) {
+		return NamedIdRef.from(modelRepository.getById(modelId));
 	}
 
 	@Named("color")
-	public NamedIdDto color(Optional<Integer> modelColorId) {
-		return NamedIdDto.from(modelColorId.map(modelColorRepository::getColorById).orElse(null));
+	public NamedIdRef color(Optional<Integer> modelColorId) {
+		return NamedIdRef.from(modelColorId.map(modelColorRepository::getById).orElse(null));
 	}
 
 	@Named("storage")
-	public NamedIdDto storage(Optional<Integer> modelStorageId) {
-		return NamedIdDto.from(modelStorageId.map(modelStorageRepository::getStorageById).orElse(null));
+	public NamedIdRef storage(Optional<Integer> modelStorageId) {
+		return NamedIdRef.from(modelStorageId.map(modelStorageRepository::getById).orElse(null));
 	}
 
 	@Named("silicon")
-	public NamedIdDto silicon(Optional<Integer> modelAppleSiliconId) {
-		return NamedIdDto.from(modelAppleSiliconId.map(modelAppleSiliconRepository::getAppleSiliconById).orElse(null));
+	public NamedIdRef silicon(Optional<Integer> modelAppleSiliconId) {
+		return NamedIdRef.from(modelAppleSiliconId.map(modelAppleSiliconRepository::getById).orElse(null));
 	}
 
 	@Named("memory")
-	public NamedIdDto memory(Optional<Integer> modelMemoryId) {
-		return NamedIdDto.from(modelMemoryId.map(modelMemoryRepository::getUnifiedMemoryById).orElse(null));
+	public NamedIdRef memory(Optional<Integer> modelMemoryId) {
+		return NamedIdRef.from(modelMemoryId.map(modelMemoryRepository::getById).orElse(null));
 	}
 }

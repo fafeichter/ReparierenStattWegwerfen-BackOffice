@@ -1,6 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.domain.hardware;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author Fabian Feichter
@@ -8,11 +10,13 @@ import java.util.List;
  */
 public interface ModelAppleSiliconRepository {
 
-	ModelAppleSilicon getAppleSiliconById(Integer modelAppleSiliconId);
+	ModelAppleSilicon getById(Integer modelAppleSiliconId);
 
-	List<ModelAppleSilicon> getAppleSiliconsForModel(Integer modelId);
+	List<ModelAppleSilicon> findByModel(Integer modelId);
 
-	List<ModelAppleSilicon> getAppleSiliconsForMacBooks();
+	List<ModelAppleSilicon> findForMacBooks();
 
-	List<ModelAppleSilicon> getAppleSiliconsForIPads();
+	List<ModelAppleSilicon> findForIPads();
+
+	Map<Integer, List<Integer>> findIdsByModels(Collection<Integer> modelIds);
 }

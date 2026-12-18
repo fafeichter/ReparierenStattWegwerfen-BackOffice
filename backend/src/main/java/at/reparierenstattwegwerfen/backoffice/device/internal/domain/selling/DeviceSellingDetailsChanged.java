@@ -1,9 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
-import org.springframework.security.core.userdetails.UserDetails;
 
 /**
  * @author Fabian Feichter
@@ -13,7 +13,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 public class DeviceSellingDetailsChanged extends AbstractDeviceActivityEvent {
 
 	@Builder
-	public DeviceSellingDetailsChanged(Object source, UserDetails actor, Integer deviceId) {
-		super(source, deviceId, actor);
+	public DeviceSellingDetailsChanged(Actor actor, Integer deviceId) {
+		super(deviceId, actor);
 	}
 }

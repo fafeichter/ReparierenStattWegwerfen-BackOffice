@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
-import { DeviceBaseDetailsDto, DeviceHardwareControllerService } from '@api/device';
+import { DeviceBaseDetailsResponse, DeviceHardwareControllerService } from '@api/device';
 import { ClrInputModule } from '@clr/angular';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { OrElsePipe } from '../../../../../pipes/or-else-pipe';
@@ -13,8 +13,8 @@ import { DeviceSerialNumber } from '../../../device-serial-number.directive';
   templateUrl: './serial-number.html',
 })
 export class SerialNumber {
-  readonly device = input.required<DeviceBaseDetailsDto | undefined>();
-  readonly deviceId = computed(() => this.device()?.deviceId!);
+  readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
+  readonly deviceId = computed(() => this.device()?.deviceId as number);
   readonly changed = output();
   serialNumberEditModeActive = signal<boolean>(false);
   serialNumberForm = new FormGroup({
@@ -36,9 +36,11 @@ export class SerialNumber {
 
   changeSerialNumber() {
     const newSerialNumber = this.serialNumberForm.controls.newSerialNumber.value!.trim();
-    this.hardwareApi.updateSerialNumber(this.deviceId(), newSerialNumber).subscribe(() => {
-      this.serialNumberEditModeActive.set(false);
-      this.changed.emit();
-    });
+    this.hardwareApi
+      .updateSerialNumber(this.deviceId(), { serialNumber: newSerialNumber })
+      .subscribe(() => {
+        this.serialNumberEditModeActive.set(false);
+        this.changed.emit();
+      });
   }
 }

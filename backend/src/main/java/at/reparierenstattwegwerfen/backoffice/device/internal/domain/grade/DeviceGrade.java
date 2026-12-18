@@ -2,21 +2,24 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Sortable;
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
 
 /**
  * @author Fabian Feichter
- * @since 25.05.2026
+ * @since 12.10.2026
  */
 @Getter
-@Setter
+@Builder(builderMethodName = "reconstitute")
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
 public class DeviceGrade implements NamedId, Sortable {
 
-	private Integer id;
-	private String tier;
-	private String description;
-	private Integer sortOrder;
+	private final Integer id;
+	private final String tier;
+	private final String description;
+	private final Integer sortOrder;
 
 	@Override
 	public String getName() {

@@ -56,7 +56,7 @@ export class NoteAddModal {
     this.isSubmitting.set(true);
 
     this.notesApi
-      .addDeviceNote(this.deviceId(), this.form.controls.text.value!.trim())
+      .addDeviceNote(this.deviceId(), { text: this.form.controls.text.value!.trim() })
       .subscribe(() => {
         this.isSubmitting.set(false);
         this.modalOpen.set(false);

@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.adapter;
 
-import at.reparierenstattwegwerfen.backoffice.model.internal.domain.extraction.ModelExtractionService;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.extraction.ModelExtractionPort;
 import at.reparierenstattwegwerfen.backoffice.model.internal.domain.extraction.ModelMatch;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.mapper.ModelMatchMapper;
 import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.service.ModelExtractionPrompt;
@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
  */
 @Component
 @RequiredArgsConstructor
-public class ModelExtractionAdapter implements ModelExtractionService {
+public class ModelExtractionAdapter implements ModelExtractionPort {
 
 	private final ModelExtractionPrompt modelExtractionPrompt;
 	private final ModelMatchMapper mapper;

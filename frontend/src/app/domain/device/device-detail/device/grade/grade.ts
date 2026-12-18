@@ -1,5 +1,9 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
-import { DeviceBaseDetailsDto, DeviceGradeControllerService, DeviceGradeDto } from '@api/device';
+import {
+  DeviceBaseDetailsResponse,
+  DeviceGradeControllerService,
+  DeviceGradeResponse,
+} from '@api/device';
 import { OrElsePipe } from '../../../../../pipes/or-else-pipe';
 import { ClrFormsModule, ClrIcon, ClrLabel } from '@clr/angular';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -11,10 +15,10 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
   templateUrl: './grade.html',
 })
 export class Grade {
-  readonly device = input.required<DeviceBaseDetailsDto | undefined>();
-  readonly deviceId = computed(() => this.device()?.deviceId!);
+  readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
+  readonly deviceId = computed(() => this.device()?.deviceId as number);
   readonly changed = output();
-  deviceGrades = signal<DeviceGradeDto[]>([]);
+  deviceGrades = signal<DeviceGradeResponse[]>([]);
   gradeEditModeActive = signal<boolean>(false);
   gradeForm = new FormGroup({
     newGradeId: new FormControl<number | null>(null, [Validators.required]),
@@ -34,7 +38,7 @@ export class Grade {
 
   changeGrade() {
     const newGradeId = Number(this.gradeForm.controls.newGradeId.value!);
-    this.gradeApi.updateGrade(this.deviceId(), newGradeId).subscribe(() => {
+    this.gradeApi.updateGrade(this.deviceId(), { gradeId: newGradeId }).subscribe(() => {
       this.gradeEditModeActive.set(false);
       this.changed.emit();
     });

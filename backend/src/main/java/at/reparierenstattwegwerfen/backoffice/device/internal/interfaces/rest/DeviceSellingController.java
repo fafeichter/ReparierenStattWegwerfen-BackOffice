@@ -1,12 +1,14 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.DeviceSellingService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingDetailsDto;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.selling.DeviceSellingUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingDetailsResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceSellingRequest;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceDetailsRestMapper;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -18,17 +20,19 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class DeviceSellingController {
 
-	private final DeviceSellingService deviceSellingService;
+	private final DeviceSellingUseCase deviceSellingUseCase;
+	private final DeviceDetailsRestMapper mapper;
+	private final DeviceCommandRestMapper commandMapper;
 
-	@PostMapping("/")
+	@PutMapping
+	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void setSellingDetails(@PathVariable Integer deviceId,
-								  @Valid @RequestBody DeviceSellingDto deviceSellingDto,
-								  @AuthenticationPrincipal UserDetails currentUser) {
-		deviceSellingService.setSellingDetails(deviceId, deviceSellingDto, currentUser);
+								  @Valid @RequestBody DeviceSellingRequest deviceSellingRequest, Actor actor) {
+		deviceSellingUseCase.setSellingDetails(deviceId, commandMapper.toCommand(deviceSellingRequest), actor);
 	}
 
-	@GetMapping("/selling")
-	public DeviceSellingDetailsDto getDeviceSellingDetails(@PathVariable Integer deviceId) {
-		return deviceSellingService.getDeviceSellingDetails(deviceId);
+	@GetMapping
+	public DeviceSellingDetailsResponse getDeviceSellingDetails(@PathVariable Integer deviceId) {
+		return mapper.toResponse(deviceSellingUseCase.getDeviceSellingDetails(deviceId));
 	}
 }

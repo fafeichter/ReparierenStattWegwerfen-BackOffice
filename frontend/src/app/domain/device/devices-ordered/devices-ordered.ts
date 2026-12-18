@@ -7,7 +7,7 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
-import { DeviceOrderedDto, DeviceSearchControllerService } from '@api/device';
+import { DeviceOrderedResponse, DeviceSearchControllerService } from '@api/device';
 import { ClrBadge, ClrDatagridModule, ClrIcon } from '@clr/angular';
 import { DatePipe } from '@angular/common';
 import { OrElsePipe } from '../../../pipes/or-else-pipe';
@@ -29,7 +29,7 @@ export class DevicesOrdered implements OnInit {
     DeviceSearchControllerService,
   ).getDevicesOrderedResource();
   // Seeded from the resource; writable so websocket updates can modify it locally.
-  protected readonly devicesOrdered = linkedSignal<DeviceOrderedDto[]>(() =>
+  protected readonly devicesOrdered = linkedSignal<DeviceOrderedResponse[]>(() =>
     this.devicesResource.hasValue() ? this.devicesResource.value() : [],
   );
   protected readonly hiddenRowCount = computed(() =>
@@ -45,7 +45,7 @@ export class DevicesOrdered implements OnInit {
 
   ngOnInit(): void {
     this.webSocket
-      .stream<DeviceOrderedDto>('/topic/devices/ordered')
+      .stream<DeviceOrderedResponse>('/topic/devices/ordered')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((newDevice) => {
         this.devicesOrdered.update((currentDevices) =>

@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.accounting.internal.domain.invoice;
 
+import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
 
 import java.time.LocalDate;
 
@@ -10,10 +10,10 @@ import java.time.LocalDate;
  * @since 25.05.2026
  */
 @Getter
-@Setter
+@Builder(builderMethodName = "reconstitute")
 public class AccountingInvoice {
 
-	private Integer id;
-	private Integer number;
-	private LocalDate date;
+	private final Integer id;
+	private final Integer number;
+	private final LocalDate date;
 }

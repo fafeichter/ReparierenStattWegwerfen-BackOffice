@@ -6,7 +6,7 @@
     @if (!serialNumberEditModeActive()) {
       {{ device()?.serialNumber | orElse }}
       <button (click)="activateSerialNumberEditMode()" class="btn btn-link ml-1!">
-        <cds-icon shape="edit"/>
+        <cds-icon shape="pencil"/>
         Edit
       </button>
     } @else {
@@ -28,7 +28,7 @@
           </clr-control-error>
         </clr-input-container>
         <button (click)="serialNumberEditModeActive.set(false)" class="btn btn-link" type="button">
-          <cds-icon shape="close"/>
+          <cds-icon shape="times"/>
           Cancel
         </button>
         <button [disabled]="serialNumberForm.invalid" class="btn btn-link ml-1!" type="submit">

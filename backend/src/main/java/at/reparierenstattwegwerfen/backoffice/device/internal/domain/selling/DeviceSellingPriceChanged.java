@@ -1,9 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
-import org.springframework.security.core.userdetails.UserDetails;
+
+import java.math.BigDecimal;
 
 /**
  * @author Fabian Feichter
@@ -12,11 +14,11 @@ import org.springframework.security.core.userdetails.UserDetails;
 @Getter
 public class DeviceSellingPriceChanged extends AbstractDeviceActivityEvent {
 
-	private final Double sellingPrice;
+	private final BigDecimal sellingPrice;
 
 	@Builder
-	public DeviceSellingPriceChanged(Object source, UserDetails actor, Integer deviceId, Double sellingPrice) {
-		super(source, deviceId, actor);
+	public DeviceSellingPriceChanged(Actor actor, Integer deviceId, BigDecimal sellingPrice) {
+		super(deviceId, actor);
 		this.sellingPrice = sellingPrice;
 	}
 }

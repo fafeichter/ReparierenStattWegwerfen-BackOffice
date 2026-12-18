@@ -1,11 +1,13 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceBaseDetailsService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceBaseDetailsDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.details.DeviceBaseDetailsUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceBaseDetailsResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceDetailsRestMapper;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
 /**
  * @author Fabian Feichter
@@ -16,15 +18,11 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DeviceController {
 
-	private final DeviceBaseDetailsService deviceDetailsService;
+	private final DeviceBaseDetailsUseCase deviceBaseDetailsUseCase;
+	private final DeviceDetailsRestMapper mapper;
 
 	@GetMapping("/{deviceId}")
-	public DeviceBaseDetailsDto getDeviceBaseDetails(@PathVariable Integer deviceId) {
-		return deviceDetailsService.getDeviceBaseDetails(deviceId);
-	}
-
-	@GetMapping("/")
-	public List<Integer> getDeviceIdsWithUrl(@RequestParam String deviceUrl) {
-		return deviceDetailsService.getDeviceIdsWithUrl(deviceUrl);
+	public DeviceBaseDetailsResponse getDeviceBaseDetails(@PathVariable Integer deviceId) {
+		return mapper.toResponse(deviceBaseDetailsUseCase.getDeviceBaseDetails(deviceId));
 	}
 }

@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.accounting.internal.infrastructure.persistence.mapper;
 
 import at.reparierenstattwegwerfen.backoffice.accounting.internal.domain.invoice.AccountingInvoiceNumber;
-import at.reparierenstattwegwerfen.backoffice.accounting.internal.infrastructure.persistence.model.AccountingInvoiceNumberEntity;
+import at.reparierenstattwegwerfen.backoffice.accounting.internal.infrastructure.persistence.entity.AccountingInvoiceNumberEntity;
 import org.mapstruct.Mapper;
 
 /**

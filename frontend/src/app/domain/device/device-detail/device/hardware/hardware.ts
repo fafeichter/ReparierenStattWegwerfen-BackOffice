@@ -1,10 +1,10 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { ClrCommonFormsModule, ClrIcon, ClrSelectModule } from '@clr/angular';
 import {
-  DeviceBaseDetailsDto,
+  DeviceBaseDetailsResponse,
   DeviceHardwareControllerService,
-  NamedIdDto,
-  UpdateHardwareConfigDto,
+  NamedIdResponse,
+  UpdateHardwareConfigRequest,
 } from '@api/device';
 import { OrElsePipe } from '../../../../../pipes/or-else-pipe';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
@@ -22,11 +22,11 @@ import {
   templateUrl: './hardware.html',
 })
 export class Hardware {
-  readonly device = input.required<DeviceBaseDetailsDto | undefined>();
-  readonly deviceId = computed(() => this.device()?.deviceId!);
+  readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
+  readonly deviceId = computed(() => this.device()?.deviceId as number);
   readonly changed = output();
-  modelMemories = signal<NamedIdDto[]>([]);
-  modelStorages = signal<NamedIdDto[]>([]);
+  modelMemories = signal<NamedIdResponse[]>([]);
+  modelStorages = signal<NamedIdResponse[]>([]);
   hardwareConfigEditModeActive = signal<boolean>(false);
   hardwareConfigForm = new FormGroup({
     newAppleSiliconId: new FormControl<number | null>(null),
@@ -64,10 +64,10 @@ export class Hardware {
   activateHardwareConfigEditMode() {
     this.hardwareConfigEditModeActive.set(true);
     this.modelMemories.set(
-      [this.device()?.unifiedMemory].filter((memory): memory is NamedIdDto => !!memory),
+      [this.device()?.unifiedMemory].filter((memory): memory is NamedIdResponse => !!memory),
     );
     this.modelStorages.set(
-      [this.device()?.storage].filter((storage): storage is NamedIdDto => !!storage),
+      [this.device()?.storage].filter((storage): storage is NamedIdResponse => !!storage),
     );
 
     this.hardwareConfigForm.patchValue({
@@ -78,13 +78,13 @@ export class Hardware {
     });
 
     if (this.device()!.appleSilicon) {
-      this.loadMemoryOptionsForAppleSilicon(this.device()!.appleSilicon?.id!);
+      this.loadMemoryOptionsForAppleSilicon(this.device()!.appleSilicon?.id as number);
       this.loadStorageOptions();
     }
   }
 
   loadMemoryOptions($event: Event) {
-    const selectedAppleSiliconId: number = Number(($event.target as HTMLSelectElement).value);
+    const selectedAppleSiliconId = Number(($event.target as HTMLSelectElement).value);
     this.loadMemoryOptionsForAppleSilicon(selectedAppleSiliconId);
   }
 
@@ -100,7 +100,7 @@ export class Hardware {
   }
 
   changeHardwareConfig() {
-    const updateHardwareConfig: UpdateHardwareConfigDto = {
+    const updateHardwareConfig: UpdateHardwareConfigRequest = {
       modelAppleSiliconId: this.hardwareConfigForm.controls.newAppleSiliconId.value!,
       modelAppleSiliconUnifiedMemoryId: this.hardwareConfigForm.controls.newMemoryId.value!,
       modelStorageId: this.hardwareConfigForm.controls.newStorageId.value!,

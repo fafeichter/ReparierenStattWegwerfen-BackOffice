@@ -7,7 +7,7 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
-import { DeviceSearchControllerService, DeviceToFinishDto } from '@api/device';
+import { DeviceSearchControllerService, DeviceToFinishResponse } from '@api/device';
 import { ClrBadge, ClrDatagridModule, ClrIcon } from '@clr/angular';
 import { OrElsePipe } from '../../../pipes/or-else-pipe';
 import { RouterLink } from '@angular/router';
@@ -28,7 +28,7 @@ export class DevicesToFinish implements OnInit {
     DeviceSearchControllerService,
   ).getDevicesToFinishResource();
   // Seeded from the resource; writable so websocket updates can modify it locally.
-  protected readonly devicesToFinish = linkedSignal<DeviceToFinishDto[]>(() =>
+  protected readonly devicesToFinish = linkedSignal<DeviceToFinishResponse[]>(() =>
     this.devicesResource.hasValue() ? this.devicesResource.value() : [],
   );
   protected readonly hiddenRowCount = computed(() =>
@@ -46,7 +46,7 @@ export class DevicesToFinish implements OnInit {
 
   ngOnInit(): void {
     this.webSocket
-      .stream<DeviceToFinishDto>('/topic/devices/to-finish')
+      .stream<DeviceToFinishResponse>('/topic/devices/to-finish')
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((newDeviceToFinish) => {
         this.devicesToFinish.update((currentDevices) =>

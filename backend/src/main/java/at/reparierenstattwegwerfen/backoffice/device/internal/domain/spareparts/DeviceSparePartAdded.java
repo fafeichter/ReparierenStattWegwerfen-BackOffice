@@ -1,9 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
-import org.springframework.security.core.userdetails.UserDetails;
 
 /**
  * @author Fabian Feichter
@@ -15,8 +15,8 @@ public class DeviceSparePartAdded extends AbstractDeviceActivityEvent {
 	private final Integer deviceSparePartId;
 
 	@Builder
-	public DeviceSparePartAdded(Object source, UserDetails actor, Integer deviceId, Integer deviceSparePartId) {
-		super(source, deviceId, actor);
+	public DeviceSparePartAdded(Actor actor, Integer deviceId, Integer deviceSparePartId) {
+		super(deviceId, actor);
 		this.deviceSparePartId = deviceSparePartId;
 	}
 }

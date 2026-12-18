@@ -1,12 +1,12 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.mapper;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddress;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.model.BusinessPartnerAddressEntity;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerAddress;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.entity.BusinessPartnerAddressEntity;
 import org.mapstruct.Mapper;
 
 /**
  * @author Fabian Feichter
- * @since 13.10.2026
+ * @since 15.12.2026
  */
 @Mapper
 public interface BusinessPartnerAddressPersistenceMapper {

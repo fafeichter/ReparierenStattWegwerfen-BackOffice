@@ -1,11 +1,13 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.earnings.DeviceEarningsService;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.earnings.DeviceEarningsUseCase;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.math.BigDecimal;
 
 /**
  * @author Fabian Feichter
@@ -16,10 +18,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class DeviceEarningsController {
 
-	private final DeviceEarningsService deviceEarningsService;
+	private final DeviceEarningsUseCase deviceEarningsUseCase;
 
 	@GetMapping
-	public Double getDeviceEarnings(@PathVariable Integer deviceId) {
-		return deviceEarningsService.getDeviceEarnings(deviceId);
+	public BigDecimal getDeviceEarnings(@PathVariable Integer deviceId) {
+		return deviceEarningsUseCase.getDeviceEarnings(deviceId);
 	}
 }

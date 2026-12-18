@@ -1,21 +1,21 @@
 @if (businessPartner(); as businessPartner) {
   <h1>
     @switch (businessPartner.type) {
-      @case (BusinessPartnerPersonDetailDto.TypeEnum.Person) {
+      @case (BusinessPartnerPersonDetailResponse.TypeEnum.Person) {
         {{ businessPartner.firstName }} {{ businessPartner.lastName }}
       }
-      @case (BusinessPartnerCompanyDetailDto.TypeEnum.Company) {
+      @case (BusinessPartnerCompanyDetailResponse.TypeEnum.Company) {
         {{ businessPartner.name }}
       }
     }
   </h1>
   <clr-label>
     @switch (businessPartner.type) {
-      @case (BusinessPartnerPersonDetailDto.TypeEnum.Person) {
+      @case (BusinessPartnerPersonDetailResponse.TypeEnum.Person) {
         <cds-icon [shape]="BUSINESS_PARTNER_ICONS.BUSINESS_PARTNER_PERSON"/>
         Person
       }
-      @case (BusinessPartnerCompanyDetailDto.TypeEnum.Company) {
+      @case (BusinessPartnerCompanyDetailResponse.TypeEnum.Company) {
         <cds-icon [shape]="BUSINESS_PARTNER_ICONS.BUSINESS_PARTNER_COMPANY"/>
         Company
       }

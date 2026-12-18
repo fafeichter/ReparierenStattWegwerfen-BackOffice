@@ -12,14 +12,17 @@ import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 @Configuration
 public class BusinessPartnerActivityConfig {
 
+	private static final int QUEUE_CAPACITY = 1000;
+	private static final int AWAIT_TERMINATION_SECONDS = 60;
+
 	@Bean
 	TaskExecutor businessPartnerActivityExecutor() {
 		ThreadPoolTaskExecutor threadPoolExecutor = new ThreadPoolTaskExecutor();
 		threadPoolExecutor.setCorePoolSize(1);
 		threadPoolExecutor.setMaxPoolSize(1);
-		threadPoolExecutor.setQueueCapacity(1000);
+		threadPoolExecutor.setQueueCapacity(QUEUE_CAPACITY);
 		threadPoolExecutor.setWaitForTasksToCompleteOnShutdown(true);
-		threadPoolExecutor.setAwaitTerminationSeconds(60);
+		threadPoolExecutor.setAwaitTerminationSeconds(AWAIT_TERMINATION_SECONDS);
 		threadPoolExecutor.setVirtualThreads(true);
 
 		return threadPoolExecutor;

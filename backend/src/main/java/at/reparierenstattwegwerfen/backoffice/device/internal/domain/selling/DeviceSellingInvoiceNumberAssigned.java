@@ -1,9 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
-import org.springframework.security.core.userdetails.UserDetails;
 
 /**
  * @author Fabian Feichter
@@ -15,8 +15,8 @@ public class DeviceSellingInvoiceNumberAssigned extends AbstractDeviceActivityEv
 	private final Integer invoiceNumber;
 
 	@Builder
-	public DeviceSellingInvoiceNumberAssigned(Object source, UserDetails actor, Integer deviceId, Integer invoiceNumber) {
-		super(source, deviceId, actor);
+	public DeviceSellingInvoiceNumberAssigned(Actor actor, Integer deviceId, Integer invoiceNumber) {
+		super(deviceId, actor);
 		this.invoiceNumber = invoiceNumber;
 	}
 }

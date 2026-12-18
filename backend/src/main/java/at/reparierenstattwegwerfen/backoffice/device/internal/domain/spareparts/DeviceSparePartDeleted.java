@@ -1,9 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
-import org.springframework.security.core.userdetails.UserDetails;
+
+import java.math.BigDecimal;
 
 /**
  * @author Fabian Feichter
@@ -14,12 +16,12 @@ public class DeviceSparePartDeleted extends AbstractDeviceActivityEvent {
 
 	private final Integer oldDeviceSparePartId;
 	private final String oldDeviceSparePartName;
-	private final Double oldDeviceSparePartPriceNetto;
+	private final BigDecimal oldDeviceSparePartPriceNetto;
 
 	@Builder
-	public DeviceSparePartDeleted(Object source, UserDetails actor, Integer deviceId, Integer oldDeviceSparePartId,
-								  String oldDeviceSparePartName, Double oldDeviceSparePartPriceNetto) {
-		super(source, deviceId, actor);
+	public DeviceSparePartDeleted(Actor actor, Integer deviceId, Integer oldDeviceSparePartId,
+								  String oldDeviceSparePartName, BigDecimal oldDeviceSparePartPriceNetto) {
+		super(deviceId, actor);
 		this.oldDeviceSparePartId = oldDeviceSparePartId;
 		this.oldDeviceSparePartName = oldDeviceSparePartName;
 		this.oldDeviceSparePartPriceNetto = oldDeviceSparePartPriceNetto;

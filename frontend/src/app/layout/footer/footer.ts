@@ -1,5 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
-import { SystemInfoControllerService } from '@api/application';
+import { SystemInfoControllerService } from '@api/system';
 import { ClrIcon } from '@clr/angular';
 
 @Component({

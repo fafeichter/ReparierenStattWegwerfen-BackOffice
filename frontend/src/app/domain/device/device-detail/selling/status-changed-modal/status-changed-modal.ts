@@ -10,7 +10,7 @@ import {
 } from '@clr/angular';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { DatePipe } from '@angular/common';
-import { DeviceSellingControllerService, DeviceSellingDto } from '@api/device';
+import { DeviceSellingControllerService, DeviceSellingRequest } from '@api/device';
 import { Autofocus } from '../../../../../clarity-addons/input/autofocus';
 
 @Component({
@@ -55,7 +55,7 @@ export class StatusChangedModal {
     const [day, month, year] = this.form.controls.sellingDate.value!.split(/[./]/);
     const sellingDateIso = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
 
-    const dto: DeviceSellingDto = {
+    const dto: DeviceSellingRequest = {
       sellingPrice: this.form.controls.sellingPrice.value!,
       sellingDate: sellingDateIso,
     };

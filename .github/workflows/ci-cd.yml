@@ -8,7 +8,7 @@ on:
 
 env:
   JAVA_VERSION: '25'
-  NODE_VERSION: '26.13.1'
+  NODE_VERSION: '26.15.0'
 
 jobs:
   build:
@@ -31,13 +31,38 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - name: Build with Gradle
-        run: ./gradlew build testClasses -x test
+        run: ./gradlew build testClasses -x test -x npmTest -x checkstyleMain -x checkstyleTest -x checkstyleGenerators -x npmLint
       - name: Upload Angular build output
         uses: actions/upload-artifact@v7
         with:
           name: frontend-static-resources
           path: frontend/dist/browser/
           retention-days: 1
+
+  code-style:
+    name: Validate code style
+    needs: [ build ]
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Setup GraalVM
+        uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'graalvm'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Run Checkstyle
+        run: ./gradlew :backend:checkstyleMain :backend:checkstyleTest :backend:checkstyleGenerators
+      - name: Lint frontend (ESLint)
+        run: ./gradlew :frontend:npmLint
 
   test-backend:
     name: Run backend tests
@@ -93,7 +118,7 @@ jobs:
 
   artifact:
     name: Build and publish artifact
-    needs: [ test-backend, test-frontend ]
+    needs: [ code-style, test-backend, test-frontend ]
     runs-on: ubuntu-26.04
     environment: Production
     steps:

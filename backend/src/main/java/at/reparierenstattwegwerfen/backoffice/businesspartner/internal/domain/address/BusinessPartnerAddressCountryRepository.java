@@ -4,12 +4,13 @@ import java.util.List;
 
 /**
  * @author Fabian Feichter
- * @since 13.10.2026
+ * @since 15.12.2026
  */
 public interface BusinessPartnerAddressCountryRepository {
-	List<BusinessPartnerAddressCountry> getAllBusinessPartnerAddressCountries();
 
-	BusinessPartnerAddressCountry getBusinessPartnerAddressCountryById(Integer businessPartnerAddressId);
+	List<BusinessPartnerAddressCountry> getAll();
 
-	BusinessPartnerAddressCountry getBusinessPartnerAddressCountryByCode(String businessPartnerAddressCode);
+	BusinessPartnerAddressCountry getById(Integer countryId);
+
+	BusinessPartnerAddressCountry getByCode(String countryCode);
 }

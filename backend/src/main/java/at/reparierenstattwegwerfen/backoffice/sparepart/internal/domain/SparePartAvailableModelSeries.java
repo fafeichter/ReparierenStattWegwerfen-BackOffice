@@ -1,17 +1,17 @@
 package at.reparierenstattwegwerfen.backoffice.sparepart.internal.domain;
 
+import lombok.Builder;
 import lombok.Getter;
-import lombok.Setter;
 
 /**
  * @author Fabian Feichter
  * @since 25.05.2026
  */
 @Getter
-@Setter
+@Builder(builderMethodName = "reconstitute")
 public class SparePartAvailableModelSeries {
 
-	private Integer id;
-	private SparePart sparePart;
-	private Integer modelSeriesId;
+	private final Integer id;
+	private final SparePart sparePart;
+	private final Integer modelSeriesId;
 }

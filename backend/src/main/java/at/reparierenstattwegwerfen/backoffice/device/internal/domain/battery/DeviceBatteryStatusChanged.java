@@ -1,9 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
-import org.springframework.security.core.userdetails.UserDetails;
 
 /**
  * @author Fabian Feichter
@@ -15,8 +15,8 @@ public class DeviceBatteryStatusChanged extends AbstractDeviceActivityEvent {
 	private final Integer newBatteryStatusId;
 
 	@Builder
-	public DeviceBatteryStatusChanged(Object source, UserDetails actor, Integer deviceId, Integer newBatteryStatusId) {
-		super(source, deviceId, actor);
+	public DeviceBatteryStatusChanged(Actor actor, Integer deviceId, Integer newBatteryStatusId) {
+		super(deviceId, actor);
 		this.newBatteryStatusId = newBatteryStatusId;
 	}
 }

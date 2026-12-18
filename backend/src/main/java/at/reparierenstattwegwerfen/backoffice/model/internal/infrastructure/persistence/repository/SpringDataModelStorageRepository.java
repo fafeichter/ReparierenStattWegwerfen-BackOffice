@@ -1,17 +1,20 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.repository;
 
-import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.model.ModelStorageEntity;
+import at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode;
+import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.persistence.entity.ModelStorageEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.stereotype.Repository;
 
+import java.util.Collection;
 import java.util.List;
+
+import static at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode.IPADS;
+import static at.reparierenstattwegwerfen.backoffice.model.internal.domain.ModelSeriesCode.MACBOOKS;
 
 /**
  * @author Fabian Feichter
  * @since 20.06.2026
  */
-@Repository
 public interface SpringDataModelStorageRepository extends JpaRepository<ModelStorageEntity, Integer> {
 
 	@Query("""
@@ -40,16 +43,24 @@ public interface SpringDataModelStorageRepository extends JpaRepository<ModelSto
 	@Query("""
 		select available_storage.storage
 		from ModelSiliconAvailableStorageEntity available_storage
-		where available_storage.availableAppleSilicon.model.modelSeries.id in (1, 2, 3)
+		where available_storage.availableAppleSilicon.model.modelSeries.code in :seriesCodes
 		order by available_storage.storage.sortOrder
 		""")
-	List<ModelStorageEntity> getStoragesForMacBooks();
+	List<ModelStorageEntity> getStoragesForSeries(Collection<ModelSeriesCode> seriesCodes);
+
+	default List<ModelStorageEntity> getStoragesForMacBooks() {
+		return getStoragesForSeries(MACBOOKS);
+	}
+
+	default List<ModelStorageEntity> getStoragesForIPads() {
+		return getStoragesForSeries(IPADS);
+	}
 
 	@Query("""
-		select available_storage.storage
+		select available_storage.availableAppleSilicon.model.id, available_storage.storage.id
 		from ModelSiliconAvailableStorageEntity available_storage
-		where available_storage.availableAppleSilicon.model.modelSeries.id in (1, 2, 3)
+		where available_storage.availableAppleSilicon.model.id in :modelIds
 		order by available_storage.storage.sortOrder
 		""")
-	List<ModelStorageEntity> getStoragesForIPads();
+	List<Object[]> getStorageIdsForModels(Collection<Integer> modelIds);
 }

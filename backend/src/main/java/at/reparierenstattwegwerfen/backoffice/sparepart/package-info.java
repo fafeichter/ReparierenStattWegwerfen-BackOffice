@@ -3,8 +3,7 @@
  * @since 25.05.2026
  */
 @ApplicationModule(displayName = "Spare Part", allowedDependencies = {
-	"sharedkernel",
-	"sharedapi"
+	"sharedkernel"
 })
 package at.reparierenstattwegwerfen.backoffice.sparepart;
 

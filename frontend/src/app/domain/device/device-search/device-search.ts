@@ -90,26 +90,24 @@ export class DeviceSearch {
       const serialNumberFormControl = this.deviceSearchForm.controls.deviceSerialNumber;
       const deviceSerialNumber = serialNumberFormControl.value;
       if (deviceSerialNumber !== null) {
-        this.deviceSearchApi
-          .findDeviceIdsBySerialNumber(deviceSerialNumber.trim())
-          .subscribe((deviceIds) => {
-            if (deviceIds.length === 1) {
-              this.router.navigate(['/devices', deviceIds[0]]);
-              return;
-            }
-            if (deviceIds.length > 1) {
-              serialNumberFormControl.setErrors({ multipleDevicesFound: true });
-            } else {
-              serialNumberFormControl.setErrors({ deviceNotFound: true });
-            }
-            serialNumberFormControl.markAsTouched();
-            this.isSubmitting.set(false);
-          });
+        this.deviceSearchApi.findDeviceIds(deviceSerialNumber.trim()).subscribe((deviceIds) => {
+          if (deviceIds.length === 1) {
+            this.router.navigate(['/devices', deviceIds[0]]);
+            return;
+          }
+          if (deviceIds.length > 1) {
+            serialNumberFormControl.setErrors({ multipleDevicesFound: true });
+          } else {
+            serialNumberFormControl.setErrors({ deviceNotFound: true });
+          }
+          serialNumberFormControl.markAsTouched();
+          this.isSubmitting.set(false);
+        });
       } else {
         const urlFormControl = this.deviceSearchForm.controls.deviceUrl;
         const deviceUrl = urlFormControl.value;
         if (deviceUrl !== null) {
-          this.deviceSearchApi.findDeviceIdsByUrl(deviceUrl.trim()).subscribe((deviceIds) => {
+          this.deviceSearchApi.findDeviceIds(undefined, deviceUrl.trim()).subscribe((deviceIds) => {
             if (deviceIds.length === 1) {
               this.router.navigate(['/devices', deviceIds[0]]);
               return;

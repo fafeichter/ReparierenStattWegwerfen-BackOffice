@@ -1,9 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
-import org.springframework.security.core.userdetails.UserDetails;
 
 /**
  * @author Fabian Feichter
@@ -15,8 +15,8 @@ public class DeviceColorChanged extends AbstractDeviceActivityEvent {
 	private final Integer modelColorId;
 
 	@Builder
-	public DeviceColorChanged(Object source, UserDetails actor, Integer deviceId, Integer modelColorId) {
-		super(source, deviceId, actor);
+	public DeviceColorChanged(Actor actor, Integer deviceId, Integer modelColorId) {
+		super(deviceId, actor);
 		this.modelColorId = modelColorId;
 	}
 }

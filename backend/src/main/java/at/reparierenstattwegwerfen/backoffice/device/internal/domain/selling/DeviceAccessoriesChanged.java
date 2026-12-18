@@ -1,9 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.AbstractDeviceActivityEvent;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Builder;
 import lombok.Getter;
-import org.springframework.security.core.userdetails.UserDetails;
 
 /**
  * @author Fabian Feichter
@@ -17,9 +17,9 @@ public class DeviceAccessoriesChanged extends AbstractDeviceActivityEvent {
 	private final Boolean originalPackaging;
 
 	@Builder
-	public DeviceAccessoriesChanged(Object source, UserDetails actor, Integer deviceId, Boolean charger,
+	public DeviceAccessoriesChanged(Actor actor, Integer deviceId, Boolean charger,
 									Boolean chargingCable, Boolean originalPackaging) {
-		super(source, deviceId, actor);
+		super(deviceId, actor);
 		this.charger = charger;
 		this.chargingCable = chargingCable;
 		this.originalPackaging = originalPackaging;

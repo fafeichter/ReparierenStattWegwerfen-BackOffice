@@ -1,5 +1,5 @@
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
-import { DeviceSearchControllerService, PagedModelDeviceDto } from '@api/device';
+import { DeviceSearchControllerService, PagedModelDeviceResponse } from '@api/device';
 import {
   ClrCheckboxModule,
   ClrDatagridModule,
@@ -38,8 +38,8 @@ export class Devices {
   }));
   // keeps the last page while the next one loads, so the pagination does not jump back
   private readonly devicesPage = linkedSignal<
-    PagedModelDeviceDto | undefined,
-    PagedModelDeviceDto | undefined
+    PagedModelDeviceResponse | undefined,
+    PagedModelDeviceResponse | undefined
   >({
     source: () => (this.devicesResource.hasValue() ? this.devicesResource.value() : undefined),
     computation: (devicesPage, previous) => devicesPage ?? previous?.value,

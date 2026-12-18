@@ -1,8 +1,10 @@
 import org.openapitools.generator.gradle.plugin.tasks.GenerateTask
 import org.springframework.boot.gradle.tasks.bundling.BootBuildImage
+import org.springframework.boot.gradle.tasks.run.BootRun
 
 plugins {
     java
+    checkstyle
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.dependency.management)
     alias(libs.plugins.hibernate.orm)
@@ -11,8 +13,12 @@ plugins {
     alias(libs.plugins.plantuml)
 }
 
+val isMacOsOnAppleSilicon = System.getProperty("os.name").lowercase().contains("mac") &&
+        System.getProperty("os.arch") in setOf("aarch64", "arm64")
+
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-actuator")
+    implementation("org.springframework.boot:spring-boot-starter-cache")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-liquibase")
     implementation("org.springframework.boot:spring-boot-starter-restclient")
@@ -32,6 +38,9 @@ dependencies {
     annotationProcessor("org.hibernate.orm:hibernate-processor")
     developmentOnly("org.springframework.boot:spring-boot-devtools")
     developmentOnly("org.springframework.boot:spring-boot-docker-compose")
+    if (isMacOsOnAppleSilicon) {
+        developmentOnly("io.netty:netty-resolver-dns-native-macos::osx-aarch_64")
+    }
     runtimeOnly("com.mysql:mysql-connector-j")
     developmentOnly("org.springframework.ai:spring-ai-spring-boot-docker-compose")
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
@@ -54,6 +63,14 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testAnnotationProcessor("org.projectlombok:lombok")
 }
+
+val generators = sourceSets.create("generators") {
+    compileClasspath += sourceSets.main.get().output + sourceSets.test.get().output
+    runtimeClasspath += sourceSets.main.get().output + sourceSets.test.get().output
+}
+
+configurations[generators.implementationConfigurationName].extendsFrom(configurations.testImplementation.get())
+configurations[generators.runtimeOnlyConfigurationName].extendsFrom(configurations.testRuntimeOnly.get())
 
 dependencyManagement {
     imports {
@@ -79,12 +96,15 @@ val copyFrontendAssets = tasks.register<Copy>("copyFrontendAssets") {
     description = "Copies compiled frontend assets into the backend static resources"
 
     from(project(":frontend").projectDir.resolve("dist/browser"))
-    into(layout.buildDirectory.dir("resources/main/static"))
+    into(layout.buildDirectory.dir("frontend-assets/static"))
+
+    mustRunAfter(":frontend:npmBuild")
 }
 
-// Hooks the asset copy directly into Gradle's native compilation flow
-tasks.processResources {
-    dependsOn(copyFrontendAssets)
+tasks.bootJar {
+    from(copyFrontendAssets) {
+        into("BOOT-INF/classes/static")
+    }
 }
 
 tasks.named<BootBuildImage>("bootBuildImage") {
@@ -103,27 +123,29 @@ tasks.named<BootBuildImage>("bootBuildImage") {
     }
 }
 
-tasks.named<Test>("test") {
-    useJUnitPlatform {
-        excludeTags("openapi")
-    }
+checkstyle {
+    toolVersion = libs.versions.checkstyle.get()
+    configFile = file("config/checkstyle/checkstyle.xml")
+    maxWarnings = 0
 }
 
-val apiModules = listOf("model", "businesspartner", "device", "accounting", "sparepart", "application")
+tasks.withType<Checkstyle>().configureEach {
+    exclude { it.file.path.contains("/build/generated/") }
+}
 
-val generateOpenApiSpecs = tasks.register<Test>("generateOpenApiSpecs") {
+tasks.named<BootRun>("bootRun") {
+    jvmArgs("--enable-native-access=ALL-UNNAMED")
+}
+
+val apiModules = listOf("model", "businesspartner", "device", "accounting", "sparepart", "system")
+
+val generateOpenApiSpecs = tasks.register<JavaExec>("generateOpenApiSpecs") {
     group = "openapi"
     description = "Generates OpenAPI JSON definitions"
 
-    testClassesDirs = sourceSets["test"].output.classesDirs
-    classpath = sourceSets["test"].runtimeClasspath
+    classpath = generators.runtimeClasspath
+    mainClass = "at.reparierenstattwegwerfen.backoffice.OpenApiSpecsGenerator"
 
-    useJUnitPlatform {
-        includeTags("openapi")
-    }
-
-    // Declared output: Gradle re-runs if it is missing and restores it
-    // from the build cache when the test classes and classpath are unchanged.
     outputs.files(
         apiModules.map { module ->
             layout.buildDirectory.file("openapi/$module.json")
@@ -182,36 +204,24 @@ plantuml {
     }
 }
 
-tasks.register("generate") {
-    group = "openapi"
-    description = "Generates all TypeScript API clients."
+val generateSpringModulithPuml = tasks.register<JavaExec>("generateSpringModulithPuml") {
+    group = "documentation"
+    description = "Generates the Spring Modulith PlantUML files."
 
-    dependsOn(apiClientsTasks)
+    classpath = generators.runtimeClasspath
+    mainClass = "at.reparierenstattwegwerfen.backoffice.ModulithDocumentationGenerator"
+
+    outputs.dir(layout.buildDirectory.dir("spring-modulith-docs"))
 }
 
-val generateSpringModulithPuml = tasks.register<Test>("generateSpringModulithPuml") {
-    group = "documentation"
-    description = "Runs only the Spring Modulith documentation tests to generate PUML files."
-
-    // Wire the custom Test task to the test source set
-    testClassesDirs = sourceSets["test"].output.classesDirs
-    classpath = sourceSets["test"].runtimeClasspath
-
-    filter {
-        // leading wildcard so it matches regardless of package
-        includeTestsMatching("*DocumentationTests.writeDocumentationSnippets")
-    }
-
-    // The test produces files as a side effect; Gradle should not track
-    // the output and re-generate the files every time
-    outputs.upToDateWhen { false }
+tasks.named("plantumlModules") {
+    dependsOn(generateSpringModulithPuml)
 }
 
 tasks.register("generateModulithDoc") {
     group = "documentation"
     description = "Generates the module dependency SVG for the README"
 
-    dependsOn(generateSpringModulithPuml)
     dependsOn("plantumlModules")
 }
 

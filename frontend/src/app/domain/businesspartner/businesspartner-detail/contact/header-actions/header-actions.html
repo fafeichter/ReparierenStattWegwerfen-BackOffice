@@ -5,13 +5,13 @@
   </button>
   <clr-dropdown-menu *clrIfOpen clrPosition="bottom-left">
     @if (!isScammer()) {
-      <div (click)="markAsScammer()" clrDropdownItem>
+      <button (click)="markAsScammer()" clrDropdownItem type="button">
         Mark as Scammer
-      </div>
+      </button>
     } @else {
-      <div (click)="unmarkAsScammer()" clrDropdownItem>
+      <button (click)="unmarkAsScammer()" clrDropdownItem type="button">
         Unmark as Scammer
-      </div>
+      </button>
     }
   </clr-dropdown-menu>
 </clr-dropdown>

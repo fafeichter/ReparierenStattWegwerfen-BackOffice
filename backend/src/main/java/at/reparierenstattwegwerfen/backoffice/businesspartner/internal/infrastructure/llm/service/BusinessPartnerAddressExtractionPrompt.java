@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.llm.service;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.llm.model.BusinessPartnerAddressLlmResponse;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.llm.dto.BusinessPartnerAddressLlmResponse;
 import at.reparierenstattwegwerfen.backoffice.promptengine.AbstractPrompt;
 import at.reparierenstattwegwerfen.backoffice.promptengine.LlmModel;
 import at.reparierenstattwegwerfen.backoffice.promptengine.LlmPrompt;

@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
-import { DeviceBaseDetailsDto, DeviceTagsControllerService } from '@api/device';
+import { DeviceBaseDetailsResponse, DeviceTagsControllerService } from '@api/device';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ClrFormsModule, ClrIcon, ClrLabel } from '@clr/angular';
 
@@ -10,8 +10,8 @@ import { ClrFormsModule, ClrIcon, ClrLabel } from '@clr/angular';
   templateUrl: './tags.html',
 })
 export class Tags {
-  readonly device = input.required<DeviceBaseDetailsDto | undefined>();
-  readonly deviceId = computed(() => this.device()?.deviceId!);
+  readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
+  readonly deviceId = computed(() => this.device()?.deviceId as number);
   readonly changed = output();
   tagEditModeActive = signal<boolean>(false);
   tagForm = new FormGroup({
@@ -34,7 +34,7 @@ export class Tags {
 
   addTag() {
     const selectedTagId = this.tagForm.controls.newTagId.value!;
-    this.tagsApi.addTag(this.deviceId(), selectedTagId).subscribe(() => {
+    this.tagsApi.addTag(this.deviceId(), { tagId: selectedTagId }).subscribe(() => {
       this.tagEditModeActive.set(false);
       this.changed.emit();
     });

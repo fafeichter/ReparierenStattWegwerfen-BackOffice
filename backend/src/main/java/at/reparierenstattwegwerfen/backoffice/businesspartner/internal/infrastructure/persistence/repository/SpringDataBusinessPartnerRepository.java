@@ -1,10 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.repository;
 
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.model.BusinessPartnerEntity;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.entity.BusinessPartnerEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 
 /**
@@ -28,20 +27,4 @@ public interface SpringDataBusinessPartnerRepository extends JpaRepository<Busin
 		where bp.id = :businessPartnerId
 		""")
 	BusinessPartnerEntity getBusinessPartnerDetails(Integer businessPartnerId);
-
-	@Modifying
-	@Query("""
-		update BusinessPartnerEntity bp
-		set bp.scammer = true
-		where bp.id = :businessPartnerId
-		""")
-	void markBusinessPartnerAsScammer(Integer businessPartnerId);
-
-	@Modifying
-	@Query("""
-		update BusinessPartnerEntity bp
-		set bp.scammer = false
-		where bp.id = :businessPartnerId
-		""")
-	void unmarkBusinessPartnerAsScammer(Integer businessPartnerId);
 }

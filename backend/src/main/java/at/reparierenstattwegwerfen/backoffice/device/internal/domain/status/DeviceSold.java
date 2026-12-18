@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.status;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import lombok.Getter;
-import org.springframework.security.core.userdetails.UserDetails;
 
 /**
  * @author Fabian Feichter
@@ -10,7 +10,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 @Getter
 public class DeviceSold extends DeviceStatusChanged {
 
-	public DeviceSold(Object source, UserDetails actor, Integer deviceId, Integer oldStatusId) {
-		super(source, actor, deviceId, oldStatusId, 6);
+	public DeviceSold(Actor actor, Integer deviceId, Integer oldStatusId, Integer newStatusId) {
+		super(actor, deviceId, oldStatusId, newStatusId);
 	}
 }

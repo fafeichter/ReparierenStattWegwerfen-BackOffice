@@ -1,79 +1,84 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
-import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.model.DeviceEntity;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode;
+import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
+import java.util.Collection;
 import java.util.List;
+
+import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.*;
 
 /**
  * @author Fabian Feichter
  * @since 20.06.2026
  */
-@Repository
 public interface SpringDataDeviceRepository extends JpaRepository<DeviceEntity, Integer> {
 
-	List<DeviceEntity> getDeviceBySellerBusinessPartnerId(Integer sellerBusinessPartnerId);
+	List<DeviceEntity> findAllBySellerBusinessPartnerId(Integer sellerBusinessPartnerId);
 
 	@Query("""
+		select d
 		from DeviceEntity d
-		where d.status.id = 1
-		order by d.statusDate, d.id
+		join fetch d.status s
+		left join fetch s.deviceStatusClassification
+		left join fetch d.grade
+		left join fetch d.batteryStatus
+		where s.code in :statusCodes
+		order by s.sortOrder, d.statusDate, d.id
 		""")
-	List<DeviceEntity> getDevicesOrdered();
+	List<DeviceEntity> findAllWithStatusIn(Collection<DeviceStatusCode> statusCodes);
+
+	default List<DeviceEntity> getDevicesOrdered() {
+		return findAllWithStatusIn(List.of(CREATED));
+	}
+
+	default List<DeviceEntity> getDevicesToFinish() {
+		return findAllWithStatusIn(List.of(ARRIVED, IN_REPAIR, REPAIRED));
+	}
+
+	default List<DeviceEntity> getDevicesOfferedForSale() {
+		return findAllWithStatusIn(List.of(OFFERED_FOR_SALE));
+	}
+
+	List<DeviceEntity> findAllByBuyerBusinessPartnerId(Integer buyerBusinessPartnerId);
 
 	@Query("""
+		select d.id
 		from DeviceEntity d
-		where d.status.id in (2, 3, 4)
-		order by d.status.sortOrder, d.statusDate
+		where d.status.code = :status
+		and d.sellingDate < :soldBefore
+		order by d.id
 		""")
-	List<DeviceEntity> getDevicesToFinish();
+	List<Integer> findIdsWithStatusSoldBefore(DeviceStatusCode status, LocalDate soldBefore);
 
-	@Query("""
+	@Query(value = """
+		select d
 		from DeviceEntity d
-		where d.status.id = 5
-		order by d.statusDate, d.id
-		""")
-	List<DeviceEntity> getDevicesOfferedForSale();
-
-	List<DeviceEntity> getByBuyerBusinessPartnerId(Integer sellerBusinessPartnerId);
-
-	@Query("""
-		update DeviceEntity d
-		set d.status.id = 8
-		where d.id in (:deviceIds)
-		""")
-	@Modifying
-	void archiveSoldDevices(List<Integer> deviceIds);
-
-	@Query("""
-		from DeviceEntity d
-		where d.status.id = 6
-		and d.sellingDate < current_date - 365 day
-		""")
-	List<Device> findDevicesToArchive();
-
-	@Query("""
-		from DeviceEntity d
+		join fetch d.status s
+		left join fetch s.deviceStatusClassification
+		left join fetch d.grade
+		left join fetch d.batteryStatus
 		where :includeInactiveDevices = true
-		or d.status.id in (
-			select s.id
-			from DeviceStatusEntity s
-			where s.isEndstatus is false
-		)
+		or s.isEndstatus is false
 		order by d.id desc
+		""", countQuery = """
+		select count(d)
+		from DeviceEntity d
+		join d.status s
+		where :includeInactiveDevices = true
+		or s.isEndstatus is false
 		""")
 	Page<DeviceEntity> search(Pageable page, Boolean includeInactiveDevices);
 
 	@Query("""
 		select d.id
 		from DeviceEntity d
-		where lower(d.serialNumber) like lower(concat('%', :serialNumber, '%'))
+		where d.serialNumber like concat('%', :serialNumber, '%')
 		""")
 	List<Integer> findDeviceIdsBySerialNumber(String serialNumber);
 

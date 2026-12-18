@@ -2,14 +2,14 @@ package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.stereotype.Service;
+import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
 /**
  * @author Fabian Feichter
  * @since 24.06.2026
  */
-@Service
+@Component
 @RequiredArgsConstructor
 public class ModelAdDownloader {
 
@@ -19,7 +19,7 @@ public class ModelAdDownloader {
 	public ModelAdPlainText downloadAd(String adUrl) {
 		String rawHtml = restClient
 			.get()
-			.uri(adUrl)
+			.uri(ModelAdUrlGuard.check(adUrl))
 			.retrieve()
 			.body(String.class);
 

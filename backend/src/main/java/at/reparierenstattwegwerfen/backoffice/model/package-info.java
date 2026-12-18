@@ -5,7 +5,6 @@
 @ApplicationModule(displayName = "Model", allowedDependencies = {
 	"sharedkernel",
 	"promptengine",
-	"sharedapi",
 	"databasemetrics"
 })
 package at.reparierenstattwegwerfen.backoffice.model;

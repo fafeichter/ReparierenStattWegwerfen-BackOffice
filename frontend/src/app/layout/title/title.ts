@@ -15,12 +15,12 @@ type Header =
     };
 
 @Component({
-  selector: 'app-title',
+  selector: 'app-page-title',
   imports: [NgComponentOutlet],
   styleUrl: './title.css',
   templateUrl: './title.html',
 })
-export class Title {
+export class PageTitle {
   readonly header: Signal<Header>;
 
   private readonly router = inject(Router);

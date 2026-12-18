@@ -1,0 +1,27 @@
+package at.reparierenstattwegwerfen.backoffice.sparepart.internal.infrastructure.persistence.entity;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+
+/**
+ * @author Fabian Feichter
+ * @since 25.05.2026
+ */
+@Entity
+@Table(name = "spare_part")
+@Getter
+@Setter
+public class SparePartEntity {
+
+	@Id
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	@Column(name = "spare_part_id")
+	private Integer id;
+
+	@Column(name = "name")
+	private String name;
+
+	@Column(name = "sort_order")
+	private Integer sortOrder;
+}

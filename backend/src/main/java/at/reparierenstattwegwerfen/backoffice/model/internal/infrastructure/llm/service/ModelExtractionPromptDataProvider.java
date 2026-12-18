@@ -1,6 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.service;
 
-import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.model.ModelReferenceData;
+import at.reparierenstattwegwerfen.backoffice.model.internal.infrastructure.llm.dto.ModelReferenceData;
 import at.reparierenstattwegwerfen.backoffice.promptengine.PromptData;
 import at.reparierenstattwegwerfen.backoffice.promptengine.PromptDataProvider;
 import lombok.RequiredArgsConstructor;

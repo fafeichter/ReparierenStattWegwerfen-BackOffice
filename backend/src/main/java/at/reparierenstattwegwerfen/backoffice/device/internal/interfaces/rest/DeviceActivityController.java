@@ -1,8 +1,10 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.activity.DeviceActivityService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceActivityDto;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceLastActivityDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.activity.DeviceActivityUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceActivityResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceLastActivityResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceActivityRestMapper;
+import at.reparierenstattwegwerfen.backoffice.springsupport.PageMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -24,15 +26,16 @@ import static org.springframework.data.domain.Sort.Direction.DESC;
 @RequiredArgsConstructor
 public class DeviceActivityController {
 
-	private final DeviceActivityService deviceActivityService;
+	private final DeviceActivityUseCase deviceActivityUseCase;
+	private final DeviceActivityRestMapper mapper;
 
 	@GetMapping("/{deviceId}/activities")
-	public List<DeviceActivityDto> getActivitiesForDevice(@PathVariable Integer deviceId) {
-		return deviceActivityService.getActivitiesForDevice(deviceId);
+	public List<DeviceActivityResponse> getActivitiesForDevice(@PathVariable Integer deviceId) {
+		return mapper.toResponses(deviceActivityUseCase.getActivitiesForDevice(deviceId));
 	}
 
 	@GetMapping("/activities")
-	public List<DeviceLastActivityDto> getLastActivities(@PageableDefault(size = 5, direction = DESC) Pageable page) {
-		return deviceActivityService.getLastActivities(page);
+	public List<DeviceLastActivityResponse> getLastActivities(@PageableDefault(size = 5, direction = DESC) Pageable page) {
+		return mapper.toLastActivityResponses(deviceActivityUseCase.getLastActivities(PageMapper.toQuery(page)));
 	}
 }

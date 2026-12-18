@@ -6,7 +6,7 @@ package at.reparierenstattwegwerfen.backoffice.accounting.internal.domain.invoic
  */
 public interface AccountingInvoiceNumberRepository {
 
-	AccountingInvoiceNumber getCurrentAccountingInvoiceNumber();
+	AccountingInvoiceNumber getCurrent();
 
 	void save(AccountingInvoiceNumber number);
 }

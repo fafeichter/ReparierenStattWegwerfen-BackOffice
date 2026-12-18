@@ -1,10 +1,13 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusService;
-import at.reparierenstattwegwerfen.backoffice.sharedapi.NamedIdDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.status.DeviceStatusUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.NamedIdResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.UpdateDeviceStatusRequest;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.NamedIdRestMapper;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,16 +21,18 @@ import java.util.List;
 @RequiredArgsConstructor
 public class DeviceStatusController {
 
-	private final DeviceStatusService deviceStatusService;
+	private final DeviceStatusUseCase deviceStatusUseCase;
+	private final NamedIdRestMapper namedIdMapper;
 
-	@GetMapping("/status")
-	public List<NamedIdDto> getAllNonSystemStatus() {
-		return deviceStatusService.getAllNonSystemStatus();
+	@GetMapping("/statuses")
+	public List<NamedIdResponse> getAllNonSystemStatus() {
+		return namedIdMapper.toResponses(deviceStatusUseCase.getAllNonSystemStatus());
 	}
 
-	@PostMapping("/{deviceId}/status")
-	public void updateStatus(@PathVariable Integer deviceId, @RequestBody Integer newStatusId,
-							 @AuthenticationPrincipal UserDetails currentUser) {
-		deviceStatusService.updateStatusOfDevice(deviceId, newStatusId, currentUser);
+	@PutMapping("/{deviceId}/status")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void updateStatus(@PathVariable Integer deviceId, @Valid @RequestBody UpdateDeviceStatusRequest request,
+							 Actor actor) {
+		deviceStatusUseCase.updateStatusOfDevice(deviceId, request.getStatusId(), actor);
 	}
 }

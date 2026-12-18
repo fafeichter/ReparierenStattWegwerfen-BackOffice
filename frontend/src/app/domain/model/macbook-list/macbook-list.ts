@@ -1,11 +1,11 @@
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ClrDatagridModule, ClrDatagridSortOrder } from '@clr/angular';
-import { ModelControllerService, ModelDto } from '@api/model';
+import { ModelControllerService, ModelResponse } from '@api/model';
 import { Component, computed, inject } from '@angular/core';
-import { ReleaseDateComparator } from '../models-list/ReleaseDateComparator';
-import { NameFilter } from '../models-list/NameFilter';
-import { ReleaseDateFilter } from '../models-list/ReleaseDateFilter';
+import { ReleaseDateComparator } from '../models-list/release-date-comparator';
+import { NameFilter } from '../models-list/name-filter';
+import { ReleaseDateFilter } from '../models-list/release-date-filter';
 
 @Component({
   imports: [ClrDatagridModule, RouterLink, DatePipe],
@@ -21,7 +21,7 @@ export class MacBookList {
   protected readonly ClrDatagridSortOrder = ClrDatagridSortOrder;
 
   private readonly macbooksResource = inject(ModelControllerService).getAllMacBooksResource();
-  readonly macbooks = computed<ModelDto[]>(() =>
+  readonly macbooks = computed<ModelResponse[]>(() =>
     this.macbooksResource.hasValue() ? this.macbooksResource.value() : [],
   );
   createDate(year: number, monthIndex: number): Date {

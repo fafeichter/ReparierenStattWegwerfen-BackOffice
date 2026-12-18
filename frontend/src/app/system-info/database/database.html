@@ -19,6 +19,12 @@
             URL: {{ database?.url }}
           </li>
           <li>
+            Transaction Isolation: {{ database?.isolationLevel }}
+          </li>
+          <li>
+            Batch Fetch Size: {{ database?.batchFetchSize }}
+          </li>
+          <li>
             Connection Pool:
             <ul>
               <li>

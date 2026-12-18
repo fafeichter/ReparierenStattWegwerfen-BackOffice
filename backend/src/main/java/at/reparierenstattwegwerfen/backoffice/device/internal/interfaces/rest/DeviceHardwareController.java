@@ -1,11 +1,13 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.DeviceHardwareService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.UpdateHardwareConfigDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.hardware.DeviceHardwareUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.UpdateDeviceSerialNumberRequest;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.UpdateHardwareConfigRequest;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -17,18 +19,22 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class DeviceHardwareController {
 
-	private final DeviceHardwareService deviceHardwareService;
+	private final DeviceHardwareUseCase deviceHardwareUseCase;
+	private final DeviceCommandRestMapper commandMapper;
 
-	@PostMapping("/")
+	@PutMapping
+	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void updateHardwareConfig(@PathVariable Integer deviceId,
-									 @Valid @RequestBody UpdateHardwareConfigDto updateHardwareConfigDto,
-									 @AuthenticationPrincipal UserDetails currentUser) {
-		deviceHardwareService.updateHardwareConfigOfDevice(deviceId, updateHardwareConfigDto, currentUser);
+									 @Valid @RequestBody UpdateHardwareConfigRequest updateHardwareConfigRequest,
+									 Actor actor) {
+		deviceHardwareUseCase.updateHardwareConfigOfDevice(deviceId, commandMapper.toCommand(updateHardwareConfigRequest),
+			actor);
 	}
 
-	@PostMapping("/serial-number")
-	public void updateSerialNumber(@PathVariable Integer deviceId, @RequestBody(required = false) String newSerialNumber,
-								   @AuthenticationPrincipal UserDetails currentUser) {
-		deviceHardwareService.updateSerialNumber(deviceId, newSerialNumber, currentUser);
+	@PutMapping("/serial-number")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void updateSerialNumber(@PathVariable Integer deviceId,
+								   @Valid @RequestBody UpdateDeviceSerialNumberRequest request, Actor actor) {
+		deviceHardwareUseCase.updateSerialNumber(deviceId, request.getSerialNumber(), actor);
 	}
 }

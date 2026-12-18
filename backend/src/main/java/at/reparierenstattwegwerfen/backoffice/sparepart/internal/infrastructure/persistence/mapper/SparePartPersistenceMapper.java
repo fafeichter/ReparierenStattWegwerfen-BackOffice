@@ -2,8 +2,8 @@ package at.reparierenstattwegwerfen.backoffice.sparepart.internal.infrastructure
 
 import at.reparierenstattwegwerfen.backoffice.sparepart.internal.domain.SparePart;
 import at.reparierenstattwegwerfen.backoffice.sparepart.internal.domain.SparePartAvailableModelSeries;
-import at.reparierenstattwegwerfen.backoffice.sparepart.internal.infrastructure.persistence.model.SparePartAvailableModelSeriesEntity;
-import at.reparierenstattwegwerfen.backoffice.sparepart.internal.infrastructure.persistence.model.SparePartEntity;
+import at.reparierenstattwegwerfen.backoffice.sparepart.internal.infrastructure.persistence.entity.SparePartAvailableModelSeriesEntity;
+import at.reparierenstattwegwerfen.backoffice.sparepart.internal.infrastructure.persistence.entity.SparePartEntity;
 import org.mapstruct.Mapper;
 
 /**

@@ -1,20 +1,20 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { ActivatedRouteSnapshot } from '@angular/router';
 import {
-  BusinessPartnerCompanyDetailDto,
+  BusinessPartnerCompanyDetailResponse,
   BusinessPartnerControllerService,
-  BusinessPartnerPersonDetailDto,
+  BusinessPartnerPersonDetailResponse,
 } from '@api/businesspartner';
 import { ClrIcon, ClrLabel } from '@clr/angular';
 import { BUSINESS_PARTNER_ICONS } from '../../businesspartner-icons';
 
 @Component({
   imports: [ClrLabel, ClrIcon],
-  selector: 'app-title',
+  selector: 'app-business-partner-page-title',
   styleUrl: './title.css',
   templateUrl: './title.html',
 })
-export class Title {
+export class BusinessPartnerPageTitle {
   readonly route = input.required<ActivatedRouteSnapshot>();
 
   protected readonly businessPartnerResource = inject(
@@ -26,7 +26,7 @@ export class Title {
   readonly businessPartner = computed(() =>
     this.businessPartnerResource.hasValue() ? this.businessPartnerResource.value() : undefined,
   );
-  protected readonly BusinessPartnerCompanyDetailDto = BusinessPartnerCompanyDetailDto;
-  protected readonly BusinessPartnerPersonDetailDto = BusinessPartnerPersonDetailDto;
+  protected readonly BusinessPartnerCompanyDetailResponse = BusinessPartnerCompanyDetailResponse;
+  protected readonly BusinessPartnerPersonDetailResponse = BusinessPartnerPersonDetailResponse;
   protected readonly BUSINESS_PARTNER_ICONS = BUSINESS_PARTNER_ICONS;
 }

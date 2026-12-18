@@ -1,5 +1,5 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
-import { CreateDeviceSparePartDto, DeviceSparePartsControllerService } from '@api/device';
+import { CreateDeviceSparePartRequest, DeviceSparePartsControllerService } from '@api/device';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ClrDatagridModule, ClrIcon, ClrNumberInputModule, ClrSelectModule } from '@clr/angular';
 import { CurrencyPipe, DatePipe } from '@angular/common';
@@ -30,9 +30,6 @@ export class SpareParts {
   isSubmitting = signal<boolean>(false);
 
   sparePartEditModeActive = signal<boolean>(false);
-  readonly totalSparePartsCost = computed(() => {
-    return this.deviceSpareParts().reduce((sum, part) => sum + part.priceNetto, 0);
-  });
   private deviceSparePartsApi = inject(DeviceSparePartsControllerService);
   private readonly deviceSparePartsResource = this.deviceSparePartsApi.getDeviceSparePartsResource(
     () => ({ deviceId: this.deviceId() }),
@@ -40,6 +37,13 @@ export class SpareParts {
   readonly deviceSpareParts = computed(() =>
     this.deviceSparePartsResource.hasValue() ? this.deviceSparePartsResource.value() : [],
   );
+  readonly totalSparePartsCost = computed(() => {
+    const totalCents = this.deviceSpareParts().reduce(
+      (sum, part) => sum + Math.round(part.priceNetto * 100),
+      0,
+    );
+    return totalCents / 100;
+  });
   // only loaded (and re-loaded) while the spare part form is open
   private readonly availableSparePartsResource =
     this.deviceSparePartsApi.getAvailableSparePartsForDeviceResource(() =>
@@ -58,7 +62,7 @@ export class SpareParts {
   }
 
   saveSparePart() {
-    const newDeviceSparePart: CreateDeviceSparePartDto = {
+    const newDeviceSparePart: CreateDeviceSparePartRequest = {
       sparePartId: this.form.controls.sparePartId.value!,
       priceNetto: this.form.controls.priceNetto.value!,
     };

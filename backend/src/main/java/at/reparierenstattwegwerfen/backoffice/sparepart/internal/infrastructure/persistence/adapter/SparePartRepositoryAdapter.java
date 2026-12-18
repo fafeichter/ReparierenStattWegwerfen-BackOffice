@@ -22,12 +22,12 @@ public class SparePartRepositoryAdapter implements SparePartRepository {
 	private final SparePartPersistenceMapper mapper;
 
 	@Override
-	public SparePart getSparePartById(Integer sparePartId) {
+	public SparePart getById(Integer sparePartId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(sparePartId));
 	}
 
 	@Override
-	public List<SparePart> getSparePartsForModelSeriesExcluding(Integer modelSeriesId, Set<Integer> excludeIds) {
+	public List<SparePart> findForModelSeriesExcluding(Integer modelSeriesId, Set<Integer> excludeIds) {
 		return jpaRepository.getSparePartsForModelSeriesExcluding(modelSeriesId, excludeIds)
 			.stream()
 			.map(mapper::toDomain).toList();

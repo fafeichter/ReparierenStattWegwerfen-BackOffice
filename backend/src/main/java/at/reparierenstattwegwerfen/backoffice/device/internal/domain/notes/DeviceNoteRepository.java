@@ -1,18 +1,20 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.notes;
 
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
+
 import java.util.List;
 
 /**
  * @author Fabian Feichter
- * @since 12.10.2026
+ * @since 29.06.2026
  */
 public interface DeviceNoteRepository {
 
-	DeviceNote getDeviceNoteById(Integer deviceNoteId);
+	DeviceNote getById(Integer noteId);
 
-	DeviceNote saveDeviceNote(DeviceNote note);
+	DeviceNote save(DeviceNote note);
 
-	void deleteDeviceNoteById(Integer deviceNoteId);
+	void deleteById(Integer noteId);
 
-	List<DeviceNote> getDeviceNotesForDevice(Integer deviceId);
+	List<DeviceNote> findAllByDeviceId(DeviceId deviceId);
 }

@@ -1,7 +1,9 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain.earnings;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.SellingDetails;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.DeviceInstalledSparePart;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
 import lombok.RequiredArgsConstructor;
 
 import java.util.List;
@@ -16,21 +18,24 @@ public class DeviceEarning {
 	private final Device device;
 	private final List<DeviceInstalledSparePart> spareParts;
 
-	public Double getEarning() {
-		if (device.getSellingPrice() == null) {
-			return device.getPurchasePrice() * -1 - getSparePartsNettoCost();
-		} else {
-			double rohDifferenz = device.getSellingPrice() - device.getPurchasePrice();
-			double ust = rohDifferenz * 20 / 120;
-			double sparePartsNetto = getSparePartsNettoCost();
-
-			return rohDifferenz - ust - sparePartsNetto;
+	public Money getEarning() {
+		Money purchasePrice = device.getPurchasePrice();
+		Money sparePartsNet = getSparePartsNetCost();
+		SellingDetails sellingDetails = device.getSellingDetails();
+		Money sellingPrice = sellingDetails.getPrice();
+		if (sellingPrice == null) {
+			return purchasePrice.negate().subtract(sparePartsNet);
 		}
+
+		Money grossMargin = sellingPrice.subtract(purchasePrice);
+		Money vat = VatRate.AUSTRIA.vatPortionOfMargin(grossMargin);
+
+		return grossMargin.subtract(vat).subtract(sparePartsNet);
 	}
 
-	private double getSparePartsNettoCost() {
+	private Money getSparePartsNetCost() {
 		return spareParts.stream()
-			.mapToDouble(DeviceInstalledSparePart::getPriceNetto)
-			.sum();
+			.map(DeviceInstalledSparePart::getPriceNet)
+			.reduce(Money.ZERO, Money::add);
 	}
 }

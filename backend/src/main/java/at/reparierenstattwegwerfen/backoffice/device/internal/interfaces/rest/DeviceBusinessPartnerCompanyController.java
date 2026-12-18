@@ -1,11 +1,11 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.domain.businesspartner.DeviceBusinessPartnerCompanyService;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.CreateBusinessPartnerCompanyBuyerDto;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.businesspartner.DeviceBusinessPartnerCompanyUseCase;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.CreateBusinessPartnerCompanyBuyerRequest;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceCommandRestMapper;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -17,14 +17,13 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class DeviceBusinessPartnerCompanyController {
 
-	private final DeviceBusinessPartnerCompanyService deviceBusinessPartnerCompanyService;
+	private final DeviceBusinessPartnerCompanyUseCase deviceBusinessPartnerCompanyUseCase;
+	private final DeviceCommandRestMapper commandMapper;
 
-	@PostMapping("/devices/{deviceId}/businesspartners/company/buyer")
-	public void createBuyerBusinessPartnerCompanyForDevice(
-		@PathVariable Integer deviceId,
-		@Valid @RequestBody CreateBusinessPartnerCompanyBuyerDto businessPartnerCompany,
-		@AuthenticationPrincipal UserDetails currentUser) {
-		deviceBusinessPartnerCompanyService.createBusinessPartnerCompanyBuyerForDevice(deviceId, businessPartnerCompany,
-			currentUser);
+	@PostMapping("/devices/{deviceId}/business-partners/company/buyer")
+	public void createBuyerBusinessPartnerCompanyForDevice(@PathVariable Integer deviceId,
+														   @Valid @RequestBody CreateBusinessPartnerCompanyBuyerRequest businessPartnerCompany, Actor actor) {
+		deviceBusinessPartnerCompanyUseCase.createBusinessPartnerCompanyBuyerForDevice(deviceId,
+			commandMapper.toCommand(businessPartnerCompany), actor);
 	}
 }

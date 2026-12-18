@@ -1,16 +1,18 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.activity;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedId;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Builder;
+import lombok.Value;
 
 /**
  * @author Fabian Feichter
- * @since 13.10.2026
+ * @since 15.12.2026
  */
-@Getter
-@Setter
+@Value
+@Builder
 public class BusinessPartnerActivityType implements NamedId {
-	private Integer id;
-	private String name;
+
+	Integer id;
+	String name;
+	BusinessPartnerActivityTypeCode code;
 }

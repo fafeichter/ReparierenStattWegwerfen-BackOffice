@@ -1,7 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.llm.service;
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressCountryRepository;
-import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.llm.model.CountryReferenceData;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.llm.dto.CountryReferenceData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -20,7 +20,7 @@ public class BusinessPartnerAddressCountriesProvider {
 
 	@Transactional(readOnly = true)
 	public List<CountryReferenceData> getCountries() {
-		return countryRepository.getAllBusinessPartnerAddressCountries()
+		return countryRepository.getAll()
 			.stream()
 			.map(country -> CountryReferenceData.builder()
 				.name(country.getName())

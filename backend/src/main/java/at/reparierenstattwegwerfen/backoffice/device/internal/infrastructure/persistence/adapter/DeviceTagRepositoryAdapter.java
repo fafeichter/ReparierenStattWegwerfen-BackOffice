@@ -4,7 +4,11 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.Device
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.tags.DeviceTagRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.mapper.DeviceTagPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceTagRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.ReferenceDataCache;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheConfig;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
@@ -14,6 +18,7 @@ import java.util.List;
  * @since 12.10.2026
  */
 @Repository
+@CacheConfig(cacheNames = "deviceTagRepository", keyGenerator = ReferenceDataCache.KEY_GENERATOR)
 @RequiredArgsConstructor
 public class DeviceTagRepositoryAdapter implements DeviceTagRepository {
 
@@ -21,21 +26,22 @@ public class DeviceTagRepositoryAdapter implements DeviceTagRepository {
 	private final DeviceTagPersistenceMapper mapper;
 
 	@Override
-	public DeviceTag getTagById(Integer deviceTagId) {
+	@Cacheable
+	public DeviceTag getById(Integer deviceTagId) {
 		return mapper.toDomain(jpaRepository.getReferenceById(deviceTagId));
 	}
 
 	@Override
-	public List<DeviceTag> getAddedTagsForDevice(Integer deviceId) {
-		return jpaRepository.getAddedTagsForDevice(deviceId)
+	public List<DeviceTag> findAllAddedToDevice(DeviceId deviceId) {
+		return jpaRepository.getAddedTagsForDevice(deviceId.value())
 			.stream()
 			.map(mapper::toDomain)
 			.toList();
 	}
 
 	@Override
-	public List<DeviceTag> getRemainingTagsForDevice(Integer deviceId, Integer modelSeriesId) {
-		return jpaRepository.getRemainingTagsForDevice(deviceId, modelSeriesId)
+	public List<DeviceTag> findAllRemainingForDevice(DeviceId deviceId, Integer modelSeriesId) {
+		return jpaRepository.getRemainingTagsForDevice(deviceId.value(), modelSeriesId)
 			.stream()
 			.map(mapper::toDomain)
 			.toList();
