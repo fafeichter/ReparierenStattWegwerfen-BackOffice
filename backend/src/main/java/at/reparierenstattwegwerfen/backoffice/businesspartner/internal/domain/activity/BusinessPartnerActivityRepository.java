@@ -12,7 +12,7 @@ public interface BusinessPartnerActivityRepository {
 
 	BusinessPartnerActivity getById(Integer activityId);
 
-    List<BusinessPartnerActivity> getAllByBusinessPartnerId(BusinessPartnerId businessPartnerId);
+	List<BusinessPartnerActivity> getAllByBusinessPartnerId(BusinessPartnerId businessPartnerId);
 
 	BusinessPartnerActivity save(BusinessPartnerActivity activity);
 }
