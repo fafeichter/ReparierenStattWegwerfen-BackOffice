@@ -1,0 +1,4 @@
+.branding img {
+  height: var(--cds-global-space-11);
+  width: var(--cds-global-space-11);
+}
