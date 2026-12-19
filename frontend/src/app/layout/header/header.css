@@ -1,4 +1,14 @@
-.branding img {
-  height: var(--cds-global-space-11);
-  width: var(--cds-global-space-11);
+.branding {
+  padding-left: calc(0.5rem);
+  max-width: calc(240 * 1.1rem / var(--cds-global-base)) !important;
+
+  a {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  img {
+    height: calc(var(--cds-global-space-11) / 1.25);
+    width: calc(var(--cds-global-space-11) / 1.25);
+  }
 }
