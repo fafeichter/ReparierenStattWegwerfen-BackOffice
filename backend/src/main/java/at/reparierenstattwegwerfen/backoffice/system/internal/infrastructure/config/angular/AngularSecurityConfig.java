@@ -39,6 +39,7 @@ public class AngularSecurityConfig {
 				.requestMatchers(HttpMethod.GET,
 					"/index.html",
 					"/favicon.ico",
+					"/images/**",
 					"/*.js",
 					"/*.css")
 				.permitAll()
