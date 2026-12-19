@@ -1,3 +1,8 @@
-.clr-vertical-nav .nav-link {
-  font-weight: var(--clr-vertical-nav-item-top-level-font-weight);
+.clr-vertical-nav {
+  border-right: 1px solid var(--cds-alias-object-border-color);
+  height: 100%;
+
+  .nav-link {
+    font-weight: var(--clr-vertical-nav-item-top-level-font-weight);
+  }
 }
