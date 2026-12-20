@@ -25,7 +25,7 @@ class AsyncEventsInfoAdapterTests {
 			.republishOutstandingEventsOnRestart(true)
 			.retry(SystemInfoDetails.AsyncEventsRetryInfo.builder()
 				.limit(3)
-				.intervalMinutes(5L)
+				.intervalMinutes(2L)
 				.build())
 			.completedEventsCleanup(SystemInfoDetails.CompletedEventsCleanupInfo.builder()
 				.deleteAfterDays(30L)
