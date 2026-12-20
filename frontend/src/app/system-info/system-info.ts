@@ -10,6 +10,7 @@ import { Websocket } from './websocket/websocket';
 import { AiModels } from './ai-models/ai-models';
 import { AsyncEvents } from './async-events/async-events';
 import { Authentication } from './authentication/authentication';
+import { UserInfo } from './user-info/user-info';
 
 @Component({
   selector: 'app-system-info',
@@ -25,6 +26,7 @@ import { Authentication } from './authentication/authentication';
     AiModels,
     AsyncEvents,
     Authentication,
+    UserInfo,
   ],
   templateUrl: './system-info.html',
   styleUrl: './system-info.css',
@@ -36,9 +38,9 @@ export class SystemInfo {
     { id: 'frontend', label: 'Frontend', icon: 'application' },
     { id: 'database', label: 'Database', icon: 'storage' },
     { id: 'asyncevents', label: 'Async Events', icon: 'inbox' },
-    { id: 'websocket', label: 'WebSocket', icon: 'envelope' },
-    { id: 'aimodels', label: 'AI Models', icon: 'wand' },
+    { id: 'websocket', label: 'WebSocket', icon: 'connect' },
+    { id: 'aimodels', label: 'AI Models', icon: 'cpu' },
     { id: 'userinfo', label: 'User Info', icon: 'id-badge' },
-    { id: 'authentication', label: 'Authentication', icon: 'certificate' },
+    { id: 'authentication', label: 'Authentication', icon: 'key' },
   ];
 }
