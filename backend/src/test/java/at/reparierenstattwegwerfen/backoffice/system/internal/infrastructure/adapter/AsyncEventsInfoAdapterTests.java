@@ -10,10 +10,10 @@ import static org.assertj.core.api.Assertions.assertThat;
  * @author Fabian Feichter
  * @since 20.12.2026
  */
-class SystemInfoAdapterTests {
+class AsyncEventsInfoAdapterTests {
 
 	private final MockEnvironment environment = new MockEnvironment();
-	private final SystemInfoAdapter adapter = new SystemInfoAdapter(environment, null, null, null, null, null, null);
+	private final AsyncEventsInfoAdapter adapter = new AsyncEventsInfoAdapter(environment);
 
 	@Test
 	void asyncEventsInfoContainsTheConfiguration() {
