@@ -19,6 +19,7 @@ public class SystemInfoDetails {
 	DatabaseInfo database;
 	WebSocketInfo webSocket;
 	AiModelsInfo aiModels;
+	AsyncEventsInfo asyncEvents;
 
 	@Value
 	@Builder
@@ -81,6 +82,29 @@ public class SystemInfoDetails {
 		Integer activeSessions;
 		Map<String, List<String>> userSessions;
 		Map<String, Long> subscribedTopics;
+	}
+
+	@Value
+	@Builder
+	public static class AsyncEventsInfo {
+		String completionMode;
+		Boolean republishOutstandingEventsOnRestart;
+		AsyncEventsRetryInfo retry;
+		CompletedEventsCleanupInfo completedEventsCleanup;
+	}
+
+	@Value
+	@Builder
+	public static class AsyncEventsRetryInfo {
+		Integer limit;
+		Long intervalMinutes;
+	}
+
+	@Value
+	@Builder
+	public static class CompletedEventsCleanupInfo {
+		Long deleteAfterDays;
+		String schedule;
 	}
 
 	@Value

@@ -16,13 +16,14 @@ import java.time.Duration;
 @RequiredArgsConstructor
 public class FailedEventRetryJob {
 
+	public static final String INTERVAL = "PT5M";
 	private static final int BATCH_SIZE = 50;
 	private static final Duration MIN_AGE = Duration.ofSeconds(30);
 
 	private final FailedEventPublications failedPublications;
 
 	// 5 minutes after last execution
-	@Scheduled(fixedDelayString = "PT5M")
+	@Scheduled(fixedDelayString = INTERVAL)
 	void retryFailed() {
 		var options = ResubmissionOptions.defaults()
 			.withBatchSize(BATCH_SIZE) // max publications per run

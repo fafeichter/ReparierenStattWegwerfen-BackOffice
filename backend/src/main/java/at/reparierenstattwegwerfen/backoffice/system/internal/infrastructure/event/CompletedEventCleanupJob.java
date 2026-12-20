@@ -15,12 +15,13 @@ import java.time.Duration;
 @RequiredArgsConstructor
 public class CompletedEventCleanupJob {
 
-	private static final Duration RETENTION = Duration.ofDays(30);
+	public static final Duration RETENTION = Duration.ofDays(30);
+	public static final String CRON = "0 0 3 * * ?";
 
 	private final CompletedEventPublications completedPublications;
 
 	// daily at 3:00 AM
-	@Scheduled(cron = "0 0 3 * * ?")
+	@Scheduled(cron = CRON)
 	void deleteOldCompleted() {
 		completedPublications.deletePublicationsOlderThan(RETENTION);
 	}

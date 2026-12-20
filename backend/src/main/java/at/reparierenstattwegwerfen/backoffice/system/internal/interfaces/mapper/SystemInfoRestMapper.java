@@ -30,6 +30,14 @@ public interface SystemInfoRestMapper {
 
 	SystemInfoResponse.AiModelsInfoResponse toResponse(SystemInfoDetails.AiModelsInfo aiModelsInfo);
 
+	SystemInfoResponse.AsyncEventsInfoResponse toResponse(SystemInfoDetails.AsyncEventsInfo asyncEventsInfo);
+
+	SystemInfoResponse.AsyncEventsInfoResponse.RetryInfoResponse toResponse(
+		SystemInfoDetails.AsyncEventsRetryInfo retryInfo);
+
+	SystemInfoResponse.AsyncEventsInfoResponse.CompletedEventsCleanupInfoResponse toResponse(
+		SystemInfoDetails.CompletedEventsCleanupInfo completedEventsCleanupInfo);
+
 	SystemInfoResponse.AiModelsInfoResponse.OpenAiModelInfoResponse toResponse(
 		SystemInfoDetails.OpenAiModelInfo openAiModelInfo);
 

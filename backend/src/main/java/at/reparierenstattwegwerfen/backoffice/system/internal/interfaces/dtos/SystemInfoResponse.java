@@ -21,6 +21,7 @@ public class SystemInfoResponse {
 	private DatabaseInfoResponse database;
 	private WebSocketInfoResponse webSocket;
 	private AiModelsInfoResponse aiModels;
+	private AsyncEventsInfoResponse asyncEvents;
 
 	@Data
 	@Builder
@@ -83,6 +84,29 @@ public class SystemInfoResponse {
 			private Integer activeSessions;
 			private Map<String, List<String>> userSessions;
 			private Map<String, Long> subscribedTopics;
+		}
+	}
+
+	@Data
+	@Builder
+	public static class AsyncEventsInfoResponse {
+		private String completionMode;
+		private Boolean republishOutstandingEventsOnRestart;
+		private RetryInfoResponse retry;
+		private CompletedEventsCleanupInfoResponse completedEventsCleanup;
+
+		@Data
+		@Builder
+		public static class RetryInfoResponse {
+			private Integer limit;
+			private Long intervalMinutes;
+		}
+
+		@Data
+		@Builder
+		public static class CompletedEventsCleanupInfoResponse {
+			private Long deleteAfterDays;
+			private String schedule;
 		}
 	}
 

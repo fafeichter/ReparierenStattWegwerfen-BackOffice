@@ -1,0 +1,41 @@
+<clr-card [id]="navItem().id">
+  <clr-card-header>
+    <cds-icon [shape]="navItem().icon" size="lg"/>
+    {{ navItem().label }}
+  </clr-card-header>
+  <clr-card-body>
+    <clr-card-body-text>
+      @let asyncEvents = backendSystemInfo()?.asyncEvents;
+      <ul>
+        <li>
+          Completion Mode: {{ asyncEvents?.completionMode }}
+        </li>
+        <li>
+          Republish Outstanding Events On Restart: {{ asyncEvents?.republishOutstandingEventsOnRestart }}
+        </li>
+        <li>
+          Completed Events Cleanup:
+          <ul>
+            <li>
+              Delete After: {{ asyncEvents?.completedEventsCleanup?.deleteAfterDays }} days
+            </li>
+            <li>
+              Schedule: {{ asyncEvents?.completedEventsCleanup?.schedule }}
+            </li>
+          </ul>
+        </li>
+        <li>
+          Retry:
+          <ul>
+            <li>
+              Max Attempts: {{ asyncEvents?.retry?.limit }}
+            </li>
+            <li>
+              Interval: {{ asyncEvents?.retry?.intervalMinutes }} minutes
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </clr-card-body-text>
+  </clr-card-body>
+</clr-card>

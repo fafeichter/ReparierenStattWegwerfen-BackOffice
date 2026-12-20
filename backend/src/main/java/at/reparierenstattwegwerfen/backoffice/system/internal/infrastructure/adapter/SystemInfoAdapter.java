@@ -2,6 +2,9 @@ package at.reparierenstattwegwerfen.backoffice.system.internal.infrastructure.ad
 
 import at.reparierenstattwegwerfen.backoffice.system.internal.application.info.SystemInfoDetails;
 import at.reparierenstattwegwerfen.backoffice.system.internal.application.info.SystemInfoPort;
+import at.reparierenstattwegwerfen.backoffice.system.internal.domain.asyncevent.AsyncEventRetryLimit;
+import at.reparierenstattwegwerfen.backoffice.system.internal.infrastructure.event.CompletedEventCleanupJob;
+import at.reparierenstattwegwerfen.backoffice.system.internal.infrastructure.event.FailedEventRetryJob;
 import com.zaxxer.hikari.HikariDataSource;
 import com.zaxxer.hikari.HikariPoolMXBean;
 import jakarta.annotation.PostConstruct;
@@ -27,6 +30,7 @@ import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.SQLException;
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -43,6 +47,10 @@ public class SystemInfoAdapter implements SystemInfoPort {
 
 	private static final String PROD_PROFILE = "prod";
 	private static final String TEST_DATA_PROFILE = "test-data";
+	private static final String COMPLETION_MODE_PROPERTY = "spring.modulith.events.completion-mode";
+	private static final String DEFAULT_COMPLETION_MODE = "update";
+	private static final String REPUBLISH_ON_RESTART_PROPERTY =
+		"spring.modulith.events.republish-outstanding-events-on-restart";
 
 	private final Environment environment;
 	private final DataSource dataSource;
@@ -96,6 +104,7 @@ public class SystemInfoAdapter implements SystemInfoPort {
 			.database(getDatabaseInfo())
 			.webSocket(getWebSocketInfo())
 			.aiModels(getAiModelsInfo())
+			.asyncEvents(getAsyncEventsInfo())
 			.build();
 	}
 
@@ -175,6 +184,26 @@ public class SystemInfoAdapter implements SystemInfoPort {
 					.collect(Collectors.toList()),
 				(user1, user2) -> user1,
 				TreeMap::new));
+	}
+
+	SystemInfoDetails.AsyncEventsInfo getAsyncEventsInfo() {
+		SystemInfoDetails.AsyncEventsRetryInfo retryInfo = SystemInfoDetails.AsyncEventsRetryInfo.builder()
+			.limit(AsyncEventRetryLimit.MAX_COMPLETION_ATTEMPTS)
+			.intervalMinutes(Duration.parse(FailedEventRetryJob.INTERVAL).toMinutes())
+			.build();
+		SystemInfoDetails.CompletedEventsCleanupInfo completedEventsCleanupInfo =
+			SystemInfoDetails.CompletedEventsCleanupInfo.builder()
+				.deleteAfterDays(CompletedEventCleanupJob.RETENTION.toDays())
+				.schedule(CompletedEventCleanupJob.CRON)
+				.build();
+
+		return SystemInfoDetails.AsyncEventsInfo.builder()
+			.completionMode(environment.getProperty(COMPLETION_MODE_PROPERTY, DEFAULT_COMPLETION_MODE))
+			.republishOutstandingEventsOnRestart(
+				environment.getProperty(REPUBLISH_ON_RESTART_PROPERTY, Boolean.class, false))
+			.retry(retryInfo)
+			.completedEventsCleanup(completedEventsCleanupInfo)
+			.build();
 	}
 
 	private SystemInfoDetails.AiModelsInfo getAiModelsInfo() {
