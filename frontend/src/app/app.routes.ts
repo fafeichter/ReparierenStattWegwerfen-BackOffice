@@ -14,12 +14,13 @@ export const routes: Routes = [
       },
       {
         path: 'dashboard',
-        loadComponent: () => import('./dashboard/dashboard').then((m) => m.Dashboard),
+        loadComponent: () => import('./dashboard/dashboard').then((module) => module.Dashboard),
       },
       {
         path: 'devices',
         data: { title: 'Devices' },
-        loadChildren: () => import('./domain/device/device.routes').then((m) => m.DEVICE_ROUTES),
+        loadChildren: () =>
+          import('./domain/device/device.routes').then((module) => module.DEVICE_ROUTES),
       },
       {
         path: 'businesspartners',
@@ -32,12 +33,14 @@ export const routes: Routes = [
       {
         path: 'models',
         data: { title: 'Models' },
-        loadChildren: () => import('./domain/model/model.routes').then((m) => m.MODEL_ROUTES),
+        loadChildren: () =>
+          import('./domain/model/model.routes').then((module) => module.MODEL_ROUTES),
       },
       {
         path: 'systeminfo',
         data: { title: 'System Info' },
-        loadComponent: () => import('./system-info/system-info').then((m) => m.SystemInfo),
+        loadComponent: () =>
+          import('./system-info/system-info').then((module) => module.SystemInfo),
       },
     ],
   },
