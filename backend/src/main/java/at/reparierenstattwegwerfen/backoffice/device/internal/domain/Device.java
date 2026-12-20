@@ -36,22 +36,31 @@ public final class Device extends AggregateRoot implements NamedId {
 
 	@Getter
 	private final LocalDate buyingDate;
+
 	@Getter
 	private final AdUrl url;
+
 	@Getter
 	private final BusinessPartnerId sellerBusinessPartnerId;
+
 	@Getter
 	private final Money purchasePrice;
+
 	@Getter
 	private HardwareConfig hardwareConfig;
+
 	@Getter
 	private SerialNumber serialNumber;
+
 	@Getter
 	private DeviceStatus status;
+
 	@Getter
 	private LocalDateTime statusDate;
+
 	@Getter
 	private BusinessPartnerId buyerBusinessPartnerId;
+
 	@Getter
 	private DeviceGrade grade;
 

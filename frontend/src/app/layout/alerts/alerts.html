@@ -1,1 +1,21 @@
-<app-backend-down-alert/>
+<app-backend-down-alert #backendDownAlert/>
+<app-async-event-error-alert #asyncEventErrorAlert/>
+
+@if (backendDownAlert.isBackendDown() || asyncEventErrorAlert.failedAsyncEvents().length > 0) {
+  <clr-alerts>
+    @if (backendDownAlert.isBackendDown()) {
+      <clr-alert [clrAlertAppLevel]="true" [clrAlertClosable]="false" clrAlertType="danger">
+        <clr-alert-item>
+          <ng-container *ngTemplateOutlet="backendDownAlert.content()"/>
+        </clr-alert-item>
+      </clr-alert>
+    }
+    @for (failedAsyncEvent of asyncEventErrorAlert.failedAsyncEvents(); track failedAsyncEvent.id) {
+      <clr-alert [clrAlertAppLevel]="true" [clrAlertClosable]="false" clrAlertType="danger">
+        <clr-alert-item>
+          <ng-container *ngTemplateOutlet="asyncEventErrorAlert.content(); context: { $implicit: failedAsyncEvent }"/>
+        </clr-alert-item>
+      </clr-alert>
+    }
+  </clr-alerts>
+}

@@ -16,7 +16,6 @@ import java.time.Duration;
 @RequiredArgsConstructor
 public class FailedEventRetryJob {
 
-	private static final int MAX_ATTEMPTS = 5;
 	private static final int BATCH_SIZE = 50;
 	private static final Duration MIN_AGE = Duration.ofSeconds(30);
 
@@ -27,9 +26,7 @@ public class FailedEventRetryJob {
 	void retryFailed() {
 		var options = ResubmissionOptions.defaults()
 			.withBatchSize(BATCH_SIZE) // max publications per run
-			.withMinAge(MIN_AGE) // skip very recent failures
-			.withFilter(publication -> // stop after N attempts
-				publication.getCompletionAttempts() < MAX_ATTEMPTS);
+			.withMinAge(MIN_AGE); // skip very recent failures
 
 		failedPublications.resubmit(options);
 	}

@@ -1,7 +1,6 @@
-import { Component, computed, DestroyRef, inject } from '@angular/core';
-import { ClrAlertModule } from '@clr/angular';
+import { Component, computed, DestroyRef, inject, TemplateRef, viewChild } from '@angular/core';
 import { httpResource } from '@angular/common/http';
-import { environment } from '../../../environments/environment';
+import { environment } from '../../../../environments/environment';
 
 interface ActuatorHealth {
   status: 'UP' | 'DOWN' | 'OUT_OF_SERVICE' | 'UNKNOWN';
@@ -10,19 +9,20 @@ interface ActuatorHealth {
 const HEALTH_POLL_INTERVAL_MS = 10_000;
 
 @Component({
-  imports: [ClrAlertModule],
   selector: 'app-backend-down-alert',
   styleUrl: './backend-down-alert.css',
   templateUrl: './backend-down-alert.html',
 })
 export class BackendDownAlert {
+  readonly content = viewChild.required<TemplateRef<unknown>>('content');
+
   private readonly health = httpResource<ActuatorHealth>(
     () => `${environment.backendRestUrl}/actuator/health`,
   );
-  readonly isBackendUp = computed(() => {
-    if (this.health.error()) return false;
-    if (!this.health.hasValue()) return true;
-    return this.health.value().status === 'UP';
+  readonly isBackendDown = computed(() => {
+    if (this.health.error()) return true;
+    if (!this.health.hasValue()) return false;
+    return this.health.value().status !== 'UP';
   });
 
   constructor() {

@@ -1,0 +1,8 @@
+<ng-template #content let-failedAsyncEvent>
+  <span class="alert-text">
+    There was an error processing an async event:
+    id={{ failedAsyncEvent.id }},
+    type={{ failedAsyncEvent.eventClassType }},
+    date={{ failedAsyncEvent.publicationDate | date: 'dd.MM.yyyy HH:mm:ss' }}
+  </span>
+</ng-template>
