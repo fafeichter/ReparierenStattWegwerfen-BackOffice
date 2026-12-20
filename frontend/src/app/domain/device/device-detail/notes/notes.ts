@@ -62,4 +62,11 @@ export class Notes {
     this.noteIdInEditMode.set(noteId);
     this.editNoteModalOpen.set(true);
   }
+
+  linkify(text: string): string {
+    return (text ?? '').replace(
+      /(https?:\/\/\S+)/g,
+      (url) => `<a href="${url}" target="_blank" rel="noopener">${url}</a>`,
+    );
+  }
 }

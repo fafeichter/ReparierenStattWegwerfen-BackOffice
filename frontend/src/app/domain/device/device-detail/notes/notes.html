@@ -19,7 +19,7 @@
         @for (note of deviceNotes(); track note.noteId) {
           <tr>
             <td class="left">
-              {{ note.text }}
+              <span [innerHTML]="linkify(note.text)"></span>
               <button (click)="activateEditMode(note.noteId)" class="btn btn-link btn-icon" type="button">
                 <cds-icon shape="pencil" size="xs"/>
                 Edit
