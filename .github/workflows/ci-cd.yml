@@ -86,6 +86,13 @@ jobs:
         with:
           check_name: Backend tests
           report_paths: 'backend/build/test-results/test/TEST-*.xml'
+      - name: Upload backend coverage report
+        if: success() || failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-coverage-report
+          path: backend/build/reports/jacoco/test/html/
+          retention-days: 7
 
   test-frontend:
     name: Run frontend tests

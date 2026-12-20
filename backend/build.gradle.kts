@@ -5,6 +5,7 @@ import org.springframework.boot.gradle.tasks.run.BootRun
 plugins {
     java
     checkstyle
+    jacoco
     alias(libs.plugins.spring.boot)
     alias(libs.plugins.spring.dependency.management)
     alias(libs.plugins.hibernate.orm)
@@ -89,6 +90,32 @@ tasks.withType<Test> {
     reports {
         junitXml.required = true
     }
+}
+
+jacoco {
+    toolVersion = libs.versions.jacoco.get()
+}
+
+tasks.test {
+    finalizedBy(tasks.jacocoTestReport)
+}
+
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    reports {
+        xml.required = true
+        html.required = true
+    }
+    classDirectories.setFrom(files(classDirectories.files.map {
+        fileTree(it) {
+            exclude(
+                "**/BackofficeApplication*",
+                "**/OpenApiSpecsGenerator*",
+                "**/persistence/entity/**",
+                "**/interfaces/dtos/**"
+            )
+        }
+    }))
 }
 
 // Copy the frontend assets into the backend resources.
