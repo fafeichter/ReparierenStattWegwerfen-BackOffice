@@ -17,4 +17,4 @@ jobs:
           state: docs/codeflow/codeflow-card.json
           style: detailed
           panels: grade, scale, languages, composition, top-folders, fragility, hidden-costs
-          exclude: docs/codeflow/codeflow-card.json, frontend/public/**, frontend/package-lock.json, keycloak-realm.json
+          exclude: docs/codeflow/codeflow-card.json, frontend/public/**, frontend/package-lock.json, keycloak-realm.json, backend/src/test/**, frontend/src/testing/**, frontend/src/app/**.spec.ts
