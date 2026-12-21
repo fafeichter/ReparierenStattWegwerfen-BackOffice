@@ -11,10 +11,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-      - uses: braedonsaunders/codeflow/card@v1
+      - uses: braedonsaunders/codeflow/card@b70af01cfd1a1cec4b02075b124fdd1ec8cc33be
         with:
           output: docs/codeflow/codeflow-card.svg
           state: docs/codeflow/codeflow-card.json
           style: detailed
           panels: grade, scale, languages, composition, top-folders, fragility, hidden-costs
-          exclude: docs/codeflow/codeflow-card.json, frontend/public/**, frontend/package-lock.json, keycloak-realm.json, backend/src/test/**, frontend/src/testing/**, frontend/src/app/**.spec.ts
+          exclude: docs/codeflow/codeflow-card.json, frontend/public/**, frontend/package-lock.json, keycloak-realm.json, backend/src/test/**, frontend/src/testing/**, frontend/src/app/**.spec.ts, frontend/tsconfig.spec.json

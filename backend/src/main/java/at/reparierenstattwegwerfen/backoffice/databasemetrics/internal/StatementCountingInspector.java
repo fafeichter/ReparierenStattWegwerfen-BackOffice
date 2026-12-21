@@ -16,7 +16,7 @@ public class StatementCountingInspector implements StatementInspector {
 		COUNTER.get().set(0);
 	}
 
-	public static int get() {
+	public static int currentCount() {
 		return COUNTER.get().get();
 	}
 

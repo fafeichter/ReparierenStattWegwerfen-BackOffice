@@ -19,7 +19,7 @@ final class ModelAdUrlGuard {
 	}
 
 	static URI check(String url) {
-		URI uri = parse(url);
+		URI uri = toAdUri(url);
 		String host = uri.getHost() == null ? null : uri.getHost().toLowerCase(Locale.ROOT);
 
 		if (host == null || !isAllowedHost(host)) {
@@ -29,7 +29,7 @@ final class ModelAdUrlGuard {
 		return uri;
 	}
 
-	private static URI parse(String url) {
+	private static URI toAdUri(String url) {
 		if (url == null || url.isBlank()) {
 			throw new DomainValidationException("The ad URL must not be empty");
 		}

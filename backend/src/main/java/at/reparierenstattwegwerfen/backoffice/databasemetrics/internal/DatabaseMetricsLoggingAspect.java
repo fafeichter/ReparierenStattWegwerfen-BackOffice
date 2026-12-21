@@ -43,7 +43,7 @@ public class DatabaseMetricsLoggingAspect {
 		} finally {
 			StringBuilder msg = new StringBuilder()
 				.append(pjp.getSignature().toShortString())
-				.append(" -> statements=").append(StatementCountingInspector.get());
+				.append(" -> statements=").append(StatementCountingInspector.currentCount());
 
 			if (hibernateStatsEnabled) {
 				msg.append(", queryRows=").append(totalQueryRows() - queryRowsBefore)
