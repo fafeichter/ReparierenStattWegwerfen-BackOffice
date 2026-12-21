@@ -33,12 +33,11 @@ class BusinessPartnerActivityServiceTests {
 	private final BusinessPartnerActivityService service = new BusinessPartnerActivityService(activityRepository,
 		typeRepository, partnerRepository, eventPublisher);
 
-	private BusinessPartnerActivity recordedActivity(BusinessPartnerActivityTypeCode code) {
+	private void recordedActivity(BusinessPartnerActivityTypeCode code) {
 		BusinessPartnerActivityType type = BusinessPartnerActivityType.builder().id(1).name(code.name()).code(code).build();
 		when(typeRepository.getByCode(code)).thenReturn(type);
 		BusinessPartnerActivity saved = BusinessPartnerActivity.reconstitute().id(99).build();
 		when(activityRepository.save(any(BusinessPartnerActivity.class))).thenReturn(saved);
-		return saved;
 	}
 
 	private BusinessPartnerActivity savedActivity() {

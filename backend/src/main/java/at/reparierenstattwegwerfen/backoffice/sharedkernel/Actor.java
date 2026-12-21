@@ -7,7 +7,7 @@ import lombok.Value;
  * @since 15.12.2026
  */
 @Value
-public final class Actor {
+public class Actor {
 
 	private static final String SYSTEM_USERNAME = "system";
 

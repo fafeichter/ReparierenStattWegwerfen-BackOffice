@@ -42,7 +42,7 @@ class DeviceOfferedForSaleWebSocketPublisherTests {
 
 		publisher.on(DeviceStatusChanged.builder().actor(Actor.of("tester")).deviceId(7).oldStatusId(5).newStatusId(6).build());
 
-		verify(template).convertAndSend("/topic/devices/offered-for-sale!", (Object) 7);
+		verify(template).convertAndSend("/topic/devices/offered-for-sale!", 7);
 	}
 
 	@Test

@@ -38,7 +38,7 @@ class FailedAsyncEventWebSocketPublisherTests {
 			.publicationDate(PUBLICATION_DATE)
 			.build());
 
-		verify(template).convertAndSend("/topic/system/events/failed", (Object) FailedAsyncEventResponse.builder()
+		verify(template).convertAndSend("/topic/system/events/failed", FailedAsyncEventResponse.builder()
 			.id(id)
 			.eventClassType(TestAsyncEvent.class.getName())
 			.publicationDate(LocalDateTime.ofInstant(PUBLICATION_DATE, ZoneId.systemDefault()))

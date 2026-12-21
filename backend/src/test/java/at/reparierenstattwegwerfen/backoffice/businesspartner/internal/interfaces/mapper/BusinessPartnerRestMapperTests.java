@@ -118,12 +118,12 @@ class BusinessPartnerRestMapperTests {
 			.build());
 
 		assertThat(person).isInstanceOf(BusinessPartnerPersonResponse.class);
-		assertThat(((BusinessPartnerPersonResponse) person).getFirstName()).isEqualTo("Erika");
-		assertThat(((BusinessPartnerPersonResponse) person).getAddress().getZipCode()).isEqualTo("1010");
+		assertThat(person.getFirstName()).isEqualTo("Erika");
+		assertThat(person.getAddress().getZipCode()).isEqualTo("1010");
 		assertThat(company).isInstanceOf(BusinessPartnerCompanyResponse.class);
 		assertThat(((BusinessPartnerCompanyResponse) company).getName()).isEqualTo("ACME");
-		assertThat(((BusinessPartnerCompanyResponse) company).getScammer()).isTrue();
-		assertThat(((BusinessPartnerCompanyResponse) company).getAddress()).isNull();
+		assertThat(company.getScammer()).isTrue();
+		assertThat(company.getAddress()).isNull();
 	}
 
 	@Test

@@ -168,7 +168,7 @@ class ModelPersistenceMapperTests {
 
 	@Test
 	void noAvailableSiliconsMeansAnEmptyList() {
-		assertThat(mapper.toDomain(Set.<ModelAvailableAppleSiliconEntity>of())).isEmpty();
+		assertThat(mapper.toDomain(Set.of())).isEmpty();
 	}
 
 	@Test
