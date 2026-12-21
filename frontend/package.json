@@ -6,7 +6,7 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test --watch=false --reporters=default --reporters=junit --output-file=build/test-results/TEST-vitest-results.xml",
+    "test": "ng test --watch=false --coverage --reporters=default --reporters=junit --output-file=build/test-results/TEST-vitest-results.xml",
     "lint": "eslint src",
     "preprod": "node set-build-info.js",
     "prod": "ng build --configuration production --output-path dist"
@@ -34,6 +34,7 @@
     "@angular/compiler-cli": "^22.3.3",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/postcss": "^4.3.5",
+    "@vitest/coverage-v8": "^5.0.0",
     "angular-eslint": "^22.8.0",
     "eslint": "^10.17.0",
     "jsdom": "^30.0.0",

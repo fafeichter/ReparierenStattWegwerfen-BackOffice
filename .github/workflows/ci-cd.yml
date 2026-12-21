@@ -122,6 +122,13 @@ jobs:
         with:
           check_name: Frontend tests
           report_paths: 'frontend/build/test-results/TEST-*.xml'
+      - name: Upload frontend coverage report
+        if: success() || failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-coverage-report
+          path: frontend/coverage/reparierenstattwegwerfen-backoffice-frontend/
+          retention-days: 7
 
   artifact:
     name: Build and publish artifact
