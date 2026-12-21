@@ -16,5 +16,5 @@ jobs:
           output: docs/codeflow/codeflow-card.svg
           state: docs/codeflow/codeflow-card.json
           style: detailed
-          panels: grade, scale, languages, fragility, hidden-costs, patterns
+          panels: grade, scale, languages, composition, top-folders, fragility, hidden-costs
           exclude: docs/codeflow/codeflow-card.json, frontend/public/**, frontend/package-lock.json, keycloak-realm.json
