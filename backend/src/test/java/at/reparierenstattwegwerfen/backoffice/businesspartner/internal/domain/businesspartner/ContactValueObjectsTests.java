@@ -48,4 +48,26 @@ class ContactValueObjectsTests {
 	void blankPhoneMeansNone() {
 		assertThat(PhoneNumber.ofNullable("")).isNull();
 	}
+
+	@Test
+	void phoneNumberIsTrimmedAndPrintedAsItsValue() {
+		PhoneNumber phoneNumber = PhoneNumber.of("  +43 664 1234567 ");
+
+		assertThat(phoneNumber.value()).isEqualTo("+43 664 1234567");
+		assertThat(phoneNumber).hasToString("+43 664 1234567");
+		assertThat(PhoneNumber.valueOrNull(phoneNumber)).isEqualTo("+43 664 1234567");
+		assertThat(PhoneNumber.valueOrNull(null)).isNull();
+	}
+
+	@Test
+	void tooLongPhoneNumberIsRejected() {
+		String tooLong = "1".repeat(PhoneNumber.MAX_LENGTH + 1);
+
+		assertThatThrownBy(() -> PhoneNumber.of(tooLong)).isInstanceOf(DomainValidationException.class);
+	}
+
+	@Test
+	void missingPhoneNumberIsRejected() {
+		assertThatThrownBy(() -> PhoneNumber.of(null)).isInstanceOf(NullPointerException.class);
+	}
 }

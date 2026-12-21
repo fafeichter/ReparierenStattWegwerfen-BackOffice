@@ -8,6 +8,7 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -74,5 +75,17 @@ class DeviceArchivalServiceTests {
 	@Test
 	void archivesDevicesSoldMoreThanOneYearAgo() {
 		assertThat(DeviceArchivalService.ARCHIVE_SOLD_DEVICES_AFTER).isEqualTo(Period.ofYears(1));
+	}
+
+	@Test
+	void archivesEverythingSoldBeforeOneYearAgo() {
+		when(deviceRepository.findIdsToArchive(any(LocalDate.class))).thenReturn(List.of());
+
+		assertThat(service.archiveSoldDevices()).isZero();
+
+		ArgumentCaptor<LocalDate> cutoff = ArgumentCaptor.forClass(LocalDate.class);
+		verify(deviceRepository).findIdsToArchive(cutoff.capture());
+		LocalDate oneYearAgo = LocalDate.now().minus(DeviceArchivalService.ARCHIVE_SOLD_DEVICES_AFTER);
+		assertThat(cutoff.getValue()).isBetween(oneYearAgo.minusDays(1), oneYearAgo.plusDays(1));
 	}
 }
