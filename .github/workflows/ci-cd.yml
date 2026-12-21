@@ -6,13 +6,18 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: true
+
 env:
   JAVA_VERSION: '25'
   NODE_VERSION: '26.15.0'
+  IMAGE_NAME: reparieren-statt-wegwerfen-backoffice
 
 jobs:
-  build:
-    name: Build application
+  code-style-backend:
+    name: Validate backend code style
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout repository
@@ -24,49 +29,33 @@ jobs:
           distribution: 'graalvm'
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - name: Build with Gradle
-        run: ./gradlew build testClasses -x test -x npmTest -x checkstyleMain -x checkstyleTest -x checkstyleGenerators -x npmLint
-      - name: Upload Angular build output
-        uses: actions/upload-artifact@v7
-        with:
-          name: frontend-static-resources
-          path: frontend/dist/browser/
-          retention-days: 1
-
-  code-style:
-    name: Validate code style
-    needs: [ build ]
-    runs-on: ubuntu-26.04
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
-      - name: Setup GraalVM
-        uses: graalvm/setup-graalvm@v1
-        with:
-          java-version: ${{ env.JAVA_VERSION }}
-          distribution: 'graalvm'
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
-      - name: Setup Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
       - name: Run Checkstyle
         run: ./gradlew :backend:checkstyleMain :backend:checkstyleTest :backend:checkstyleGenerators
+
+  code-style-frontend:
+    name: Validate frontend code style
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Setup GraalVM
+        uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'graalvm'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
       - name: Lint frontend (ESLint)
         run: ./gradlew :frontend:npmLint
 
   test-backend:
     name: Run backend tests
-    needs: [ build ]
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout repository
@@ -96,7 +85,6 @@ jobs:
 
   test-frontend:
     name: Run frontend tests
-    needs: [ build ]
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout repository
@@ -131,18 +119,11 @@ jobs:
           retention-days: 7
 
   artifact:
-    name: Build and publish artifact
-    needs: [ code-style, test-backend, test-frontend ]
+    name: Build Docker image
     runs-on: ubuntu-26.04
-    environment: Production
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-      - name: Download Angular build output
-        uses: actions/download-artifact@v8
-        with:
-          name: frontend-static-resources
-          path: frontend/dist/browser/
       - name: Setup GraalVM
         uses: graalvm/setup-graalvm@v1
         with:
@@ -150,12 +131,14 @@ jobs:
           distribution: 'graalvm'
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
-      - name: Login to private container registry
-        uses: docker/login-action@v4
+      - name: Setup Node
+        uses: actions/setup-node@v7
         with:
-          registry: ${{ secrets.DOCKER_REGISTRY_HOST }}
-          username: ${{ secrets.DOCKER_REGISTRY_USERNAME }}
-          password: ${{ secrets.DOCKER_REGISTRY_PASSWORD }}
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build frontend
+        run: ./gradlew :frontend:npmBuild
       - name: Build Docker image
         env:
           SPRING_PROFILES_ACTIVE: prod,native
@@ -163,14 +146,40 @@ jobs:
           ./gradlew :backend:bootBuildImage \
             -x test \
             -PskipFrontendBuild=true
+      - name: Save Docker image
+        run: docker save -o ${{ env.IMAGE_NAME }}.tar ${{ env.IMAGE_NAME }}:latest
+      - name: Upload Docker image
+        uses: actions/upload-artifact@v7
+        with:
+          name: docker-image
+          path: ${{ env.IMAGE_NAME }}.tar
+          retention-days: 1
+
+  publish:
+    name: Publish Docker image
+    needs: [ artifact, code-style-backend, code-style-frontend, test-backend, test-frontend ]
+    runs-on: ubuntu-26.04
+    environment: Production
+    steps:
+      - name: Login to private container registry
+        uses: docker/login-action@v4
+        with:
+          registry: ${{ secrets.DOCKER_REGISTRY_HOST }}
+          username: ${{ secrets.DOCKER_REGISTRY_USERNAME }}
+          password: ${{ secrets.DOCKER_REGISTRY_PASSWORD }}
+      - name: Download Docker image
+        uses: actions/download-artifact@v8
+        with:
+          name: docker-image
       - name: Publish Docker image
         run: |
-          docker tag reparieren-statt-wegwerfen-backoffice:latest ${{ secrets.DOCKER_REGISTRY_HOST }}/reparieren-statt-wegwerfen-backoffice:latest
-          docker push ${{ secrets.DOCKER_REGISTRY_HOST }}/reparieren-statt-wegwerfen-backoffice:latest
+          docker load -i ${{ env.IMAGE_NAME }}.tar
+          docker tag ${{ env.IMAGE_NAME }}:latest ${{ secrets.DOCKER_REGISTRY_HOST }}/${{ env.IMAGE_NAME }}:latest
+          docker push ${{ secrets.DOCKER_REGISTRY_HOST }}/${{ env.IMAGE_NAME }}:latest
 
   deploy:
-    name: Deploy artifact
-    needs: [ artifact ]
+    name: Deploy image
+    needs: [ publish ]
     runs-on: ubuntu-26.04
     environment: Production
     steps:

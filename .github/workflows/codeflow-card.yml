@@ -2,6 +2,10 @@ name: CodeFlow Card
 on:
   workflow_dispatch:
 
+concurrency:
+  group: codeflow-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   card:
     name: Generate CodeFlow Card
