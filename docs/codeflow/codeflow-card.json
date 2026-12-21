@@ -918,6 +918,108 @@
           "total": 100
         }
       ]
+    },
+    {
+      "at": "2026-12-21T19:13:31.446Z",
+      "sha": "3f56c278782017dbe780d923950a7b3c78893e97",
+      "pr": null,
+      "actor": "fafeichter",
+      "files": 904,
+      "functions": 548,
+      "loc": 32989,
+      "languages": 21,
+      "topLanguages": [
+        {
+          "ext": "java",
+          "pct": 60,
+          "lines": 19649
+        },
+        {
+          "ext": "ts",
+          "pct": 14,
+          "lines": 4467
+        },
+        {
+          "ext": "sql",
+          "pct": 11,
+          "lines": 3703
+        },
+        {
+          "ext": "html",
+          "pct": 9,
+          "lines": 2944
+        },
+        {
+          "ext": "kts",
+          "pct": 1,
+          "lines": 342
+        }
+      ],
+      "dead": 0,
+      "deadPct": 0,
+      "circular": 0,
+      "godObjects": 3,
+      "avgCoupling": 0.4,
+      "securityIssues": 0,
+      "patterns": 7,
+      "duplicates": 12,
+      "layerViolations": 0,
+      "connections": 387,
+      "avgFnLines": 11.8,
+      "longestFn": 16,
+      "testFiles": 0,
+      "testRatio": 0,
+      "topFolders": [
+        {
+          "name": "backend",
+          "count": 623
+        },
+        {
+          "name": "frontend",
+          "count": 258
+        },
+        {
+          "name": "root",
+          "count": 13
+        },
+        {
+          "name": ".run",
+          "count": 8
+        },
+        {
+          "name": "gradle",
+          "count": 2
+        }
+      ],
+      "folders": 5,
+      "grade": "A",
+      "score": 97,
+      "topBlast": {
+        "path": "backend/src/main/java/at/reparierenstattwegwerfen/backoffice/sharedkernel/AggregateRoot.java",
+        "direct": 34,
+        "transitive": 123,
+        "total": 157
+      },
+      "fragility": [
+        {
+          "path": "backend/src/main/java/at/reparierenstattwegwerfen/backoffice/sharedkernel/AggregateRoot.java",
+          "direct": 34,
+          "transitive": 123,
+          "total": 157
+        },
+        {
+          "path": "backend/src/main/java/at/reparierenstattwegwerfen/backoffice/device/internal/domain/Device.java",
+          "direct": 36,
+          "transitive": 65,
+          "total": 101
+        },
+        {
+          "path": "backend/src/main/java/at/reparierenstattwegwerfen/backoffice/sharedkernel/Money.java",
+          "direct": 21,
+          "transitive": 79,
+          "total": 100
+        }
+      ]
     }
   ]
 }
