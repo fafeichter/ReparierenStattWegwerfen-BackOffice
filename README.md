@@ -73,7 +73,7 @@ The following domains have been identified:
 | **Spare Part**       | `sparepart`       | Manages spare parts required for device repair and refurbishment, sourced from business partners or harvested from disassembled devices.                                     | `SparePart` (read-only)                                                   |
 | **Accounting**       | `accounting`      | Keeps track of balances, taxes, and invoices.                                                                                                                                | `AccountingInvoiceNumber`, `AccountingInvoice`                            |
 
-Aggregate roots that change over time (device, device note, installed spare part, tag assignment, business partner) are created through factories, change their state through intention-revealing methods and record the domain events that are published after they have been saved. The catalogue aggregates are read-only. Reference data without behaviour (device statuses, grades, battery statuses, tags, countries, colors, storages, ...) and the activity projections (`DeviceActivity`, `BusinessPartnerActivity`) are not aggregates.
+Aggregate roots that change over time (device, device note, installed spare part, tag assignment, business partner) extend `AggregateRoot`, are created through factories, change their state through intention-revealing methods and record the domain events that are published after they have been saved. Catalogue data (models, model features, spare parts) and reference data (device statuses, grades, battery statuses, tags, countries, colors, storages, Apple silicons, ...) are read-only lookups without behavior and are cached.
 
 ### Patterns used
 
