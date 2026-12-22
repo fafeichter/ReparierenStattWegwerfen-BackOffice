@@ -112,7 +112,8 @@ tasks.jacocoTestReport {
                 "**/BackofficeApplication*",
                 "**/OpenApiSpecsGenerator*",
                 "**/persistence/entity/**",
-                "**/interfaces/dtos/**"
+                "**/interfaces/dtos/**",
+                "**/*MapperImpl*"
             )
         }
     }))

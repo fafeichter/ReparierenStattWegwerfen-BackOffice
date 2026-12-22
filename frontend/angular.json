@@ -78,7 +78,8 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "setupFiles": ["src/testing/setup.ts"],
-            "coverageExclude": ["src/testing/**", "src/main.ts"],
+            "coverageInclude": ["src/app/**/*.ts"],
+            "coverageExclude": ["src/**/*.spec.ts", "src/testing/**"],
             "coverageReporters": ["html", "text-summary"]
           }
         }
