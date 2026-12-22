@@ -40,4 +40,10 @@ class BatteryHealthTests {
 		assertThat(new BatteryHealth(82, null).determineStatusCode())
 			.isEqualTo(DeviceBatteryStatusCode.REPLACED_VOLUNTARILY);
 	}
+
+	@Test
+	void hasNoStatusCodeWhenTheDataDoesNotDecideIt() {
+		assertThat(new BatteryHealth(null, 100).determineStatusCode()).isNull();
+		assertThat(new BatteryHealth(95, null).determineStatusCode()).isNull();
+	}
 }

@@ -63,4 +63,11 @@ class BusinessPartnerServiceTests {
 
 		assertThat(service.getBusinessPartner(new BusinessPartnerId(5)).getName()).isEqualTo("Max Mustermann");
 	}
+
+	@Test
+	void getDetailsMapsTheBusinessPartnerWithItsAddress() {
+		when(repository.getByIdWithAddress(new BusinessPartnerId(5))).thenReturn(person);
+
+		assertThat(service.getDetails(5)).isEqualTo(new BusinessPartnerDetailsMapper().toDetails(person));
+	}
 }

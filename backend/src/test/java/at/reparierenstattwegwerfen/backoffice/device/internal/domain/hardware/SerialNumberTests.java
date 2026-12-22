@@ -32,4 +32,9 @@ class SerialNumberTests {
 		assertThat(SerialNumber.ofNullable(null)).isNull();
 		assertThat(SerialNumber.valueOrNull(null)).isNull();
 	}
+
+	@Test
+	void printsTheValue() {
+		assertThat(SerialNumber.of("C02ABCDE1234")).hasToString("C02ABCDE1234");
+	}
 }
