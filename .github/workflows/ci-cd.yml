@@ -204,7 +204,7 @@ jobs:
           docker push ${{ secrets.DOCKER_REGISTRY_HOST }}/${{ env.IMAGE_NAME }}:latest
 
   deploy:
-    name: Deploy image
+    name: Deploy Docker image
     needs: [ publish ]
     runs-on: ubuntu-26.04
     environment: Production
