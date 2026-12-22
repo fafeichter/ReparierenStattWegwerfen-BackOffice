@@ -77,26 +77,25 @@ Aggregate roots that change over time (device, device note, installed spare part
 
 ### Patterns used
 
-| Pattern                                     | Where                                                                                                                  |
-|:--------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------|
-| Modular Monolith (Spring Modulith)          | Modules with `allowedDependencies`, verified by tests and documented in `docs/spring-modulith`                         |
-| Hexagonal architecture (ports and adapters) | `internal/{domain,application,infrastructure,interfaces}` in each module, enforced by ArchUnit (`ArchitectureTests`)   |
-| Aggregate root, entity, value object        | Domain classes with private state and intention-revealing methods (`Device`, `BusinessPartner`, `Money`, `Actor`, ...) |
-| Typed identifiers                           | `DeviceId`, `BusinessPartnerId`, `ModelId` in the shared kernel for references between aggregates and module APIs      |
-| Self-validating value objects               | `Money`, `AdUrl`, `SerialNumber`, `EmailAddress`, `PhoneNumber`, `VatRate`                                             |
-| Repository (domain port)                    | `…Repository` interfaces in the domain, implemented by `…RepositoryAdapter` on top of `SpringData…Repository`          |
-| Domain events                               | Aggregates record events (`AggregateRoot`); services save and then publish them via `DomainEventPublisher`             |
-| Transactional outbox                        | Spring Modulith event publication registry (`event_publication`) for reliable, asynchronous listeners                  |
-| Application service / use case              | `…UseCase` interface plus `…Service` per feature in `application/<feature>/`                                           |
-| Read model / projection                     | `…Details` and `…Summary` classes returned by use cases, activity projections                                          |
-| Factory method                              | Static factories on aggregates and value objects (`Device.register`, `Actor.of`, ...)                                  |
-| Builder                                     | Lombok `@Builder` for commands, read models and reconstitution of aggregates                                           |
-| DTO / mapper (anti-corruption)              | `…Request` and `…Response` in `interfaces/dtos`, MapStruct mappers between layers                                      |
-| Published language                          | Module APIs `…Api` and shared types (`NamedIdRef`, `PageQuery`, `PageResult`) in the shared kernel                     |
-| Observer / publish-subscribe                | `@ApplicationModuleListener` and WebSocket publishers that push events to the Angular app                              |
-| Argument resolver                           | `ActorArgumentResolver` hands the authenticated `Actor` to controllers                                                 |
-| Cache-aside (reference data)                | `@Cacheable` on read-only reference data that never changes at runtime                                                 |
-| Template method                             | `AbstractDeviceActivityEvent` and `AbstractBusinessPartnerEvent` as event base classes                                 |
+| Pattern                                     | Where                                                                                                             |
+|:--------------------------------------------|:------------------------------------------------------------------------------------------------------------------|
+| Modular Monolith (Spring Modulith)          | Modules with `allowedDependencies`, verified by tests and documented in `docs/spring-modulith`                    |
+| Hexagonal architecture (ports and adapters) | `internal/{domain,application,infrastructure,interfaces}` in domain modules, enforced by `ArchitectureTests`      |
+| Aggregate root, entity, value object        | Private state, intention-revealing methods, self-validation (`Device`, `BusinessPartner`, `Money`, `Actor`, ...)  |
+| Typed identifiers                           | `DeviceId`, `BusinessPartnerId`, `ModelId` in the shared kernel for references between aggregates and module APIs |
+| Repository (domain port)                    | `…Repository` interfaces in the domain, implemented by `…RepositoryAdapter` on top of `SpringData…Repository`     |
+| Domain events                               | Aggregates record events (`AggregateRoot`); services save and then publish them via `DomainEventPublisher`        |
+| Transactional outbox                        | Spring Modulith event publication registry (`event_publication`), failed events retried by `FailedEventRetryJob`  |
+| Application service / use case              | `…UseCase` interface plus `…Service` per feature in `application/<feature>/`                                      |
+| Read model / projection                     | `…Details` and `…Summary` classes returned by use cases, activity projections                                     |
+| Factory method                              | Static factories on aggregates and value objects (`Device.create`, `DeviceNote.add`, `Actor.of`, ...)             |
+| Builder                                     | Lombok `@Builder` for commands, read models and reconstitution of aggregates                                      |
+| DTO / mapper                                | `…Request` and `…Response` in `interfaces/dtos`, MapStruct mappers between layers                                 |
+| Published language                          | Module APIs `…Api` and shared types (`NamedIdRef`, `PageQuery`, `PageResult`) in the shared kernel                |
+| Observer / publish-subscribe                | `@ApplicationModuleListener` and WebSocket publishers that push events to the Angular app                         |
+| Cache-aside (reference data)                | `@Cacheable` on read-only reference data that never changes at runtime                                            |
+| Strategy                                    | `LlmProvider` with `OpenAiLlmProvider` and `GeminiLlmProvider`, selected by the `PromptEngine`                    |
+| Aspect-oriented logging                     | `SlowQueryWarningAspect`, `DatabaseMetricsLoggingAspect` and `SlowPromptWarningAspect`                            |
 
 ![Application Modules](docs/spring-modulith/modules.svg)
 ![CodeFlow](docs/codeflow/codeflow-card.svg)
