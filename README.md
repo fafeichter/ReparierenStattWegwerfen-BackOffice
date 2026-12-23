@@ -17,10 +17,11 @@
 ![TypeScript](https://img.shields.io/github/package-json/dependency-version/fafeichter/ReparierenStattWegwerfen-BackOffice/dev/typescript?filename=frontend/package.json&style=flat&logo=typescript&logoColor=white&label=TypeScript&color=3178C6)
 ![Clarity](https://img.shields.io/github/package-json/dependency-version/fafeichter/ReparierenStattWegwerfen-BackOffice/@clr/angular?filename=frontend/package.json&style=flat&label=Clarity&color=0072A3)
 
-![Architecture](https://img.shields.io/badge/architecture-Modulith-blueviolet?style=flat)
-![Design](https://img.shields.io/badge/design-DDD-blue?style=flat)
 [![Backend coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Ffafeichter.github.io%2FReparierenStattWegwerfen-BackOffice%2Fbackend%2Fbadge.json&style=flat)](https://fafeichter.github.io/ReparierenStattWegwerfen-BackOffice/backend/)
 [![Frontend coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Ffafeichter.github.io%2FReparierenStattWegwerfen-BackOffice%2Ffrontend%2Fbadge.json&style=flat)](https://fafeichter.github.io/ReparierenStattWegwerfen-BackOffice/frontend/)
+
+![Architecture](https://img.shields.io/badge/architecture-Modulith-blueviolet?style=flat)
+![Design](https://img.shields.io/badge/design-DDD-blue?style=flat)
 
 [Intro](#reparieren-statt-wegwerfen---backoffice) •
 [Development Approach](#-development-approach) •
