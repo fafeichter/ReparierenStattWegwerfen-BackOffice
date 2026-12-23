@@ -105,6 +105,17 @@ tasks.jacocoTestReport {
     reports {
         xml.required = true
         html.required = true
+        csv.required = true
+    }
+    val csv = reports.csv.outputLocation
+    val html = reports.html.outputLocation
+    doLast {
+        val rows = csv.get().asFile.readLines().drop(1).map { it.split(",") }
+        val missed = rows.sumOf { it[7].toLong() }
+        val covered = rows.sumOf { it[8].toLong() }
+        val pct = Math.round(covered * 10000.0 / (missed + covered)) / 100.0
+        html.get().file("coverage-summary.json").asFile
+            .writeText("""{"total":{"lines":{"pct":$pct}}}""")
     }
     classDirectories.setFrom(files(classDirectories.files.map {
         fileTree(it) {

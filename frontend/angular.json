@@ -80,7 +80,7 @@
             "setupFiles": ["src/testing/setup.ts"],
             "coverageInclude": ["src/app/**/*.ts"],
             "coverageExclude": ["src/**/*.spec.ts", "src/testing/**"],
-            "coverageReporters": ["html", "text-summary"]
+            "coverageReporters": ["html", "json-summary", "text-summary"]
           }
         }
       }

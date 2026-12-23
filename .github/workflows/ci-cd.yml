@@ -144,9 +144,9 @@ jobs:
         with:
           name: frontend-coverage-report
           path: frontend/coverage/reparierenstattwegwerfen-backoffice-frontend/
-          retention-days: 7
+          retention-days: 1
 
-  artifact:
+  build-image:
     name: Build Docker image
     needs: [ build ]
     runs-on: ubuntu-26.04
@@ -181,9 +181,9 @@ jobs:
           path: ${{ env.IMAGE_NAME }}.tar
           retention-days: 1
 
-  publish:
+  publish-image:
     name: Publish Docker image
-    needs: [ artifact, build, code-style-backend, code-style-frontend, test-backend, test-frontend ]
+    needs: [ build-image, code-style-backend, code-style-frontend, test-backend, test-frontend ]
     runs-on: ubuntu-26.04
     environment: Production
     steps:
@@ -203,9 +203,56 @@ jobs:
           docker tag ${{ env.IMAGE_NAME }}:latest ${{ secrets.DOCKER_REGISTRY_HOST }}/${{ env.IMAGE_NAME }}:latest
           docker push ${{ secrets.DOCKER_REGISTRY_HOST }}/${{ env.IMAGE_NAME }}:latest
 
+  publish-coverage:
+    name: Publish coverage reports
+    needs: [ build-image, code-style-backend, code-style-frontend, test-backend, test-frontend ]
+    runs-on: ubuntu-26.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download backend coverage report
+        uses: actions/download-artifact@v8
+        with:
+          name: backend-coverage-report
+          path: site/backend
+      - name: Download frontend coverage report
+        uses: actions/download-artifact@v8
+        with:
+          name: frontend-coverage-report
+          path: site/frontend
+      - name: Create index page
+        run: |
+          cat > site/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <title>Coverage reports</title>
+          </head>
+          <body>
+            <h1>Coverage reports</h1>
+            <ul>
+              <li><a href="backend/">Backend</a></li>
+              <li><a href="frontend/">Frontend</a></li>
+            </ul>
+          </body>
+          </html>
+          EOF
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
   deploy:
     name: Deploy Docker image
-    needs: [ publish ]
+    needs: [ publish-image ]
     runs-on: ubuntu-26.04
     environment: Production
     steps:
