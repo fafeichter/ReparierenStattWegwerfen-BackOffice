@@ -1,4 +1,5 @@
 import org.openapitools.generator.gradle.plugin.tasks.GenerateTask
+import org.springframework.boot.gradle.tasks.aot.ProcessAot
 import org.springframework.boot.gradle.tasks.bundling.BootBuildImage
 import org.springframework.boot.gradle.tasks.run.BootRun
 
@@ -273,4 +274,8 @@ tasks.named<JavaCompile>("compileJava") {
             "-Amapstruct.defaultInjectionStrategy=constructor"
         )
     )
+}
+
+tasks.withType<ProcessAot>().configureEach {
+    inputs.property("springProfilesActive", providers.environmentVariable("SPRING_PROFILES_ACTIVE").orElse(""))
 }
