@@ -42,6 +42,9 @@ which had reached the limits of its capabilities.
 I decided to open-source this project to enforce better security practices, such as keeping
 secrets out of the repository.
 
+![Application Screenshot](docs/screencapture-dashboard.png)
+*More screenshots of the UI can be found on the [releases page](https://github.com/fafeichter/ReparierenStattWegwerfen-BackOffice/releases).*
+
 ---
 
 ## 🚀 Development Approach
