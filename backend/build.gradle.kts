@@ -277,5 +277,5 @@ tasks.named<JavaCompile>("compileJava") {
 }
 
 tasks.withType<ProcessAot>().configureEach {
-    inputs.property("springProfilesActive", providers.environmentVariable("SPRING_PROFILES_ACTIVE").orElse(""))
+    args("--spring.profiles.active=prod")
 }
