@@ -226,6 +226,25 @@ jobs:
         with:
           name: frontend-coverage-report
           path: site/frontend
+      - name: Create coverage badges
+        run: |
+          for module in backend frontend; do
+            jq -c --arg label "${module^} coverage" '
+              .total.lines.pct as $pct
+              | {
+                  schemaVersion: 1,
+                  label: $label,
+                  message: "\(($pct * 10 | round) / 10)%",
+                  color: (
+                    if $pct >= 90 then "brightgreen"
+                    elif $pct >= 80 then "green"
+                    elif $pct >= 70 then "yellowgreen"
+                    elif $pct >= 60 then "yellow"
+                    elif $pct >= 50 then "orange"
+                    else "red" end
+                  )
+                }' "site/$module/coverage-summary.json" > "site/$module/badge.json"
+          done
       - name: Create index page
         run: |
           cat > site/index.html <<'EOF'

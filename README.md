@@ -4,8 +4,6 @@
 [![Qodana](https://img.shields.io/github/actions/workflow/status/fafeichter/ReparierenStattWegwerfen-BackOffice/qodana_code_quality.yml?branch=main&style=flat&logo=jetbrains&logoColor=white&label=Qodana)](https://github.com/fafeichter/ReparierenStattWegwerfen-BackOffice/actions/workflows/qodana_code_quality.yml)
 [![Deployment](https://img.shields.io/github/deployments/fafeichter/ReparierenStattWegwerfen-BackOffice/production?style=flat&label=deployment)](https://github.com/fafeichter/ReparierenStattWegwerfen-BackOffice/deployments)
 [![Release](https://img.shields.io/github/v/release/fafeichter/ReparierenStattWegwerfen-BackOffice?style=flat&logo=github)](https://github.com/fafeichter/ReparierenStattWegwerfen-BackOffice/releases)
-[![Backend coverage](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ffafeichter.github.io%2FReparierenStattWegwerfen-BackOffice%2Fbackend%2Fcoverage-summary.json&query=%24.total.lines.pct&suffix=%25&style=flat&label=Backend%20coverage&color=gray)](https://fafeichter.github.io/ReparierenStattWegwerfen-BackOffice/backend/)
-[![Frontend coverage](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ffafeichter.github.io%2FReparierenStattWegwerfen-BackOffice%2Ffrontend%2Fcoverage-summary.json&query=%24.total.lines.pct&suffix=%25&style=flat&label=Frontend%20coverage&color=gray)](https://fafeichter.github.io/ReparierenStattWegwerfen-BackOffice/frontend/)
 
 [![Last Commit](https://img.shields.io/github/last-commit/fafeichter/ReparierenStattWegwerfen-BackOffice?style=flat)](https://github.com/fafeichter/ReparierenStattWegwerfen-BackOffice/commits)
 [![Issues](https://img.shields.io/github/issues/fafeichter/ReparierenStattWegwerfen-BackOffice?style=flat)](https://github.com/fafeichter/ReparierenStattWegwerfen-BackOffice/issues)
@@ -21,6 +19,8 @@
 
 ![Architecture](https://img.shields.io/badge/architecture-Modulith-blueviolet?style=flat)
 ![Design](https://img.shields.io/badge/design-DDD-blue?style=flat)
+[![Backend coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Ffafeichter.github.io%2FReparierenStattWegwerfen-BackOffice%2Fbackend%2Fbadge.json&style=flat)](https://fafeichter.github.io/ReparierenStattWegwerfen-BackOffice/backend/)
+[![Frontend coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Ffafeichter.github.io%2FReparierenStattWegwerfen-BackOffice%2Ffrontend%2Fbadge.json&style=flat)](https://fafeichter.github.io/ReparierenStattWegwerfen-BackOffice/frontend/)
 
 [Intro](#reparieren-statt-wegwerfen---backoffice) •
 [Development Approach](#-development-approach) •
