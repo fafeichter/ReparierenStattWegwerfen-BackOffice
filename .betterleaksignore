@@ -1,0 +1,29 @@
+# Betterleaks v2 ignore file: one SHA-256 per exact secret value, independent of rule, path and commit.
+# Add an entry: printf '%s' "$VALUE" | betterleaks fingerprint
+# Usage: betterleaks git . --ignore-file .betterleaksignore
+
+# --- Not secrets ---
+
+# "pass" in https://user:pass@www.willhaben.at/ (ModelAdUrlGuardTests.java, dummy URL)
+d74ff0ee8da3b9806b18c877dbf29bbde50b5bd8e4dad7a3a725000feb82e8f1
+
+# keycloak-realm.json: Keycloak object IDs (UUIDs), not key material
+# ID of a password credential entry (user 1)
+9dce065acd0e63f9299948bf8235696c036b4375042db42e7c0651803a22ebbb
+# ID of a password credential entry (user 2, since removed)
+c9e43516c583c2f8215e7f365db23910becb90ce6f3ed775c02cef8df759d523
+# ID of the "rsa-enc-generated" key provider
+061da4cedaec9f19b4bd68a1edcf92510fbfcfd922e880828f6a5d3dacec0479
+# ID of an authentication flow
+13be4c01eeec828d1fee960da344dd920b0206a23ad2e28e8c9982ea5d78d734
+# ID of an authenticator config
+398003f2db709254316806bec1db209a1cfafc2c19b1aead7c2f42774565dc7d
+
+# --- Local development defaults (compose.yaml on localhost); never use these values in production ---
+
+# KEYCLOAK_DATABASE_PASSWORD (.env)
+d63f4a0cdaab52726d1ce895e4ac8c3507049e617b0a97d0a0af508bdad34a8d
+# KEYCLOAK_ADMIN_PASSWORD (.env)
+8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918
+# MYSQL_PASSWORD (.env, formerly application-dev.yml)
+36704e19b52817f0a808174d7150b8fb0d0150b53a4e9edffe5c8415c115f8b3
