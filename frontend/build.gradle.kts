@@ -15,7 +15,6 @@ tasks.clean {
     delete("dist")
 }
 
-// Custom task to handle 'npm run test'
 val npmTest = tasks.register<NpmTask>("npmTest") {
     description = "Runs Angular frontend unit tests"
     group = "verification"
@@ -38,7 +37,6 @@ tasks.check {
     dependsOn(npmLint, npmTest)
 }
 
-// Custom task to handle 'npm run prod'
 val npmBuild = tasks.register<NpmTask>("npmBuild") {
     description = "Builds the frontend production assets"
     group = "build"

@@ -29,6 +29,7 @@
 [Roadmap](#-roadmap) •
 [Tech Stack](#%EF%B8%8F-tech-stack) •
 [Development Setup](#%E2%80%8D%EF%B8%8F-development-setup) •
+[Security](#-security) •
 [License](#-license)
 
 </div>
@@ -180,6 +181,13 @@ this projects `Brewfile`:
 ```bash
 brew bundle
 ```
+
+---
+
+## 🔒 Security
+
+Please do not report security vulnerabilities through public GitHub issues.
+See the [`SECURITY.md`](.github/SECURITY.md) file for details on how to report them.
 
 ---
 
