@@ -66,6 +66,7 @@ public class SystemInfoResponse {
 			private Long maxLifetime;
 			private Long connectionTimeout;
 			private Long leakDetectionThreshold;
+			private Long initializationFailTimeout;
 
 			private Integer activeConnections;
 			private Integer idleConnections;

@@ -84,6 +84,7 @@ class DatabaseInfoAdapterTests {
 		when(dataSource.getMaxLifetime()).thenReturn(1800000L);
 		when(dataSource.getConnectionTimeout()).thenReturn(30000L);
 		when(dataSource.getLeakDetectionThreshold()).thenReturn(5000L);
+		when(dataSource.getInitializationFailTimeout()).thenReturn(50000L);
 		when(pool.getActiveConnections()).thenReturn(1);
 		when(pool.getIdleConnections()).thenReturn(2);
 		when(pool.getTotalConnections()).thenReturn(3);
@@ -97,6 +98,7 @@ class DatabaseInfoAdapterTests {
 			.maxLifetime(1800000L)
 			.connectionTimeout(30000L)
 			.leakDetectionThreshold(5000L)
+			.initializationFailTimeout(50000L)
 			.activeConnections(1)
 			.idleConnections(2)
 			.totalConnections(3)

@@ -83,6 +83,7 @@ public class DatabaseInfoAdapter {
 			.maxLifetime(hikari.getMaxLifetime())
 			.connectionTimeout(hikari.getConnectionTimeout())
 			.leakDetectionThreshold(hikari.getLeakDetectionThreshold())
+			.initializationFailTimeout(hikari.getInitializationFailTimeout())
 			.activeConnections(pool.getActiveConnections())
 			.idleConnections(pool.getIdleConnections())
 			.totalConnections(pool.getTotalConnections())

@@ -65,6 +65,7 @@ public class SystemInfoDetails {
 		Long maxLifetime;
 		Long connectionTimeout;
 		Long leakDetectionThreshold;
+		Long initializationFailTimeout;
 		Integer activeConnections;
 		Integer idleConnections;
 		Integer totalConnections;
