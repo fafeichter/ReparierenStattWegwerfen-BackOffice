@@ -194,4 +194,4 @@ See the [`SECURITY.md`](.github/SECURITY.md) file for details on how to report t
 ## 📄 License
 
 This project is licensed under the terms of the open-source license included in the repository.
-See the `LICENSE` file for details.
+See the [`LICENSE.md`](LICENSE.md) file for details.
