@@ -80,7 +80,10 @@
             "setupFiles": ["src/testing/setup.ts"],
             "coverageInclude": ["src/app/**/*.ts"],
             "coverageExclude": ["src/**/*.spec.ts", "src/testing/**"],
-            "coverageReporters": ["html", "json-summary", "text-summary"]
+            "coverageReporters": ["html", "json-summary", "text-summary"],
+            "coverageThresholds": {
+              "lines": 80
+            }
           }
         }
       }

@@ -101,34 +101,51 @@ tasks.test {
     finalizedBy(tasks.jacocoTestReport)
 }
 
+// Classes that count towards coverage, shared by the report and the threshold check.
+val coverageClasses = sourceSets.main.get().output.classesDirs.asFileTree.matching {
+    exclude(
+        "**/BackofficeApplication*",
+        "**/OpenApiSpecsGenerator*",
+        "**/persistence/entity/**",
+        "**/interfaces/dtos/**",
+        "**/*MapperImpl*"
+    )
+}
+
 tasks.jacocoTestReport {
     dependsOn(tasks.test)
     reports {
         xml.required = true
         html.required = true
-        csv.required = true
     }
-    val csv = reports.csv.outputLocation
+    val xml = reports.xml.outputLocation
     val html = reports.html.outputLocation
     doLast {
-        val rows = csv.get().asFile.readLines().drop(1).map { it.split(",") }
-        val missed = rows.sumOf { it[7].toLong() }
-        val covered = rows.sumOf { it[8].toLong() }
-        val pct = Math.round(covered * 10000.0 / (missed + covered)) / 100.0
+        // The last LINE counter in the XML report is the overall total.
+        val (missed, covered) = Regex("""<counter type="LINE" missed="(\d+)" covered="(\d+)"/>""")
+            .findAll(xml.get().asFile.readText()).last().destructured
+        val pct = 100.0 * covered.toInt() / (missed.toInt() + covered.toInt())
         html.get().file("coverage-summary.json").asFile
             .writeText("""{"total":{"lines":{"pct":$pct}}}""")
     }
-    classDirectories.setFrom(files(classDirectories.files.map {
-        fileTree(it) {
-            exclude(
-                "**/BackofficeApplication*",
-                "**/OpenApiSpecsGenerator*",
-                "**/persistence/entity/**",
-                "**/interfaces/dtos/**",
-                "**/*MapperImpl*"
-            )
+    classDirectories.setFrom(coverageClasses)
+}
+
+tasks.jacocoTestCoverageVerification {
+    dependsOn(tasks.test)
+    classDirectories.setFrom(coverageClasses)
+    violationRules {
+        rule {
+            limit {
+                counter = "LINE"
+                minimum = "0.80".toBigDecimal()
+            }
         }
-    }))
+    }
+}
+
+tasks.check {
+    dependsOn(tasks.jacocoTestCoverageVerification)
 }
 
 // Copy the frontend assets into the backend resources.
