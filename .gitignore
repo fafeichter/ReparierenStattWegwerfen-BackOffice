@@ -13,6 +13,9 @@ HELP.md
 build/
 !gradle/wrapper/gradle-wrapper.jar
 
+# Node
+/node_modules
+
 # System files
 .DS_Store
 Thumbs.db

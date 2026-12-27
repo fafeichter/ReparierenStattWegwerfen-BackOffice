@@ -24,7 +24,7 @@ val npmTest = tasks.register<NpmTask>("npmTest") {
     dependsOn(tasks.npmInstall, project(":backend").tasks.named("generateApiClients"))
 }
 
-val npmLint = tasks.register<NpmTask>("npmLint") {
+val npmESLint = tasks.register<NpmTask>("npmESLint") {
     description = "Lints the Angular frontend with ESLint"
     group = "verification"
 
@@ -33,8 +33,17 @@ val npmLint = tasks.register<NpmTask>("npmLint") {
     dependsOn(tasks.npmInstall)
 }
 
+val npmPrettier = tasks.register<NpmTask>("npmPrettier") {
+    description = "Checks the Angular frontend formatting with Prettier"
+    group = "verification"
+
+    args.set(listOf("run", "prettier"))
+
+    dependsOn(tasks.npmInstall)
+}
+
 tasks.check {
-    dependsOn(npmLint, npmTest)
+    dependsOn(npmESLint, npmPrettier, npmTest)
 }
 
 val npmBuild = tasks.register<NpmTask>("npmBuild") {

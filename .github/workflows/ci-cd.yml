@@ -36,7 +36,7 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - name: Build with Gradle
-        run: ./gradlew build testClasses -x test -x jacocoTestCoverageVerification -x npmTest -x checkstyleMain -x checkstyleTest -x checkstyleGenerators -x npmLint
+        run: ./gradlew assemble
       - name: Upload Angular build output
         uses: actions/upload-artifact@v7
         with:
@@ -80,7 +80,9 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - name: Lint frontend (ESLint)
-        run: ./gradlew :frontend:npmLint
+        run: ./gradlew :frontend:npmESLint
+      - name: Check frontend formatting (Prettier)
+        run: ./gradlew :frontend:npmPrettier
 
   test-backend:
     name: Run backend tests
