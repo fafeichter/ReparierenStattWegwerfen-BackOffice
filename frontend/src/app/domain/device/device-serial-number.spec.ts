@@ -40,7 +40,7 @@ describe('SerialNumber Directive', () => {
     expect(inputElement.value).toBe('ABC123XYZ');
 
     // Expect the reactive form control value to be updated using Vitest's 'toHaveBeenCalledWith'
-    expect(mockNgControl.control.setValue).toHaveBeenCalledWith('ABC123XYZ', { emitEvent: false });
+    expect(mockNgControl.control.setValue).toHaveBeenCalledWith('ABC123XYZ');
   });
 
   it('should not update value or trigger control change if already clean and uppercase', () => {

@@ -10,6 +10,9 @@
         </label>
         <textarea appAutofocus class="w-full!" clrTextarea formControlName="reportedDefect" required
                   rows="2"></textarea>
+        <clr-control-error *clrIfError="'required'">
+          Reported Defect is required
+        </clr-control-error>
       </clr-textarea-container>
       <clr-textarea-container>
         <label>

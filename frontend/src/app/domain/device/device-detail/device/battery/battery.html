@@ -19,12 +19,21 @@
           <div clrInputSuffix>
             cycles
           </div>
+          <clr-control-error *clrIfError="'min'">
+            Cycles must be at least 1
+          </clr-control-error>
         </clr-input-container>
         <clr-input-container>
           <input clrInput formControlName="newMaximumCapacity"/>
           <div clrInputSuffix>
             %
           </div>
+          <clr-control-error *clrIfError="'min'">
+            Capacity must be at least 0 %
+          </clr-control-error>
+          <clr-control-error *clrIfError="'max'">
+            Capacity must be at most 100 %
+          </clr-control-error>
         </clr-input-container>
         <button (click)="batteryEditModeActive.set(false)" class="btn btn-link" type="button">
           <cds-icon shape="times"/>

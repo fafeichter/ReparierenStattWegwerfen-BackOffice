@@ -73,11 +73,11 @@
               <clr-control-error *clrIfError="'required'">
                 UID is required
               </clr-control-error>
-              <clr-control-error *clrIfError="'min'">
-                UID must be at max 8 characters long
+              <clr-control-error *clrIfError="'minlength'">
+                UID must be at least 8 characters long
               </clr-control-error>
-              <clr-control-error *clrIfError="'max'">
-                UID must be at max 12 characters long
+              <clr-control-error *clrIfError="'maxlength'">
+                UID must be at most 32 characters long
               </clr-control-error>
             </clr-input-container>
           </div>
@@ -155,6 +155,9 @@
                   }
                 </datalist>
               </datalist>
+              <clr-control-error *clrIfError="'required'">
+                Country is required
+              </clr-control-error>
             </clr-datalist-container>
           </div>
         </div>

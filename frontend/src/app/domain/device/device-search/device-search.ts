@@ -65,10 +65,7 @@ export class DeviceSearch {
 
   deviceSearchForm = new FormGroup(
     {
-      deviceId: new FormControl<string | null>(null, [
-        Validators.minLength(1),
-        Validators.pattern(/^[1-9]\d*$/),
-      ]),
+      deviceId: new FormControl<string | null>(null, [Validators.pattern(/^[1-9]\d*$/)]),
       deviceSerialNumber: new FormControl<string | null>(null, [
         Validators.minLength(3),
         Validators.pattern(/^[a-zA-Z0-9]+$/),

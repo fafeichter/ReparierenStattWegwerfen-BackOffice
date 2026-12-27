@@ -17,11 +17,11 @@
           <clr-control-error *clrIfError="'required'">
             Serial Number must be provided
           </clr-control-error>
-          <clr-control-error *clrIfError="'min'">
+          <clr-control-error *clrIfError="'minlength'">
             Serial Number must be at least 10 characters long
           </clr-control-error>
-          <clr-control-error *clrIfError="'max'">
-            Serial Number must be at max 12 characters long
+          <clr-control-error *clrIfError="'maxlength'">
+            Serial Number must be at most 12 characters long
           </clr-control-error>
           <clr-control-error *clrIfError="'pattern'">
             Serial Number must only contain characters and digits

@@ -14,17 +14,8 @@
         <div clrInputPrefix>
           #
         </div>
-        <clr-control-error *clrIfError="'min'">
-          Minimum length not met
-        </clr-control-error>
         <clr-control-error *clrIfError="'pattern'">
           Must be a valid device ID
-        </clr-control-error>
-        <clr-control-error *clrIfError="'noneProvided'">
-          Either Device ID or serial number must be set
-        </clr-control-error>
-        <clr-control-error *clrIfError="'tooManyProvided'">
-          Only one search field must be set
         </clr-control-error>
       </clr-input-container>
       <clr-input-container>
@@ -32,14 +23,11 @@
           Serial number
         </label>
         <input class="clr-col-8 uppercase" clrInput formControlName="deviceSerialNumber"/>
-        <clr-control-error *clrIfError="'min'">
-          Minimum length not met
+        <clr-control-error *clrIfError="'minlength'">
+          Must be at least 3 characters long
         </clr-control-error>
-        <clr-control-error *clrIfError="'noneProvided'">
-          Either Device ID or serial number must be set
-        </clr-control-error>
-        <clr-control-error *clrIfError="'tooManyProvided'">
-          Only one search field must be set
+        <clr-control-error *clrIfError="'pattern'">
+          Must only contain letters and digits
         </clr-control-error>
         <clr-control-error *clrIfError="'multipleDevicesFound'">
           Must be a unique serial number.
@@ -53,14 +41,11 @@
           URL
         </label>
         <input class="clr-col-12" clrInput formControlName="deviceUrl" type="url"/>
-        <clr-control-error *clrIfError="'min'">
-          Minimum length not met
+        <clr-control-error *clrIfError="'minlength'">
+          Must be at least 12 characters long
         </clr-control-error>
-        <clr-control-error *clrIfError="'noneProvided'">
-          Either Device ID or serial number must be set
-        </clr-control-error>
-        <clr-control-error *clrIfError="'tooManyProvided'">
-          Only one search field must be set
+        <clr-control-error *clrIfError="'pattern'">
+          Must be a valid URL
         </clr-control-error>
         <clr-control-error *clrIfError="'multipleDevicesFound'">
           Must be a unique URL.
@@ -69,6 +54,20 @@
           No device found with this URL.
         </clr-control-error>
       </clr-input-container>
+      @if (deviceSearchForm.touched && deviceSearchForm.hasError('noneProvided')) {
+        <div class="clr-error mt-3">
+          <clr-control-error>
+            Device ID, serial number or URL must be set
+          </clr-control-error>
+        </div>
+      }
+      @if (deviceSearchForm.touched && deviceSearchForm.hasError('tooManyProvided')) {
+        <div class="clr-error mt-3">
+          <clr-control-error>
+            Only one search field must be set
+          </clr-control-error>
+        </div>
+      }
       <button [clrLoading]="isSubmitting()" [disabled]="deviceSearchForm.invalid" class="btn btn-icon mt-5!"
               type="submit">
         <cds-icon direction="right" shape="arrow-mini"/>

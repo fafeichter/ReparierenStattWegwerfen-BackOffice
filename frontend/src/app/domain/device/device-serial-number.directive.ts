@@ -18,7 +18,7 @@ export class DeviceSerialNumber {
       serialNumberInput.value = sanitized;
 
       if (this.control && this.control.control) {
-        this.control.control.setValue(sanitized, { emitEvent: false });
+        this.control.control.setValue(sanitized);
       }
     }
   }
