@@ -27,3 +27,4 @@ spring:
 logging:
   level:
     at.reparierenstattwegwerfen.backoffice: DEBUG
+    org.springframework.web.socket.config: WARN

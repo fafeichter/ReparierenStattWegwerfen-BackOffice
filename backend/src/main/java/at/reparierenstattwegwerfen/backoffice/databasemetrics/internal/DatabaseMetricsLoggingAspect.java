@@ -51,7 +51,7 @@ public class DatabaseMetricsLoggingAspect {
 					.append(", collectionsLoaded=").append(hibernateStats.getCollectionLoadCount() - collectionsBefore);
 			}
 
-			log.info(msg.toString());
+			log.debug(msg.toString());
 		}
 	}
 

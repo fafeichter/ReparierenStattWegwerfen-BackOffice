@@ -52,7 +52,7 @@ public class DeviceArchivalService {
 				log.error("Could not archive device {}", deviceId, exception);
 			}
 		}
-		log.info("Archived {} of {} devices sold before {}", archived, deviceIds.size(), soldBefore);
+		log.debug("Archived {} of {} devices sold before {}", archived, deviceIds.size(), soldBefore);
 
 		return archived;
 	}
