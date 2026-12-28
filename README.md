@@ -187,7 +187,7 @@ brew bundle
 ## 🔒 Security
 
 Please do not report security vulnerabilities through public GitHub issues.
-See the [`SECURITY.md`](.github/SECURITY.md) file for details on how to report them.
+See the [`SECURITY.md`](SECURITY.md) file for details on how to report them.
 
 ---
 
