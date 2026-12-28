@@ -25,10 +25,10 @@
 
 [Intro](#reparieren-statt-wegwerfen---backoffice) •
 [Development Approach](#-development-approach) •
-[Architecture & Design](#%EF%B8%8F-architecture--design) •
+[Architecture & Design](#-architecture--design) •
 [Roadmap](#-roadmap) •
-[Tech Stack](#%EF%B8%8F-tech-stack) •
-[Development Setup](#%E2%80%8D%EF%B8%8F-development-setup) •
+[Tech Stack](#-tech-stack) •
+[Development Setup](#-development-setup) •
 [Security](#-security) •
 [License](#-license)
 
@@ -59,7 +59,7 @@ This project follows a pragmatic, iterative philosophy: **"Make it exist first, 
 
 ---
 
-## 🏗️ Architecture & Design
+## 🏗 Architecture & Design
 
 The application is built adhering to modern architectural practices to ensure maintainability,
 scalability, and clean boundaries:
@@ -146,7 +146,7 @@ Implement the Spare Parts domain.
 
 > **Note:** Every milestone includes ongoing work to keep the codebase healthy and stable, and strict adherence to DDD principles.
 
-## 🛠️ Tech Stack
+## 🛠 Tech Stack
 
 - **Backend:** Java / Spring Boot
 - **Frontend:** Angular + Clarity Design System
@@ -155,7 +155,7 @@ Implement the Spare Parts domain.
 
 ---
 
-## 👨‍💻️ Development Setup
+## 👨‍💻 Development Setup
 
 To run the application, install Docker and execute the preconfigured Angular and Spring Boot run configurations
 within IntelliJ IDEA.
