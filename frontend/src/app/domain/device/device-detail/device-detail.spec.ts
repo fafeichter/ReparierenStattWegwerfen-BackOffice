@@ -21,7 +21,7 @@ describe('DeviceDetail', () => {
   it('lists the cards of the page in order', () => {
     const ids = create('42').navItems.map((item) => item.id);
 
-    expect(ids).toEqual(['device', 'notes', 'repair', 'buying', 'selling', 'activity']);
+    expect(ids).toEqual(['device', 'buying', 'repair', 'selling', 'notes', 'activity']);
   });
 });
 
