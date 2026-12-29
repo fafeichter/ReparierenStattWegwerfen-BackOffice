@@ -10,9 +10,9 @@
       </option>
       <option name="taskNames">
         <list>
-          <option value="checkstyleMain"/>
-          <option value="checkstyleTest"/>
-          <option value="checkstyleGenerators"/>
+          <option value="backend:checkstyleMain"/>
+          <option value="backend:checkstyleTest"/>
+          <option value="backend:checkstyleGenerators"/>
         </list>
       </option>
       <option name="vmOptions"/>
