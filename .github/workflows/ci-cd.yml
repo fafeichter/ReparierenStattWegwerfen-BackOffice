@@ -150,7 +150,7 @@ jobs:
 
   build-image:
     name: Build Docker image
-    needs: [ build ]
+    needs: [ build, code-style-backend, code-style-frontend, test-backend, test-frontend ]
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout repository
@@ -185,7 +185,7 @@ jobs:
 
   publish-image:
     name: Publish Docker image
-    needs: [ build-image, code-style-backend, code-style-frontend, test-backend, test-frontend ]
+    needs: [ build-image ]
     runs-on: ubuntu-26.04
     environment: Production
     steps:
@@ -207,7 +207,7 @@ jobs:
 
   publish-coverage:
     name: Publish coverage reports
-    needs: [ build-image, code-style-backend, code-style-frontend, test-backend, test-frontend ]
+    needs: [ build-image ]
     runs-on: ubuntu-26.04
     permissions:
       pages: write
