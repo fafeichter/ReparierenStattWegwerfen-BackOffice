@@ -4,6 +4,7 @@ const checkstyleTasks = {
     generators: ':backend:checkstyleGenerators',
 };
 
+/** @type {import('lint-staged').Configuration} */
 export default {
     'src/{main,test,generators}/**/*.java': (files) => {
         const tasks = Object.entries(checkstyleTasks)
