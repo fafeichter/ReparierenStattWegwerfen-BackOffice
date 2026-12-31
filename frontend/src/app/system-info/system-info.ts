@@ -38,7 +38,7 @@ export class SystemInfo {
     { id: 'frontend', label: 'Frontend', icon: 'application' },
     { id: 'database', label: 'Database', icon: 'storage' },
     { id: 'asyncevents', label: 'Async Events', icon: 'inbox' },
-    { id: 'websocket', label: 'WebSocket', icon: 'connect' },
+    { id: 'websocket', label: 'WebSocket', icon: 'envelope' },
     { id: 'aimodels', label: 'AI Models', icon: 'cpu' },
     { id: 'userinfo', label: 'User Info', icon: 'id-badge' },
     { id: 'authentication', label: 'Authentication', icon: 'key' },
