@@ -50,12 +50,10 @@
 </clr-card>
 
 @if (addNoteModalOpen()) {
-  <app-note-add-modal (saved)="deviceNotesResource.reload()" [(modalOpen)]="addNoteModalOpen"
-                      [deviceId]="deviceId()"/>
+  <app-note-add-modal [(modalOpen)]="addNoteModalOpen" [deviceId]="deviceId()"/>
 }
 @if (editNoteModalOpen() && noteInEditMode(); as note) {
-  <app-note-edit-modal (saved)="deviceNotesResource.reload()"
-                       [(modalOpen)]="editNoteModalOpen"
+  <app-note-edit-modal [(modalOpen)]="editNoteModalOpen"
                        [deviceId]="deviceId()"
                        [note]="note"/>
 }

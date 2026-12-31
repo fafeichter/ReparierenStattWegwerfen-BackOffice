@@ -1,4 +1,13 @@
-import { Component, effect, inject, input, model, output, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  model,
+  signal,
+  untracked,
+} from '@angular/core';
 import {
   ClrCommonFormsModule,
   ClrIcon,
@@ -37,18 +46,19 @@ export class NoteEditModal {
   deviceId = input.required<number>();
   note = input.required<DeviceNoteResponse>();
   modalOpen = model.required<boolean>();
-  saved = output<void>();
   isSubmitting = signal<boolean>(false);
 
   form = new FormGroup({
     text: new FormControl<string | null>(null, [Validators.required]),
   });
 
+  private readonly noteId = computed(() => this.note().noteId);
   private notesApi = inject(DeviceNotesControllerService);
 
   constructor() {
     effect(() => {
-      this.form.reset({ text: this.note().text });
+      this.noteId();
+      this.form.reset({ text: untracked(this.note).text });
     });
   }
 
@@ -56,13 +66,12 @@ export class NoteEditModal {
     this.isSubmitting.set(true);
 
     this.notesApi
-      .editDeviceNote(this.deviceId(), this.note().noteId, {
+      .editDeviceNote(this.deviceId(), this.noteId(), {
         text: this.form.controls.text.value!.trim(),
       })
       .subscribe(() => {
         this.isSubmitting.set(false);
         this.modalOpen.set(false);
-        this.saved.emit();
       });
   }
 }

@@ -19,6 +19,8 @@ public interface DeviceItemsRestMapper {
 
 	List<DeviceGradeResponse> toGradeResponses(List<DeviceGradeSummary> items);
 
+	DeviceNoteResponse toNoteResponse(DeviceNoteSummary item);
+
 	List<DeviceNoteResponse> toNoteResponses(List<DeviceNoteSummary> items);
 
 	List<DeviceSparePartResponse> toSparePartResponses(List<DeviceSparePartSummary> items);

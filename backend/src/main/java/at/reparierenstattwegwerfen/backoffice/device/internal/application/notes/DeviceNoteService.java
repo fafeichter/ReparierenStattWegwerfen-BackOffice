@@ -22,17 +22,27 @@ public class DeviceNoteService implements DeviceNoteUseCase {
 	private final DeviceNoteRepository deviceNoteRepository;
 	private final DomainEventPublisher eventPublisher;
 
+	private static DeviceNoteSummary toSummary(DeviceNote note) {
+		return DeviceNoteSummary.builder()
+			.noteId(note.getId())
+			.text(note.getText())
+			.date(note.getDate())
+			.build();
+	}
+
 	@Transactional(readOnly = true)
 	@Override
 	public List<DeviceNoteSummary> getNotesForDevice(Integer deviceId) {
 		return deviceNoteRepository.findAllByDeviceId(DeviceId.of(deviceId))
 			.stream()
-			.map(note -> DeviceNoteSummary.builder()
-				.noteId(note.getId())
-				.text(note.getText())
-				.date(note.getDate())
-				.build())
+			.map(DeviceNoteService::toSummary)
 			.toList();
+	}
+
+	@Transactional(readOnly = true)
+	@Override
+	public DeviceNoteSummary getNote(Integer deviceNoteId) {
+		return toSummary(deviceNoteRepository.getById(deviceNoteId));
 	}
 
 	@Transactional

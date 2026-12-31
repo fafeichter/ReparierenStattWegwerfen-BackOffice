@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, model, output, signal } from '@angular/core';
+import { Component, effect, inject, input, model, signal } from '@angular/core';
 import {
   FormControl,
   FormGroup,
@@ -36,7 +36,6 @@ import { Autofocus } from '../../../../../clarity-addons/input/autofocus';
 export class NoteAddModal {
   deviceId = input.required<number>();
   modalOpen = model.required<boolean>();
-  saved = output<void>();
   isSubmitting = signal<boolean>(false);
 
   form = new FormGroup({
@@ -60,7 +59,6 @@ export class NoteAddModal {
       .subscribe(() => {
         this.isSubmitting.set(false);
         this.modalOpen.set(false);
-        this.saved.emit();
       });
   }
 }

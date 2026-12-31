@@ -49,6 +49,14 @@ class DeviceNoteServiceTests {
 	}
 
 	@Test
+	void returnsASingleNote() {
+		when(noteRepository.getById(4)).thenReturn(note(4, "Charger missing"));
+
+		assertThat(service.getNote(4))
+			.isEqualTo(DeviceNoteSummary.builder().noteId(4).text("Charger missing").date(DATE).build());
+	}
+
+	@Test
 	void addsANoteAndPublishesTheEventWithThePersistedId() {
 		when(noteRepository.save(any(DeviceNote.class))).thenReturn(note(4, "Charger missing"));
 

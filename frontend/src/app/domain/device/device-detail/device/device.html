@@ -25,6 +25,6 @@
     <hr>
     <app-battery (changed)="onDeviceChanged()" [device]="device()"/>
     <hr>
-    <app-tags (changed)="onDeviceChanged()" [device]="device()"/>
+    <app-tags [deviceId]="deviceId()" [device]="device()"/>
   </div>
 </clr-card>

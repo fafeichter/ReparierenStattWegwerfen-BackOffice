@@ -35,6 +35,16 @@ describe('NoteEditModal', () => {
     expect(fixture.componentInstance.form.controls.text.value).toBe('Other text');
   });
 
+  it('keeps the typed text when the note is changed by someone else', () => {
+    const fixture = create();
+    fixture.componentInstance.form.controls.text.setValue('Typed text');
+
+    fixture.componentRef.setInput('note', { noteId: 3, text: 'Text of someone else' });
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.form.controls.text.value).toBe('Typed text');
+  });
+
   it('does not accept an empty text', () => {
     const component = create().componentInstance;
 
@@ -43,10 +53,8 @@ describe('NoteEditModal', () => {
     expect(component.form.valid).toBe(false);
   });
 
-  it('saves the trimmed text, closes the modal and reports the save', () => {
+  it('saves the trimmed text and closes the modal', () => {
     const component = create().componentInstance;
-    let saved = 0;
-    component.saved.subscribe(() => saved++);
     component.form.controls.text.setValue('  Better text ');
 
     component.editNote();
@@ -54,6 +62,5 @@ describe('NoteEditModal', () => {
     expect(editDeviceNote).toHaveBeenCalledWith(7, 3, { text: 'Better text' });
     expect(component.modalOpen()).toBe(false);
     expect(component.isSubmitting()).toBe(false);
-    expect(saved).toBe(1);
   });
 });

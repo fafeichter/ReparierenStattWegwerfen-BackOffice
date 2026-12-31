@@ -37,11 +37,9 @@ describe('NoteAddModal', () => {
     expect(fixture.componentInstance.form.controls.text.value).toBeNull();
   });
 
-  it('saves the trimmed note, closes the modal and reports the save', () => {
+  it('saves the trimmed note and closes the modal', () => {
     const fixture = create();
     const component = fixture.componentInstance;
-    let saved = 0;
-    component.saved.subscribe(() => saved++);
     fixture.componentRef.setInput('modalOpen', true);
     fixture.detectChanges();
     component.form.controls.text.setValue('  New note  ');
@@ -51,6 +49,5 @@ describe('NoteAddModal', () => {
     expect(addDeviceNote).toHaveBeenCalledWith(7, { text: 'New note' });
     expect(component.modalOpen()).toBe(false);
     expect(component.isSubmitting()).toBe(false);
-    expect(saved).toBe(1);
   });
 });

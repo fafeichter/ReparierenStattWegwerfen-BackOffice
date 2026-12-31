@@ -1,4 +1,14 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+  linkedSignal,
+  OnInit,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   ClrCardModule,
   ClrCommonFormsModule,
@@ -8,10 +18,12 @@ import {
 } from '@clr/angular';
 import { DatePipe } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { DeviceNotesControllerService } from '@api/device';
+import { DeviceNoteResponse, DeviceNotesControllerService } from '@api/device';
 import { NavItem } from '../../../../clarity-addons/scrollspy/scrollspy';
 import { NoteEditModal } from './note-edit-modal/note-edit-modal';
 import { NoteAddModal } from './note-add-modal/note-add-modal';
+import { StompService } from '../../../../websocket/stomp-service';
+import { NoteComparator } from './note-comparator';
 
 @Component({
   selector: 'app-notes',
@@ -30,7 +42,7 @@ import { NoteAddModal } from './note-add-modal/note-add-modal';
   templateUrl: './notes.html',
   styleUrl: './notes.css',
 })
-export class Notes {
+export class Notes implements OnInit {
   deviceId = input.required<number>();
   navItem = input.required<NavItem>();
   addNoteModalOpen = signal<boolean>(false);
@@ -44,17 +56,38 @@ export class Notes {
   private readonly deviceNotesResource = this.notesApi.getDeviceNotesResource(() => ({
     deviceId: this.deviceId(),
   }));
-  readonly deviceNotes = computed(() =>
+  readonly deviceNotes = linkedSignal<DeviceNoteResponse[]>(() =>
     this.deviceNotesResource.hasValue() ? this.deviceNotesResource.value() : [],
   );
 
-  deleteNote(oldDeviceNoteId: number) {
-    if (confirm('Do you really want to delete this note?')) {
-      this.notesApi.deleteDeviceNote(this.deviceId(), oldDeviceNoteId).subscribe(() => {
-        this.deviceNotesResource.value.update((deviceNotes) =>
-          deviceNotes?.filter((note) => note.noteId !== oldDeviceNoteId),
+  private readonly webSocket = inject(StompService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  ngOnInit(): void {
+    this.webSocket
+      .stream<DeviceNoteResponse>(`/topic/devices/${this.deviceId()}/notes`)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((changedNote) => {
+        this.deviceNotes.update((currentNotes) =>
+          [...currentNotes.filter((note) => note.noteId !== changedNote.noteId), changedNote].sort(
+            NoteComparator.compare,
+          ),
         );
       });
+
+    this.webSocket
+      .stream<number>(`/topic/devices/${this.deviceId()}/notes!`)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((deletedNoteId) => {
+        this.deviceNotes.update((currentNotes) =>
+          currentNotes.filter((note) => note.noteId !== deletedNoteId),
+        );
+      });
+  }
+
+  deleteNote(oldDeviceNoteId: number) {
+    if (confirm('Do you really want to delete this note?')) {
+      this.notesApi.deleteDeviceNote(this.deviceId(), oldDeviceNoteId).subscribe();
     }
   }
 

@@ -13,6 +13,8 @@ public interface DeviceNoteUseCase {
 
 	List<DeviceNoteSummary> getNotesForDevice(Integer deviceId);
 
+	DeviceNoteSummary getNote(Integer deviceNoteId);
+
 	void addNote(Integer deviceId, String text, Actor actor);
 
 	void editNote(Integer deviceId, Integer deviceNoteId, String noteNewText, Actor actor);
