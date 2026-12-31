@@ -25,6 +25,17 @@ public class DeviceBatteryHealthService implements DeviceBatteryHealthUseCase {
 	private final DeviceBatteryStatusRepository deviceBatteryStatusRepository;
 	private final DomainEventPublisher eventPublisher;
 
+	@Transactional(readOnly = true)
+	@Override
+	public DeviceBatteryHealthDetails getBatteryHealth(Integer deviceId) {
+		BatteryHealth batteryHealth = deviceRepository.getBatteryHealth(DeviceId.of(deviceId));
+
+		return DeviceBatteryHealthDetails.builder()
+			.maximumCapacity(batteryHealth.getMaximumCapacity())
+			.cycleCount(batteryHealth.getCycleCount())
+			.build();
+	}
+
 	@Transactional
 	@Override
 	public void updateBatteryHealth(Integer deviceId, UpdateBatteryHealthCommand command, Actor actor) {

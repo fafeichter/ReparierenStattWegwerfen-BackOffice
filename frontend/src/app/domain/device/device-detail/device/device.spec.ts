@@ -10,7 +10,6 @@ describe('Device', () => {
 
   function create(device: Record<string, unknown> | undefined) {
     resource.value.set(device);
-    resource.reload.mockReset();
     TestBed.configureTestingModule({
       providers: [
         provideRouter([]),
@@ -37,11 +36,17 @@ describe('Device', () => {
     expect(create(undefined).device()).toBeUndefined();
   });
 
-  it('reloads the device after a change', () => {
-    const component = create({ deviceId: 7 });
+  it('starts with the status of the loaded device', () => {
+    const component = create({ deviceId: 7, status: { id: 3, name: 'In repair' } });
 
-    component.onDeviceChanged();
+    expect(component.status()).toEqual({ id: 3, name: 'In repair' });
+  });
 
-    expect(resource.reload).toHaveBeenCalledTimes(1);
+  it('takes over a status changed by the status component', () => {
+    const component = create({ deviceId: 7, status: { id: 3, name: 'In repair' } });
+
+    component.status.set({ id: 8, name: 'Archived' });
+
+    expect(component.status()).toEqual({ id: 8, name: 'Archived' });
   });
 });

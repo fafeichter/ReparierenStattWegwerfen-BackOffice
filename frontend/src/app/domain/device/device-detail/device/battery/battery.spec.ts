@@ -5,6 +5,8 @@ import {
   DeviceBatteryStatusControllerService,
 } from '@api/device';
 import { of } from 'rxjs';
+import { FakeStompService } from '../../../../../../testing/fake-stomp-service';
+import { StompService } from '../../../../../websocket/stomp-service';
 import { Battery } from './battery';
 
 const DEVICE = {
@@ -30,14 +32,16 @@ describe('Battery', () => {
   const getAllBatteryStatus = vi.fn();
   let fixture: ComponentFixture<Battery>;
   let component: Battery;
-  let changed: number;
+  let stomp: FakeStompService;
 
   beforeEach(() => {
     updateBattery.mockReset().mockReturnValue(of(undefined));
     updateBatteryStatus.mockReset().mockReturnValue(of(undefined));
     getAllBatteryStatus.mockReset().mockReturnValue(of([{ id: 1, name: 'Replaced' }]));
+    stomp = new FakeStompService();
     TestBed.configureTestingModule({
       providers: [
+        { provide: StompService, useValue: stomp },
         {
           provide: DeviceBatteryStatusControllerService,
           useValue: { getAllBatteryStatus, updateBatteryStatus },
@@ -47,10 +51,9 @@ describe('Battery', () => {
     });
 
     fixture = TestBed.createComponent(Battery);
+    fixture.componentRef.setInput('deviceId', 7);
     fixture.componentRef.setInput('device', DEVICE);
     component = fixture.componentInstance;
-    changed = 0;
-    component.changed.subscribe(() => changed++);
     fixture.detectChanges();
   });
 
@@ -77,7 +80,7 @@ describe('Battery', () => {
     expect(component.batteryForm.valid).toBe(true);
   });
 
-  it('saves the battery health and reports the change', () => {
+  it('saves the battery health', () => {
     component.activateBatteryEditMode();
     component.batteryForm.setValue({ newMaximumCapacity: 80, newCycleCount: 300 });
 
@@ -85,7 +88,6 @@ describe('Battery', () => {
 
     expect(updateBattery).toHaveBeenCalledWith(7, { cycleCount: 300, maximumCapacity: 80 });
     expect(component.batteryEditModeActive()).toBe(false);
-    expect(changed).toBe(1);
   });
 
   it('loads the battery states when editing the status', () => {
@@ -102,7 +104,7 @@ describe('Battery', () => {
     expect(component.batteryStatusForm.valid).toBe(false);
   });
 
-  it('saves the selected battery status and reports the change', () => {
+  it('saves the selected battery status', () => {
     component.activateBatteryStatusEditMode();
     component.batteryStatusForm.setValue({ newBatteryStatusId: '1' as unknown as number });
 
@@ -110,6 +112,26 @@ describe('Battery', () => {
 
     expect(updateBatteryStatus).toHaveBeenCalledWith(7, { batteryStatusId: 1 });
     expect(component.batteryStatusEditModeActive()).toBe(false);
-    expect(changed).toBe(1);
+  });
+
+  it('shows the battery health pushed over the websocket', () => {
+    stomp.emit('/topic/devices/7/battery-health', {
+      maximumCapacity: 79,
+      cycleCount: 1001,
+    });
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('79 %');
+    expect(fixture.nativeElement.textContent).toContain('1001');
+  });
+
+  it('shows and clears the battery status pushed over the websocket', () => {
+    stomp.emit('/topic/devices/7/battery-status', { id: 1, name: 'Replaced' });
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Replaced');
+
+    stomp.emit('/topic/devices/7/battery-status', null);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).not.toContain('Replaced');
   });
 });

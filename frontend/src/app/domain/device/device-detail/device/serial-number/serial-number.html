@@ -4,7 +4,7 @@
   </dt>
   <dd>
     @if (!serialNumberEditModeActive()) {
-      {{ device()?.serialNumber | orElse }}
+      {{ serialNumber() | orElse }}
       <button (click)="activateSerialNumberEditMode()" class="btn btn-link ml-1!">
         <cds-icon shape="pencil"/>
         Edit

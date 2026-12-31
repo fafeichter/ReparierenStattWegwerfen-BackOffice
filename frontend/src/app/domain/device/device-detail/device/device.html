@@ -1,4 +1,4 @@
-@if (device()?.status?.id === 8) {
+@if (status()?.id === 8) {
   <clr-alert [clrAlertClosable]="false" clrAlertType="warning">
     <clr-alert-item>
       <span class="alert-text">
@@ -15,15 +15,15 @@
   <div class="card-block">
     <app-model [device]="device()"/>
     <hr>
-    <app-hardware (changed)="onDeviceChanged()" [device]="device()"/>
+    <app-hardware [deviceId]="deviceId()" [device]="device()"/>
     <hr>
-    <app-status (changed)="onDeviceChanged()" [device]="device()"/>
+    <app-status [(status)]="status" [deviceId]="deviceId()"/>
     <hr>
-    <app-grade (changed)="onDeviceChanged()" [device]="device()"/>
+    <app-grade [deviceId]="deviceId()" [device]="device()"/>
     <hr>
-    <app-serial-number (changed)="onDeviceChanged()" [device]="device()"/>
+    <app-serial-number [deviceId]="deviceId()" [device]="device()"/>
     <hr>
-    <app-battery (changed)="onDeviceChanged()" [device]="device()"/>
+    <app-battery [deviceId]="deviceId()" [device]="device()"/>
     <hr>
     <app-tags [deviceId]="deviceId()" [device]="device()"/>
   </div>

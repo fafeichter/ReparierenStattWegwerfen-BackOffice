@@ -60,6 +60,15 @@ class DeviceStatusServiceTests {
 	}
 
 	@Test
+	void returnsTheStatusOfTheDevice() {
+		when(deviceRepository.getStatusId(DeviceId.of(7))).thenReturn(3);
+		DeviceStatus status = status(3, DeviceStatusCode.IN_REPAIR);
+		when(statusRepository.getById(3)).thenReturn(status);
+
+		assertThat(service.getStatus(7)).isEqualTo(new NamedIdRef(3, "IN_REPAIR"));
+	}
+
+	@Test
 	void changesTheStatusSavesTheDeviceAndPublishesTheStatusEvent() {
 		Device device = deviceWithStatus(status(1, DeviceStatusCode.CREATED));
 		DeviceStatus inRepair = status(3, DeviceStatusCode.IN_REPAIR);

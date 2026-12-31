@@ -8,6 +8,8 @@ import {
 } from '@api/model';
 import { of } from 'rxjs';
 import { fakeResource } from '../../../../../../testing/fake-resource';
+import { FakeStompService } from '../../../../../../testing/fake-stomp-service';
+import { StompService } from '../../../../../websocket/stomp-service';
 import { Hardware } from './hardware';
 
 const DEVICE = {
@@ -31,14 +33,13 @@ describe('Hardware', () => {
   const getStoragesForModelAndAppleSilicon = vi.fn();
   let fixture: ComponentFixture<Hardware>;
   let component: Hardware;
-  let changed: number;
+  let stomp: FakeStompService;
 
   function create(device: DeviceBaseDetailsResponse) {
     fixture = TestBed.createComponent(Hardware);
+    fixture.componentRef.setInput('deviceId', 7);
     fixture.componentRef.setInput('device', device);
     component = fixture.componentInstance;
-    changed = 0;
-    component.changed.subscribe(() => changed++);
     fixture.detectChanges();
   }
 
@@ -59,8 +60,10 @@ describe('Hardware', () => {
     getStoragesForModelAndAppleSilicon
       .mockReset()
       .mockReturnValue(of([{ id: 13, name: '512 GB' }]));
+    stomp = new FakeStompService();
     TestBed.configureTestingModule({
       providers: [
+        { provide: StompService, useValue: stomp },
         {
           provide: DeviceHardwareControllerService,
           useValue: { updateHardwareConfig },
@@ -148,7 +151,7 @@ describe('Hardware', () => {
     expect(getStoragesForModelAndAppleSilicon).toHaveBeenCalledWith(2, 21);
   });
 
-  it('saves the hardware and reports the change', () => {
+  it('saves the hardware', () => {
     create(DEVICE);
     component.activateHardwareConfigEditMode();
     component.hardwareConfigForm.setValue({
@@ -166,7 +169,40 @@ describe('Hardware', () => {
       modelStorageId: 23,
       modelColorId: 24,
     });
-    expect(changed).toBe(1);
     expect(component.hardwareConfigEditModeActive()).toBe(false);
+  });
+
+  it('shows the changed hardware pushed over the websocket', () => {
+    create(DEVICE);
+
+    stomp.emit('/topic/devices/7/apple-silicon', { id: 21, name: 'M4' });
+    stomp.emit('/topic/devices/7/unified-memory', { id: 22, name: '32 GB' });
+    stomp.emit('/topic/devices/7/storage', { id: 23, name: '1 TB' });
+    stomp.emit('/topic/devices/7/color', { id: 24, name: 'Midnight' });
+    fixture.detectChanges();
+
+    for (const name of ['M4', '32 GB', '1 TB', 'Midnight']) {
+      expect(fixture.nativeElement.textContent).toContain(name);
+    }
+  });
+
+  it('clears hardware that is not set anymore', () => {
+    create(DEVICE);
+
+    stomp.emit('/topic/devices/7/color', null);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).not.toContain('Silver');
+  });
+
+  it('keeps the selection of an open form when the hardware is updated elsewhere', () => {
+    create(DEVICE);
+    component.activateHardwareConfigEditMode();
+    component.hardwareConfigForm.patchValue({ newColorId: 24 });
+
+    stomp.emit('/topic/devices/7/color', { id: 25, name: 'Gold' });
+    fixture.detectChanges();
+
+    expect(component.hardwareConfigForm.value.newColorId).toBe(24);
   });
 });

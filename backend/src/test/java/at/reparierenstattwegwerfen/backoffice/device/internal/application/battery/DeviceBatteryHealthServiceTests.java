@@ -56,6 +56,14 @@ class DeviceBatteryHealthServiceTests {
 	}
 
 	@Test
+	void returnsTheBatteryHealthOfTheDevice() {
+		when(deviceRepository.getBatteryHealth(DeviceId.of(7))).thenReturn(new BatteryHealth(90, 100));
+
+		assertThat(service.getBatteryHealth(7))
+			.isEqualTo(DeviceBatteryHealthDetails.builder().maximumCapacity(90).cycleCount(100).build());
+	}
+
+	@Test
 	void unchangedBatteryHealthChangesNothing() {
 		device(new BatteryHealth(90, 100), notReplaced());
 

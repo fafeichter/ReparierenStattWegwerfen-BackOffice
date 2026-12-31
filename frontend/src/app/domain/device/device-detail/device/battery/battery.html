@@ -4,9 +4,9 @@
   </dt>
   <dd>
     @if (!batteryEditModeActive()) {
-      {{ device()?.batteryMaximumCapacity | orElse }} %
+      {{ batteryHealth().maximumCapacity | orElse }} %
         /
-      {{ device()?.batteryCycleCount | orElse }}
+      {{ batteryHealth().cycleCount | orElse }}
       cycles
       <button (click)="activateBatteryEditMode()" class="btn btn-link">
         <cds-icon shape="pencil"/>
@@ -52,7 +52,7 @@
   <dd>
     @if (!batteryStatusEditModeActive()) {
       <clr-label>
-        {{ device()?.batteryStatus?.name | orElse }}
+        {{ batteryStatus()?.name | orElse }}
       </clr-label>
       <button (click)="activateBatteryStatusEditMode()" class="btn btn-link">
         <cds-icon shape="pencil"/>

@@ -1,10 +1,12 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { Component, DestroyRef, inject, input, linkedSignal, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DeviceBaseDetailsResponse, DeviceHardwareControllerService } from '@api/device';
 import { ClrInputModule } from '@clr/angular';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { OrElsePipe } from '../../../../../pipes/or-else-pipe';
 import { Autofocus } from '../../../../../clarity-addons/input/autofocus';
 import { DeviceSerialNumber } from '../../../device-serial-number.directive';
+import { StompService } from '../../../../../websocket/stomp-service';
 
 @Component({
   imports: [ClrInputModule, ReactiveFormsModule, OrElsePipe, Autofocus, DeviceSerialNumber],
@@ -12,10 +14,10 @@ import { DeviceSerialNumber } from '../../../device-serial-number.directive';
   styleUrl: './serial-number.css',
   templateUrl: './serial-number.html',
 })
-export class SerialNumber {
+export class SerialNumber implements OnInit {
+  readonly deviceId = input.required<number>();
   readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
-  readonly deviceId = computed(() => this.device()?.deviceId as number);
-  readonly changed = output();
+  readonly serialNumber = linkedSignal<string | undefined>(() => this.device()?.serialNumber);
   serialNumberEditModeActive = signal<boolean>(false);
   serialNumberForm = new FormGroup({
     newSerialNumber: new FormControl<string | null>(null, [
@@ -26,11 +28,22 @@ export class SerialNumber {
     ]),
   });
   private hardwareApi = inject(DeviceHardwareControllerService);
+  private readonly webSocket = inject(StompService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  ngOnInit(): void {
+    this.webSocket
+      .stream<string | null>(`/topic/devices/${this.deviceId()}/serial-number`)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((serialNumber) => {
+        this.serialNumber.set(serialNumber ?? undefined);
+      });
+  }
 
   activateSerialNumberEditMode() {
     this.serialNumberEditModeActive.set(true);
     this.serialNumberForm.patchValue({
-      newSerialNumber: this.device()?.serialNumber,
+      newSerialNumber: this.serialNumber(),
     });
   }
 
@@ -40,7 +53,6 @@ export class SerialNumber {
       .updateSerialNumber(this.deviceId(), { serialNumber: newSerialNumber })
       .subscribe(() => {
         this.serialNumberEditModeActive.set(false);
-        this.changed.emit();
       });
   }
 }

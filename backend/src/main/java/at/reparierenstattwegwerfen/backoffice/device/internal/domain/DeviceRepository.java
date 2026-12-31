@@ -1,5 +1,8 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain;
 
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.BatteryHealth;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.SerialNumber;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
@@ -15,6 +18,18 @@ import java.util.List;
 public interface DeviceRepository {
 
 	Device getById(DeviceId deviceId);
+
+	HardwareConfig getHardwareConfig(DeviceId deviceId);
+
+	SerialNumber getSerialNumber(DeviceId deviceId);
+
+	BatteryHealth getBatteryHealth(DeviceId deviceId);
+
+	Integer getBatteryStatusId(DeviceId deviceId);
+
+	Integer getGradeId(DeviceId deviceId);
+
+	Integer getStatusId(DeviceId deviceId);
 
 	Device save(Device device);
 

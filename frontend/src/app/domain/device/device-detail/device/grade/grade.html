@@ -5,7 +5,7 @@
   <dd>
     @if (!gradeEditModeActive()) {
       <clr-label>
-        {{ device()?.grade?.name | orElse }}
+        {{ grade()?.name | orElse }}
       </clr-label>
       <button (click)="activateGradeEditMode()" class="btn btn-link">
         <cds-icon shape="pencil"/>

@@ -5,7 +5,7 @@
   <dd>
     @if (!statusEditModeActive()) {
       <clr-label>
-        {{ device()?.status?.name }}
+        {{ status()?.name }}
       </clr-label>
       <button (click)="activateStatusEditMode()" class="btn btn-link">
         <cds-icon shape="pencil"/>

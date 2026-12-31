@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * @author Fabian Feichter
- * @since 14.12.2026
+ * @since 31.12.2026
  */
 @Component
 @RequiredArgsConstructor

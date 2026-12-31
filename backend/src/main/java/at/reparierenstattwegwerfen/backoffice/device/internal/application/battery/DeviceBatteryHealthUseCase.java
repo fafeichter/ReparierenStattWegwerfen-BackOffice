@@ -9,5 +9,7 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
  */
 public interface DeviceBatteryHealthUseCase {
 
+	DeviceBatteryHealthDetails getBatteryHealth(Integer deviceId);
+
 	void updateBatteryHealth(Integer deviceId, UpdateBatteryHealthCommand command, Actor actor);
 }

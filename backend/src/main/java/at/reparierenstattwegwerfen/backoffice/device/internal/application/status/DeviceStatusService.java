@@ -35,6 +35,12 @@ public class DeviceStatusService implements DeviceStatusUseCase {
 			.toList();
 	}
 
+	@Transactional(readOnly = true)
+	@Override
+	public NamedIdRef getStatus(Integer deviceId) {
+		return NamedIdRef.from(deviceStatusRepository.getById(deviceRepository.getStatusId(DeviceId.of(deviceId))));
+	}
+
 	@Transactional
 	@Override
 	public void updateStatusOfDevice(Integer deviceId, Integer newStatusId, Actor actor) {

@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * @author Fabian Feichter
@@ -33,6 +34,15 @@ public class DeviceBatteryStatusService implements DeviceBatteryStatusUseCase {
 			.stream()
 			.map(NamedIdRef::from)
 			.toList();
+	}
+
+	@Transactional(readOnly = true)
+	@Override
+	public NamedIdRef getBatteryStatus(Integer deviceId) {
+		return Optional.ofNullable(deviceRepository.getBatteryStatusId(DeviceId.of(deviceId)))
+			.map(deviceBatteryStatusRepository::getById)
+			.map(NamedIdRef::from)
+			.orElse(null);
 	}
 
 	@Transactional

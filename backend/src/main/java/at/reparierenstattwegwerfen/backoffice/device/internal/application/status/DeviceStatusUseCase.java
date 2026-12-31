@@ -13,5 +13,7 @@ public interface DeviceStatusUseCase {
 
 	List<NamedIdRef> getAllNonSystemStatus();
 
+	NamedIdRef getStatus(Integer deviceId);
+
 	void updateStatusOfDevice(Integer deviceId, Integer newStatusId, Actor actor);
 }

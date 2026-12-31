@@ -1,4 +1,14 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+  linkedSignal,
+  OnInit,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ClrCommonFormsModule, ClrIcon, ClrSelectModule } from '@clr/angular';
 import {
   DeviceBaseDetailsResponse,
@@ -14,6 +24,7 @@ import {
   ModelStorageControllerService,
   ModelUnifiedMemoryControllerService,
 } from '@api/model';
+import { StompService } from '../../../../../websocket/stomp-service';
 
 @Component({
   imports: [ClrIcon, ClrCommonFormsModule, ClrSelectModule, OrElsePipe, ReactiveFormsModule],
@@ -21,10 +32,17 @@ import {
   styleUrl: './hardware.css',
   templateUrl: './hardware.html',
 })
-export class Hardware {
+export class Hardware implements OnInit {
+  readonly deviceId = input.required<number>();
   readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
-  readonly deviceId = computed(() => this.device()?.deviceId as number);
-  readonly changed = output();
+  readonly appleSilicon = linkedSignal<NamedIdResponse | undefined>(
+    () => this.device()?.appleSilicon,
+  );
+  readonly unifiedMemory = linkedSignal<NamedIdResponse | undefined>(
+    () => this.device()?.unifiedMemory,
+  );
+  readonly storage = linkedSignal<NamedIdResponse | undefined>(() => this.device()?.storage);
+  readonly color = linkedSignal<NamedIdResponse | undefined>(() => this.device()?.color);
   modelMemories = signal<NamedIdResponse[]>([]);
   modelStorages = signal<NamedIdResponse[]>([]);
   hardwareConfigEditModeActive = signal<boolean>(false);
@@ -61,24 +79,57 @@ export class Hardware {
     this.modelColorsResource.hasValue() ? this.modelColorsResource.value() : [],
   );
 
+  private readonly webSocket = inject(StompService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  ngOnInit(): void {
+    this.webSocket
+      .stream<NamedIdResponse | null>(`/topic/devices/${this.deviceId()}/apple-silicon`)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((appleSilicon) => {
+        this.appleSilicon.set(appleSilicon ?? undefined);
+      });
+
+    this.webSocket
+      .stream<NamedIdResponse | null>(`/topic/devices/${this.deviceId()}/unified-memory`)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((unifiedMemory) => {
+        this.unifiedMemory.set(unifiedMemory ?? undefined);
+      });
+
+    this.webSocket
+      .stream<NamedIdResponse | null>(`/topic/devices/${this.deviceId()}/storage`)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((storage) => {
+        this.storage.set(storage ?? undefined);
+      });
+
+    this.webSocket
+      .stream<NamedIdResponse | null>(`/topic/devices/${this.deviceId()}/color`)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((color) => {
+        this.color.set(color ?? undefined);
+      });
+  }
+
   activateHardwareConfigEditMode() {
     this.hardwareConfigEditModeActive.set(true);
     this.modelMemories.set(
-      [this.device()?.unifiedMemory].filter((memory): memory is NamedIdResponse => !!memory),
+      [this.unifiedMemory()].filter((memory): memory is NamedIdResponse => !!memory),
     );
     this.modelStorages.set(
-      [this.device()?.storage].filter((storage): storage is NamedIdResponse => !!storage),
+      [this.storage()].filter((storage): storage is NamedIdResponse => !!storage),
     );
 
     this.hardwareConfigForm.patchValue({
-      newAppleSiliconId: this.device()!.appleSilicon?.id,
-      newMemoryId: this.device()!.unifiedMemory?.id,
-      newStorageId: this.device()!.storage?.id,
-      newColorId: this.device()!.color?.id,
+      newAppleSiliconId: this.appleSilicon()?.id,
+      newMemoryId: this.unifiedMemory()?.id,
+      newStorageId: this.storage()?.id,
+      newColorId: this.color()?.id,
     });
 
-    if (this.device()!.appleSilicon) {
-      this.loadMemoryOptionsForAppleSilicon(this.device()!.appleSilicon?.id as number);
+    if (this.appleSilicon()) {
+      this.loadMemoryOptionsForAppleSilicon(this.appleSilicon()?.id as number);
       this.loadStorageOptions();
     }
   }
@@ -107,7 +158,6 @@ export class Hardware {
       modelColorId: this.hardwareConfigForm.controls.newColorId.value!,
     };
     this.hardwareApi.updateHardwareConfig(this.deviceId(), updateHardwareConfig).subscribe(() => {
-      this.changed.emit();
       this.hardwareConfigEditModeActive.set(false);
     });
   }

@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DeviceBaseDetailsResponse, DeviceHardwareControllerService } from '@api/device';
 import { of } from 'rxjs';
+import { FakeStompService } from '../../../../../../testing/fake-stomp-service';
+import { StompService } from '../../../../../websocket/stomp-service';
 import { SerialNumber } from './serial-number';
 
 const DEVICE = {
@@ -24,19 +26,22 @@ describe('SerialNumber', () => {
   const updateSerialNumber = vi.fn();
   let fixture: ComponentFixture<SerialNumber>;
   let component: SerialNumber;
-  let changed: number;
+  let stomp: FakeStompService;
 
   beforeEach(() => {
     updateSerialNumber.mockReset().mockReturnValue(of(undefined));
+    stomp = new FakeStompService();
     TestBed.configureTestingModule({
-      providers: [{ provide: DeviceHardwareControllerService, useValue: { updateSerialNumber } }],
+      providers: [
+        { provide: StompService, useValue: stomp },
+        { provide: DeviceHardwareControllerService, useValue: { updateSerialNumber } },
+      ],
     });
 
     fixture = TestBed.createComponent(SerialNumber);
+    fixture.componentRef.setInput('deviceId', 7);
     fixture.componentRef.setInput('device', DEVICE);
     component = fixture.componentInstance;
-    changed = 0;
-    component.changed.subscribe(() => changed++);
     fixture.detectChanges();
   });
 
@@ -58,7 +63,7 @@ describe('SerialNumber', () => {
     expect(serialNumber.valid).toBe(true);
   });
 
-  it('saves the trimmed serial number and reports the change', () => {
+  it('saves the trimmed serial number', () => {
     component.activateSerialNumberEditMode();
     component.serialNumberForm.setValue({ newSerialNumber: ' C02ABCDE9999 ' });
 
@@ -66,6 +71,20 @@ describe('SerialNumber', () => {
 
     expect(updateSerialNumber).toHaveBeenCalledWith(7, { serialNumber: 'C02ABCDE9999' });
     expect(component.serialNumberEditModeActive()).toBe(false);
-    expect(changed).toBe(1);
+    expect(component.serialNumber()).toBe('C02ABCDE1234');
+  });
+
+  it('shows the serial number pushed over the websocket', () => {
+    stomp.emit('/topic/devices/7/serial-number', 'C02ABCDE9999');
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('C02ABCDE9999');
+  });
+
+  it('clears a removed serial number', () => {
+    stomp.emit('/topic/devices/7/serial-number', null);
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).not.toContain('C02ABCDE1234');
   });
 });

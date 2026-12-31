@@ -1,5 +1,5 @@
-import { Component, computed, inject, input } from '@angular/core';
-import { DeviceControllerService } from '@api/device';
+import { Component, computed, inject, input, linkedSignal } from '@angular/core';
+import { DeviceControllerService, NamedIdResponse } from '@api/device';
 import {
   ClrAlertModule,
   ClrCardModule,
@@ -54,7 +54,5 @@ export class Device {
     this.deviceResource.hasValue() ? this.deviceResource.value() : undefined,
   );
 
-  onDeviceChanged() {
-    this.deviceResource.reload();
-  }
+  readonly status = linkedSignal<NamedIdResponse | undefined>(() => this.device()?.status);
 }

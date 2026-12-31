@@ -13,5 +13,7 @@ public interface DeviceBatteryStatusUseCase {
 
 	List<NamedIdRef> getAllStatus();
 
+	NamedIdRef getBatteryStatus(Integer deviceId);
+
 	void updateBatteryStatus(Integer deviceId, Integer newBatteryStatusId, Actor actor);
 }

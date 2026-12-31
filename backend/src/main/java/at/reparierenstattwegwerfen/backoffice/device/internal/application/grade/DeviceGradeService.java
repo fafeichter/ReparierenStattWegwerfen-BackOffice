@@ -6,12 +6,14 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.Devic
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.DeviceGradeRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * @author Fabian Feichter
@@ -35,6 +37,15 @@ public class DeviceGradeService implements DeviceGradeUseCase {
 				.name(deviceGrade.getName())
 				.build())
 			.toList();
+	}
+
+	@Transactional(readOnly = true)
+	@Override
+	public NamedIdRef getGrade(Integer deviceId) {
+		return Optional.ofNullable(deviceRepository.getGradeId(DeviceId.of(deviceId)))
+			.map(deviceGradeRepository::getById)
+			.map(NamedIdRef::from)
+			.orElse(null);
 	}
 
 	@Transactional

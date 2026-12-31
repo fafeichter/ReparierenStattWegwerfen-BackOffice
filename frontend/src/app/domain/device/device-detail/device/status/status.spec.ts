@@ -1,37 +1,24 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { DeviceBaseDetailsResponse, DeviceStatusControllerService } from '@api/device';
+import { DeviceStatusControllerService } from '@api/device';
 import { of } from 'rxjs';
+import { FakeStompService } from '../../../../../../testing/fake-stomp-service';
+import { StompService } from '../../../../../websocket/stomp-service';
 import { Status } from './status';
-
-const DEVICE = {
-  deviceId: 7,
-  status: { id: 3, name: 'In repair' },
-  model: { id: 2, name: 'MacBook Pro' },
-  modelNumber: 'A2918',
-  grade: { id: 1, name: 'A' },
-  technicalSpecsUrl: 'https://support.apple.com',
-  appleSilicon: { id: 11, name: 'M3' },
-  unifiedMemory: { id: 12, name: '16 GB' },
-  storage: { id: 13, name: '512 GB' },
-  color: { id: 14, name: 'Silver' },
-  serialNumber: 'C02ABCDE1234',
-  batteryMaximumCapacity: 88,
-  batteryCycleCount: 150,
-  batteryStatus: { id: 2, name: 'Not replaced' },
-} as DeviceBaseDetailsResponse;
 
 describe('Status', () => {
   const getAllNonSystemStatus = vi.fn();
   const updateStatus = vi.fn();
   let fixture: ComponentFixture<Status>;
   let component: Status;
-  let changed: number;
+  let stomp: FakeStompService;
 
   beforeEach(() => {
     getAllNonSystemStatus.mockReset().mockReturnValue(of([{ id: 3, name: 'In repair' }]));
     updateStatus.mockReset().mockReturnValue(of(undefined));
+    stomp = new FakeStompService();
     TestBed.configureTestingModule({
       providers: [
+        { provide: StompService, useValue: stomp },
         {
           provide: DeviceStatusControllerService,
           useValue: { getAllNonSystemStatus, updateStatus },
@@ -40,11 +27,21 @@ describe('Status', () => {
     });
 
     fixture = TestBed.createComponent(Status);
-    fixture.componentRef.setInput('device', DEVICE);
+    fixture.componentRef.setInput('deviceId', 7);
+    fixture.componentRef.setInput('status', { id: 3, name: 'In repair' });
     component = fixture.componentInstance;
-    changed = 0;
-    component.changed.subscribe(() => changed++);
     fixture.detectChanges();
+  });
+
+  it('shows the status pushed over the websocket and passes it to the parent', () => {
+    const passed: unknown[] = [];
+    component.status.subscribe((status) => passed.push(status));
+
+    stomp.emit('/topic/devices/7/status', { id: 8, name: 'Archived' });
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('Archived');
+    expect(passed).toEqual([{ id: 8, name: 'Archived' }]);
   });
 
   it('loads the selectable states when editing starts', () => {
@@ -61,7 +58,7 @@ describe('Status', () => {
     expect(component.statusForm.valid).toBe(false);
   });
 
-  it('saves the selected status and reports the change', () => {
+  it('saves the selected status', () => {
     component.activateStatusEditMode();
     component.statusForm.setValue({ newStatusId: '4' as unknown as number });
 
@@ -69,7 +66,6 @@ describe('Status', () => {
 
     expect(updateStatus).toHaveBeenCalledWith(7, { statusId: 4 });
     expect(component.statusEditModeActive()).toBe(false);
-    expect(changed).toBe(1);
   });
 
   it('switches to the selling mode for the status sold', () => {

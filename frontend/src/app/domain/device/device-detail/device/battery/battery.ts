@@ -1,15 +1,18 @@
-import { Component, computed, inject, input, output, signal } from '@angular/core';
+import { Component, DestroyRef, inject, input, linkedSignal, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import {
   BatteryHealthRequest,
   DeviceBaseDetailsResponse,
   DeviceBatteryHealthControllerService,
+  DeviceBatteryHealthResponse,
   DeviceBatteryStatusControllerService,
   NamedIdResponse,
 } from '@api/device';
 import { OrElsePipe } from '../../../../../pipes/or-else-pipe';
 import { ClrIcon, ClrInputModule, ClrLabel } from '@clr/angular';
 import { Autofocus } from '../../../../../clarity-addons/input/autofocus';
+import { StompService } from '../../../../../websocket/stomp-service';
 
 @Component({
   imports: [OrElsePipe, ClrIcon, ReactiveFormsModule, ClrInputModule, Autofocus, ClrLabel],
@@ -17,10 +20,16 @@ import { Autofocus } from '../../../../../clarity-addons/input/autofocus';
   styleUrl: './battery.css',
   templateUrl: './battery.html',
 })
-export class Battery {
+export class Battery implements OnInit {
+  readonly deviceId = input.required<number>();
   readonly device = input.required<DeviceBaseDetailsResponse | undefined>();
-  readonly deviceId = computed(() => this.device()?.deviceId as number);
-  readonly changed = output();
+  readonly batteryHealth = linkedSignal<DeviceBatteryHealthResponse>(() => ({
+    maximumCapacity: this.device()?.batteryMaximumCapacity,
+    cycleCount: this.device()?.batteryCycleCount,
+  }));
+  readonly batteryStatus = linkedSignal<NamedIdResponse | undefined>(
+    () => this.device()?.batteryStatus,
+  );
   deviceBatteryStatus = signal<NamedIdResponse[]>([]);
   batteryEditModeActive = signal<boolean>(false);
   batteryStatusEditModeActive = signal<boolean>(false);
@@ -36,12 +45,30 @@ export class Battery {
   });
   private batteryStatusApi = inject(DeviceBatteryStatusControllerService);
   private batteryHealthApi = inject(DeviceBatteryHealthControllerService);
+  private readonly webSocket = inject(StompService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  ngOnInit(): void {
+    this.webSocket
+      .stream<DeviceBatteryHealthResponse>(`/topic/devices/${this.deviceId()}/battery-health`)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((batteryHealth) => {
+        this.batteryHealth.set(batteryHealth);
+      });
+
+    this.webSocket
+      .stream<NamedIdResponse | null>(`/topic/devices/${this.deviceId()}/battery-status`)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((batteryStatus) => {
+        this.batteryStatus.set(batteryStatus ?? undefined);
+      });
+  }
 
   activateBatteryEditMode() {
     this.batteryEditModeActive.set(true);
     this.batteryForm.patchValue({
-      newCycleCount: this.device()?.batteryCycleCount,
-      newMaximumCapacity: this.device()?.batteryMaximumCapacity,
+      newCycleCount: this.batteryHealth().cycleCount,
+      newMaximumCapacity: this.batteryHealth().maximumCapacity,
     });
   }
 
@@ -53,14 +80,13 @@ export class Battery {
 
     this.batteryHealthApi.updateBattery(this.deviceId(), newBatteryHealth).subscribe(() => {
       this.batteryEditModeActive.set(false);
-      this.changed.emit();
     });
   }
 
   activateBatteryStatusEditMode() {
     this.batteryStatusEditModeActive.set(true);
     this.batteryStatusForm.patchValue({
-      newBatteryStatusId: this.device()?.batteryStatus?.id || null,
+      newBatteryStatusId: this.batteryStatus()?.id || null,
     });
 
     this.batteryStatusApi.getAllBatteryStatus().subscribe((data) => {
@@ -76,7 +102,6 @@ export class Battery {
       })
       .subscribe(() => {
         this.batteryStatusEditModeActive.set(false);
-        this.changed.emit();
       });
   }
 }

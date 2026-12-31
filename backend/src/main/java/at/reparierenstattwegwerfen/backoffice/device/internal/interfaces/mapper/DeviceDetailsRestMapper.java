@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper;
 
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.battery.DeviceBatteryHealthDetails;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.businesspartner.DeviceBusinessPartnersDetails;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.buying.DeviceBuyingDetails;
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.defects.DeviceDefectsDetails;
@@ -17,6 +18,8 @@ import org.mapstruct.Mapper;
 public interface DeviceDetailsRestMapper {
 
 	DeviceBaseDetailsResponse toResponse(DeviceBaseDetails details);
+
+	DeviceBatteryHealthResponse toResponse(DeviceBatteryHealthDetails details);
 
 	DeviceBuyingDetailsResponse toResponse(DeviceBuyingDetails details);
 

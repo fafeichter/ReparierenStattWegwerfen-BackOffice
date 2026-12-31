@@ -2,6 +2,12 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.pe
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.BatteryHealth;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.SerialNumber;
+import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceBatteryStatusEntity;
+import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceEntity;
+import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceGradeEntity;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.mapper.DevicePersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.repository.SpringDataDeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
@@ -15,6 +21,7 @@ import org.springframework.stereotype.Repository;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.SOLD;
 
@@ -31,8 +38,41 @@ public class DeviceRepositoryAdapter implements DeviceRepository {
 
 	@Override
 	public Device getById(DeviceId deviceId) {
-		return mapper.toDomain(jpaRepository.findById(deviceId.value())
-			.orElseThrow(() -> new EntityNotFoundException("Device " + deviceId + " not found")));
+		return mapper.toDomain(getEntity(deviceId));
+	}
+
+	@Override
+	public HardwareConfig getHardwareConfig(DeviceId deviceId) {
+		return mapper.toHardwareConfig(getEntity(deviceId));
+	}
+
+	@Override
+	public SerialNumber getSerialNumber(DeviceId deviceId) {
+		return SerialNumber.ofNullable(getEntity(deviceId).getSerialNumber());
+	}
+
+	@Override
+	public BatteryHealth getBatteryHealth(DeviceId deviceId) {
+		return mapper.toBatteryHealth(getEntity(deviceId));
+	}
+
+	@Override
+	public Integer getBatteryStatusId(DeviceId deviceId) {
+		return Optional.ofNullable(getEntity(deviceId).getBatteryStatus())
+			.map(DeviceBatteryStatusEntity::getId)
+			.orElse(null);
+	}
+
+	@Override
+	public Integer getGradeId(DeviceId deviceId) {
+		return Optional.ofNullable(getEntity(deviceId).getGrade())
+			.map(DeviceGradeEntity::getId)
+			.orElse(null);
+	}
+
+	@Override
+	public Integer getStatusId(DeviceId deviceId) {
+		return getEntity(deviceId).getStatus().getId();
 	}
 
 	@Override
@@ -105,5 +145,10 @@ public class DeviceRepositoryAdapter implements DeviceRepository {
 	@Override
 	public List<DeviceId> findIdsByUrl(String deviceUrl) {
 		return jpaRepository.findDeviceIdsByUrl(deviceUrl).stream().map(DeviceId::of).toList();
+	}
+
+	private DeviceEntity getEntity(DeviceId deviceId) {
+		return jpaRepository.findById(deviceId.value())
+			.orElseThrow(() -> new EntityNotFoundException("Device " + deviceId + " not found"));
 	}
 }

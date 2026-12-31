@@ -7,6 +7,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.Devic
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.DeviceGradeRepository;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -57,6 +58,22 @@ class DeviceGradeServiceTests {
 		assertThat(service.getAllGrades()).containsExactly(
 			DeviceGradeSummary.builder().id(1).name(gradeA.getName()).build(),
 			DeviceGradeSummary.builder().id(2).name(gradeB.getName()).build());
+	}
+
+	@Test
+	void returnsTheGradeOfTheDevice() {
+		when(deviceRepository.getGradeId(DeviceId.of(7))).thenReturn(1);
+		DeviceGrade grade = grade(1, "A");
+		when(gradeRepository.getById(1)).thenReturn(grade);
+
+		assertThat(service.getGrade(7)).isEqualTo(new NamedIdRef(1, "A - Grade A"));
+	}
+
+	@Test
+	void returnsNoGradeWhenNoneIsSet() {
+		when(deviceRepository.getGradeId(DeviceId.of(7))).thenReturn(null);
+
+		assertThat(service.getGrade(7)).isNull();
 	}
 
 	@Test

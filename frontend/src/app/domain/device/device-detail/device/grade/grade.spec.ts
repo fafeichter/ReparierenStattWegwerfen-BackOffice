@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DeviceBaseDetailsResponse, DeviceGradeControllerService } from '@api/device';
 import { of } from 'rxjs';
+import { FakeStompService } from '../../../../../../testing/fake-stomp-service';
+import { StompService } from '../../../../../websocket/stomp-service';
 import { Grade } from './grade';
 
 const DEVICE = {
@@ -25,22 +27,23 @@ describe('Grade', () => {
   const updateGrade = vi.fn();
   let fixture: ComponentFixture<Grade>;
   let component: Grade;
-  let changed: number;
+  let stomp: FakeStompService;
 
   beforeEach(() => {
     getAllGrades.mockReset().mockReturnValue(of([{ id: 1, tier: 'A' }]));
     updateGrade.mockReset().mockReturnValue(of(undefined));
+    stomp = new FakeStompService();
     TestBed.configureTestingModule({
       providers: [
+        { provide: StompService, useValue: stomp },
         { provide: DeviceGradeControllerService, useValue: { getAllGrades, updateGrade } },
       ],
     });
 
     fixture = TestBed.createComponent(Grade);
+    fixture.componentRef.setInput('deviceId', 7);
     fixture.componentRef.setInput('device', DEVICE);
     component = fixture.componentInstance;
-    changed = 0;
-    component.changed.subscribe(() => changed++);
     fixture.detectChanges();
   });
 
@@ -58,7 +61,7 @@ describe('Grade', () => {
     expect(component.gradeForm.valid).toBe(false);
   });
 
-  it('saves the selected grade and reports the change', () => {
+  it('saves the selected grade', () => {
     component.activateGradeEditMode();
     component.gradeForm.setValue({ newGradeId: '2' as unknown as number });
 
@@ -66,6 +69,13 @@ describe('Grade', () => {
 
     expect(updateGrade).toHaveBeenCalledWith(7, { gradeId: 2 });
     expect(component.gradeEditModeActive()).toBe(false);
-    expect(changed).toBe(1);
+    expect(component.grade()).toEqual({ id: 1, name: 'A' });
+  });
+
+  it('shows the grade pushed over the websocket', () => {
+    stomp.emit('/topic/devices/7/grade', { id: 2, name: 'B - Good' });
+    fixture.detectChanges();
+
+    expect(fixture.nativeElement.textContent).toContain('B - Good');
   });
 });

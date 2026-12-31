@@ -61,6 +61,22 @@ class DeviceBatteryStatusServiceTests {
 	}
 
 	@Test
+	void returnsTheBatteryStatusOfTheDevice() {
+		when(deviceRepository.getBatteryStatusId(DeviceId.of(7))).thenReturn(1);
+		DeviceBatteryStatus batteryStatus = batteryStatus(1, DeviceBatteryStatusCode.NOT_REPLACED);
+		when(batteryStatusRepository.getById(1)).thenReturn(batteryStatus);
+
+		assertThat(service.getBatteryStatus(7)).isEqualTo(new NamedIdRef(1, "NOT_REPLACED"));
+	}
+
+	@Test
+	void returnsNoBatteryStatusWhenNoneIsSet() {
+		when(deviceRepository.getBatteryStatusId(DeviceId.of(7))).thenReturn(null);
+
+		assertThat(service.getBatteryStatus(7)).isNull();
+	}
+
+	@Test
 	void changesTheBatteryStatusSavesTheDeviceAndPublishesTheEvent() {
 		Device device = deviceWithBatteryStatus(batteryStatus(1, DeviceBatteryStatusCode.NOT_REPLACED));
 		DeviceBatteryStatus defective = batteryStatus(2, DeviceBatteryStatusCode.REPLACED_DEFECTIVE);

@@ -31,4 +31,5 @@ spring:
         default_batch_fetch_size: 50
 
 springdoc:
+  remove-broken-reference-definitions: false
   default-produces-media-type: application/json

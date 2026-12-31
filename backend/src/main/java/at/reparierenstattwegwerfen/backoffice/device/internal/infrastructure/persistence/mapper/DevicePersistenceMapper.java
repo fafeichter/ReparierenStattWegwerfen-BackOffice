@@ -37,8 +37,7 @@ public interface DevicePersistenceMapper {
 			.id(entity.getId())
 			.modelId(ModelId.ofNullable(entity.getModelId()))
 			.buyingDate(entity.getBuyingDate())
-			.hardwareConfig(new HardwareConfig(entity.getModelAppleSiliconId(),
-				entity.getModelAppleSiliconUnifiedMemoryId(), entity.getModelStorageId(), entity.getModelColorId()))
+			.hardwareConfig(toHardwareConfig(entity))
 			.url(AdUrl.ofNullable(entity.getUrl()))
 			.serialNumber(SerialNumber.ofNullable(entity.getSerialNumber()))
 			.status(toDomain(entity.getStatus()))
@@ -53,13 +52,22 @@ public interface DevicePersistenceMapper {
 			.sellingDetails(new SellingDetails(entity.getSellingDate(), toMoney(entity.getSellingPrice())))
 			.sellingAccessories(new SellingAccessories(entity.getSellingAccessoryCharger(),
 				entity.getSellingAccessoryChargingCable(), entity.getSellingAccessoryOriginalPackaging()))
-			.batteryHealth(new BatteryHealth(entity.getBatteryMaximumCapacity(), entity.getBatteryCycleCount()))
+			.batteryHealth(toBatteryHealth(entity))
 			.batteryStatus(toDomain(entity.getBatteryStatus()))
 			.invoiceNumber(entity.getInvoiceNumber())
 			.build();
 		device.restoreVersion(entity.getVersion());
 
 		return device;
+	}
+
+	default HardwareConfig toHardwareConfig(DeviceEntity entity) {
+		return new HardwareConfig(entity.getModelAppleSiliconId(), entity.getModelAppleSiliconUnifiedMemoryId(),
+			entity.getModelStorageId(), entity.getModelColorId());
+	}
+
+	default BatteryHealth toBatteryHealth(DeviceEntity entity) {
+		return new BatteryHealth(entity.getBatteryMaximumCapacity(), entity.getBatteryCycleCount());
 	}
 
 	@Mapping(target = "reportedDefectConfirmed", source = "defectConfirmation")
