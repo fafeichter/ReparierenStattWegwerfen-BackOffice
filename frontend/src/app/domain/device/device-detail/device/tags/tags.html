@@ -4,7 +4,7 @@
   </dt>
   <dd class="tags">
     <div>
-      @for (tag of device()?.tags; track tag.id) {
+      @for (tag of deviceTags(); track tag.id) {
         <clr-label>
           {{ tag.name }}
           <cds-icon (click)="removeTag(tag.id)" class="cursor-pointer" shape="times"/>
@@ -12,7 +12,7 @@
       }
     </div>
     @if (!tagEditModeActive()) {
-      @if (!device()?.tags?.length) {
+      @if (!deviceTags().length) {
         -
       }
       <button (click)="activateTagEditMode()" class="btn btn-link ml-1!">

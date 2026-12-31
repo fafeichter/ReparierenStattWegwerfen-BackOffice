@@ -15,5 +15,7 @@ public interface DeviceTagsUseCase {
 
 	void removeTagFromDevice(Integer deviceId, Integer oldDeviceTagId, Actor actor);
 
+	NamedIdRef getTag(Integer deviceTagId);
+
 	List<NamedIdRef> getRemainingTagsForDevice(Integer deviceId);
 }

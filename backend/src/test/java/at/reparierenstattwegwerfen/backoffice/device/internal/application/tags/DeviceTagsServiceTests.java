@@ -67,6 +67,13 @@ class DeviceTagsServiceTests {
 	}
 
 	@Test
+	void returnsASingleTag() {
+		when(tagRepository.getById(3)).thenReturn(tag(3, "Fragile"));
+
+		assertThat(service.getTag(3)).isEqualTo(new NamedIdRef(3, "Fragile"));
+	}
+
+	@Test
 	void listsTheTagsThatFitTheModelSeriesAndAreNotYetAssigned() {
 		when(deviceRepository.getById(DeviceId.of(7)))
 			.thenReturn(Device.reconstitute().id(7).modelId(ModelId.of(2)).build());

@@ -2,6 +2,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { DeviceBaseDetailsResponse, DeviceTagsControllerService } from '@api/device';
 import { of } from 'rxjs';
 import { fakeResource } from '../../../../../../testing/fake-resource';
+import { FakeStompService } from '../../../../../../testing/fake-stomp-service';
+import { StompService } from '../../../../../websocket/stomp-service';
 import { Tags } from './tags';
 
 const DEVICE = {
@@ -19,6 +21,7 @@ const DEVICE = {
   batteryMaximumCapacity: 88,
   batteryCycleCount: 150,
   batteryStatus: { id: 2, name: 'Not replaced' },
+  tags: [{ id: 1, name: 'Activation Lock' }],
 } as DeviceBaseDetailsResponse;
 
 describe('Tags', () => {
@@ -27,7 +30,11 @@ describe('Tags', () => {
   const removeTag = vi.fn();
   let fixture: ComponentFixture<Tags>;
   let component: Tags;
-  let changed: number;
+  let stomp: FakeStompService;
+
+  function tagIds(): number[] {
+    return component.deviceTags().map((tag) => tag.id);
+  }
 
   beforeEach(() => {
     getRemainingTagsResource
@@ -35,8 +42,10 @@ describe('Tags', () => {
       .mockImplementation(() => fakeResource([{ id: 5, name: 'Fragile' }]));
     addTag.mockReset().mockReturnValue(of(undefined));
     removeTag.mockReset().mockReturnValue(of(undefined));
+    stomp = new FakeStompService();
     TestBed.configureTestingModule({
       providers: [
+        { provide: StompService, useValue: stomp },
         {
           provide: DeviceTagsControllerService,
           useValue: { getRemainingTagsResource, addTag, removeTag },
@@ -45,10 +54,9 @@ describe('Tags', () => {
     });
 
     fixture = TestBed.createComponent(Tags);
+    fixture.componentRef.setInput('deviceId', 7);
     fixture.componentRef.setInput('device', DEVICE);
     component = fixture.componentInstance;
-    changed = 0;
-    component.changed.subscribe(() => changed++);
     fixture.detectChanges();
   });
 
@@ -73,7 +81,38 @@ describe('Tags', () => {
     expect(component.tagForm.valid).toBe(false);
   });
 
-  it('adds the selected tag and reports the change', () => {
+  it('shows the tags of the device', () => {
+    expect(tagIds()).toEqual([1]);
+    expect(fixture.nativeElement.textContent).toContain('Activation Lock');
+  });
+
+  it('has no tags before the device is loaded', () => {
+    fixture.componentRef.setInput('device', undefined);
+
+    expect(tagIds()).toEqual([]);
+  });
+
+  it('adds a tag pushed over the websocket', () => {
+    stomp.emit('/topic/devices/7/tags', { id: 5, name: 'Fragile' });
+    fixture.detectChanges();
+
+    expect(tagIds()).toEqual([1, 5]);
+    expect(fixture.nativeElement.textContent).toContain('Fragile');
+  });
+
+  it('does not duplicate a tag that is already shown', () => {
+    stomp.emit('/topic/devices/7/tags', { id: 1, name: 'Activation Lock' });
+
+    expect(tagIds()).toEqual([1]);
+  });
+
+  it('removes a tag announced over the websocket', () => {
+    stomp.emit('/topic/devices/7/tags!', 1);
+
+    expect(tagIds()).toEqual([]);
+  });
+
+  it('adds the selected tag and leaves the list to the websocket', () => {
     component.activateTagEditMode();
     component.tagForm.setValue({ newTagId: 5 });
 
@@ -81,19 +120,19 @@ describe('Tags', () => {
 
     expect(addTag).toHaveBeenCalledWith(7, { tagId: 5 });
     expect(component.tagEditModeActive()).toBe(false);
-    expect(changed).toBe(1);
+    expect(tagIds()).toEqual([1]);
   });
 
-  it('removes a tag after confirmation', () => {
+  it('removes a tag after confirmation and leaves the list to the websocket', () => {
     vi.stubGlobal(
       'confirm',
       vi.fn(() => true),
     );
 
-    component.removeTag(5);
+    component.removeTag(1);
 
-    expect(removeTag).toHaveBeenCalledWith(7, 5);
-    expect(changed).toBe(1);
+    expect(removeTag).toHaveBeenCalledWith(7, 1);
+    expect(tagIds()).toEqual([1]);
   });
 
   it('keeps the tag when the removal is not confirmed', () => {
@@ -102,9 +141,9 @@ describe('Tags', () => {
       vi.fn(() => false),
     );
 
-    component.removeTag(5);
+    component.removeTag(1);
 
     expect(removeTag).not.toHaveBeenCalled();
-    expect(changed).toBe(0);
+    expect(tagIds()).toEqual([1]);
   });
 });

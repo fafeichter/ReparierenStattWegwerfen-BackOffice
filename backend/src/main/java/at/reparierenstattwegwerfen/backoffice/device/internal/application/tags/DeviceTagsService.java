@@ -55,6 +55,12 @@ public class DeviceTagsService implements DeviceTagsUseCase {
 
 	@Transactional(readOnly = true)
 	@Override
+	public NamedIdRef getTag(Integer deviceTagId) {
+		return NamedIdRef.from(deviceTagRepository.getById(deviceTagId));
+	}
+
+	@Transactional(readOnly = true)
+	@Override
 	public List<NamedIdRef> getRemainingTagsForDevice(Integer deviceId) {
 		ModelId deviceModelId = deviceRepository.getById(DeviceId.of(deviceId)).getModelId();
 		Integer deviceModelSeriesId = modelApi.getModelSeries(deviceModelId).getId();
