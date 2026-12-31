@@ -23,5 +23,7 @@ public interface DeviceItemsRestMapper {
 
 	List<DeviceNoteResponse> toNoteResponses(List<DeviceNoteSummary> items);
 
+	DeviceSparePartResponse toSparePartResponse(DeviceSparePartSummary item);
+
 	List<DeviceSparePartResponse> toSparePartResponses(List<DeviceSparePartSummary> items);
 }

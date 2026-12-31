@@ -71,6 +71,19 @@ class DeviceSparePartsServiceTests {
 	}
 
 	@Test
+	void returnsASingleInstalledSparePartWithItsName() {
+		when(sparePartRepository.getById(5)).thenReturn(installed(5, 3, "49.90"));
+		when(sparePartApi.getSparePartById(3)).thenReturn(new NamedIdRef(3, "Battery"));
+
+		assertThat(service.getDeviceSparePart(5)).isEqualTo(DeviceSparePartSummary.builder()
+			.deviceSparePartId(5)
+			.name("Battery")
+			.priceNetto(new BigDecimal("49.90"))
+			.date(DATE)
+			.build());
+	}
+
+	@Test
 	void availableSparePartsExcludeTheAlreadyInstalledOnes() {
 		when(sparePartRepository.findAllByDeviceId(DeviceId.of(7)))
 			.thenReturn(List.of(installed(5, 3, "49.90"), installed(6, 4, "10.00")));

@@ -13,6 +13,8 @@ public interface DeviceSparePartsUseCase {
 
 	List<DeviceSparePartSummary> load(Integer deviceId);
 
+	DeviceSparePartSummary getDeviceSparePart(Integer deviceSparePartId);
+
 	List<NamedIdRef> getAvailableSparePartsForDevice(Integer deviceId);
 
 	void addDeviceSparePart(Integer deviceId, AddDeviceSparePartCommand command, Actor actor);

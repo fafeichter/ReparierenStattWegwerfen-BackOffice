@@ -36,15 +36,14 @@ public class DeviceSparePartsService implements DeviceSparePartsUseCase {
 	public List<DeviceSparePartSummary> load(Integer deviceId) {
 		return deviceInstalledSparePartRepository.findAllByDeviceId(DeviceId.of(deviceId))
 			.stream()
-			.map(deviceSparePart -> {
-				NamedIdRef sparePart = sparePartApi.getSparePartById(deviceSparePart.getSparePartId());
-				return DeviceSparePartSummary.builder()
-					.deviceSparePartId(deviceSparePart.getId())
-					.name(sparePart.getName())
-					.priceNetto(Money.amountOrNull(deviceSparePart.getPriceNet()))
-					.date(deviceSparePart.getDate())
-					.build();
-			}).toList();
+			.map(this::toSummary)
+			.toList();
+	}
+
+	@Transactional(readOnly = true)
+	@Override
+	public DeviceSparePartSummary getDeviceSparePart(Integer deviceSparePartId) {
+		return toSummary(deviceInstalledSparePartRepository.getById(deviceSparePartId));
 	}
 
 	@Transactional(readOnly = true)
@@ -83,5 +82,16 @@ public class DeviceSparePartsService implements DeviceSparePartsUseCase {
 		eventPublisher.publishEventsOf(sparePart);
 
 		deviceInstalledSparePartRepository.deleteById(oldDeviceSparePartId);
+	}
+
+	private DeviceSparePartSummary toSummary(DeviceInstalledSparePart deviceSparePart) {
+		NamedIdRef sparePart = sparePartApi.getSparePartById(deviceSparePart.getSparePartId());
+
+		return DeviceSparePartSummary.builder()
+			.deviceSparePartId(deviceSparePart.getId())
+			.name(sparePart.getName())
+			.priceNetto(Money.amountOrNull(deviceSparePart.getPriceNet()))
+			.date(deviceSparePart.getDate())
+			.build();
 	}
 }
