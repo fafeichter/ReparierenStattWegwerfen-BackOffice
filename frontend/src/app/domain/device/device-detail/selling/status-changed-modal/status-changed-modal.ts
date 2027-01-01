@@ -12,6 +12,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { DatePipe } from '@angular/common';
 import { DeviceSellingControllerService, DeviceSellingRequest } from '@api/device';
 import { Autofocus } from '../../../../../clarity-addons/input/autofocus';
+import { notInFuture, toIsoDate } from '../../../../../clarity-addons/date/date-input';
 
 @Component({
   imports: [
@@ -45,19 +46,19 @@ export class StatusChangedModal {
   }).format(this.now);
   form = new FormGroup({
     sellingPrice: new FormControl<number | null>(null, [Validators.required, Validators.min(0.01)]),
-    sellingDate: new FormControl<string | null>(this.formattedDate, [Validators.required]),
+    sellingDate: new FormControl<string | null>(this.formattedDate, [
+      Validators.required,
+      notInFuture,
+    ]),
   });
   private deviceSellingControllerService = inject(DeviceSellingControllerService);
 
   setSellingDetails() {
     this.isSubmitting.set(true);
 
-    const [day, month, year] = this.form.controls.sellingDate.value!.split(/[./]/);
-    const sellingDateIso = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
-
     const dto: DeviceSellingRequest = {
       sellingPrice: this.form.controls.sellingPrice.value!,
-      sellingDate: sellingDateIso,
+      sellingDate: toIsoDate(this.form.controls.sellingDate.value!),
     };
     this.deviceSellingControllerService.setSellingDetails(this.deviceId(), dto).subscribe(() => {
       this.modalOpen.set(false);

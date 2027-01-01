@@ -167,6 +167,16 @@ describe('AddDevice', () => {
     expect(createNewDevice.mock.calls[0][0].buyingDate).toBe('2026-03-05');
   });
 
+  it('accepts the date of a native date field on smartphones', () => {
+    const { component } = create();
+    component.form.setValue({ url: AD_URL, price: 1, buyingDate: '2026-03-05' });
+    component.found.set(FOUND as never);
+
+    component.addDevice();
+
+    expect(createNewDevice.mock.calls[0][0].buyingDate).toBe('2026-03-05');
+  });
+
   it('uses an empty first name when the seller is unknown', () => {
     const { component } = create();
     component.form.setValue({ url: AD_URL, price: 1, buyingDate: '05.12.2026' });

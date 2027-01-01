@@ -31,6 +31,7 @@ import {
 } from '@api/device';
 import { OrElsePipe } from '../../../pipes/or-else-pipe';
 import { Autofocus } from '../../../clarity-addons/input/autofocus';
+import { notInFuture, toIsoDate } from '../../../clarity-addons/date/date-input';
 
 @Component({
   selector: 'app-add-device',
@@ -79,7 +80,7 @@ export class AddDevice {
     price: new FormControl<number | null>(null, [Validators.required, Validators.min(0.01)]),
     buyingDate: new FormControl<string>(this.today(), {
       nonNullable: true,
-      validators: [Validators.required],
+      validators: [Validators.required, notInFuture],
     }),
   });
 
@@ -116,12 +117,9 @@ export class AddDevice {
       lastName: this.found()?.sellerLastName,
     };
 
-    const [day, month, year] = this.form.controls.buyingDate.value!.split(/[./]/);
-    const buyingDateIso = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
-
     const newDevice: CreateNewDeviceRequest = {
       businessPartnerPlaceholder: businessPartnerPlaceholder,
-      buyingDate: buyingDateIso,
+      buyingDate: toIsoDate(this.form.controls.buyingDate.value),
       modelId: this.found()!.model!.id,
       purchasePrice: Number(this.form.controls.price.value),
       modelColorId: this.found()!.modelColor?.id,

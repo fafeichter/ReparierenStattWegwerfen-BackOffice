@@ -20,7 +20,8 @@
         <label class="clr-required-mark">
           Selling date
         </label>
-        <input [max]="(now | date:'yyyy-MM-dd')!" clrDate formControlName="sellingDate" type="date"/>
+        <input [attr.max]="now | date:'yyyy-MM-dd'" [max]="(now | date:'yyyy-MM-dd')!" clrDate
+               formControlName="sellingDate" type="date"/>
         <clr-control-error *clrIfError="'required'">
           Selling date is required
         </clr-control-error>

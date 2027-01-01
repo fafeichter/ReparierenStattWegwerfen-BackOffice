@@ -67,7 +67,8 @@
           <label class="clr-required-mark">
             Buying Date
           </label>
-          <input [max]="(now | date:'yyyy-MM-dd')!" autocomplete="off" clrDate formControlName="buyingDate" required
+          <input [attr.max]="now | date:'yyyy-MM-dd'" [max]="(now | date:'yyyy-MM-dd')!" autocomplete="off" clrDate
+                 formControlName="buyingDate" required
                  type="date"/>
           <clr-control-error *clrIfError="'required'">
             Buying date is required
