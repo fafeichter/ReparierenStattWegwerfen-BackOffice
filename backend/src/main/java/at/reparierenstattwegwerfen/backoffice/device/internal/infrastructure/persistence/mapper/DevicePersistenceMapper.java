@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.BatteryHealth;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatus;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DefectConfirmation;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceDefects;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.grade.DeviceGrade;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.SerialNumber;
@@ -46,12 +47,9 @@ public interface DevicePersistenceMapper {
 			.buyerBusinessPartnerId(BusinessPartnerId.ofNullable(entity.getBuyerBusinessPartnerId()))
 			.purchasePrice(toMoney(entity.getPurchasePrice()))
 			.grade(toDomain(entity.getGrade()))
-			.reportedDefect(entity.getReportedDefect())
-			.defectConfirmation(DefectConfirmation.fromBoolean(entity.getReportedDefectConfirmed()))
-			.correctedDefect(entity.getCorrectedDefect())
+			.defects(toDefects(entity))
 			.sellingDetails(new SellingDetails(entity.getSellingDate(), toMoney(entity.getSellingPrice())))
-			.sellingAccessories(new SellingAccessories(entity.getSellingAccessoryCharger(),
-				entity.getSellingAccessoryChargingCable(), entity.getSellingAccessoryOriginalPackaging()))
+			.sellingAccessories(toSellingAccessories(entity))
 			.batteryHealth(toBatteryHealth(entity))
 			.batteryStatus(toDomain(entity.getBatteryStatus()))
 			.invoiceNumber(entity.getInvoiceNumber())
@@ -70,7 +68,19 @@ public interface DevicePersistenceMapper {
 		return new BatteryHealth(entity.getBatteryMaximumCapacity(), entity.getBatteryCycleCount());
 	}
 
-	@Mapping(target = "reportedDefectConfirmed", source = "defectConfirmation")
+	default DeviceDefects toDefects(DeviceEntity entity) {
+		return new DeviceDefects(entity.getReportedDefect(),
+			DefectConfirmation.fromBoolean(entity.getReportedDefectConfirmed()), entity.getCorrectedDefect());
+	}
+
+	default SellingAccessories toSellingAccessories(DeviceEntity entity) {
+		return new SellingAccessories(entity.getSellingAccessoryCharger(), entity.getSellingAccessoryChargingCable(),
+			entity.getSellingAccessoryOriginalPackaging());
+	}
+
+	@Mapping(target = "reportedDefect", source = "defects.reportedDefect")
+	@Mapping(target = "reportedDefectConfirmed", source = "defects.confirmation")
+	@Mapping(target = "correctedDefect", source = "defects.correctedDefect")
 	@Mapping(target = "modelAppleSiliconId", source = "hardwareConfig.appleSiliconId")
 	@Mapping(target = "modelAppleSiliconUnifiedMemoryId", source = "hardwareConfig.appleSiliconUnifiedMemoryId")
 	@Mapping(target = "modelStorageId", source = "hardwareConfig.storageId")

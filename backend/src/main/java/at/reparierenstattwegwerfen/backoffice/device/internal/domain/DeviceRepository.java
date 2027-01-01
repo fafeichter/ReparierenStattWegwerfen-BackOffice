@@ -1,8 +1,10 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.domain;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.BatteryHealth;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceDefects;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.SerialNumber;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.SellingAccessories;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
@@ -30,6 +32,12 @@ public interface DeviceRepository {
 	Integer getGradeId(DeviceId deviceId);
 
 	Integer getStatusId(DeviceId deviceId);
+
+	DeviceDefects getDefects(DeviceId deviceId);
+
+	SellingAccessories getSellingAccessories(DeviceId deviceId);
+
+	BusinessPartnerId getBuyerId(DeviceId deviceId);
 
 	Device save(Device device);
 

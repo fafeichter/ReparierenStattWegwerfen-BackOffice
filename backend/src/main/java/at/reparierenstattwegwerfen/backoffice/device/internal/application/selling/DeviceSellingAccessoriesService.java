@@ -24,7 +24,7 @@ public class DeviceSellingAccessoriesService implements DeviceSellingAccessories
 	@Transactional(readOnly = true)
 	@Override
 	public DeviceSellingAccessoriesDetails getSellingAccessoriesForDevice(Integer deviceId) {
-		SellingAccessories accessories = deviceRepository.getById(DeviceId.of(deviceId)).getSellingAccessories();
+		SellingAccessories accessories = deviceRepository.getSellingAccessories(DeviceId.of(deviceId));
 
 		return DeviceSellingAccessoriesDetails.builder()
 			.charger(accessories.getCharger())

@@ -38,5 +38,5 @@
 </dl>
 
 @if (modalOpen()) {
-  <app-defects-modal (saved)="this.deviceDefectsResource.reload();" [(modalOpen)]="modalOpen" [deviceId]="deviceId()"/>
+  <app-defects-modal [(modalOpen)]="modalOpen" [deviceId]="deviceId()"/>
 }

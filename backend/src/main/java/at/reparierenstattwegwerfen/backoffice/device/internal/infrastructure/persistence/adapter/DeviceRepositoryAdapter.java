@@ -3,8 +3,10 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.pe
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.BatteryHealth;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceDefects;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.SerialNumber;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.SellingAccessories;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceBatteryStatusEntity;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceEntity;
 import at.reparierenstattwegwerfen.backoffice.device.internal.infrastructure.persistence.entity.DeviceGradeEntity;
@@ -73,6 +75,21 @@ public class DeviceRepositoryAdapter implements DeviceRepository {
 	@Override
 	public Integer getStatusId(DeviceId deviceId) {
 		return getEntity(deviceId).getStatus().getId();
+	}
+
+	@Override
+	public DeviceDefects getDefects(DeviceId deviceId) {
+		return mapper.toDefects(getEntity(deviceId));
+	}
+
+	@Override
+	public SellingAccessories getSellingAccessories(DeviceId deviceId) {
+		return mapper.toSellingAccessories(getEntity(deviceId));
+	}
+
+	@Override
+	public BusinessPartnerId getBuyerId(DeviceId deviceId) {
+		return BusinessPartnerId.ofNullable(getEntity(deviceId).getBuyerBusinessPartnerId());
 	}
 
 	@Override

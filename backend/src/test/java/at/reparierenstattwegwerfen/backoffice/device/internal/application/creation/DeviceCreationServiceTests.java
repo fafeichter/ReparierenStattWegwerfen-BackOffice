@@ -105,7 +105,7 @@ class DeviceCreationServiceTests {
 		assertThat(device.getBatteryHealth()).isEqualTo(new BatteryHealth(90, 100));
 		assertThat(device.getBatteryStatus().getId()).isEqualTo(3);
 		assertThat(device.getPurchasePrice()).isEqualTo(Money.of("450"));
-		assertThat(device.getReportedDefect()).isEqualTo("Display flickers");
+		assertThat(device.getDefects().getReportedDefect()).isEqualTo("Display flickers");
 		assertThat(device.getSellerBusinessPartnerId()).isEqualTo(BusinessPartnerId.of(21));
 		List<Object> events = publishedEvents();
 		assertThat(events).hasSize(11);

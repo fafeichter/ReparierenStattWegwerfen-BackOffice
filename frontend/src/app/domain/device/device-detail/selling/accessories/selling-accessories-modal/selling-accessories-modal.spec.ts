@@ -57,11 +57,9 @@ describe('SellingAccessoriesModal', () => {
     expect(component.accessoriesForm.valid).toBe(false);
   });
 
-  it('saves the accessories, closes the modal and reports the save', () => {
+  it('saves the accessories and closes the modal', () => {
     const fixture = create(undefined);
     const component = fixture.componentInstance;
-    let saved = 0;
-    component.saved.subscribe(() => saved++);
     fixture.componentRef.setInput('modalOpen', true);
     component.accessoriesForm.setValue({
       charger: true,
@@ -75,7 +73,6 @@ describe('SellingAccessoriesModal', () => {
     expect(updateSellingAccessories).toHaveBeenCalledWith(7, expected);
     expect(component.modalOpen()).toBe(false);
     expect(component.isSubmitting()).toBe(false);
-    expect(resource.value()).toEqual(expected);
-    expect(saved).toBe(1);
+    expect(resource.value()).toBeUndefined();
   });
 });

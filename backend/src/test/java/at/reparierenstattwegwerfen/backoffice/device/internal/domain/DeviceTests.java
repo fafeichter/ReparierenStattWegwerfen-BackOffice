@@ -43,7 +43,7 @@ class DeviceTests {
 		return Device.reconstitute()
 			.id(7)
 			.status(status(CREATED))
-			.reportedDefect("display")
+			.defects(DeviceDefects.reported("display"))
 			.build();
 	}
 
@@ -167,17 +167,15 @@ class DeviceTests {
 		assertThat(events).hasSize(2);
 		assertThat(events.get(0)).isInstanceOf(DeviceReportedDefectNotConfirmed.class);
 		assertThat(events.get(1)).isInstanceOf(DeviceCorrectedDefectChanged.class);
-		assertThat(device.getDefectConfirmation()).isEqualTo(DefectConfirmation.NOT_CONFIRMED);
-		assertThat(device.getCorrectedDefect()).isEqualTo("water");
+		assertThat(device.getDefects().getConfirmation()).isEqualTo(DefectConfirmation.NOT_CONFIRMED);
+		assertThat(device.getDefects().getCorrectedDefect()).isEqualTo("water");
 	}
 
 	@Test
 	void clearingCorrectedDefectConfirmsReportedDefectInTheOrderTheFactsHappen() {
 		Device device = Device.reconstitute()
 			.id(1)
-			.reportedDefect("display")
-			.correctedDefect("water")
-			.defectConfirmation(DefectConfirmation.NOT_CONFIRMED)
+			.defects(new DeviceDefects("display", DefectConfirmation.NOT_CONFIRMED, "water"))
 			.build();
 
 		assertThat(device.updateDefects("screen", "", ACTOR)).isTrue();
@@ -186,17 +184,15 @@ class DeviceTests {
 		assertThat(events).hasSize(2);
 		assertThat(events.get(0)).isInstanceOf(DeviceReportedDefectChanged.class);
 		assertThat(events.get(1)).isInstanceOf(DeviceReportedDefectConfirmed.class);
-		assertThat(device.getDefectConfirmation()).isEqualTo(DefectConfirmation.CONFIRMED);
-		assertThat(device.getCorrectedDefect()).isNull();
+		assertThat(device.getDefects().getConfirmation()).isEqualTo(DefectConfirmation.CONFIRMED);
+		assertThat(device.getDefects().getCorrectedDefect()).isNull();
 	}
 
 	@Test
 	void clearingCorrectedDefectNeverPublishesNotConfirmedAndConfirmedTogether() {
 		Device device = Device.reconstitute()
 			.id(1)
-			.reportedDefect("display")
-			.correctedDefect("water")
-			.defectConfirmation(DefectConfirmation.UNKNOWN)
+			.defects(new DeviceDefects("display", DefectConfirmation.UNKNOWN, "water"))
 			.build();
 
 		assertThat(device.updateDefects("display", null, ACTOR)).isTrue();
@@ -208,15 +204,13 @@ class DeviceTests {
 	void changingTheCorrectedDefectAgainOnlyPublishesCorrectedChanged() {
 		Device device = Device.reconstitute()
 			.id(1)
-			.reportedDefect("display")
-			.correctedDefect("water")
-			.defectConfirmation(DefectConfirmation.NOT_CONFIRMED)
+			.defects(new DeviceDefects("display", DefectConfirmation.NOT_CONFIRMED, "water"))
 			.build();
 
 		assertThat(device.updateDefects("display", "keyboard", ACTOR)).isTrue();
 
 		assertThat(device.pullDomainEvents()).singleElement().isInstanceOf(DeviceCorrectedDefectChanged.class);
-		assertThat(device.getCorrectedDefect()).isEqualTo("keyboard");
+		assertThat(device.getDefects().getCorrectedDefect()).isEqualTo("keyboard");
 	}
 
 	@Test
@@ -237,12 +231,15 @@ class DeviceTests {
 
 	@Test
 	void confirmingReportedDefectClearsCorrectedDefect() {
-		Device device = Device.reconstitute().id(1).correctedDefect("display").build();
+		Device device = Device.reconstitute()
+			.id(1)
+			.defects(new DeviceDefects("display", DefectConfirmation.NOT_CONFIRMED, "water"))
+			.build();
 
 		device.confirmReportedDefect(ACTOR);
 
-		assertThat(device.getDefectConfirmation()).isEqualTo(DefectConfirmation.CONFIRMED);
-		assertThat(device.getCorrectedDefect()).isNull();
+		assertThat(device.getDefects().getConfirmation()).isEqualTo(DefectConfirmation.CONFIRMED);
+		assertThat(device.getDefects().getCorrectedDefect()).isNull();
 	}
 
 	@Test
@@ -479,7 +476,7 @@ class DeviceTests {
 		assertThat(device.getSellingDetails()).isEqualTo(SellingDetails.none());
 		assertThat(device.getSellingAccessories()).isEqualTo(SellingAccessories.none());
 		assertThat(device.getBatteryHealth()).isEqualTo(new BatteryHealth(null, null));
-		assertThat(device.getDefectConfirmation()).isEqualTo(DefectConfirmation.UNKNOWN);
+		assertThat(device.getDefects()).isEqualTo(DeviceDefects.none());
 		assertThat(device.hasInvoiceNumber()).isFalse();
 		assertThat(device.hasStatus(1)).isFalse();
 	}

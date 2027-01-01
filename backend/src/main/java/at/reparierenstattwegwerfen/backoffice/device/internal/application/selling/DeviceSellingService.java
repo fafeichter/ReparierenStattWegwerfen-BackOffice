@@ -3,10 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.selli
 import at.reparierenstattwegwerfen.backoffice.businesspartner.BusinessPartnerLookupApi;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
-import at.reparierenstattwegwerfen.backoffice.sharedkernel.Money;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.*;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -37,6 +34,14 @@ public class DeviceSellingService implements DeviceSellingUseCase {
 			.buyer(buyerBusinessPartnerId.map(businessPartnerLookupApi::getBusinessPartner).orElse(null))
 			.date(device.getSellingDetails().getDate())
 			.build();
+	}
+
+	@Transactional(readOnly = true)
+	@Override
+	public NamedIdRef getBuyer(Integer deviceId) {
+		return Optional.ofNullable(deviceRepository.getBuyerId(DeviceId.of(deviceId)))
+			.map(businessPartnerLookupApi::getBusinessPartner)
+			.orElse(null);
 	}
 
 	@Transactional

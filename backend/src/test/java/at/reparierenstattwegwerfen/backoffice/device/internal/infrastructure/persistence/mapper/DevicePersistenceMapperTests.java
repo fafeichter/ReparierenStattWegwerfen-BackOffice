@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.BatteryHealth;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.battery.DeviceBatteryStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DefectConfirmation;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceDefects;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.HardwareConfig;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.hardware.SerialNumber;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.selling.SellingAccessories;
@@ -118,9 +119,8 @@ class DevicePersistenceMapperTests {
 		assertThat(device.getBuyerBusinessPartnerId()).isEqualTo(BusinessPartnerId.of(22));
 		assertThat(device.getPurchasePrice()).isEqualTo(Money.of("450.00"));
 		assertThat(device.getGrade().getTier()).isEqualTo("A");
-		assertThat(device.getReportedDefect()).isEqualTo("Display flickers");
-		assertThat(device.getDefectConfirmation()).isEqualTo(DefectConfirmation.NOT_CONFIRMED);
-		assertThat(device.getCorrectedDefect()).isEqualTo("Loose cable");
+		assertThat(device.getDefects())
+			.isEqualTo(new DeviceDefects("Display flickers", DefectConfirmation.NOT_CONFIRMED, "Loose cable"));
 		assertThat(device.getSellingDetails().getDate()).isEqualTo(LocalDate.of(2026, 12, 5));
 		assertThat(device.getSellingDetails().getPrice()).isEqualTo(Money.of("700.00"));
 		assertThat(device.getSellingAccessories()).isEqualTo(new SellingAccessories(true, false, true));
@@ -148,7 +148,7 @@ class DevicePersistenceMapperTests {
 		Device device = mapper.toDomain(entity);
 
 		assertThat(device.getHardwareConfig()).isEqualTo(HardwareConfig.none());
-		assertThat(device.getDefectConfirmation()).isEqualTo(DefectConfirmation.UNKNOWN);
+		assertThat(device.getDefects()).isEqualTo(DeviceDefects.none());
 		assertThat(device.getUrl()).isNull();
 		assertThat(device.getSerialNumber()).isNull();
 		assertThat(device.getStatus()).isNull();

@@ -49,6 +49,5 @@
 </dl>
 
 @if (modalOpen()) {
-  <app-selling-accessories-modal (saved)="this.deviceAccessoriesResource.reload();" [(modalOpen)]="modalOpen"
-                                 [deviceId]="deviceId()"/>
+  <app-selling-accessories-modal [(modalOpen)]="modalOpen" [deviceId]="deviceId()"/>
 }

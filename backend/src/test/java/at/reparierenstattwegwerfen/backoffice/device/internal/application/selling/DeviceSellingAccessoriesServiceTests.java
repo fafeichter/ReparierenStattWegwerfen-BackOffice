@@ -44,7 +44,8 @@ class DeviceSellingAccessoriesServiceTests {
 
 	@Test
 	void returnsTheAccessoriesOfTheDevice() {
-		deviceWith(new SellingAccessories(true, false, null));
+		when(deviceRepository.getSellingAccessories(DeviceId.of(7)))
+			.thenReturn(new SellingAccessories(true, false, null));
 
 		assertThat(service.getSellingAccessoriesForDevice(7)).isEqualTo(DeviceSellingAccessoriesDetails.builder()
 			.charger(true)

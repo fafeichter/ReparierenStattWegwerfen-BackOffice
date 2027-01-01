@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.defec
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DefectConfirmation;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceDefects;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceReportedDefectChanged;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceReportedDefectConfirmed;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
@@ -34,9 +35,7 @@ class DeviceDefectDetailsServiceTests {
 	private Device deviceWithDefect(String reportedDefect, DefectConfirmation confirmation, String correctedDefect) {
 		Device device = Device.reconstitute()
 			.id(7)
-			.reportedDefect(reportedDefect)
-			.defectConfirmation(confirmation)
-			.correctedDefect(correctedDefect)
+			.defects(new DeviceDefects(reportedDefect, confirmation, correctedDefect))
 			.build();
 		when(deviceRepository.getById(DeviceId.of(7))).thenReturn(device);
 		return device;
@@ -50,7 +49,8 @@ class DeviceDefectDetailsServiceTests {
 
 	@Test
 	void loadsTheDefectDetailsWithTheConfirmationAsNullableBoolean() {
-		deviceWithDefect("Display flickers", DefectConfirmation.NOT_CONFIRMED, "Loose cable");
+		when(deviceRepository.getDefects(DeviceId.of(7)))
+			.thenReturn(new DeviceDefects("Display flickers", DefectConfirmation.NOT_CONFIRMED, "Loose cable"));
 
 		assertThat(service.load(7)).isEqualTo(DeviceDefectsDetails.builder()
 			.reportedDefect("Display flickers")
@@ -61,7 +61,8 @@ class DeviceDefectDetailsServiceTests {
 
 	@Test
 	void unknownConfirmationIsLoadedAsNull() {
-		deviceWithDefect("Display flickers", DefectConfirmation.UNKNOWN, null);
+		when(deviceRepository.getDefects(DeviceId.of(7)))
+			.thenReturn(new DeviceDefects("Display flickers", DefectConfirmation.UNKNOWN, null));
 
 		assertThat(service.load(7).getReportedDefectConfirmed()).isNull();
 	}
@@ -72,7 +73,7 @@ class DeviceDefectDetailsServiceTests {
 
 		service.update(7, UpdateDeviceDefectsCommand.builder().reportedDefect("Keyboard broken").build(), ACTOR);
 
-		assertThat(device.getReportedDefect()).isEqualTo("Keyboard broken");
+		assertThat(device.getDefects().getReportedDefect()).isEqualTo("Keyboard broken");
 		verify(deviceRepository).save(device);
 		assertThat(publishedEvents()).hasAtLeastOneElementOfType(DeviceReportedDefectChanged.class);
 	}
@@ -93,7 +94,7 @@ class DeviceDefectDetailsServiceTests {
 
 		service.confirmReportedDefect(7, ACTOR);
 
-		assertThat(device.getDefectConfirmation()).isEqualTo(DefectConfirmation.CONFIRMED);
+		assertThat(device.getDefects().getConfirmation()).isEqualTo(DefectConfirmation.CONFIRMED);
 		verify(deviceRepository).save(device);
 		assertThat(publishedEvents()).singleElement().isInstanceOf(DeviceReportedDefectConfirmed.class);
 	}

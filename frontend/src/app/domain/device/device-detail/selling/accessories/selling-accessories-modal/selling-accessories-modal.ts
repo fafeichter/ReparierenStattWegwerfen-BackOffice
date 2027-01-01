@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, input, model, output, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, model, signal } from '@angular/core';
 import {
   ClrCheckboxModule,
   ClrCommonFormsModule,
@@ -37,7 +37,6 @@ import {
 export class SellingAccessoriesModal {
   deviceId = input.required<number>();
   modalOpen = model.required<boolean>();
-  saved = output<void>();
   isSubmitting = signal<boolean>(false);
 
   accessoriesForm = new FormGroup({
@@ -82,9 +81,6 @@ export class SellingAccessoriesModal {
       .subscribe(() => {
         this.isSubmitting.set(false);
         this.modalOpen.set(false);
-        // keep the form in sync for the next time the modal opens
-        this.deviceAccessoriesResource.value.set(deviceAccessories);
-        this.saved.emit();
       });
   }
 }

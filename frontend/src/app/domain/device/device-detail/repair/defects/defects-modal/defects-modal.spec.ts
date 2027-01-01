@@ -76,11 +76,9 @@ describe('DefectsModal', () => {
     expect(fixture.componentInstance.defectsForm.valid).toBe(false);
   });
 
-  it('saves the trimmed defects, closes the modal and reports the save', () => {
+  it('saves the trimmed defects and closes the modal', () => {
     const fixture = create();
     const component = fixture.componentInstance;
-    let saved = 0;
-    component.saved.subscribe(() => saved++);
     fixture.componentRef.setInput('modalOpen', true);
     component.defectsForm.setValue({ reportedDefect: '  Scratch ', correctedDefect: ' Polished ' });
 
@@ -92,7 +90,9 @@ describe('DefectsModal', () => {
     });
     expect(component.modalOpen()).toBe(false);
     expect(component.isSubmitting()).toBe(false);
-    expect(resource.value()).toEqual({ reportedDefect: 'Scratch', correctedDefect: 'Polished' });
-    expect(saved).toBe(1);
+    expect(resource.value()).toEqual({
+      reportedDefect: 'Broken display',
+      correctedDefect: 'Display is fine',
+    });
   });
 });

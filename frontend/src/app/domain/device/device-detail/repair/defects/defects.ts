@@ -1,8 +1,10 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, DestroyRef, inject, input, linkedSignal, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ClrIcon, ClrLabel } from '@clr/angular';
 import { OrElsePipe } from '../../../../../pipes/or-else-pipe';
-import { DeviceDefectsControllerService } from '@api/device';
+import { DeviceDefectsControllerService, DeviceDefectsDetailsResponse } from '@api/device';
 import { DefectsModal } from './defects-modal/defects-modal';
+import { StompService } from '../../../../../websocket/stomp-service';
 
 @Component({
   imports: [ClrIcon, ClrLabel, OrElsePipe, DefectsModal],
@@ -10,7 +12,7 @@ import { DefectsModal } from './defects-modal/defects-modal';
   styleUrl: './defects.css',
   templateUrl: './defects.html',
 })
-export class Defects {
+export class Defects implements OnInit {
   deviceId = input.required<number>();
   isSubmitting = signal<boolean>(false);
 
@@ -20,19 +22,23 @@ export class Defects {
   private readonly deviceDefectsResource = this.defectsApi.getDeviceDefectDetailsResource(() => ({
     deviceId: this.deviceId(),
   }));
-  readonly deviceDefects = computed(() =>
+  readonly deviceDefects = linkedSignal<DeviceDefectsDetailsResponse | undefined>(() =>
     this.deviceDefectsResource.hasValue() ? this.deviceDefectsResource.value() : undefined,
   );
 
-  confirmReportedDefect() {
-    this.defectsApi.confirmReportedDefect(this.deviceId()).subscribe(() => {
-      this.deviceDefectsResource.value.update((deviceDefects) => {
-        return {
-          ...deviceDefects!,
-          reportedDefectConfirmed: true,
-          correctedDefect: undefined,
-        };
+  private readonly webSocket = inject(StompService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  ngOnInit(): void {
+    this.webSocket
+      .stream<DeviceDefectsDetailsResponse>(`/topic/devices/${this.deviceId()}/defects`)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((deviceDefects) => {
+        this.deviceDefects.set(deviceDefects);
       });
-    });
+  }
+
+  confirmReportedDefect() {
+    this.defectsApi.confirmReportedDefect(this.deviceId()).subscribe();
   }
 }

@@ -5,6 +5,7 @@ import {
   DeviceBusinessPartnerControllerService,
   DeviceSellingControllerService,
   DeviceSellingDetailsResponse,
+  NamedIdResponse,
 } from '@api/device';
 import { CurrencyPipe, DatePipe } from '@angular/common';
 import { OrElsePipe } from '../../../../../pipes/or-else-pipe';
@@ -42,29 +43,23 @@ export class Sale implements OnInit {
       .subscribe((deviceSelling) => {
         this.deviceSellingResource.update(() => deviceSelling);
       });
+
+    this.webSocket
+      .stream<NamedIdResponse | null>(`/topic/devices/${this.deviceId()}/selling/buyer`)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((buyer) => {
+        this.deviceSelling.update((deviceSelling) => ({
+          ...deviceSelling,
+          buyer: buyer ?? undefined,
+        }));
+      });
   }
 
   protected setBuyerToAsgoodasnew() {
-    this.deviceBusinessPartnerApi
-      .setBuyerToAsGoodAsNew(this.deviceId())
-      .subscribe((deviceBuyer) => {
-        this.deviceSellingResource.value.update((deviceSelling) => {
-          return {
-            ...deviceSelling!,
-            buyer: deviceBuyer,
-          };
-        });
-      });
+    this.deviceBusinessPartnerApi.setBuyerToAsGoodAsNew(this.deviceId()).subscribe();
   }
 
   protected unsetBuyer() {
-    this.deviceBusinessPartnerApi.unsetBuyer(this.deviceId()).subscribe(() => {
-      this.deviceSellingResource.value.update((deviceSelling) => {
-        return {
-          ...deviceSelling!,
-          buyer: undefined,
-        };
-      });
-    });
+    this.deviceBusinessPartnerApi.unsetBuyer(this.deviceId()).subscribe();
   }
 }

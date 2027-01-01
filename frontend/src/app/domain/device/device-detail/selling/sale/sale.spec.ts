@@ -64,25 +64,39 @@ describe('Sale', () => {
     expect(textOf(fixture)).toContain('Sell to asgoodasnew');
   });
 
-  it('sets asgoodasnew as the buyer', () => {
+  it('sets asgoodasnew as the buyer and leaves the sale to the websocket', () => {
     const fixture = create({ price: 250 });
 
     click(fixture, 'Sell to asgoodasnew');
 
     expect(setBuyerToAsGoodAsNew).toHaveBeenCalledWith(7);
-    expect(fixture.componentInstance.deviceSelling()).toEqual({
-      price: 250,
-      buyer: { id: 5, name: 'asgoodasnew' },
-    });
+    expect(fixture.componentInstance.deviceSelling()).toEqual({ price: 250 });
   });
 
-  it('unsets the buyer', () => {
+  it('unsets the buyer and leaves the sale to the websocket', () => {
     const fixture = create({ price: 250, buyer: { id: 9, name: 'Erika' } });
 
     click(fixture, 'Unset');
 
     expect(unsetBuyer).toHaveBeenCalledWith(7);
-    expect(fixture.componentInstance.deviceSelling()).toEqual({ price: 250, buyer: undefined });
+    expect(fixture.componentInstance.deviceSelling()).toEqual({
+      price: 250,
+      buyer: { id: 9, name: 'Erika' },
+    });
+  });
+
+  it('shows and removes the buyer pushed over the websocket', () => {
+    const fixture = create({ price: 250 });
+
+    stomp.emit('/topic/devices/7/selling/buyer', { id: 9, name: 'Erika' });
+    fixture.detectChanges();
+    expect(textOf(fixture)).toContain('Erika');
+    expect(textOf(fixture)).toContain('€250.00');
+
+    stomp.emit('/topic/devices/7/selling/buyer', null);
+    fixture.detectChanges();
+    expect(textOf(fixture)).not.toContain('Erika');
+    expect(textOf(fixture)).toContain('Sell to asgoodasnew');
   });
 
   it('takes over the sale pushed through the websocket', () => {

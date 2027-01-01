@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, input, model, output, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, model, signal } from '@angular/core';
 import {
   ClrCommonFormsModule,
   ClrIcon,
@@ -37,7 +37,6 @@ export class DefectsModal {
   deviceId = input.required<number>();
 
   modalOpen = model.required<boolean>();
-  readonly saved = output<void>();
   isSubmitting = signal<boolean>(false);
 
   defectsForm = new FormGroup({
@@ -77,8 +76,6 @@ export class DefectsModal {
       this.defectsForm.reset();
       this.isSubmitting.set(false);
       this.modalOpen.set(false);
-      this.deviceDefectsResource.value.set(defects);
-      this.saved.emit();
     });
   }
 }

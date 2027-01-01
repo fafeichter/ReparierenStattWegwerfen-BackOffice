@@ -65,13 +65,7 @@ public final class Device extends AggregateRoot implements NamedId {
 	private DeviceGrade grade;
 
 	@Getter
-	private String reportedDefect;
-
-	@Getter
-	private DefectConfirmation defectConfirmation;
-
-	@Getter
-	private String correctedDefect;
+	private DeviceDefects defects;
 
 	@Getter
 	private SellingDetails sellingDetails;
@@ -93,8 +87,8 @@ public final class Device extends AggregateRoot implements NamedId {
 				   SerialNumber serialNumber, DeviceStatus status, LocalDateTime statusDate,
 				   BusinessPartnerId sellerBusinessPartnerId, BusinessPartnerId buyerBusinessPartnerId,
 				   Money purchasePrice,
-				   DeviceGrade grade, String reportedDefect, DefectConfirmation defectConfirmation,
-				   String correctedDefect, SellingDetails sellingDetails, SellingAccessories sellingAccessories,
+				   DeviceGrade grade, DeviceDefects defects, SellingDetails sellingDetails,
+				   SellingAccessories sellingAccessories,
 				   BatteryHealth batteryHealth, DeviceBatteryStatus batteryStatus, Integer invoiceNumber) {
 		this.id = id;
 		this.modelId = modelId;
@@ -108,9 +102,7 @@ public final class Device extends AggregateRoot implements NamedId {
 		this.buyerBusinessPartnerId = buyerBusinessPartnerId;
 		this.purchasePrice = purchasePrice;
 		this.grade = grade;
-		this.reportedDefect = reportedDefect;
-		this.defectConfirmation = defectConfirmation != null ? defectConfirmation : DefectConfirmation.UNKNOWN;
-		this.correctedDefect = correctedDefect;
+		this.defects = defects != null ? defects : DeviceDefects.none();
 		this.sellingDetails = sellingDetails != null ? sellingDetails : SellingDetails.none();
 		this.sellingAccessories = sellingAccessories != null ? sellingAccessories : SellingAccessories.none();
 		this.batteryHealth = batteryHealth != null ? batteryHealth : new BatteryHealth(null, null);
@@ -137,7 +129,7 @@ public final class Device extends AggregateRoot implements NamedId {
 			.batteryStatus(health.determineStatusCode() != null ? creation.getBatteryStatus() : null)
 			.serialNumber(creation.getSerialNumber())
 			.purchasePrice(creation.getPurchasePrice())
-			.reportedDefect(creation.getReportedDefect())
+			.defects(DeviceDefects.reported(creation.getReportedDefect()))
 			.sellerBusinessPartnerId(creation.getSellerBusinessPartnerId())
 			.build();
 
@@ -388,31 +380,28 @@ public final class Device extends AggregateRoot implements NamedId {
 	}
 
 	public boolean updateDefects(String newReportedDefect, String newCorrectedDefect, Actor actor) {
-		Objects.requireNonNull(newReportedDefect, "reportedDefect must not be null");
-		String normalizedCorrectedDefect = newCorrectedDefect == null || newCorrectedDefect.isBlank()
-			? null : newCorrectedDefect;
+		DeviceDefects previousDefects = defects;
+		DeviceDefects newDefects = previousDefects.update(newReportedDefect, newCorrectedDefect);
 
-		boolean reportedDefectChanged = !newReportedDefect.equals(reportedDefect);
-		boolean correctedDefectChanged = !Objects.equals(normalizedCorrectedDefect, correctedDefect);
-
-		if (!reportedDefectChanged && !correctedDefectChanged) {
+		if (newDefects.equals(previousDefects)) {
 			return false;
 		}
 
-		if (reportedDefectChanged) {
-			reportedDefect = newReportedDefect;
+		defects = newDefects;
+
+		if (!newDefects.hasSameReportedDefectAs(previousDefects)) {
 			record(DeviceReportedDefectChanged.builder()
 				.actor(actor)
 				.deviceId(id)
-				.reportedDefect(newReportedDefect)
+				.reportedDefect(newDefects.getReportedDefect())
 				.build());
 		}
 
-		if (correctedDefectChanged) {
-			if (normalizedCorrectedDefect == null) {
-				confirmReportedDefect(actor);
+		if (!newDefects.hasSameCorrectedDefectAs(previousDefects)) {
+			if (newDefects.getConfirmation().isConfirmedOrUnknown()) {
+				recordReportedDefectConfirmed(actor);
 			} else {
-				correctDefect(normalizedCorrectedDefect, actor);
+				recordDefectCorrected(previousDefects, actor);
 			}
 		}
 
@@ -420,32 +409,31 @@ public final class Device extends AggregateRoot implements NamedId {
 	}
 
 	public void confirmReportedDefect(Actor actor) {
-		defectConfirmation = DefectConfirmation.CONFIRMED;
-		correctedDefect = null;
+		defects = defects.confirm();
+		recordReportedDefectConfirmed(actor);
+	}
+
+	private void recordReportedDefectConfirmed(Actor actor) {
 		record(DeviceReportedDefectConfirmed.builder()
 			.actor(actor)
 			.deviceId(id)
-			.reportedDefect(reportedDefect)
+			.reportedDefect(defects.getReportedDefect())
 			.build());
 	}
 
-	private void correctDefect(String newCorrectedDefect, Actor actor) {
-		boolean wasConfirmedOrUnknown = defectConfirmation.isConfirmedOrUnknown();
-		defectConfirmation = DefectConfirmation.NOT_CONFIRMED;
-		correctedDefect = newCorrectedDefect;
-
-		if (wasConfirmedOrUnknown) {
+	private void recordDefectCorrected(DeviceDefects previousDefects, Actor actor) {
+		if (previousDefects.getConfirmation().isConfirmedOrUnknown()) {
 			record(DeviceReportedDefectNotConfirmed.builder()
 				.actor(actor)
 				.deviceId(id)
-				.reportedDefect(reportedDefect)
-				.correctedDefect(newCorrectedDefect)
+				.reportedDefect(defects.getReportedDefect())
+				.correctedDefect(defects.getCorrectedDefect())
 				.build());
 		}
 		record(DeviceCorrectedDefectChanged.builder()
 			.actor(actor)
 			.deviceId(id)
-			.correctedDefect(newCorrectedDefect)
+			.correctedDefect(defects.getCorrectedDefect())
 			.build());
 	}
 

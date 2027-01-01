@@ -1,6 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.application.selling;
 
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 
 
 /**
@@ -10,6 +11,8 @@ import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 public interface DeviceSellingUseCase {
 
 	DeviceSellingDetails getDeviceSellingDetails(Integer deviceId);
+
+	NamedIdRef getBuyer(Integer deviceId);
 
 	void setSellingDetails(Integer deviceId, SetDeviceSellingDetailsCommand command, Actor actor);
 }

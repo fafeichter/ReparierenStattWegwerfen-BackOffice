@@ -2,6 +2,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.defec
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.Device;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.DeviceRepository;
+import at.reparierenstattwegwerfen.backoffice.device.internal.domain.defects.DeviceDefects;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import at.reparierenstattwegwerfen.backoffice.springsupport.DomainEventPublisher;
@@ -23,12 +24,12 @@ public class DeviceDefectDetailsService implements DeviceDefectDetailsUseCase {
 	@Transactional(readOnly = true)
 	@Override
 	public DeviceDefectsDetails load(Integer deviceId) {
-		Device device = deviceRepository.getById(DeviceId.of(deviceId));
+		DeviceDefects defects = deviceRepository.getDefects(DeviceId.of(deviceId));
 
 		return DeviceDefectsDetails.builder()
-			.reportedDefect(device.getReportedDefect())
-			.reportedDefectConfirmed(device.getDefectConfirmation().toBoolean())
-			.correctedDefect(device.getCorrectedDefect())
+			.reportedDefect(defects.getReportedDefect())
+			.reportedDefectConfirmed(defects.getConfirmation().toBoolean())
+			.correctedDefect(defects.getCorrectedDefect())
 			.build();
 	}
 

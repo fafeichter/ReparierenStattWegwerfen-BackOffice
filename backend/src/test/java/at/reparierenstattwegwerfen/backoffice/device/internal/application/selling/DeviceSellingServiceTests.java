@@ -78,6 +78,23 @@ class DeviceSellingServiceTests {
 	}
 
 	@Test
+	void returnsTheBuyer() {
+		when(deviceRepository.getBuyerId(DeviceId.of(7))).thenReturn(BusinessPartnerId.of(22));
+		when(businessPartnerLookupApi.getBusinessPartner(BusinessPartnerId.of(22)))
+			.thenReturn(new NamedIdRef(22, "Erika Musterfrau"));
+
+		assertThat(service.getBuyer(7)).isEqualTo(new NamedIdRef(22, "Erika Musterfrau"));
+	}
+
+	@Test
+	void returnsNoBuyerWithoutLookingItUpWhenNoneIsSet() {
+		when(deviceRepository.getBuyerId(DeviceId.of(7))).thenReturn(null);
+
+		assertThat(service.getBuyer(7)).isNull();
+		verifyNoInteractions(businessPartnerLookupApi);
+	}
+
+	@Test
 	void changedSellingDetailsAreSavedAndPublished() {
 		Device device = device(null, null);
 
