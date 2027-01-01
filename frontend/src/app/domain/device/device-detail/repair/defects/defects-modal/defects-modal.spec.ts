@@ -53,6 +53,22 @@ describe('DefectsModal', () => {
     });
   });
 
+  it('saves the defects when there is no corrected defect', () => {
+    const fixture = create();
+    const component = fixture.componentInstance;
+    fixture.componentRef.setInput('modalOpen', true);
+    component.defectsForm.setValue({ reportedDefect: 'Scratch', correctedDefect: null });
+
+    component.updateDefects();
+
+    expect(updateDefects).toHaveBeenCalledWith(7, {
+      reportedDefect: 'Scratch',
+      correctedDefect: undefined,
+    });
+    expect(component.modalOpen()).toBe(false);
+    expect(component.isSubmitting()).toBe(false);
+  });
+
   it('requires a reported defect', () => {
     const fixture = create();
     fixture.componentInstance.defectsForm.controls.reportedDefect.setValue('');

@@ -70,7 +70,7 @@ export class DefectsModal {
 
     const defects: DeviceDefectsRequest = {
       reportedDefect: this.defectsForm.controls.reportedDefect.value!.trim(),
-      correctedDefect: this.defectsForm.controls.correctedDefect.value!.trim(),
+      correctedDefect: this.defectsForm.controls.correctedDefect.value?.trim(),
     };
 
     this.defectsApi.updateDefects(this.deviceId(), defects).subscribe(() => {
