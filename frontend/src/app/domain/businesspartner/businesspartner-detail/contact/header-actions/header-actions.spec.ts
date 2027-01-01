@@ -30,7 +30,7 @@ describe('HeaderActions', () => {
     vi.unstubAllGlobals();
   });
 
-  it('marks the business partner as scammer after confirmation', () => {
+  it('marks the business partner as scammer after confirmation and leaves the flag to the websocket', () => {
     vi.stubGlobal(
       'confirm',
       vi.fn(() => true),
@@ -40,7 +40,7 @@ describe('HeaderActions', () => {
     component.markAsScammer();
 
     expect(markBusinessPartnerAsScammer).toHaveBeenCalledWith(4);
-    expect(component.isScammer()).toBe(true);
+    expect(component.isScammer()).toBe(false);
   });
 
   it('does not mark the business partner without confirmation', () => {
@@ -56,7 +56,7 @@ describe('HeaderActions', () => {
     expect(component.isScammer()).toBe(false);
   });
 
-  it('unmarks the scammer after confirmation', () => {
+  it('unmarks the scammer after confirmation and leaves the flag to the websocket', () => {
     vi.stubGlobal(
       'confirm',
       vi.fn(() => true),
@@ -66,7 +66,7 @@ describe('HeaderActions', () => {
     component.unmarkAsScammer();
 
     expect(unmarkBusinessPartnerAsScammer).toHaveBeenCalledWith(4);
-    expect(component.isScammer()).toBe(false);
+    expect(component.isScammer()).toBe(true);
   });
 
   it('keeps the scammer flag without confirmation', () => {

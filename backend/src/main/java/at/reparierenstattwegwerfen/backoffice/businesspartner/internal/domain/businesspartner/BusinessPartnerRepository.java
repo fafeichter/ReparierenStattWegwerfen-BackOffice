@@ -14,6 +14,8 @@ public interface BusinessPartnerRepository {
 
 	BusinessPartner getByIdWithAddress(BusinessPartnerId businessPartnerId);
 
+	BusinessPartnerAddress getAddress(BusinessPartnerId businessPartnerId);
+
 	BusinessPartner save(BusinessPartner businessPartner);
 
 	PageResult<BusinessPartner> search(PageQuery query);

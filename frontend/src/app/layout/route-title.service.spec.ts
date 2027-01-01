@@ -109,6 +109,19 @@ describe('RouteTitleService', () => {
       expect(service.resolve(route)).toBe(service.resolve(route));
     });
 
+    it('stops listening to a live title when nobody uses it anymore', () => {
+      const source = new Subject<string>();
+      const route = snapshot({ title: () => source });
+      const first = service.resolve(route)!.subscribe();
+      const second = service.resolve(route)!.subscribe();
+
+      first.unsubscribe();
+      expect(source.observed).toBe(true);
+
+      second.unsubscribe();
+      expect(source.observed).toBe(false);
+    });
+
     it('calls the function again for a new snapshot (new navigation)', () => {
       let calls = 0;
       const title: TitleFn = () => {

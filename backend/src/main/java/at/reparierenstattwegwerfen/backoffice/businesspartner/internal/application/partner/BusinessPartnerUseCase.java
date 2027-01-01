@@ -10,6 +10,8 @@ public interface BusinessPartnerUseCase {
 
 	BusinessPartnerDetails getDetails(Integer businessPartnerId);
 
+	BusinessPartnerAddressDetails getAddress(Integer businessPartnerId);
+
 	void markAsScammer(Integer businessPartnerId, Actor actor);
 
 	void unmarkAsScammer(Integer businessPartnerId, Actor actor);

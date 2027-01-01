@@ -1,8 +1,10 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.adapter;
 
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartner;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerAddress;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.BusinessPartnerRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.entity.BusinessPartnerEntity;
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.mapper.BusinessPartnerAddressPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.mapper.BusinessPartnerPersistenceMapper;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.repository.SpringDataBusinessPartnerAddressRepository;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.infrastructure.persistence.repository.SpringDataBusinessPartnerRepository;
@@ -27,6 +29,7 @@ public class BusinessPartnerRepositoryAdapter implements BusinessPartnerReposito
 	private final SpringDataBusinessPartnerRepository jpaRepository;
 	private final SpringDataBusinessPartnerAddressRepository addressJpaRepository;
 	private final BusinessPartnerPersistenceMapper mapper;
+	private final BusinessPartnerAddressPersistenceMapper addressMapper;
 
 	@Override
 	public PageResult<BusinessPartner> search(PageQuery query) {
@@ -39,6 +42,11 @@ public class BusinessPartnerRepositoryAdapter implements BusinessPartnerReposito
 	@Override
 	public BusinessPartner getByIdWithAddress(BusinessPartnerId businessPartnerId) {
 		return toDomain(jpaRepository.getBusinessPartnerDetails(businessPartnerId.value()));
+	}
+
+	@Override
+	public BusinessPartnerAddress getAddress(BusinessPartnerId businessPartnerId) {
+		return addressMapper.toDomain(addressJpaRepository.getAddressOfBusinessPartner(businessPartnerId.value()));
 	}
 
 	@Override

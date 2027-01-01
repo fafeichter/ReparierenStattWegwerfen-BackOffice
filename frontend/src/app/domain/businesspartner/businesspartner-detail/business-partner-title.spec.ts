@@ -6,6 +6,8 @@ import {
   BusinessPartnerPersonDetailResponse,
 } from '@api/businesspartner';
 import { firstValueFrom, Observable, of } from 'rxjs';
+import { FakeStompService } from '../../../../testing/fake-stomp-service';
+import { StompService } from '../../../websocket/stomp-service';
 import { businessPartnerTitle, loadBusinessPartnerDetails } from './business-partner-title';
 
 const COMPANY = BusinessPartnerCompanyDetailResponse.TypeEnum.Company;
@@ -17,11 +19,14 @@ function route(businessPartnerId: string): ActivatedRouteSnapshot {
 
 describe('business partner title', () => {
   const getBusinessPartnerDetails = vi.fn();
+  let stomp: FakeStompService;
 
   beforeEach(() => {
     getBusinessPartnerDetails.mockReset();
+    stomp = new FakeStompService();
     TestBed.configureTestingModule({
       providers: [
+        { provide: StompService, useValue: stomp },
         { provide: BusinessPartnerControllerService, useValue: { getBusinessPartnerDetails } },
       ],
     });
@@ -59,6 +64,39 @@ describe('business partner title', () => {
     getBusinessPartnerDetails.mockReturnValue(of({ type: PERSON, firstName: 'Max' }));
 
     expect(await title(route('7'))).toBe('Max');
+  });
+
+  function titles(snapshot: ActivatedRouteSnapshot): string[] {
+    const values: string[] = [];
+    TestBed.runInInjectionContext(() =>
+      (businessPartnerTitle(snapshot) as Observable<string>).subscribe((value) =>
+        values.push(value),
+      ),
+    );
+
+    return values;
+  }
+
+  it('takes over the new name of a person from the websocket', () => {
+    getBusinessPartnerDetails.mockReturnValue(
+      of({ type: PERSON, firstName: 'Max', lastName: 'Mustermann' }),
+    );
+    const values = titles(route('7'));
+
+    stomp.emit('/topic/businesspartner/8/name', { firstName: 'Other', lastName: 'Partner' });
+    stomp.emit('/topic/businesspartner/7/name', { firstName: 'Erika', lastName: 'Musterfrau' });
+    stomp.emit('/topic/businesspartner/7/name', { firstName: 'Erika' });
+
+    expect(values).toEqual(['Max Mustermann', 'Erika Musterfrau', 'Erika']);
+  });
+
+  it('keeps the company name when the contact person changes', () => {
+    getBusinessPartnerDetails.mockReturnValue(of({ type: COMPANY, name: 'Muster GmbH' }));
+    const values = titles(route('5'));
+
+    stomp.emit('/topic/businesspartner/5/name', { firstName: 'Erika', lastName: 'Musterfrau' });
+
+    expect(values.at(-1)).toBe('Muster GmbH');
   });
 
   it('loads the details only once per route snapshot', async () => {

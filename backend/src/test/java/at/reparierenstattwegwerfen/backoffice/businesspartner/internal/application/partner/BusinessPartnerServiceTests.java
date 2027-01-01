@@ -1,5 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.businesspartner.internal.application.partner;
 
+import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.address.BusinessPartnerAddressCountry;
 import at.reparierenstattwegwerfen.backoffice.businesspartner.internal.domain.businesspartner.*;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.Actor;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.BusinessPartnerId;
@@ -11,6 +12,7 @@ import org.mockito.InOrder;
 import org.springframework.context.ApplicationEventPublisher;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 /**
@@ -69,5 +71,20 @@ class BusinessPartnerServiceTests {
 		when(repository.getByIdWithAddress(new BusinessPartnerId(5))).thenReturn(person);
 
 		assertThat(service.getDetails(5)).isEqualTo(new BusinessPartnerDetailsMapper().toDetails(person));
+	}
+
+	@Test
+	void getAddressLoadsOnlyTheAddress() {
+		BusinessPartnerAddress address = BusinessPartnerAddress.reconstitute()
+			.id(8)
+			.city("Wien")
+			.country(BusinessPartnerAddressCountry.builder().id(1).name("Austria").code("AT").sortOrder(1).build())
+			.build();
+		when(repository.getAddress(new BusinessPartnerId(5))).thenReturn(address);
+
+		assertThat(service.getAddress(5))
+			.isEqualTo(BusinessPartnerAddressDetails.builder().id(8).city("Wien").country("Austria").build());
+		verify(repository, never()).getById(any());
+		verify(repository, never()).getByIdWithAddress(any());
 	}
 }

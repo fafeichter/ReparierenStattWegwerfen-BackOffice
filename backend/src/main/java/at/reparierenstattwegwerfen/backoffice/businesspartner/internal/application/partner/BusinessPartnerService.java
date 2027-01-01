@@ -36,6 +36,12 @@ public class BusinessPartnerService implements BusinessPartnerUseCase, BusinessP
 		return detailsMapper.toDetails(businessPartner);
 	}
 
+	@Transactional(readOnly = true)
+	@Override
+	public BusinessPartnerAddressDetails getAddress(Integer businessPartnerId) {
+		return detailsMapper.toAddressDetails(businessPartnerRepository.getAddress(BusinessPartnerId.of(businessPartnerId)));
+	}
+
 	@Transactional
 	@Override
 	public void markAsScammer(Integer businessPartnerId, Actor actor) {

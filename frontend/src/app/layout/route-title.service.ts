@@ -43,7 +43,7 @@ export class RouteTitleService {
       }).pipe(
         catchError(() => of('')),
         startWith(''), // placeholder while loading
-        shareReplay({ bufferSize: 1, refCount: false }),
+        shareReplay({ bufferSize: 1, refCount: true }),
       );
       this.cache.set(snapshot, cached);
     }

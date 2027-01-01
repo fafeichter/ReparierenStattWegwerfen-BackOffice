@@ -1,12 +1,14 @@
 import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot } from '@angular/router';
-import { map, Observable, shareReplay } from 'rxjs';
+import { combineLatest, map, Observable, shareReplay, startWith } from 'rxjs';
 import {
   BusinessPartnerCompanyDetailResponse,
   BusinessPartnerControllerService,
   BusinessPartnerDetailResponse,
+  BusinessPartnerNameResponse,
 } from '@api/businesspartner';
 import { TitleFn } from '../../../layout/route-title.service';
+import { StompService } from '../../../websocket/stomp-service';
 
 /**
  * One request per navigation: the text title (browser tab + breadcrumb) and the header
@@ -15,14 +17,25 @@ import { TitleFn } from '../../../layout/route-title.service';
  */
 const cache = new WeakMap<ActivatedRouteSnapshot, Observable<BusinessPartnerDetailResponse>>();
 
-export const businessPartnerTitle: TitleFn = (route) =>
-  loadBusinessPartnerDetails(inject(BusinessPartnerControllerService), route).pipe(
-    map(function (businessPartner: BusinessPartnerDetailResponse): string {
-      return businessPartner.type === BusinessPartnerCompanyDetailResponse.TypeEnum.Company
-        ? businessPartner.name
-        : [businessPartner.firstName, businessPartner.lastName].filter(Boolean).join(' ');
+export const businessPartnerTitle: TitleFn = (route) => {
+  const businessPartnerId = Number(route.paramMap.get('businessPartnerId'));
+  const details$ = loadBusinessPartnerDetails(inject(BusinessPartnerControllerService), route);
+  const changedName$ = inject(StompService)
+    .stream<BusinessPartnerNameResponse>(`/topic/businesspartner/${businessPartnerId}/name`)
+    .pipe(startWith(undefined));
+
+  return combineLatest([details$, changedName$]).pipe(
+    map(([businessPartner, changedName]) => {
+      if (businessPartner.type === BusinessPartnerCompanyDetailResponse.TypeEnum.Company) {
+        return businessPartner.name;
+      }
+
+      const { firstName, lastName } = changedName ?? businessPartner;
+
+      return [firstName, lastName].filter(Boolean).join(' ');
     }),
   );
+};
 
 export function loadBusinessPartnerDetails(
   api: BusinessPartnerControllerService,

@@ -56,7 +56,7 @@ class BusinessPartnerDetailsMapper {
 		};
 	}
 
-	private BusinessPartnerAddressDetails toAddressDetails(BusinessPartnerAddress address) {
+	BusinessPartnerAddressDetails toAddressDetails(BusinessPartnerAddress address) {
 		return address != null ? BusinessPartnerAddressDetails.builder()
 			.id(address.getId())
 			.street(address.getStreet())
