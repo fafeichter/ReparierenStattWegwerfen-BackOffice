@@ -16,25 +16,22 @@ import java.math.BigDecimal;
 @Mapper
 public interface DeviceInstalledSparePartPersistenceMapper {
 
-	default DeviceInstalledSparePart toDomain(DeviceInstalledSparePartEntity entity) {
-		if (entity == null) {
-			return null;
-		}
-
-		return DeviceInstalledSparePart.reconstitute()
-			.id(entity.getId())
-			.deviceId(DeviceId.ofNullable(entity.getDeviceId()))
-			.sparePartId(entity.getSparePartId())
-			.priceNet(Money.ofNullable(entity.getPriceNetto()).orElse(null))
-			.date(entity.getDate())
-			.build();
-	}
+	@Mapping(target = "priceNet", source = "priceNetto")
+	DeviceInstalledSparePart toDomain(DeviceInstalledSparePartEntity entity);
 
 	@Mapping(target = "priceNetto", source = "priceNet")
 	DeviceInstalledSparePartEntity toEntity(DeviceInstalledSparePart domain);
 
+	default Money toMoney(BigDecimal amount) {
+		return Money.ofNullable(amount).orElse(null);
+	}
+
 	default BigDecimal toBigDecimal(Money money) {
 		return money == null ? null : money.getAmount();
+	}
+
+	default DeviceId toDeviceId(Integer deviceId) {
+		return DeviceId.ofNullable(deviceId);
 	}
 
 	default Integer deviceIdToInteger(DeviceId deviceId) {

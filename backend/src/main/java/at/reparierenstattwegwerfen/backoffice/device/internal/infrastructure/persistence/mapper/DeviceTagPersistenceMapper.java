@@ -11,17 +11,7 @@ import org.mapstruct.Mapper;
 @Mapper
 public interface DeviceTagPersistenceMapper {
 
-	default DeviceTag toDomain(DeviceTagEntity entity) {
-		if (entity == null) {
-			return null;
-		}
-
-		return DeviceTag.reconstitute()
-			.id(entity.getId())
-			.name(entity.getName())
-			.sortOrder(entity.getSortOrder())
-			.build();
-	}
+	DeviceTag toDomain(DeviceTagEntity entity);
 
 	DeviceTagEntity toEntity(DeviceTag domain);
 }

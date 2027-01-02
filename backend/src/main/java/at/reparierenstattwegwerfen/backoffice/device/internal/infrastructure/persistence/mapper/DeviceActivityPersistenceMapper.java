@@ -14,36 +14,17 @@ import org.mapstruct.Mapper;
 @Mapper
 public interface DeviceActivityPersistenceMapper {
 
-	default DeviceActivityType toDomain(DeviceActivityTypeEntity entity) {
-		if (entity == null) {
-			return null;
-		}
-
-		return DeviceActivityType.reconstitute()
-			.id(entity.getId())
-			.name(entity.getName())
-			.code(entity.getCode())
-			.build();
-	}
+	DeviceActivityType toDomain(DeviceActivityTypeEntity entity);
 
 	DeviceActivityTypeEntity toEntity(DeviceActivityType domain);
 
-	default DeviceActivity toDomain(DeviceActivityEntity entity) {
-		if (entity == null) {
-			return null;
-		}
-
-		return DeviceActivity.reconstitute()
-			.id(entity.getId())
-			.name(entity.getName())
-			.actor(entity.getActor())
-			.deviceId(DeviceId.ofNullable(entity.getDeviceId()))
-			.activityType(toDomain(entity.getActivityType()))
-			.date(entity.getDate())
-			.build();
-	}
+	DeviceActivity toDomain(DeviceActivityEntity entity);
 
 	DeviceActivityEntity toEntity(DeviceActivity domain);
+
+	default DeviceId toDeviceId(Integer deviceId) {
+		return DeviceId.ofNullable(deviceId);
+	}
 
 	default Integer deviceIdToInteger(DeviceId deviceId) {
 		return DeviceId.valueOrNull(deviceId);

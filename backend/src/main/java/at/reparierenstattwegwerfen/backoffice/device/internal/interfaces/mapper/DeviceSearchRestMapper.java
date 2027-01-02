@@ -4,6 +4,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.application.search
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.*;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
 import java.util.List;
 
@@ -26,47 +27,13 @@ public interface DeviceSearchRestMapper {
 
 	List<DeviceOfferedForSaleResponse> toOfferedForSaleResponses(List<DeviceOfferedForSaleSummary> items);
 
-	default DeviceToFinishResponse toToFinishResponse(DeviceToFinishSummary item) {
-		if (item == null) {
-			return null;
-		}
+	DeviceToFinishResponse toToFinishResponse(DeviceToFinishSummary item);
 
-		return DeviceToFinishResponse.builder()
-			.deviceId(item.getDeviceId())
-			.status(toStatusResponse(item.getStatus()))
-			.statusDate(item.getStatusDate())
-			.model(toNamedIdResponse(item.getModel()))
-			.appleSilicon(toNamedIdResponse(item.getAppleSilicon()))
-			.unifiedMemory(toNamedIdResponse(item.getUnifiedMemory()))
-			.storage(toNamedIdResponse(item.getStorage()))
-			.build();
-	}
+	List<DeviceToFinishResponse> toToFinishResponses(List<DeviceToFinishSummary> items);
 
-	default List<DeviceToFinishResponse> toToFinishResponses(List<DeviceToFinishSummary> items) {
-		return items.stream()
-			.map(this::toToFinishResponse)
-			.toList();
-	}
-
-	default DeviceToFinishResponse.DeviceStatusResponse toStatusResponse(DeviceToFinishSummary.Status status) {
-		if (status == null) {
-			return null;
-		}
-
-		DeviceToFinishSummary.StatusClassification classification = status.getClassification();
-
-		return DeviceToFinishResponse.DeviceStatusResponse.builder()
-			.id(status.getId())
-			.name(status.getName())
-			.isEndstatus(status.getEndstatus())
-			.sortOrder(status.getSortOrder())
-			.deviceStatusClassification(classification == null ? null :
-				DeviceToFinishResponse.DeviceStatusClassificationResponse.builder()
-					.id(classification.getId())
-					.name(classification.getName())
-					.build())
-			.build();
-	}
+	@Mapping(target = "isEndstatus", source = "endstatus")
+	@Mapping(target = "deviceStatusClassification", source = "classification")
+	DeviceToFinishResponse.DeviceStatusResponse toStatusResponse(DeviceToFinishSummary.Status status);
 
 	DevicesOrderedResponse toDevicesOrderedResponse(DeviceListSummary<DeviceOrderedSummary> list);
 

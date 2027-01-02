@@ -94,64 +94,19 @@ public interface DevicePersistenceMapper {
 	@Mapping(target = "batteryCycleCount", source = "batteryHealth.cycleCount")
 	DeviceEntity toEntity(Device domain);
 
-	default DeviceStatus toDomain(DeviceStatusEntity entity) {
-		if (entity == null) {
-			return null;
-		}
-
-		return DeviceStatus.reconstitute()
-			.id(entity.getId())
-			.code(entity.getCode())
-			.name(entity.getName())
-			.isEndstatus(entity.getIsEndstatus())
-			.sortOrder(entity.getSortOrder())
-			.deviceStatusClassification(toDomain(entity.getDeviceStatusClassification()))
-			.build();
-	}
+	DeviceStatus toDomain(DeviceStatusEntity entity);
 
 	DeviceStatusEntity toEntity(DeviceStatus domain);
 
-	default DeviceStatusClassification toDomain(DeviceStatusClassificationEntity entity) {
-		if (entity == null) {
-			return null;
-		}
-
-		return DeviceStatusClassification.reconstitute()
-			.id(entity.getId())
-			.code(entity.getCode())
-			.name(entity.getName())
-			.build();
-	}
+	DeviceStatusClassification toDomain(DeviceStatusClassificationEntity entity);
 
 	DeviceStatusClassificationEntity toEntity(DeviceStatusClassification domain);
 
-	default DeviceGrade toDomain(DeviceGradeEntity entity) {
-		if (entity == null) {
-			return null;
-		}
-
-		return DeviceGrade.reconstitute()
-			.id(entity.getId())
-			.tier(entity.getTier())
-			.description(entity.getDescription())
-			.sortOrder(entity.getSortOrder())
-			.build();
-	}
+	DeviceGrade toDomain(DeviceGradeEntity entity);
 
 	DeviceGradeEntity toEntity(DeviceGrade domain);
 
-	default DeviceBatteryStatus toDomain(DeviceBatteryStatusEntity entity) {
-		if (entity == null) {
-			return null;
-		}
-
-		return DeviceBatteryStatus.reconstitute()
-			.id(entity.getId())
-			.code(entity.getCode())
-			.name(entity.getName())
-			.sortOrder(entity.getSortOrder())
-			.build();
-	}
+	DeviceBatteryStatus toDomain(DeviceBatteryStatusEntity entity);
 
 	DeviceBatteryStatusEntity toEntity(DeviceBatteryStatus domain);
 

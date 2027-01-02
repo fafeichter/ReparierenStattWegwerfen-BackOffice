@@ -28,49 +28,25 @@ public interface BusinessPartnerRestMapper {
 
 	List<BusinessPartnerAddressCountryResponse> toCountryResponses(List<BusinessPartnerAddressCountryDetails> countries);
 
+	BusinessPartnerPersonDetailResponse toPersonDetailResponse(BusinessPartnerDetails.Person person);
+
+	BusinessPartnerCompanyDetailResponse toCompanyDetailResponse(BusinessPartnerDetails.Company company);
+
 	default BusinessPartnerDetailResponse toDetailResponse(BusinessPartnerDetails details) {
 		return switch (details) {
-			case BusinessPartnerDetails.Person person -> BusinessPartnerPersonDetailResponse.builder()
-				.id(person.getId())
-				.firstName(person.getFirstName())
-				.lastName(person.getLastName())
-				.telephone(person.getTelephone())
-				.email(person.getEmail())
-				.scammer(person.getScammer())
-				.address(toAddressResponse(person.getAddress()))
-				.build();
-			case BusinessPartnerDetails.Company company -> BusinessPartnerCompanyDetailResponse.builder()
-				.id(company.getId())
-				.name(company.getName())
-				.uid(company.getUid())
-				.firstName(company.getFirstName())
-				.lastName(company.getLastName())
-				.telephone(company.getTelephone())
-				.email(company.getEmail())
-				.scammer(company.getScammer())
-				.address(toAddressResponse(company.getAddress()))
-				.build();
+			case BusinessPartnerDetails.Person person -> toPersonDetailResponse(person);
+			case BusinessPartnerDetails.Company company -> toCompanyDetailResponse(company);
 		};
 	}
 
+	BusinessPartnerPersonResponse toPersonSummaryResponse(BusinessPartnerSummary.Person person);
+
+	BusinessPartnerCompanyResponse toCompanySummaryResponse(BusinessPartnerSummary.Company company);
+
 	default BusinessPartnerResponse toSummaryResponse(BusinessPartnerSummary summary) {
 		return switch (summary) {
-			case BusinessPartnerSummary.Person person -> BusinessPartnerPersonResponse.builder()
-				.id(person.getId())
-				.firstName(person.getFirstName())
-				.lastName(person.getLastName())
-				.scammer(person.getScammer())
-				.address(toAddressResponse(person.getAddress()))
-				.build();
-			case BusinessPartnerSummary.Company company -> BusinessPartnerCompanyResponse.builder()
-				.id(company.getId())
-				.name(company.getName())
-				.uid(company.getUid())
-				.firstName(company.getFirstName())
-				.lastName(company.getLastName())
-				.scammer(company.getScammer())
-				.address(toAddressResponse(company.getAddress()))
-				.build();
+			case BusinessPartnerSummary.Person person -> toPersonSummaryResponse(person);
+			case BusinessPartnerSummary.Company company -> toCompanySummaryResponse(company);
 		};
 	}
 
