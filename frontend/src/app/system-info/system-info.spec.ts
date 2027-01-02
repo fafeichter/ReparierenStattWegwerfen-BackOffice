@@ -44,9 +44,9 @@ describe('SystemInfo', () => {
       'backend',
       'frontend',
       'database',
-      'asyncevents',
       'websocket',
       'aimodels',
+      'asyncevents',
       'userinfo',
       'authentication',
     ]);
