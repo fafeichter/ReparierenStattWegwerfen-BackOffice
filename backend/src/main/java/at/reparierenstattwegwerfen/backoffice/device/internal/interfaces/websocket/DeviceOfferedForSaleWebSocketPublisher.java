@@ -32,7 +32,7 @@ public class DeviceOfferedForSaleWebSocketPublisher {
 
 	@ApplicationModuleListener(readOnlyTransaction = true)
 	void on(DeviceStatusChanged event) {
-		if (deviceSearchUseCase.hasLeftOfferedForSale(event.getOldStatusId())) {
+		if (deviceSearchUseCase.isNoLongerOfferedForSale(event.getOldStatusId(), event.getNewStatusId())) {
 			template.convertAndSend("/topic/devices/offered-for-sale!", event.getDeviceId());
 		}
 	}

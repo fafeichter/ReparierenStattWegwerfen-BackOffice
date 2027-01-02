@@ -32,7 +32,9 @@ describe('DevicesToFinish', () => {
         { provide: StompService, useValue: stomp },
         {
           provide: DeviceSearchControllerService,
-          useValue: { getDevicesToFinishResource: () => fakeResource(devices) },
+          useValue: {
+            getDevicesToFinishResource: () => fakeResource({ totalCost: 779.89, devices }),
+          },
         },
       ],
     }).compileComponents();
@@ -48,6 +50,12 @@ describe('DevicesToFinish', () => {
     );
   }
 
+  function header(): string {
+    return (fixture.nativeElement.querySelector('app-device-list-header') as HTMLElement)
+      .textContent!.replace(/\s+/g, ' ')
+      .trim();
+  }
+
   async function emit(destination: string, message: unknown): Promise<void> {
     stomp.emit(destination, message);
     fixture.detectChanges();
@@ -58,6 +66,19 @@ describe('DevicesToFinish', () => {
     await render([device(1, 10), device(2, 20)]);
 
     expect(shownIds()).toEqual(['#1', '#2']);
+  });
+
+  it('shows number, devices per status and total cost in the header', async () => {
+    await render([device(1, 10), device(2, 10), device(3, 20)]);
+
+    expect(header()).toBe('3 Zum Fertigstellen 2 Status 10 · 1 Status 20 €779.89 Total cost');
+
+    await emit('/topic/devices/to-finish', device(1, 30));
+    await emit('/topic/devices/to-finish/total-cost', 350);
+
+    expect(header()).toBe(
+      '3 Zum Fertigstellen 1 Status 10 · 1 Status 20 · 1 Status 30 €350.00 Total cost',
+    );
   });
 
   it('adds a pushed device ordered by the status', async () => {

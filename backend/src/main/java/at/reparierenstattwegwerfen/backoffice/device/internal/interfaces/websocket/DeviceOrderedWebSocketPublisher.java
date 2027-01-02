@@ -32,7 +32,7 @@ public class DeviceOrderedWebSocketPublisher {
 
 	@ApplicationModuleListener(readOnlyTransaction = true)
 	void on(DeviceStatusChanged event) {
-		if (deviceSearchUseCase.hasLeftOrdered(event.getOldStatusId())) {
+		if (deviceSearchUseCase.isNoLongerOrdered(event.getOldStatusId(), event.getNewStatusId())) {
 			template.convertAndSend("/topic/devices/ordered!", event.getDeviceId());
 		}
 	}

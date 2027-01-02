@@ -3,6 +3,7 @@ package at.reparierenstattwegwerfen.backoffice.device.internal.application.searc
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageQuery;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.PageResult;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -13,21 +14,33 @@ public interface DeviceSearchUseCase {
 
 	PageResult<DeviceSummary> search(PageQuery page, Boolean includeInactiveDevices);
 
-	List<DeviceOrderedSummary> getDevicesOrdered();
+	DeviceListSummary<DeviceOrderedSummary> getDevicesOrdered();
+
+	BigDecimal getTotalCostOfDevicesOrdered();
+
+	boolean isDeviceOrdered(Integer deviceId);
 
 	DeviceOrderedSummary getDeviceOrdered(Integer deviceId);
 
-	List<DeviceToFinishSummary> getDevicesToFinish();
+	DeviceListSummary<DeviceToFinishSummary> getDevicesToFinish();
+
+	BigDecimal getTotalCostOfDevicesToFinish();
+
+	boolean isDeviceToFinish(Integer deviceId);
 
 	DeviceToFinishSummary getDeviceToFinish(Integer deviceId);
 
-	boolean hasLeftToFinish(Integer oldStatusId, Integer newStatusId);
+	boolean isNoLongerToFinish(Integer oldStatusId, Integer newStatusId);
 
-	boolean hasLeftOrdered(Integer oldStatusId);
+	boolean isNoLongerOrdered(Integer oldStatusId, Integer newStatusId);
 
-	boolean hasLeftOfferedForSale(Integer oldStatusId);
+	boolean isNoLongerOfferedForSale(Integer oldStatusId, Integer newStatusId);
 
-	List<DeviceOfferedForSaleSummary> getDevicesOfferedForSale();
+	DeviceListSummary<DeviceOfferedForSaleSummary> getDevicesOfferedForSale();
+
+	BigDecimal getTotalCostOfDevicesOfferedForSale();
+
+	boolean isDeviceOfferedForSale(Integer deviceId);
 
 	DeviceOfferedForSaleSummary getDeviceOfferedForSale(Integer deviceId);
 

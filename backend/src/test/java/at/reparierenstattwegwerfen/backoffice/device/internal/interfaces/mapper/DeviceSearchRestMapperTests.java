@@ -1,10 +1,7 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.search.DeviceSummary;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.search.DeviceToFinishSummary;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceResponse;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceToFinishResponse;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.NamedIdResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.search.*;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.*;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import org.junit.jupiter.api.Test;
 
@@ -102,5 +99,24 @@ class DeviceSearchRestMapperTests {
 		assertThat(response.getAppleSilicon()).isNull();
 		assertThat(response.getEarning()).isEqualByComparingTo("12.50");
 		assertThat(response.getLastActivity()).isEqualTo(STATUS_DATE);
+	}
+
+	@Test
+	void mapsTheTotalCostBesideTheDevicesOfEveryList() {
+		BigDecimal totalCost = new BigDecimal("779.89");
+
+		DevicesOrderedResponse ordered = mapper.toDevicesOrderedResponse(
+			new DeviceListSummary<>(totalCost, List.of(DeviceOrderedSummary.builder().deviceId(1).build())));
+		DevicesToFinishResponse toFinish = mapper.toDevicesToFinishResponse(
+			new DeviceListSummary<>(totalCost, List.of(summary(true))));
+		DevicesOfferedForSaleResponse offeredForSale = mapper.toDevicesOfferedForSaleResponse(
+			new DeviceListSummary<>(totalCost, List.of(DeviceOfferedForSaleSummary.builder().deviceId(3).build())));
+
+		assertThat(ordered.getTotalCost()).isEqualTo(totalCost);
+		assertThat(ordered.getDevices()).extracting(DeviceOrderedResponse::getDeviceId).containsExactly(1);
+		assertThat(toFinish.getTotalCost()).isEqualTo(totalCost);
+		assertThat(toFinish.getDevices()).extracting(DeviceToFinishResponse::getDeviceId).containsExactly(7);
+		assertThat(offeredForSale.getTotalCost()).isEqualTo(totalCost);
+		assertThat(offeredForSale.getDevices()).extracting(DeviceOfferedForSaleResponse::getDeviceId).containsExactly(3);
 	}
 }

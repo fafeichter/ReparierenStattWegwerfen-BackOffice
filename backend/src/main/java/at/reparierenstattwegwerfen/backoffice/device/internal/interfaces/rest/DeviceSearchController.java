@@ -1,10 +1,10 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.rest;
 
 import at.reparierenstattwegwerfen.backoffice.device.internal.application.search.DeviceSearchUseCase;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceOfferedForSaleResponse;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceOrderedResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceResponse;
-import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DeviceToFinishResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DevicesOfferedForSaleResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DevicesOrderedResponse;
+import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.DevicesToFinishResponse;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper.DeviceSearchRestMapper;
 import at.reparierenstattwegwerfen.backoffice.springsupport.PageMapper;
 import lombok.RequiredArgsConstructor;
@@ -53,17 +53,17 @@ public class DeviceSearchController {
 	}
 
 	@GetMapping("/to-finish")
-	public List<DeviceToFinishResponse> getDevicesToFinish() {
-		return mapper.toToFinishResponses(deviceSearchUseCase.getDevicesToFinish());
+	public DevicesToFinishResponse getDevicesToFinish() {
+		return mapper.toDevicesToFinishResponse(deviceSearchUseCase.getDevicesToFinish());
 	}
 
 	@GetMapping("/offered-for-sale")
-	public List<DeviceOfferedForSaleResponse> getDevicesOfferedForSale() {
-		return mapper.toOfferedForSaleResponses(deviceSearchUseCase.getDevicesOfferedForSale());
+	public DevicesOfferedForSaleResponse getDevicesOfferedForSale() {
+		return mapper.toDevicesOfferedForSaleResponse(deviceSearchUseCase.getDevicesOfferedForSale());
 	}
 
 	@GetMapping("/ordered")
-	public List<DeviceOrderedResponse> getDevicesOrdered() {
-		return mapper.toOrderedResponses(deviceSearchUseCase.getDevicesOrdered());
+	public DevicesOrderedResponse getDevicesOrdered() {
+		return mapper.toDevicesOrderedResponse(deviceSearchUseCase.getDevicesOrdered());
 	}
 }

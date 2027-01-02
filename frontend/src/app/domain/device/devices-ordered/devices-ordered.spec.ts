@@ -28,7 +28,9 @@ describe('DevicesOrdered', () => {
         { provide: StompService, useValue: stomp },
         {
           provide: DeviceSearchControllerService,
-          useValue: { getDevicesOrderedResource: () => fakeResource(devices) },
+          useValue: {
+            getDevicesOrderedResource: () => fakeResource({ totalCost: 779.89, devices }),
+          },
         },
       ],
     }).compileComponents();
@@ -44,6 +46,12 @@ describe('DevicesOrdered', () => {
     );
   }
 
+  function header(): string {
+    return (fixture.nativeElement.querySelector('app-device-list-header') as HTMLElement)
+      .textContent!.replace(/\s+/g, ' ')
+      .trim();
+  }
+
   async function emit(destination: string, message: unknown): Promise<void> {
     stomp.emit(destination, message);
     fixture.detectChanges();
@@ -54,7 +62,17 @@ describe('DevicesOrdered', () => {
     await render([device(1), device(2)]);
 
     expect(shownIds()).toEqual(['#1', '#2']);
-    expect(fixture.nativeElement.querySelector('clr-badge').textContent.trim()).toBe('2');
+  });
+
+  it('shows number, buying dates and total cost in the header', async () => {
+    await render([device(1, '2026-12-03'), device(2, '2026-12-01')]);
+
+    expect(header()).toBe('2 Bestellt / gekauft 01.12.2026 – 03.12.2026 €779.89 Total cost');
+
+    await emit('/topic/devices/ordered!', 2);
+    await emit('/topic/devices/ordered/total-cost', 500.5);
+
+    expect(header()).toBe('1 Bestellt / gekauft 03.12.2026 €500.50 Total cost');
   });
 
   it('adds a device pushed over the websocket in the right order', async () => {

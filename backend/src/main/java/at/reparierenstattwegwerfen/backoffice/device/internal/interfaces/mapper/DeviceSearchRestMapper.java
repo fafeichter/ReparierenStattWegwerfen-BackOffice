@@ -1,9 +1,6 @@
 package at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.mapper;
 
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.search.DeviceOfferedForSaleSummary;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.search.DeviceOrderedSummary;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.search.DeviceSummary;
-import at.reparierenstattwegwerfen.backoffice.device.internal.application.search.DeviceToFinishSummary;
+import at.reparierenstattwegwerfen.backoffice.device.internal.application.search.*;
 import at.reparierenstattwegwerfen.backoffice.device.internal.interfaces.dtos.*;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.NamedIdRef;
 import org.mapstruct.Mapper;
@@ -70,4 +67,10 @@ public interface DeviceSearchRestMapper {
 					.build())
 			.build();
 	}
+
+	DevicesOrderedResponse toDevicesOrderedResponse(DeviceListSummary<DeviceOrderedSummary> list);
+
+	DevicesToFinishResponse toDevicesToFinishResponse(DeviceListSummary<DeviceToFinishSummary> list);
+
+	DevicesOfferedForSaleResponse toDevicesOfferedForSaleResponse(DeviceListSummary<DeviceOfferedForSaleSummary> list);
 }

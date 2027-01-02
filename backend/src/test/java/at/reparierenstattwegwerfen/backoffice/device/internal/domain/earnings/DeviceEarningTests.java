@@ -39,6 +39,14 @@ class DeviceEarningTests {
 	}
 
 	@Test
+	void totalCostIsPurchasePricePlusSpareParts() {
+		List<DeviceInstalledSparePart> spareParts = List.of(sparePart("10.5"), sparePart("4.25"));
+
+		assertThat(new DeviceEarning(sold("100.0", "250.0"), spareParts).getTotalCost()).isEqualTo(Money.of("114.75"));
+		assertThat(new DeviceEarning(sold("100.0", "250.0"), List.of()).getTotalCost()).isEqualTo(Money.of("100.0"));
+	}
+
+	@Test
 	void soldDeviceEarningDeductsVatAndSpareParts() {
 		Money earning = new DeviceEarning(sold("100.0", "250.0"), List.of(sparePart("20.0"))).getEarning();
 

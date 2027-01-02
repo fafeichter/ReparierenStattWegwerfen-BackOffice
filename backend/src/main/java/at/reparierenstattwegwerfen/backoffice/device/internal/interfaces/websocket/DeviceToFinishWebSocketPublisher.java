@@ -44,7 +44,7 @@ public class DeviceToFinishWebSocketPublisher {
 
 	@ApplicationModuleListener(readOnlyTransaction = true)
 	void sendDeviceNotToFinishAnymoreUpdate(DeviceStatusChanged event) {
-		if (deviceSearchUseCase.hasLeftToFinish(event.getOldStatusId(), event.getNewStatusId())) {
+		if (deviceSearchUseCase.isNoLongerToFinish(event.getOldStatusId(), event.getNewStatusId())) {
 			template.convertAndSend("/topic/devices/to-finish!", event.getDeviceId());
 		}
 	}

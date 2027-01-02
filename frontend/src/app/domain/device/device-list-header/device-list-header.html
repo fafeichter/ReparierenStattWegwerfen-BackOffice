@@ -1,0 +1,19 @@
+<span class="count">
+  {{ count() }}
+</span>
+<div class="heading">
+  <h4 class="heading-title">
+    {{ label() }}
+  </h4>
+  <div class="subtitle">
+    {{ subtitle() }}
+  </div>
+</div>
+<div class="cost">
+  <div class="amount">
+    {{ totalCost() | currency:'EUR':'symbol':'1.2-2' }}
+  </div>
+  <div class="subtitle">
+    Total cost
+  </div>
+</div>

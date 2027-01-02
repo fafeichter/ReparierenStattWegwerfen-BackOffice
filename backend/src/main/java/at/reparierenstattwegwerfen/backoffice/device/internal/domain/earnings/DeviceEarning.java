@@ -18,19 +18,21 @@ public class DeviceEarning {
 	private final Device device;
 	private final List<DeviceInstalledSparePart> spareParts;
 
+	public Money getTotalCost() {
+		return device.getPurchasePrice().add(getSparePartsNetCost());
+	}
+
 	public Money getEarning() {
-		Money purchasePrice = device.getPurchasePrice();
-		Money sparePartsNet = getSparePartsNetCost();
 		SellingDetails sellingDetails = device.getSellingDetails();
 		Money sellingPrice = sellingDetails.getPrice();
 		if (sellingPrice == null) {
-			return purchasePrice.negate().subtract(sparePartsNet);
+			return getTotalCost().negate();
 		}
 
-		Money grossMargin = sellingPrice.subtract(purchasePrice);
+		Money grossMargin = sellingPrice.subtract(device.getPurchasePrice());
 		Money vat = VatRate.AUSTRIA.vatPortionOfMargin(grossMargin);
 
-		return grossMargin.subtract(vat).subtract(sparePartsNet);
+		return grossMargin.subtract(vat).subtract(getSparePartsNetCost());
 	}
 
 	private Money getSparePartsNetCost() {

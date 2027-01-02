@@ -8,15 +8,16 @@ import {
   signal,
 } from '@angular/core';
 import { DeviceSearchControllerService, DeviceToFinishResponse } from '@api/device';
-import { ClrBadge, ClrDatagridModule, ClrIcon } from '@clr/angular';
+import { ClrDatagridModule, ClrIcon } from '@clr/angular';
 import { OrElsePipe } from '../../../pipes/or-else-pipe';
 import { RouterLink } from '@angular/router';
+import { DeviceListHeader } from '../device-list-header/device-list-header';
 import { StompService } from '../../../websocket/stomp-service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DeviceToFinishComparator } from './device-to-finish-comparator';
 
 @Component({
-  imports: [ClrDatagridModule, OrElsePipe, RouterLink, ClrIcon, ClrBadge],
+  imports: [ClrDatagridModule, OrElsePipe, RouterLink, ClrIcon, DeviceListHeader],
   selector: 'app-devices-to-finish',
   styleUrl: './devices-to-finish.css',
   templateUrl: './devices-to-finish.html',
@@ -29,7 +30,10 @@ export class DevicesToFinish implements OnInit {
   ).getDevicesToFinishResource();
   // Seeded from the resource; writable so websocket updates can modify it locally.
   protected readonly devicesToFinish = linkedSignal<DeviceToFinishResponse[]>(() =>
-    this.devicesResource.hasValue() ? this.devicesResource.value() : [],
+    this.devicesResource.hasValue() ? this.devicesResource.value().devices : [],
+  );
+  protected readonly totalCost = linkedSignal<number>(() =>
+    this.devicesResource.hasValue() ? this.devicesResource.value().totalCost : 0,
   );
   protected readonly hiddenRowCount = computed(() =>
     Math.max(0, this.devicesToFinish().length - this.visibleRowCount),
@@ -41,10 +45,25 @@ export class DevicesToFinish implements OnInit {
       : this.devicesToFinish().slice(0, this.visibleRowCount),
   );
 
+  protected readonly subtitle = computed(() => {
+    const countByStatus = new Map<string, number>();
+    for (const { status } of this.devicesToFinish()) {
+      const name = status?.name ?? '-';
+      countByStatus.set(name, (countByStatus.get(name) ?? 0) + 1);
+    }
+
+    return Array.from(countByStatus, ([name, count]) => `${count} ${name}`).join(' · ');
+  });
+
   private readonly webSocket = inject(StompService);
   private readonly destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
+    this.webSocket
+      .stream<number>('/topic/devices/to-finish/total-cost')
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((totalCost) => this.totalCost.set(totalCost));
+
     this.webSocket
       .stream<DeviceToFinishResponse>('/topic/devices/to-finish')
       .pipe(takeUntilDestroyed(this.destroyRef))

@@ -14,6 +14,7 @@ import at.reparierenstattwegwerfen.backoffice.model.ModelUnifiedMemoryApi;
 import at.reparierenstattwegwerfen.backoffice.sharedkernel.*;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -128,7 +129,7 @@ class DeviceSearchServiceListingTests {
 			.storage(new NamedIdRef(13, "512 GB"))
 			.build();
 
-		assertThat(service.getDevicesOrdered()).containsExactly(expected);
+		assertThat(service.getDevicesOrdered()).isEqualTo(new DeviceListSummary<>(new BigDecimal("450.00"), List.of(expected)));
 		assertThat(service.getDeviceOrdered(7)).isEqualTo(expected);
 	}
 
@@ -140,7 +141,7 @@ class DeviceSearchServiceListingTests {
 
 		DeviceToFinishSummary single = service.getDeviceToFinish(7);
 
-		assertThat(service.getDevicesToFinish()).containsExactly(single);
+		assertThat(service.getDevicesToFinish()).isEqualTo(new DeviceListSummary<>(new BigDecimal("450.00"), List.of(single)));
 		assertThat(single.getDeviceId()).isEqualTo(7);
 		assertThat(single.getStatusDate()).isEqualTo(STATUS_DATE);
 		assertThat(single.getStatus().getName()).isEqualTo("IN_REPAIR");
@@ -180,7 +181,7 @@ class DeviceSearchServiceListingTests {
 			.storage(new NamedIdRef(13, "512 GB"))
 			.build();
 
-		assertThat(service.getDevicesOfferedForSale()).containsExactly(expected);
+		assertThat(service.getDevicesOfferedForSale()).isEqualTo(new DeviceListSummary<>(new BigDecimal("450.00"), List.of(expected)));
 		assertThat(service.getDeviceOfferedForSale(7)).isEqualTo(expected);
 	}
 
@@ -192,5 +193,30 @@ class DeviceSearchServiceListingTests {
 
 		assertThat(service.findDeviceIdsBySerialNumber("C02ABCDE1234")).containsExactly(1, 2);
 		assertThat(service.findDeviceIdsByUrl("https://www.willhaben.at/iad/object?adId=1")).containsExactly(3);
+	}
+
+	@Test
+	void totalCostOfAListIsTheSumOfPurchasePricesAndSpareParts() {
+		List<Device> devices = List.of(device(7, null), device(8, null));
+		when(deviceRepository.findAllOrdered()).thenReturn(devices);
+		when(deviceRepository.findAllToFinish()).thenReturn(devices);
+		when(deviceRepository.findAllOfferedForSale()).thenReturn(devices);
+		when(sparePartRepository.findAllByDeviceIds(List.of(DeviceId.of(7), DeviceId.of(8))))
+			.thenReturn(Map.of(DeviceId.of(7), List.of(
+				DeviceInstalledSparePart.reconstitute().id(1).priceNet(Money.of("79.90")).build(),
+				DeviceInstalledSparePart.reconstitute().id(2).priceNet(Money.of("20.00")).build())));
+		BigDecimal expected = new BigDecimal("999.90");
+
+		assertThat(service.getTotalCostOfDevicesOrdered()).isEqualTo(expected);
+		assertThat(service.getTotalCostOfDevicesToFinish()).isEqualTo(expected);
+		assertThat(service.getTotalCostOfDevicesOfferedForSale()).isEqualTo(expected);
+		assertThat(service.getDevicesOfferedForSale().getTotalCost()).isEqualTo(expected);
+	}
+
+	@Test
+	void anEmptyListCostsNothing() {
+		when(deviceRepository.findAllOrdered()).thenReturn(List.of());
+
+		assertThat(service.getTotalCostOfDevicesOrdered()).isEqualTo(new BigDecimal("0.00"));
 	}
 }

@@ -27,7 +27,9 @@ describe('DevicesOfferedForSale', () => {
         { provide: StompService, useValue: stomp },
         {
           provide: DeviceSearchControllerService,
-          useValue: { getDevicesOfferedForSaleResource: () => fakeResource(devices) },
+          useValue: {
+            getDevicesOfferedForSaleResource: () => fakeResource({ totalCost: 779.89, devices }),
+          },
         },
       ],
     }).compileComponents();
@@ -43,6 +45,12 @@ describe('DevicesOfferedForSale', () => {
     );
   }
 
+  function header(): string {
+    return (fixture.nativeElement.querySelector('app-device-list-header') as HTMLElement)
+      .textContent!.replace(/\s+/g, ' ')
+      .trim();
+  }
+
   async function emit(destination: string, message: unknown): Promise<void> {
     stomp.emit(destination, message);
     fixture.detectChanges();
@@ -53,6 +61,16 @@ describe('DevicesOfferedForSale', () => {
     await render([device(1), device(2)]);
 
     expect(shownIds()).toEqual(['#1', '#2']);
+  });
+
+  it('shows number, status dates and total cost in the header', async () => {
+    await render([device(1, '2026-12-11'), device(2, '2026-12-30')]);
+
+    expect(header()).toBe('2 Zum Verkauf angeboten 11.12.2026 – 30.12.2026 €779.89 Total cost');
+
+    await emit('/topic/devices/offered-for-sale/total-cost', 250);
+
+    expect(header()).toContain('€250.00');
   });
 
   it('adds a pushed device in the right order', async () => {

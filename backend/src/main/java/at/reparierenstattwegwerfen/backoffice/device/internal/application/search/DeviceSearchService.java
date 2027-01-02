@@ -16,9 +16,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
 
 import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.CREATED;
 import static at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode.OFFERED_FOR_SALE;
@@ -69,11 +71,20 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 	@LogDatabaseMetrics
 	@Transactional(readOnly = true)
 	@Override
-	public List<DeviceOrderedSummary> getDevicesOrdered() {
-		return deviceRepository.findAllOrdered()
-			.stream()
-			.map(this::toOrderedSummary)
-			.toList();
+	public DeviceListSummary<DeviceOrderedSummary> getDevicesOrdered() {
+		return toListSummary(deviceRepository.findAllOrdered(), this::toOrderedSummary);
+	}
+
+	@Transactional(readOnly = true)
+	@Override
+	public BigDecimal getTotalCostOfDevicesOrdered() {
+		return calculateTotalCost(deviceRepository.findAllOrdered());
+	}
+
+	@Transactional(readOnly = true)
+	@Override
+	public boolean isDeviceOrdered(Integer deviceId) {
+		return hasStatusCode(deviceRepository.getStatusId(DeviceId.of(deviceId)), CREATED);
 	}
 
 	@Transactional(readOnly = true)
@@ -97,11 +108,20 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 	@LogDatabaseMetrics
 	@Transactional(readOnly = true)
 	@Override
-	public List<DeviceToFinishSummary> getDevicesToFinish() {
-		return deviceRepository.findAllToFinish()
-			.stream()
-			.map(this::toToFinishSummary)
-			.toList();
+	public DeviceListSummary<DeviceToFinishSummary> getDevicesToFinish() {
+		return toListSummary(deviceRepository.findAllToFinish(), this::toToFinishSummary);
+	}
+
+	@Transactional(readOnly = true)
+	@Override
+	public BigDecimal getTotalCostOfDevicesToFinish() {
+		return calculateTotalCost(deviceRepository.findAllToFinish());
+	}
+
+	@Transactional(readOnly = true)
+	@Override
+	public boolean isDeviceToFinish(Integer deviceId) {
+		return isToFinish(deviceRepository.getStatusId(DeviceId.of(deviceId)));
 	}
 
 	@Transactional(readOnly = true)
@@ -112,20 +132,20 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 
 	@Transactional(readOnly = true)
 	@Override
-	public boolean hasLeftToFinish(Integer oldStatusId, Integer newStatusId) {
+	public boolean isNoLongerToFinish(Integer oldStatusId, Integer newStatusId) {
 		return isToFinish(oldStatusId) && !isToFinish(newStatusId);
 	}
 
 	@Transactional(readOnly = true)
 	@Override
-	public boolean hasLeftOrdered(Integer oldStatusId) {
-		return hasStatusCode(oldStatusId, CREATED);
+	public boolean isNoLongerOrdered(Integer oldStatusId, Integer newStatusId) {
+		return hasStatusCode(oldStatusId, CREATED) && !hasStatusCode(newStatusId, CREATED);
 	}
 
 	@Transactional(readOnly = true)
 	@Override
-	public boolean hasLeftOfferedForSale(Integer oldStatusId) {
-		return hasStatusCode(oldStatusId, OFFERED_FOR_SALE);
+	public boolean isNoLongerOfferedForSale(Integer oldStatusId, Integer newStatusId) {
+		return hasStatusCode(oldStatusId, OFFERED_FOR_SALE) && !hasStatusCode(newStatusId, OFFERED_FOR_SALE);
 	}
 
 	private boolean isToFinish(Integer statusId) {
@@ -172,11 +192,20 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 	@LogDatabaseMetrics
 	@Transactional(readOnly = true)
 	@Override
-	public List<DeviceOfferedForSaleSummary> getDevicesOfferedForSale() {
-		return deviceRepository.findAllOfferedForSale()
-			.stream()
-			.map(this::toOfferedForSaleSummary)
-			.toList();
+	public DeviceListSummary<DeviceOfferedForSaleSummary> getDevicesOfferedForSale() {
+		return toListSummary(deviceRepository.findAllOfferedForSale(), this::toOfferedForSaleSummary);
+	}
+
+	@Transactional(readOnly = true)
+	@Override
+	public BigDecimal getTotalCostOfDevicesOfferedForSale() {
+		return calculateTotalCost(deviceRepository.findAllOfferedForSale());
+	}
+
+	@Transactional(readOnly = true)
+	@Override
+	public boolean isDeviceOfferedForSale(Integer deviceId) {
+		return hasStatusCode(deviceRepository.getStatusId(DeviceId.of(deviceId)), OFFERED_FOR_SALE);
 	}
 
 	@Transactional(readOnly = true)
@@ -206,5 +235,20 @@ public class DeviceSearchService implements DeviceSearchUseCase {
 	@Override
 	public List<Integer> findDeviceIdsByUrl(String url) {
 		return deviceRepository.findIdsByUrl(url).stream().map(DeviceId::value).toList();
+	}
+
+	private <T> DeviceListSummary<T> toListSummary(List<Device> devices, Function<Device, T> toSummary) {
+		return new DeviceListSummary<>(calculateTotalCost(devices), devices.stream().map(toSummary).toList());
+	}
+
+	private BigDecimal calculateTotalCost(List<Device> devices) {
+		Map<DeviceId, List<DeviceInstalledSparePart>> sparePartsByDevice = deviceInstalledSparePartRepository
+			.findAllByDeviceIds(devices.stream().map(Device::getDeviceId).toList());
+
+		return devices.stream()
+			.map(device -> new DeviceEarning(device, sparePartsByDevice.getOrDefault(device.getDeviceId(), List.of())))
+			.map(DeviceEarning::getTotalCost)
+			.reduce(Money.ZERO, Money::add)
+			.getAmount();
 	}
 }

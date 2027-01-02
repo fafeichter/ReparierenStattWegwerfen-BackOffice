@@ -1,10 +1,5 @@
-<h4 class="mt-2!">
-  <cds-icon shape="calendar" size="lg"/>
-  Bestelt / gekauft
-  <clr-badge clrType="outlined">
-    {{ devicesOrdered().length }}
-  </clr-badge>
-</h4>
+<app-device-list-header [count]="devicesOrdered().length" [subtitle]="subtitle()" [totalCost]="totalCost()"
+                        label="Bestellt / gekauft"/>
 
 <clr-datagrid [clrDgLoading]="devicesResource.isLoading()">
   <clr-dg-column>

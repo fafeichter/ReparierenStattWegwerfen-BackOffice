@@ -1,0 +1,38 @@
+:host {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
+.count {
+  color: var(--cds-alias-typography-color-400);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.7rem;
+}
+
+.heading {
+  flex: 1;
+}
+
+.heading-title {
+  margin: 0;
+  line-height: 1.3rem;
+}
+
+.subtitle {
+  color: var(--cds-alias-typography-color-200);
+  font-size: 0.65rem;
+  line-height: 0.8rem;
+}
+
+.cost {
+  text-align: right;
+}
+
+.amount {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3rem;
+}

@@ -38,7 +38,7 @@ class DeviceOfferedForSaleWebSocketPublisherTests {
 
 	@Test
 	void announcesDevicesThatLeftOfferedForSale() {
-		when(searchUseCase.hasLeftOfferedForSale(5)).thenReturn(true);
+		when(searchUseCase.isNoLongerOfferedForSale(5, 6)).thenReturn(true);
 
 		publisher.on(DeviceStatusChanged.builder().actor(Actor.of("tester")).deviceId(7).oldStatusId(5).newStatusId(6).build());
 
@@ -47,7 +47,7 @@ class DeviceOfferedForSaleWebSocketPublisherTests {
 
 	@Test
 	void staysSilentForOtherStatusChanges() {
-		when(searchUseCase.hasLeftOfferedForSale(3)).thenReturn(false);
+		when(searchUseCase.isNoLongerOfferedForSale(3, 4)).thenReturn(false);
 
 		publisher.on(DeviceStatusChanged.builder().actor(Actor.of("tester")).deviceId(7).oldStatusId(3).newStatusId(4).build());
 

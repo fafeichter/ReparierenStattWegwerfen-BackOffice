@@ -6,6 +6,7 @@ import at.reparierenstattwegwerfen.backoffice.device.internal.domain.spareparts.
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatus;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusCode;
 import at.reparierenstattwegwerfen.backoffice.device.internal.domain.status.DeviceStatusRepository;
+import at.reparierenstattwegwerfen.backoffice.sharedkernel.DeviceId;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -18,7 +19,8 @@ import static org.mockito.Mockito.when;
  */
 class DeviceSearchServiceTests {
 
-	private final DeviceSearchService service = new DeviceSearchService(mock(DeviceRepository.class),
+	private final DeviceRepository deviceRepository = mock(DeviceRepository.class);
+	private final DeviceSearchService service = new DeviceSearchService(deviceRepository,
 		null, mock(DeviceActivityRepository.class), mock(DeviceInstalledSparePartRepository.class), statusRepository());
 
 	private static DeviceStatusRepository statusRepository() {
@@ -31,24 +33,38 @@ class DeviceSearchServiceTests {
 	}
 
 	@Test
-	void hasLeftToFinishOnlyWhenMovingOutOfToFinishStatuses() {
-		assertThat(service.hasLeftToFinish(2, 5)).isTrue();
-		assertThat(service.hasLeftToFinish(3, 4)).isFalse();
-		assertThat(service.hasLeftToFinish(1, 2)).isFalse();
-		assertThat(service.hasLeftToFinish(null, 5)).isFalse();
+	void knowsInWhichListADeviceIs() {
+		when(deviceRepository.getStatusId(DeviceId.of(7))).thenReturn(1, 2, 5, 6, 6, 6);
+
+		assertThat(service.isDeviceOrdered(7)).isTrue();
+		assertThat(service.isDeviceToFinish(7)).isTrue();
+		assertThat(service.isDeviceOfferedForSale(7)).isTrue();
+		assertThat(service.isDeviceOrdered(7)).isFalse();
+		assertThat(service.isDeviceToFinish(7)).isFalse();
+		assertThat(service.isDeviceOfferedForSale(7)).isFalse();
 	}
 
 	@Test
-	void hasLeftOrderedOnlyForCreatedStatus() {
-		assertThat(service.hasLeftOrdered(1)).isTrue();
-		assertThat(service.hasLeftOrdered(2)).isFalse();
-		assertThat(service.hasLeftOrdered(null)).isFalse();
+	void isNoLongerToFinishOnlyWhenMovingOutOfToFinishStatuses() {
+		assertThat(service.isNoLongerToFinish(2, 5)).isTrue();
+		assertThat(service.isNoLongerToFinish(3, 4)).isFalse();
+		assertThat(service.isNoLongerToFinish(1, 2)).isFalse();
+		assertThat(service.isNoLongerToFinish(null, 5)).isFalse();
 	}
 
 	@Test
-	void hasLeftOfferedForSaleOnlyForOfferedStatus() {
-		assertThat(service.hasLeftOfferedForSale(5)).isTrue();
-		assertThat(service.hasLeftOfferedForSale(6)).isFalse();
-		assertThat(service.hasLeftOfferedForSale(null)).isFalse();
+	void isNoLongerOrderedOnlyWhenMovingOutOfCreatedStatus() {
+		assertThat(service.isNoLongerOrdered(1, 2)).isTrue();
+		assertThat(service.isNoLongerOrdered(1, 1)).isFalse();
+		assertThat(service.isNoLongerOrdered(2, 3)).isFalse();
+		assertThat(service.isNoLongerOrdered(null, 2)).isFalse();
+	}
+
+	@Test
+	void isNoLongerOfferedForSaleOnlyWhenMovingOutOfOfferedStatus() {
+		assertThat(service.isNoLongerOfferedForSale(5, 6)).isTrue();
+		assertThat(service.isNoLongerOfferedForSale(5, 5)).isFalse();
+		assertThat(service.isNoLongerOfferedForSale(6, 3)).isFalse();
+		assertThat(service.isNoLongerOfferedForSale(null, 6)).isFalse();
 	}
 }

@@ -38,7 +38,7 @@ class DeviceOrderedWebSocketPublisherTests {
 
 	@Test
 	void announcesDevicesThatLeftTheOrderedStatus() {
-		when(searchUseCase.hasLeftOrdered(1)).thenReturn(true);
+		when(searchUseCase.isNoLongerOrdered(1, 2)).thenReturn(true);
 
 		publisher.on(DeviceStatusChanged.builder().actor(Actor.of("tester")).deviceId(7).oldStatusId(1).newStatusId(2).build());
 
@@ -47,7 +47,7 @@ class DeviceOrderedWebSocketPublisherTests {
 
 	@Test
 	void staysSilentWhenTheDeviceWasNotOrdered() {
-		when(searchUseCase.hasLeftOrdered(2)).thenReturn(false);
+		when(searchUseCase.isNoLongerOrdered(2, 3)).thenReturn(false);
 
 		publisher.on(DeviceStatusChanged.builder().actor(Actor.of("tester")).deviceId(7).oldStatusId(2).newStatusId(3).build());
 

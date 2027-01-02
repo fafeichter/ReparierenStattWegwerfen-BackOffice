@@ -37,7 +37,7 @@ class DeviceToFinishWebSocketPublisherTests {
 
 	@Test
 	void announcesDevicesThatAreNotToFinishAnymore() {
-		when(searchUseCase.hasLeftToFinish(2, 3)).thenReturn(true);
+		when(searchUseCase.isNoLongerToFinish(2, 3)).thenReturn(true);
 
 		publisher.sendDeviceNotToFinishAnymoreUpdate(
 			DeviceStatusChanged.builder().actor(Actor.of("tester")).deviceId(7).oldStatusId(2).newStatusId(3).build());
@@ -47,7 +47,7 @@ class DeviceToFinishWebSocketPublisherTests {
 
 	@Test
 	void staysSilentWhenTheDeviceIsStillToFinish() {
-		when(searchUseCase.hasLeftToFinish(2, 4)).thenReturn(false);
+		when(searchUseCase.isNoLongerToFinish(2, 4)).thenReturn(false);
 
 		publisher.sendDeviceNotToFinishAnymoreUpdate(
 			DeviceStatusChanged.builder().actor(Actor.of("tester")).deviceId(7).oldStatusId(2).newStatusId(4).build());
