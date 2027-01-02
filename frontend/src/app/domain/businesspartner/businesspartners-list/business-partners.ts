@@ -1,4 +1,5 @@
-import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
+import { Component, computed, effect, inject, linkedSignal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import {
   BusinessPartnerCompanyResponse,
   BusinessPartnerSearchControllerService,
@@ -10,7 +11,8 @@ import {
   ClrLabel,
   ClrTabsModule,
 } from '@clr/angular';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
+import { pageFrom, pageSizeFrom } from '../../../clarity-addons/datagrid/page-params';
 import { OrElsePipe } from '../../../pipes/or-else-pipe';
 
 @Component({
@@ -20,8 +22,14 @@ import { OrElsePipe } from '../../../pipes/or-else-pipe';
   styleUrl: './business-partners.css',
 })
 export class BusinessPartners {
-  protected page = signal(1);
-  protected readonly pageSize = signal(500);
+  protected readonly PAGE_SIZES = [10, 25, 100, 500];
+  protected readonly lastPage = computed(
+    () => this.businessPartnersPage()?.page?.totalPages ?? this.page(),
+  );
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly queryParams = toSignal(this.route.queryParamMap, { requireSync: true });
+  protected readonly page = computed(() => pageFrom(this.queryParams()));
   protected readonly BusinessPartnerCompanyResponse = BusinessPartnerCompanyResponse;
   private readonly businessPartnersResource = inject(
     BusinessPartnerSearchControllerService,
@@ -36,20 +44,33 @@ export class BusinessPartners {
     computation: (businessPartnersPage, previous) => businessPartnersPage ?? previous?.value,
   });
   readonly businessPartners = computed(() => this.businessPartnersPage()?.content ?? []);
-  protected readonly lastPage = computed(() => this.businessPartnersPage()?.page?.totalPages ?? 1);
+  protected readonly pageSize = computed(() =>
+    pageSizeFrom(this.queryParams(), this.PAGE_SIZES, 500),
+  );
   protected readonly totalItems = computed(
     () => this.businessPartnersPage()?.page?.totalElements ?? 0,
   );
+
+  constructor() {
+    effect(() => {
+      this.queryParams();
+      this.updateUrl({ page: this.page(), size: this.pageSize() });
+    });
+  }
 
   refresh(dataGridState: ClrDatagridStateInterface): void {
     const pageSize = dataGridState.page!.size ?? this.pageSize();
     const currentPage = dataGridState.page!.current ?? 1;
 
-    if (pageSize !== this.pageSize()) {
-      this.pageSize.set(pageSize);
-      this.page.set(1);
-    } else {
-      this.page.set(currentPage);
-    }
+    this.updateUrl({ page: pageSize === this.pageSize() ? currentPage : 1, size: pageSize });
+  }
+
+  private updateUrl(queryParams: Params): void {
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams,
+      queryParamsHandling: 'merge',
+      replaceUrl: true,
+    });
   }
 }

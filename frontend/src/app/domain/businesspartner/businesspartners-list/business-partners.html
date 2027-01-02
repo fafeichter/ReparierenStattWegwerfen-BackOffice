@@ -31,9 +31,9 @@
     </clr-dg-row>
   }
   <clr-dg-footer>
-    <clr-dg-pagination #pagination [(clrDgPage)]="page" [clrDgLastPage]="lastPage()" [clrDgPageSize]="pageSize()"
+    <clr-dg-pagination #pagination [clrDgLastPage]="lastPage()" [clrDgPageSize]="pageSize()" [clrDgPage]="page()"
                        [clrDgTotalItems]="totalItems()">
-      <clr-dg-page-size [clrPageSizeOptions]="[10, 25, 100, 500]">
+      <clr-dg-page-size [clrPageSizeOptions]="PAGE_SIZES">
         Elements per page
       </clr-dg-page-size>
       {{ pagination.firstItem + 1 }} - {{ pagination.lastItem + 1 }} of {{ pagination.totalItems }} elements
